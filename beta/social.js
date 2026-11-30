@@ -470,7 +470,7 @@ async function saveWa(cid, del) {
 
 /* ---------- the tasks tab: shared tasks, and the WhatsApp group of the course in focus ---------- */
 function renderTop(now) {
-  const bd = $("#chatBadge"), tu = totalUnread(); if (bd) { bd.hidden = !tu; bd.textContent = tu; }
+  const bd = $("#chatBadge"), tu = P.appBadge === false ? 0 : totalUnread(); if (bd) { bd.hidden = !tu; bd.textContent = tu; }      // "numbers on the tabs" off: this one too
   const el = $("#socTop"); if (!el) return;
   const L = offers("task", now), f = V.focus && V.focus.kind === "course" ? V.focus.cid : null;
   el.innerHTML = (f ? '<div class="sfocus">' + chatBtnCourse(f) + waBar(f) + "</div>" : "") + (L.length ? '<div class="soffers">' + L.map(offerHTML).join("") + "</div>" : "");
