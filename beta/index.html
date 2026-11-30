@@ -1193,6 +1193,8 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 .tkdue small{color:var(--muted);font-size:calc(12.5px*var(--tz))}.tkdue b{font-size:calc(17px*var(--tz))}.tkdue .cd{font-size:calc(15px*var(--tz))}.tkdue .sub{font-size:calc(13px*var(--tz));color:var(--muted)}
 .tkgr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--ok) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 30%,var(--line));margin:0 0 10px}
 .tkgr>span{display:inline-flex;align-items:center;gap:6px;font-weight:650}.tkgr .i{width:17px;height:17px;color:var(--ok)}.tkgr b{font-size:calc(18px*var(--tz))}.tkgr small{color:var(--muted);font-size:calc(12.5px*var(--tz))}.tkgr .grfb{flex-basis:100%;font-size:calc(13px*var(--tz));white-space:pre-wrap}
+.grrow.grnew{background:var(--accent-soft);border-radius:12px;padding-inline:10px;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.grnb{font-style:normal;display:inline-block;font-size:calc(11px*var(--tz));font-weight:800;padding:1px 7px;border-radius:99px;background:var(--accent);color:var(--on-accent);vertical-align:1px}
 .grrow{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}.grrow[data-crsgo]{cursor:pointer}.grrow>.i{width:18px;height:18px;color:var(--accent-t);flex:none}.grrow.att>.i{color:#8e5bd8}
 .grrow .sw{flex:1;min-width:0;display:flex;flex-direction:column}.grrow b{font-weight:650;font-size:calc(14px*var(--tz))}.grrow small{color:var(--muted);font-size:calc(12px*var(--tz))}.grrow .grfb{white-space:pre-wrap;margin-top:2px}
 .grv{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 8px;border-radius:10px;white-space:nowrap;background:var(--row)}.grv b{font-size:calc(15px*var(--tz));font-weight:800}.grv small{font-size:calc(11px*var(--tz));color:var(--muted)}
@@ -2345,7 +2347,7 @@ const I18N = {
     badgeNow: (n, l, d) => "המספר האדום " + n + " (על האייקון ובטאב משימות) = " + l + " באיחור + " + d + " להיום", badgeOff: "כיבוי", badgeOffT: "כבוי. אפשר להחזיר בהגדרות ← התראות", wnThanks: s => "🙏 תודה ל" + s + " ששלחו פידבק – בזכותכם האפליקציה משתפרת",
     fbMore: "💡 כמה שתפרטו יותר (מה עשיתם, מה קרה ומה ציפיתם שיקרה, ואפשר גם צילום מסך) – ככה אוכל לתקן ולשפר טוב יותר, גם באגים וגם הצעות.", fbCredit: "אפשר להודות לי בשם הפרטי ב״מה חדש״", fbAskT: "יש לך דקה? 🙏 מה היית משפר/ה, מה חסר או מה לא עובד? כל הודעה נקראת.", fbLater: "לא עכשיו",
     grFail: "לא הצלחנו לטעון את הציונים של הקורס הזה. ננסה שוב ברענון הבא.", grFailShort: "לא נטען, ננסה שוב", daForPhone: "(הסידור הזה הוא לטלפון. בטאבלט ובמחשב יש סידור נפרד.)", daForBig: "(הסידור הזה הוא למסך רחב. בטלפון יש סידור נפרד.)",
-    grPageT: "הציונים שלי", grMenuSub: "כל הציונים מכל הקורסים, במקום אחד", grAllLink: "כל הציונים ←", grAllBtn: "כל הציונים שלי", grAllCourse: "כל הציונים בקורס ←", grRecent: "ציונים חדשים (שבועיים אחרונים)", grByCourse: "לפי קורס",
+    grPageT: "הציונים שלי", grNewN: n => n === 1 ? "ציון חדש" : n + " ציונים חדשים", grNewB: "חדש", grMenuSub: "כל הציונים מכל הקורסים, במקום אחד", grAllLink: "כל הציונים ←", grAllBtn: "כל הציונים שלי", grAllCourse: "כל הציונים בקורס ←", grRecent: "ציונים חדשים (שבועיים אחרונים)", grByCourse: "לפי קורס",
     grCnt: (a, b) => a + " מתוך " + b + " פריטים קיבלו ציון", grTasksH: n => "מטלות ובחנים (" + n + ")", grAttH: "נוכחות", grQuiz: "בוחן", grAssign: "מטלה", grManual: "ציון ידני", grNoYet: "עדיין אין", grNoYetLong: "עדיין אין ציון",
     grWhen: x => "נבדק " + x, grFb: "הערות הבודק:", grWorth: w => "המטלה הזאת שווה " + w + "% מהציון בקורס", grCounted: w => "לפי " + w + "% מהקורס שכבר נבדקו",
     grTitle: "ציונים", dcGrades: "ציונים", grTitleC: "ציונים", grItem: "פריט ציון", grLoading: "טוען ציונים מהמודל…", grNone: "עוד לא נטענו ציונים. הם נטענים ברענון הבא.", grNoneYet: "עוד אין ציונים", grHidden: "המרצה לא מאפשר לראות ציונים בקורס הזה במודל.", grHiddenShort: "הציונים מוסתרים במודל",
@@ -2603,7 +2605,7 @@ const I18N = {
     badgeNow: (n, l, d) => "The red " + n + " (on the icon and the Tasks tab) = " + l + " overdue + " + d + " due today", badgeOff: "Turn off", badgeOffT: "Off. You can turn it back on in Settings → Notifications", wnThanks: s => "🙏 Thanks to " + s + " for the feedback – you make the app better",
     fbMore: "💡 The more detail (what you did, what happened, what you expected – a screenshot helps too), the better I can fix and improve, for bugs and ideas alike.", fbCredit: "You may thank me by first name in “What's new”", fbAskT: "Have a minute? 🙏 What would you improve, what's missing or not working? Every message is read.", fbLater: "Not now",
     grFail: "Couldn't load this course's grades. We'll try again on the next refresh.", grFailShort: "Didn't load, will retry", daForPhone: "(This layout is for the phone. Tablets and computers have their own.)", daForBig: "(This layout is for big screens. The phone has its own.)",
-    grPageT: "My grades", grMenuSub: "All grades from every course, in one place", grAllLink: "All grades →", grAllBtn: "All my grades", grAllCourse: "All grades in this course →", grRecent: "New grades (last two weeks)", grByCourse: "By course",
+    grPageT: "My grades", grNewN: n => n === 1 ? "New grade" : n + " new grades", grNewB: "New", grMenuSub: "All grades from every course, in one place", grAllLink: "All grades →", grAllBtn: "All my grades", grAllCourse: "All grades in this course →", grRecent: "New grades (last two weeks)", grByCourse: "By course",
     grCnt: (a, b) => a + " of " + b + " items graded", grTasksH: n => "Assignments and quizzes (" + n + ")", grAttH: "Attendance", grQuiz: "Quiz", grAssign: "Assignment", grManual: "Manual grade", grNoYet: "Not yet", grNoYetLong: "No grade yet",
     grWhen: x => "graded " + x, grFb: "Grader's note:", grWorth: w => "This task is worth " + w + "% of the course grade", grCounted: w => "from the " + w + "% of the course graded so far",
     grTitle: "Grades", dcGrades: "Grades", grTitleC: "Grades", grItem: "Grade item", grLoading: "Loading grades from Moodle…", grNone: "Grades haven't loaded yet. They load on the next refresh.", grNoneYet: "No grades yet", grHidden: "The lecturer doesn't let students see grades in this course in Moodle.", grHiddenShort: "Grades hidden in Moodle",
@@ -2861,7 +2863,7 @@ const I18N = {
     badgeNow: (n, l, d) => "Le " + n + " rouge (sur l’icône et l’onglet Devoirs) = " + l + " en retard + " + d + " pour aujourd’hui", badgeOff: "Désactiver", badgeOffT: "Désactivé. Réactivable dans Réglages → Notifications", wnThanks: s => "🙏 Merci à " + s + " pour vos retours – grâce à vous l’appli s’améliore",
     fbMore: "💡 Plus vous détaillez (ce que vous avez fait, ce qui s’est passé, ce que vous attendiez – une capture aide aussi), mieux je peux corriger et améliorer.", fbCredit: "Vous pouvez me remercier par mon prénom dans « Nouveautés »", fbAskT: "Une minute ? 🙏 Que changeriez-vous, que manque-t-il, qu’est-ce qui ne marche pas ? Chaque message est lu.", fbLater: "Pas maintenant",
     grFail: "Impossible de charger les notes de ce cours. Nouvel essai à la prochaine actualisation.", grFailShort: "Non chargé, nouvel essai", daForPhone: "(Cette disposition est pour le téléphone. Tablettes et ordinateurs ont la leur.)", daForBig: "(Cette disposition est pour les grands écrans. Le téléphone a la sienne.)",
-    grPageT: "Mes notes", grMenuSub: "Toutes les notes de tous les cours, au même endroit", grAllLink: "Toutes les notes →", grAllBtn: "Toutes mes notes", grAllCourse: "Toutes les notes du cours →", grRecent: "Nouvelles notes (deux dernières semaines)", grByCourse: "Par cours",
+    grPageT: "Mes notes", grNewN: n => n === 1 ? "Nouvelle note" : n + " nouvelles notes", grNewB: "Nouveau", grMenuSub: "Toutes les notes de tous les cours, au même endroit", grAllLink: "Toutes les notes →", grAllBtn: "Toutes mes notes", grAllCourse: "Toutes les notes du cours →", grRecent: "Nouvelles notes (deux dernières semaines)", grByCourse: "Par cours",
     grCnt: (a, b) => a + " sur " + b + " éléments notés", grTasksH: n => "Devoirs et tests (" + n + ")", grAttH: "Présence", grQuiz: "Test", grAssign: "Devoir", grManual: "Note manuelle", grNoYet: "Pas encore", grNoYetLong: "Pas encore de note",
     grWhen: x => "noté " + x, grFb: "Remarque du correcteur :", grWorth: w => "Ce devoir vaut " + w + " % de la note du cours", grCounted: w => "sur les " + w + " % du cours déjà notés",
     grTitle: "Notes", dcGrades: "Notes", grTitleC: "Notes", grItem: "Élément noté", grLoading: "Chargement des notes depuis Moodle…", grNone: "Les notes ne sont pas encore chargées. Elles le seront à la prochaine actualisation.", grNoneYet: "Pas encore de notes", grHidden: "L’enseignant ne permet pas de voir les notes de ce cours dans Moodle.", grHiddenShort: "Notes masquées dans Moodle",
@@ -4699,7 +4701,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.9.4-beta.21";
+const APP_VERSION = "1.9.4-beta.22";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5002,11 +5004,11 @@ const grCls = p => p == null ? "" : p >= 85 ? " g-hi" : p >= 60 ? " g-mid" : " g
 const grKind = it => grIsAtt(it) ? t("grAtt") : it.mod === "vpl" ? t("grVpl") : it.mod === "quiz" ? t("grQuiz") : it.mod === "assign" ? t("grAssign") : it.mod ? it.mod : t("grManual");
 const grIcon = it => grIsAtt(it) ? "users" : it.mod === "vpl" ? "file-code" : it.mod === "quiz" ? "circle-check" : it.mod === "assign" ? "file-up" : "award";
 /* one grade row: what it is, its weight and when it was graded, and the grade (coloured by how high it is). A tap opens its task, when it is one */
-function grRow(it, cid, showCourse) {
+function grRow(it, cid, showCourse, isNew) {
   const x = it.cmid && V.data ? V.data.tasks.find(y => y.cid === cid && y.cmid === it.cmid) : null, p = grPct(it);
   const sub = [showCourse ? shortName(courseName(cid)) : "", grKind(it), it.w ? t("grW", grNum(it.w)) : "", it.at ? ago(it.at) : ""].filter(Boolean).join(" · ");
-  return '<div class="grrow' + (grIsAtt(it) ? " att" : "") + (it.raw == null ? " none" : "") + '"' + (x ? ' data-tkgo="' + esc(x.key) + '" role="button" tabindex="0"' : "") + (showCourse ? ' style="--c:' + colorOf(cid) + '"' : "") + ">" + ic(grIcon(it)) +
-    '<span class="sw"><b><bdi>' + esc(it.n) + "</bdi></b><small>" + esc(sub) + "</small>" + (it.avg ? '<small class="gravg">' + esc(t("grAvg", it.avg)) + "</small>" : "") + (it.fb ? '<small class="grfb"><bdi>' + esc(it.fb) + "</bdi></small>" : "") + "</span>" +
+  return '<div class="grrow' + (grIsAtt(it) ? " att" : "") + (it.raw == null ? " none" : "") + (isNew ? " grnew" : "") + '"' + (x ? ' data-tkgo="' + esc(x.key) + '" role="button" tabindex="0"' : "") + (showCourse ? ' style="--c:' + colorOf(cid) + '"' : "") + ">" + ic(grIcon(it)) +
+    '<span class="sw"><b>' + (isNew ? '<i class="grnb">' + esc(t("grNewB")) + "</i> " : "") + "<bdi>" + esc(it.n) + "</bdi></b><small>" + esc(sub) + "</small>" + (it.avg ? '<small class="gravg">' + esc(t("grAvg", it.avg)) + "</small>" : "") + (it.fb ? '<small class="grfb"><bdi>' + esc(it.fb) + "</bdi></small>" : "") + "</span>" +
     (it.raw != null ? '<span class="grv' + grCls(p) + '"><b>' + esc(grTxt(it)) + "</b>" + (p != null && it.max !== 100 ? "<small>" + esc(grNum(p)) + "%</small>" : "") + "</span>" : '<span class="grv dim">' + esc(t("grNoYet")) + "</span>") + "</div>";
 }
 /* everything about grades in one course: the total, the graded items by kind, what's still waiting */
@@ -5060,14 +5062,29 @@ function renderGrades() {
   const top = box.scrollTop; box.innerHTML = h + grBodyHTML(false); box.scrollTop = top;
   if (V.view === "grades") renderPage();
 }
+/* Pnina, 1.12: "a red 1 stuck on Grades – not clear what it belongs to or how to clear it; a new grade I don't know about tells me nothing".
+   The new grades are marked "new" at the top of the grades (which course, which item, the grade); seeing them clears the number, and the
+   marks stay until the student leaves the grades. */
+const GRNEW = new Map();      // "cid:item" → when it was first shown here (the mark stays for this visit, at most 15 minutes)
+function grNewTake() {
+  const fr = freshAll().filter(x => x.k === "grade" && !x.seen), now = Date.now();
+  for (const [k, at] of GRNEW) if (now - at > 15 * 60e3) GRNEW.delete(k);
+  for (const x of fr) { const m = /^g:(\d+):([^:]+):/.exec(x.id); if (m) GRNEW.set(m[1] + ":" + m[2], now); }
+  if (fr.length) setTimeout(() => { freshSeen(fr.map(x => x.id)); xtBadges(); try { renderFresh(); } catch (e) {} }, 0);
+  return fr.length;
+}
 function grBodyHTML(page) {
   const g = grAll(), now = nowS(), cs = V.data.courses.filter(c => !isOff(c.id) && courseCurrent(c, now));
+  const nNew = grOn() ? grNewTake() : 0;
   if (!grOn()) return '<p class="hint">' + esc(t("grOffHint")) + "</p>" + (page ? '<button class="primary" data-pggron>' + ic("award") + " " + esc(t("pgGrOn")) + "</button>" : "");
   let h = "";
   const recent = [];
   for (const c of cs) for (const it of ((g.c[c.id] || {}).items || [])) if (it.raw != null && it.at && now - it.at < 14 * DAY) recent.push([it, c.id]);
   recent.sort((a, b) => b[0].at - a[0].at);
-  if (recent.length) h += '<div class="grsec">' + ic("sparkles") + "<span>" + esc(t("grRecent")) + "</span></div>" + recent.slice(0, 8).map(([it, cid]) => grRow(it, cid, true)).join("");
+  // new ones first, then the rest of the last two weeks
+  recent.sort((a, b) => GRNEW.has(b[1] + ":" + b[0].id) - GRNEW.has(a[1] + ":" + a[0].id) || b[0].at - a[0].at);
+  const nn = recent.filter(([it, cid]) => GRNEW.has(cid + ":" + it.id)).length;
+  if (recent.length) h += '<div class="grsec">' + ic("sparkles") + "<span>" + esc(nn ? t("grNewN", nn) : t("grRecent")) + "</span></div>" + recent.slice(0, Math.max(8, nn)).map(([it, cid]) => grRow(it, cid, true, GRNEW.has(cid + ":" + it.id))).join("");
   h += '<div class="grsec">' + ic("book-open") + "<span>" + esc(t("grByCourse")) + "</span></div>";
   h += (page ? '<div class="grcols">' : "") + cs.map(c => {
     const cg = g.c[c.id] || {}, got = (cg.items || []).filter(i => i.raw != null).length, tot = grTot(cg);
@@ -5198,6 +5215,7 @@ function xtBadges() {
 }
 const pgHead = (icn, title, sub, act) => '<div class="pghd"><h2>' + ic(icn) + esc(title) + "</h2>" + (sub ? '<span class="hint">' + sub + "</span>" : '<span class="hint"></span>') + (act ? '<span class="pgact">' + act + "</span>" : "") + "</div>";
 function renderPage() {
+  if (V.view !== "grades" && $("#grSheet").hidden) GRNEW.clear();
   const el = $("#pgv"), d = V.data; if (!el || !d || !XTABS.includes(V.view)) return;
   const now = nowS(), v = V.view;
   const h = v === "grades" ? pgGrades() : v === "courses" ? pgCourses(d, now) : v === "news" ? pgNews(d) : v === "more" ? pgMore() : pgExams(now);
@@ -8557,7 +8575,7 @@ $("#bFocusClear").onclick = () => {
 };
 $("#bNavSet").onclick = () => $("#bSet").click();
 window.addEventListener("resize", () => { const b = $("#dash"); if (b) for (const el of b.children) masonOne(el); });
-$("#tabbar").addEventListener("click", e => { if (e.target.closest("#bNavSet")) return; const b = e.target.closest("[data-v]"); if (b) { const was = V.view, wasB = $("#tabbar button.on"); setView(b.dataset.v); if (b.dataset.v === "dash") V.focus = null; render(); window.scrollTo(0, 0); if (V.view !== was) pageIn(wasB); } });
+$("#tabbar").addEventListener("click", e => { if (e.target.closest("#bNavSet")) return; const b = e.target.closest("[data-v]"); if (b) { const was = V.view, wasB = $("#tabbar button.on"); if (was === "grades" && b.dataset.v !== "grades") GRNEW.clear(); setView(b.dataset.v); if (b.dataset.v === "dash") V.focus = null; render(); window.scrollTo(0, 0); if (V.view !== was) pageIn(wasB); } });
 /* back after a while away (1 hour by default): start again from the overview, like opening the app fresh, and quietly look for a new version */
 let awayAt = 0;
 /* went to Moodle from a task's page (usually to submit): coming back finds that same page, with its status fresh (proposal) */
