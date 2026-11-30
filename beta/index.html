@@ -936,6 +936,12 @@ html[dir=ltr] .sg.cur::before{transform:translateX(-50%)}
 .er .ec{text-align:center;min-width:54px;line-height:1.1}
 .er .ec .en{display:block;font-size:calc(22px*var(--tzb));font-weight:800;font-variant-numeric:tabular-nums}
 .er .ec .eu{font-size:calc(11.5px*var(--tz));color:var(--muted)}
+.erw{position:relative;margin-bottom:6px}.erw > .er{margin-bottom:0}.pgexg .erw{margin:0}
+.er.hasdn{padding-bottom:calc(44px*var(--tz))}
+.erdone{position:absolute;inset-inline-end:10px;bottom:8px;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--ok);background:var(--card);color:var(--text);font:inherit;font-size:calc(13px*var(--tz));font-weight:700;cursor:pointer}
+.erdone::after{content:"";position:absolute;inset:-4px}
+.erdone .i{width:16px;height:16px;color:var(--ok)}
+.erdone:hover{background:var(--ok-soft,var(--row))}
 .er .ec .cd{font-size:calc(12px*var(--tz));display:block;max-width:120px}
 .er.b{opacity:.75}
 .er.soon .ec .en{color:var(--warn)}
@@ -1635,6 +1641,9 @@ html.ios .sheet,html.ios .sheet > .box,html.ios .tour{transition:none!important}
 .tbar #q{flex:1;min-width:0;margin:0}
 .fbtn{position:relative;display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:0 14px;font-weight:600;background:var(--card);border:1px solid var(--line)}
 .fbtn.act{border-color:var(--accent);color:var(--accent-t);background:var(--accent-soft)}
+/* the numbers on the tabs: red, or the theme's colour, or a quiet grey (Pnina, 30.11: "the red stresses me") */
+body[data-bdg=accent] .tabbar .badge{background:var(--accent);color:var(--on-accent)}
+body[data-bdg=gray] .tabbar .badge{background:#5f6673;color:#fff}
 .fbtn .badge{position:absolute;top:-6px;inset-inline-end:-6px;min-width:calc(18px*var(--tz));height:calc(18px*var(--tz));line-height:calc(18px*var(--tz));padding:0 5px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:calc(11px*var(--tz));font-weight:700;font-style:normal;text-align:center}
 #fSheet .seg{display:flex;width:100%}
 #fSheet .seg button{flex:1}
@@ -1901,6 +1910,8 @@ html.kb .schc{padding-bottom:8px}
       <div class="hint" data-i18n="grHint"></div>
       <div class="srow"><span data-i18n="badgeLbl"></span><input type="checkbox" id="appBadge"></div>
       <div class="hint" data-i18n="badgeHint"></div>
+      <div class="srow"><span data-i18n="bdgCLbl"></span><select id="bdgC"><option value="red" data-i18n="bdgRed"></option><option value="accent" data-i18n="bdgAcc"></option><option value="gray" data-i18n="bdgGray"></option></select></div>
+      <div class="hint" data-i18n="bdgCHint"></div>
     </div>
 
     <div class="spage" data-page="look" hidden>
@@ -2518,7 +2529,7 @@ const I18N = {
     fut: x => "בעוד " + x, past: x => "לפני " + x, cdH: n => n + " שע׳", cdM: n => n + " דק׳", cdS: n => n + " שנ׳", left: x => "נותרו " + x, overdueBy: x => "באיחור של " + x,
     now: "עכשיו", agoM: n => "לפני " + n + " דק׳", agoH: n => "לפני " + n + " שע׳", agoD: n => "לפני " + n + " ימים", closedArrow: "◂",
     viewDash: "סקירה", viewTasks: "משימות", morning: "בוקר טוב", noon: "צהריים טובים", evening: "ערב טוב", night: "לילה טוב",
-    upNext: "הבאה בתור", subOk: n => "🎉 מודל אישר: „" + n + "” הוגשה", subOkN: n => "🎉 מודל אישר " + n + " הגשות", heroPrev: "המטלה הקודמת באותו יום", heroNext: "המטלה הבאה באותו יום", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "עוד מטלה באותו יום" : "עוד " + n + " מטלות באותו יום", heroSameMore: n => "ועוד " + n, allDone: "אין מטלות פתוחות", allDoneSub: "כל מה שיש לו מועד הגשה הוגש. כל הכבוד!", openTask: "לפרטים ←",
+    upNext: "הבאה בתור", bdgCLbl: "צבע המספרים על הטאבים", bdgRed: "אדום", bdgAcc: "בצבע הערכה", bdgGray: "אפור שקט", bdgCHint: "המספרים הקטנים על משימות, מבחנים, הודעות וציונים.", exDone: "עשיתי", exDoneA: n => "עשיתי את " + n, exDoneT: "סומן שעשית ✓ – כבר לא יופיע", subOk: n => "🎉 מודל אישר: „" + n + "” הוגשה", subOkN: n => "🎉 מודל אישר " + n + " הגשות", heroPrev: "המטלה הקודמת באותו יום", heroNext: "המטלה הבאה באותו יום", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "עוד מטלה באותו יום" : "עוד " + n + " מטלות באותו יום", heroSameMore: n => "ועוד " + n, allDone: "אין מטלות פתוחות", allDoneSub: "כל מה שיש לו מועד הגשה הוגש. כל הכבוד!", openTask: "לפרטים ←",
     tLate: "באיחור", tToday: "להיום", tWeek: "ב-7 הימים הקרובים", tProgress: "הוגשו השבוע", progressOf: (a, b) => a + " מתוך " + b, noWeekTasks: "אין מטלות השבוע",
     weekTitle: "7 הימים הקרובים", tapDay: "לחיצה על יום מציגה אותו", todayBtn: "היום", prevMonth: "חודש קודם", nextMonth: "חודש הבא",
     loadTitle: "עומס לפי קורס", loadLate: n => n + " באיחור", noLoad: "אין מטלות פתוחות 🎉",
@@ -2776,7 +2787,7 @@ const I18N = {
     fut: x => "in " + x, past: x => x + " ago", cdH: n => n + " h", cdM: n => n + " min", cdS: n => n + " s", left: x => x + " left", overdueBy: x => "overdue by " + x,
     now: "just now", agoM: n => n + " min ago", agoH: n => n + " h ago", agoD: n => n + " d ago", closedArrow: "▸",
     viewDash: "Overview", viewTasks: "Tasks", morning: "Good morning", noon: "Good afternoon", evening: "Good evening", night: "Good night",
-    upNext: "Up next", subOk: n => "🎉 Moodle confirmed: “" + n + "” is submitted", subOkN: n => "🎉 Moodle confirmed " + n + " submissions", heroPrev: "Previous one due that day", heroNext: "Next one due that day", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "One more due that day" : n + " more due that day", heroSameMore: n => "+" + n + " more", allDone: "Nothing due", allDoneSub: "Everything with a deadline is submitted. Nice work!", openTask: "Details →",
+    upNext: "Up next", bdgCLbl: "Colour of the numbers on the tabs", bdgRed: "Red", bdgAcc: "Theme colour", bdgGray: "Quiet grey", bdgCHint: "The small numbers on Tasks, Exams, News and Grades.", exDone: "Done", exDoneA: n => "I did " + n, exDoneT: "Marked done ✓ – it won’t show again", subOk: n => "🎉 Moodle confirmed: “" + n + "” is submitted", subOkN: n => "🎉 Moodle confirmed " + n + " submissions", heroPrev: "Previous one due that day", heroNext: "Next one due that day", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "One more due that day" : n + " more due that day", heroSameMore: n => "+" + n + " more", allDone: "Nothing due", allDoneSub: "Everything with a deadline is submitted. Nice work!", openTask: "Details →",
     tLate: "overdue", tToday: "due today", tWeek: "in the next 7 days", tProgress: "submitted this week", progressOf: (a, b) => a + " of " + b, noWeekTasks: "No tasks this week",
     weekTitle: "Next 7 days", tapDay: "tap a day to see it", todayBtn: "Today", prevMonth: "Previous month", nextMonth: "Next month",
     loadTitle: "Load by course", loadLate: n => n + " overdue", noLoad: "Nothing open 🎉",
@@ -3034,7 +3045,7 @@ const I18N = {
     fut: x => "dans " + x, past: x => "il y a " + x, cdH: n => n + " h", cdM: n => n + " min", cdS: n => n + " s", left: x => "il reste " + x, overdueBy: x => "en retard de " + x,
     now: "à l’instant", agoM: n => "il y a " + n + " min", agoH: n => "il y a " + n + " h", agoD: n => "il y a " + n + " j", closedArrow: "▸",
     viewDash: "Aperçu", viewTasks: "Devoirs", morning: "Bonjour", noon: "Bon après-midi", evening: "Bonsoir", night: "Bonne nuit",
-    upNext: "À venir", subOk: n => "🎉 Moodle confirme : « " + n + " » est rendu", subOkN: n => "🎉 Moodle confirme " + n + " rendus", heroPrev: "Devoir précédent ce jour-là", heroNext: "Devoir suivant ce jour-là", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "Encore un devoir ce jour-là" : n + " autres devoirs ce jour-là", heroSameMore: n => "et " + n + " autres", allDone: "Rien à rendre", allDoneSub: "Tout ce qui a une date limite est rendu. Bravo !", openTask: "Détails →",
+    upNext: "À venir", bdgCLbl: "Couleur des nombres sur les onglets", bdgRed: "Rouge", bdgAcc: "Couleur du thème", bdgGray: "Gris discret", bdgCHint: "Les petits nombres sur Devoirs, Examens, Annonces et Notes.", exDone: "Fait", exDoneA: n => "J’ai passé " + n, exDoneT: "Marqué comme fait ✓ – il n’apparaîtra plus", subOk: n => "🎉 Moodle confirme : « " + n + " » est rendu", subOkN: n => "🎉 Moodle confirme " + n + " rendus", heroPrev: "Devoir précédent ce jour-là", heroNext: "Devoir suivant ce jour-là", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "Encore un devoir ce jour-là" : n + " autres devoirs ce jour-là", heroSameMore: n => "et " + n + " autres", allDone: "Rien à rendre", allDoneSub: "Tout ce qui a une date limite est rendu. Bravo !", openTask: "Détails →",
     tLate: "en retard", tToday: "pour aujourd’hui", tWeek: "dans les 7 prochains jours", tProgress: "rendus cette semaine", progressOf: (a, b) => a + " sur " + b, noWeekTasks: "Aucun devoir cette semaine",
     weekTitle: "7 prochains jours", tapDay: "touchez un jour pour le voir", todayBtn: "Aujourd’hui", prevMonth: "Mois précédent", nextMonth: "Mois suivant",
     loadTitle: "Charge par cours", loadLate: n => n + " en retard", noLoad: "Rien à rendre 🎉",
@@ -3400,7 +3411,7 @@ P.ccode = cleanColors(P.ccode, /^\d{5,7}$/); P.colors = cleanColors(P.colors, /^
 function cleanColors(o, keyRe) { const out = {}; for (const [k, v] of Object.entries(o || {})) if (keyRe.test(k) && /^#[0-9a-f]{6}$/i.test(v)) out[k] = v; return out; }
 const V = { tgOpen: new Set(), tgJust: null, data: LS.get("cache", null), q: "", cat: ({ assign: "file", quiz: "online" })[LS.get("cat", "all")] || LS.get("cat", "all"), showHid: false, openG: {}, loading: false, err: null, view: LS.get("view", "dash"), focus: null, monthOff: 0, hl: null, newsAll: false, newsOpen: new Set(), exAll: false, exSug: [], scan: [] };
 /* every synced setting carries the time it last changed on this device; sync keeps the newer one per setting */
-const SYNC_KEYS = ["tt", "ttv", "exams", "sem", "manual", "hidden", "off", "colors", "ccode", "old_days", "sort", "rem", "theme", "mine", "dash", "feed", "kw", "campus", "zl", "old_hide", "xq", "snz", "zoomOff", "soc_on", "soc_id", "soc_prof", "soc_mute", "soc_ign", "soc_asked", "soc_rep", "soc_auto", "logo", "calm", "away", "appBadge", "newAl", "calf", "grades", "soc_old", "dash_w", "dash_t", "soc_saved", "rkg", "lang_keep", "grp", "prog", "notes", "soc_seen", "soc_ns", "rd", "notSub"];
+const SYNC_KEYS = ["tt", "ttv", "exams", "exDone", "bdgC", "sem", "manual", "hidden", "off", "colors", "ccode", "old_days", "sort", "rem", "theme", "mine", "dash", "feed", "kw", "campus", "zl", "old_hide", "xq", "snz", "zoomOff", "soc_on", "soc_id", "soc_prof", "soc_mute", "soc_ign", "soc_asked", "soc_rep", "soc_auto", "logo", "calm", "away", "appBadge", "newAl", "calf", "grades", "soc_old", "dash_w", "dash_t", "soc_saved", "rkg", "lang_keep", "grp", "prog", "notes", "soc_seen", "soc_ns", "rd", "notSub"];
 if (!P._ts || typeof P._ts !== "object" || Array.isArray(P._ts)) P._ts = {};
 let syncSnap = null;
 const snapAll = () => { syncSnap = Object.fromEntries(SYNC_KEYS.map(k => [k, JSON.stringify(P[k])])); };
@@ -4327,7 +4338,30 @@ function examList() {
     if (!lv || e[lv.m] || e.noLev || (c.end && c.end < now - 30 * DAY)) continue;
     out.push({ cid: c.id, m: lv.m, ts: lv.ts, allDay: true, lev: lv });
   }
-  return out.filter(x => !isOff(x.cid)).sort((a, b) => a.ts - b.ts);
+  const dn = new Set(P.exDone || []);
+  return out.filter(x => !isOff(x.cid) && !dn.has(exKey(x))).sort((a, b) => a.ts - b.ts);
+}
+/* Pnina, 30.11: "I did the quiz – it still says today, and the red 1 stays (even after I gave it a time and it left the list)".
+   An exam is over: with a time – 3 hours after it starts (as the list always did); a whole-day one – when that course's last class of the
+   day ends in the timetable (a quiz in class), else at midnight; or when the student marks "done" (✓, synced, with undo). */
+const exKey = x => x.m === "q" ? "q:" + x.id : x.cid + ":" + x.m + ":" + x.ts;
+function exOverAt(x) {
+  if (!x.allDay) return x.ts + 3 * 3600;
+  const d = new Date(x.ts * 1000), ends = x.cid ? P.tt.filter(c => c.cid === x.cid && ttOn(c, d)).map(c => hm(c.e)).filter(Number.isFinite) : [];
+  if (ends.length) { d.setHours(0, 0, 0, 0); return Math.floor(d.getTime() / 1000) + Math.max(...ends) * 60; }
+  return addD(dayStart(x.ts), 1);
+}
+const exLive = (x, now) => exOverAt(x) > now;
+function exDoneTap(b) {
+  const k = b.dataset.exdone; useHit("exDone");
+  if (motionOk()) { burst(b); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} }
+  const go = () => { exDone(k, true); renderPage(); };
+  if (motionOk()) setTimeout(() => flipList(go), 260); else go();
+  toastUndo(t("exDoneT"), () => { exDone(k, false); renderPage(); });
+}
+function exDone(key, on) {
+  const L = (P.exDone || []).filter(k => k !== key); if (on) L.push(key);
+  P.exDone = L.slice(-200); savePrefs(); render(); xtBadges();
 }
 const dayDate = ts => { try { return new Date(ts * 1000).toLocaleDateString(t("locale"), { weekday: "short", day: "numeric", month: "numeric", year: "numeric" }); } catch (e) { return ymd(ts); } };
 function exRowHTML(x, now) {
@@ -4335,12 +4369,14 @@ function exRowHTML(x, now) {
     const right = x.allDay ? (days >= 2 ? '<span class="en">' + days + '</span><span class="eu">' + esc(t("daysU", days)) + "</span>" : '<span class="en" style="font-size:calc(15px*var(--tz))">' + esc(t(days === 1 ? "exTomorrow" : "exToday")) + "</span>")
       : x.ts <= now || days === 0 ? '<span class="en" style="font-size:calc(15px*var(--tz))">' + esc(t("exToday")) + "</span>" + (x.ts > now ? cdSpan(x.ts, now) : "")
       : days >= 2 ? '<span class="en">' + days + '</span><span class="eu">' + esc(t("daysU", days)) + "</span>" : cdSpan(x.ts, now);
-    return '<button class="er ' + x.m + (x.ts - now < 3 * DAY ? " soon" : "") + '" ' + (x.m === "q" ? 'data-xqedit="' + x.id + '"' : "data-exedit") + ' style="--c:' + (x.cid ? colorOf(x.cid) : "var(--muted)") + '"><span class="eb"><b><bdi>' + esc(exName(x)) +
+    const dnb = x.ts <= now || daysBetween(now, x.ts) === 0;          // today, or already started: can be marked done
+    return (dnb ? '<div class="erw">' : "") + '<button class="er ' + x.m + (x.ts - now < 3 * DAY ? " soon" : "") + (dnb ? " hasdn" : "") + '" ' + (x.m === "q" ? 'data-xqedit="' + x.id + '"' : "data-exedit") + ' style="--c:' + (x.cid ? colorOf(x.cid) : "var(--muted)") + '"><span class="eb"><b><bdi>' + esc(exName(x)) +
       "</bdi></b><small>" + (x.m === "q" ? '<span class="qk">' + esc(exLbl(x)) + "</span>" + esc(" · " + (x.allDay ? dayDate(x.ts) : when(x.ts)) + (x.k !== "other" && x.note ? " · " + x.note : "")) : esc(exLbl(x) + " · " + (x.allDay ? dayDate(x.ts) : when(x.ts)) + (x.lev && x.lev.note ? " · " + x.lev.note : ""))) +
-      (x.lev ? ' <span class="lv">' + esc(t(x.lev.draft ? "exLev" : "exLevFinal")) + "</span>" : "") + '</small></span><span class="ec">' + right + "</span></button>";
+      (x.lev ? ' <span class="lv">' + esc(t(x.lev.draft ? "exLev" : "exLevFinal")) + "</span>" : "") + '</small></span><span class="ec">' + right + "</span></button>" +
+      (dnb ? '<button class="erdone" data-exdone="' + esc(exKey(x)) + '" aria-label="' + esc(t("exDoneA", exName(x))) + '">' + ic("check") + esc(t("exDone")) + "</button></div>" : "");
   }
 function renderExams(now) {
-  const el = $("#exams"), L = examList().filter(x => x.allDay ? addD(x.ts, 1) > now : x.ts > now - 3 * 3600), so = S("examOffers", now);
+  const el = $("#exams"), L = examList().filter(x => exLive(x, now)), so = S("examOffers", now);
   if (!L.length) { el.innerHTML = so + '<div class="exempty">' + esc(t("exNone")) + '<button data-exedit>' + lbl("exAddBtn", "graduation-cap") + "</button></div>"; return; }
   const N = 5, shown = V.exAll ? L : L.slice(0, N);
   el.innerHTML = so + shown.map(x => exRowHTML(x, now)).join("") + (L.length > N ? '<button class="link" data-exall>' + esc(V.exAll ? t("newsLess") : t("exMore", L.length - N)) + "</button>" : "") +
@@ -4484,6 +4520,8 @@ function cleanKey(k, v) {
     case "notes": return obj(v) ? Object.fromEntries(Object.entries(v).filter(([k, x]) => /^(t:.{1,120}|c:\d+)$/.test(k) && typeof x === "string" && x.trim()).map(([k, x]) => [k, x.slice(0, 2000)]).slice(-1500)) : {};
     case "density": return ["detailed", "compact", "clean"].includes(v) ? v : "detailed";
     case "fz": return FZ_OPTS.includes(v) ? v : "auto";
+    case "bdgC": return ["red", "accent", "gray"].includes(v) ? v : "red";
+    case "exDone": return Array.isArray(v) ? v.filter(k => typeof k === "string" && /^(q:[\w-]{1,16}|\d{1,9}:[ab]:\d{9,11})$/.test(k)).slice(-200) : [];
     case "logo": return LOGOS.includes(v) ? v : "";
     case "calm": return v === true;
     case "away": return AWAY_OPTS.includes(v) ? v : 5;
@@ -4661,7 +4699,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.9.4-beta.20";
+const APP_VERSION = "1.9.4-beta.21";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5154,7 +5192,7 @@ function xtBadges() {
   const d = V.data; if (!d) return;
   const fr = freshAll().filter(x => !x.seen), nn = (d.news || []).filter(n => !isOff(n.cid) && isNewNews(n)).length;
   const nNews = nn + fr.filter(x => x.k !== "grade" && P.newAl !== false).length, nGr = grOn() ? fr.filter(x => x.k === "grade").length : 0;
-  const now = nowS(), ex = examList().filter(x => x.ts >= dayStart(now) && x.ts - now < 3 * DAY).length;
+  const now = nowS(), ex = examList().filter(x => (x.allDay ? exLive(x, now) : x.ts > now) && x.ts - now < 3 * DAY).length;
   const set = (id, n) => { const b = $(id); if (!b) return; b.hidden = !n; b.textContent = n > 99 ? "99+" : n; };
   set("#xbNews", nNews); set("#xbGrades", nGr); set("#xbExams", ex);
 }
@@ -5251,7 +5289,7 @@ function pgMore() {
   return h;
 }
 function pgExams(now) {
-  const L = examList().filter(x => x.allDay ? addD(x.ts, 1) > now : x.ts > now - 3 * 3600), S0 = semDates(now);
+  const L = examList().filter(x => exLive(x, now)), S0 = semDates(now);
   let sub = "";
   if (S0) { const segs = weekSegs(S0.s, S0.e, "w"), cur = segs.find(x => now >= x.a && now < x.b), p = Math.max(0, Math.min(100, Math.round(100 * (now - S0.s) / (S0.e - S0.s))));
     sub = esc(t("wWeek", cur ? cur.n : p >= 100 ? segs.length : 0, segs.length)) + (S0.xs && now < S0.xs ? " · " + t("toExams", daysBetween(now, S0.xs)) : ""); }
@@ -5273,6 +5311,7 @@ $("#pgv").addEventListener("click", e => {
   { const b = g("[data-pgnc]"); if (b) { PG.nc = Number(b.dataset.pgnc); useHit("pgNewsCrs"); return renderPage(); } }
   if (g("[data-pgread]")) { markRead(((V.data && V.data.news) || []).map(n => n.id)); freshSeen(null); return render(); }
   if (g("[data-pgexadd]")) return openExams(true);
+  { const b = g("[data-exdone]"); if (b) return exDoneTap(b); }
   { const b = g("[data-pgmore]"); if (b) { const x = MORE.flatMap(m => m[1]).find(y => y.id === b.dataset.pgmore); useHit("more_" + b.dataset.pgmore); if (x) x.go(); return; } }
   if (g("[data-exedit]")) return openExams();
   { const xe = g("[data-xqedit]"); if (xe) { openExams(); xqFill((P.xq || []).find(q => q.id === xe.dataset.xqedit)); return; } }
@@ -5322,7 +5361,7 @@ function fzUI() {
   if ($("#fzDev")) $("#fzDev").textContent = dev + "%";
   if ($("#fzHint")) $("#fzHint").textContent = cur === "auto" ? t("fzHintAuto", dev) : t("fzHintMan", Math.round(k * 100));
 }
-const applyDensity = () => { applyHints(); fzUI(); document.body.dataset.density = P.density || "detailed"; $$("#dens [data-dn]").forEach(b => b.classList.toggle("on", b.dataset.dn === (P.density || "detailed"))); };
+const applyDensity = () => { applyHints(); fzUI(); document.body.dataset.bdg = ["accent", "gray"].includes(P.bdgC) ? P.bdgC : "red"; document.body.dataset.density = P.density || "detailed"; $$("#dens [data-dn]").forEach(b => b.classList.toggle("on", b.dataset.dn === (P.density || "detailed"))); };
 /* a course counts as current if it hasn't ended, or (no end date in Moodle) had a deadline in the last 4 months or has one coming */
 function courseCurrent(c, now) {
   if (c.end) return c.end > now;
@@ -5437,7 +5476,7 @@ function renderKw() {
 function renderSheet() {
   applyDensity();
   const d = V.data; $("#old").value = String(P.old_days); $("#hidn").textContent = P.hidden.length; $("#showHid").checked = V.showHid;
-  $("#oldHide").checked = !!P.old_hide; $("#cdx").checked = !!P.cdx; $("#calm").checked = !!P.calm; $("#newAl").checked = P.newAl !== false; $("#grOn").checked = P.grades !== false; $("#appBadge").checked = P.appBadge !== false;
+  $("#oldHide").checked = !!P.old_hide; $("#cdx").checked = !!P.cdx; $("#calm").checked = !!P.calm; $("#newAl").checked = P.newAl !== false; $("#grOn").checked = P.grades !== false; $("#appBadge").checked = P.appBadge !== false; $("#bdgC").value = ["accent", "gray"].includes(P.bdgC) ? P.bdgC : "red";
   $("#away").innerHTML = AWAY_OPTS.map(m => '<option value="' + m + '">' + esc(t("away_" + m)) + "</option>").join(""); $("#away").value = String(AWAY_OPTS.includes(P.away) ? P.away : 5);
   $("#zl").innerHTML = [["zoom", "zlZoom"], ["show", "zlShow"], ["hide", "zlHide"]].map(o => '<option value="' + o[0] + '">' + esc(t(o[1])) + "</option>").join(""); $("#zl").value = P.zl;
   $("#campus").innerHTML = [["", "campusAny"], ["lev", "campusLev"], ["tal", "campusTal"]].map(o => '<option value="' + o[0] + '">' + esc(t(o[1])) + "</option>").join(""); $("#campus").value = P.campus;
@@ -8140,6 +8179,7 @@ $("#calm").onchange = e => { P.calm = e.target.checked; savePrefs(); render(); }
 $("#grOn").onchange = e => { P.grades = e.target.checked; savePrefs(); useHit("grades_" + (P.grades ? 1 : 0)); if (P.grades && V.data) gradeScan(V.data, true); render(); };
 $("#newAl").onchange = e => { P.newAl = e.target.checked; savePrefs(); useHit("newAl_" + (P.newAl ? 1 : 0)); render(); };
 document.addEventListener("click", e => { if (!e.target.closest("[data-badgeoff]")) return; P.appBadge = false; savePrefs(); useHit("appBadge_off_hint"); toast(t("badgeOffT"), 5000); render(); });
+$("#bdgC").onchange = e => { P.bdgC = e.target.value; savePrefs(); useHit("bdgC_" + P.bdgC); applyDensity(); };
 $("#appBadge").onchange = e => { P.appBadge = e.target.checked; savePrefs(); useHit("appBadge_" + (P.appBadge ? 1 : 0)); render(); };
 $("#away").onchange = e => { P.away = Number(e.target.value); savePrefs(); };
 $("#logoGrid").addEventListener("click", e => { const b = e.target.closest("[data-logo]"); if (!b) return; P.logo = b.dataset.logo; useHit("logo"); savePrefs(); applyLogo(); renderLogos(); });
@@ -8406,6 +8446,7 @@ $("#dash").addEventListener("click", e => {
   if (e.target.closest("[data-ttlev]")) { useHit("ttFromDash"); return openLevnet(); }
   if (e.target.closest("[data-ttgo]")) return goTT();
   if (e.target.closest("[data-exall]")) { V.exAll = !V.exAll; return render(); }
+  { const b = e.target.closest("[data-exdone]"); if (b) return exDoneTap(b); }
   if (e.target.closest("[data-exedit]")) return openExams();
   const xe = e.target.closest("[data-xqedit]"); if (xe) { openExams(); xqFill((P.xq || []).find(q => q.id === xe.dataset.xqedit)); return; }
   if (e.target.closest("#bNewsMore")) { V.newsAll = !V.newsAll; return render(); }
