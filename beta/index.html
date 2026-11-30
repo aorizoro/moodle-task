@@ -215,7 +215,8 @@ body.app[data-view=chat] #dash,body.app[data-view=chat] #tasks,body.app[data-vie
   body.app .tabbar button:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
   body.app .tabbar .ti{width:auto;height:auto;background:none!important;position:static}
   body.app .tabbar .ti .i{width:19px;height:19px;color:var(--muted)}
-  body.app .tabbar button.on{background:var(--accent-soft);color:var(--accent-t)}
+  body.app .tabbar button.on{background:transparent;color:var(--accent-t);position:relative;isolation:isolate}
+  body.app .tabbar button.on::before{content:"";position:absolute;inset:0;border-radius:10px;background:var(--accent-soft);z-index:-1;transform-origin:50% 0}
   body.app .tabbar button.on .i{color:var(--accent-t)}
   body.app .tabbar .badge{position:static;order:3;margin-inline-start:auto;box-shadow:none}
   body.app .tabbar button{display:flex;align-items:center}
@@ -2517,7 +2518,7 @@ const I18N = {
     fut: x => "בעוד " + x, past: x => "לפני " + x, cdH: n => n + " שע׳", cdM: n => n + " דק׳", cdS: n => n + " שנ׳", left: x => "נותרו " + x, overdueBy: x => "באיחור של " + x,
     now: "עכשיו", agoM: n => "לפני " + n + " דק׳", agoH: n => "לפני " + n + " שע׳", agoD: n => "לפני " + n + " ימים", closedArrow: "◂",
     viewDash: "סקירה", viewTasks: "משימות", morning: "בוקר טוב", noon: "צהריים טובים", evening: "ערב טוב", night: "לילה טוב",
-    upNext: "הבאה בתור", heroPrev: "המטלה הקודמת באותו יום", heroNext: "המטלה הבאה באותו יום", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "עוד מטלה באותו יום" : "עוד " + n + " מטלות באותו יום", heroSameMore: n => "ועוד " + n, allDone: "אין מטלות פתוחות", allDoneSub: "כל מה שיש לו מועד הגשה הוגש. כל הכבוד!", openTask: "לפרטים ←",
+    upNext: "הבאה בתור", subOk: n => "🎉 מודל אישר: „" + n + "” הוגשה", subOkN: n => "🎉 מודל אישר " + n + " הגשות", heroPrev: "המטלה הקודמת באותו יום", heroNext: "המטלה הבאה באותו יום", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "עוד מטלה באותו יום" : "עוד " + n + " מטלות באותו יום", heroSameMore: n => "ועוד " + n, allDone: "אין מטלות פתוחות", allDoneSub: "כל מה שיש לו מועד הגשה הוגש. כל הכבוד!", openTask: "לפרטים ←",
     tLate: "באיחור", tToday: "להיום", tWeek: "ב-7 הימים הקרובים", tProgress: "הוגשו השבוע", progressOf: (a, b) => a + " מתוך " + b, noWeekTasks: "אין מטלות השבוע",
     weekTitle: "7 הימים הקרובים", tapDay: "לחיצה על יום מציגה אותו", todayBtn: "היום", prevMonth: "חודש קודם", nextMonth: "חודש הבא",
     loadTitle: "עומס לפי קורס", loadLate: n => n + " באיחור", noLoad: "אין מטלות פתוחות 🎉",
@@ -2775,7 +2776,7 @@ const I18N = {
     fut: x => "in " + x, past: x => x + " ago", cdH: n => n + " h", cdM: n => n + " min", cdS: n => n + " s", left: x => x + " left", overdueBy: x => "overdue by " + x,
     now: "just now", agoM: n => n + " min ago", agoH: n => n + " h ago", agoD: n => n + " d ago", closedArrow: "▸",
     viewDash: "Overview", viewTasks: "Tasks", morning: "Good morning", noon: "Good afternoon", evening: "Good evening", night: "Good night",
-    upNext: "Up next", heroPrev: "Previous one due that day", heroNext: "Next one due that day", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "One more due that day" : n + " more due that day", heroSameMore: n => "+" + n + " more", allDone: "Nothing due", allDoneSub: "Everything with a deadline is submitted. Nice work!", openTask: "Details →",
+    upNext: "Up next", subOk: n => "🎉 Moodle confirmed: “" + n + "” is submitted", subOkN: n => "🎉 Moodle confirmed " + n + " submissions", heroPrev: "Previous one due that day", heroNext: "Next one due that day", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "One more due that day" : n + " more due that day", heroSameMore: n => "+" + n + " more", allDone: "Nothing due", allDoneSub: "Everything with a deadline is submitted. Nice work!", openTask: "Details →",
     tLate: "overdue", tToday: "due today", tWeek: "in the next 7 days", tProgress: "submitted this week", progressOf: (a, b) => a + " of " + b, noWeekTasks: "No tasks this week",
     weekTitle: "Next 7 days", tapDay: "tap a day to see it", todayBtn: "Today", prevMonth: "Previous month", nextMonth: "Next month",
     loadTitle: "Load by course", loadLate: n => n + " overdue", noLoad: "Nothing open 🎉",
@@ -3033,7 +3034,7 @@ const I18N = {
     fut: x => "dans " + x, past: x => "il y a " + x, cdH: n => n + " h", cdM: n => n + " min", cdS: n => n + " s", left: x => "il reste " + x, overdueBy: x => "en retard de " + x,
     now: "à l’instant", agoM: n => "il y a " + n + " min", agoH: n => "il y a " + n + " h", agoD: n => "il y a " + n + " j", closedArrow: "▸",
     viewDash: "Aperçu", viewTasks: "Devoirs", morning: "Bonjour", noon: "Bon après-midi", evening: "Bonsoir", night: "Bonne nuit",
-    upNext: "À venir", heroPrev: "Devoir précédent ce jour-là", heroNext: "Devoir suivant ce jour-là", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "Encore un devoir ce jour-là" : n + " autres devoirs ce jour-là", heroSameMore: n => "et " + n + " autres", allDone: "Rien à rendre", allDoneSub: "Tout ce qui a une date limite est rendu. Bravo !", openTask: "Détails →",
+    upNext: "À venir", subOk: n => "🎉 Moodle confirme : « " + n + " » est rendu", subOkN: n => "🎉 Moodle confirme " + n + " rendus", heroPrev: "Devoir précédent ce jour-là", heroNext: "Devoir suivant ce jour-là", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "Encore un devoir ce jour-là" : n + " autres devoirs ce jour-là", heroSameMore: n => "et " + n + " autres", allDone: "Rien à rendre", allDoneSub: "Tout ce qui a une date limite est rendu. Bravo !", openTask: "Détails →",
     tLate: "en retard", tToday: "pour aujourd’hui", tWeek: "dans les 7 prochains jours", tProgress: "rendus cette semaine", progressOf: (a, b) => a + " sur " + b, noWeekTasks: "Aucun devoir cette semaine",
     weekTitle: "7 prochains jours", tapDay: "touchez un jour pour le voir", todayBtn: "Aujourd’hui", prevMonth: "Mois précédent", nextMonth: "Mois suivant",
     loadTitle: "Charge par cours", loadLate: n => n + " en retard", noLoad: "Rien à rendre 🎉",
@@ -4660,7 +4661,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.9.4-beta.19";
+const APP_VERSION = "1.9.4-beta.20";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5751,6 +5752,7 @@ async function refresh(manual) {
   if (V.loading) { if (manual) REF_AGAIN = true; return; }        // a tap during a refresh gets one more right after it, so what's shown is from after the tap
   V.loading = true; V.err = null; render();
   const prevSt = V.data && Array.isArray(V.data.tasks) ? Object.fromEntries(V.data.tasks.map(x => [x.key, x.status])) : null;
+  const prevDone = prevSt ? new Set(V.data.tasks.filter(isDone).map(x => x.key)) : null, leftBefore = prevSt ? todayLeft() : 0;
   let d = null;
   try {
     d = await fetchAll(); applySeen(d.courses); V.data = d; LS.set("cache", d);
@@ -5758,9 +5760,19 @@ async function refresh(manual) {
     V.err = e.message;
     if (e.code === "invalidtoken") { V.loading = false; render(); return showSetup(e.message); }
   }
-  V.loading = false; if (d) V.newsLoading = true; render();
+  V.loading = false; if (d) V.newsLoading = true;
+  /* Pnina, 30.11: most Moodle tasks turn "submitted" by themselves at a refresh, so that's where the joy should be, not only on the ✓ by hand:
+     the cards move to their new place, and a submission Moodle confirmed gets a 🎉 line (confetti when it closed today) */
+  const conf = d && prevDone ? d.tasks.filter(x => prevSt[x.key] !== undefined && !prevDone.has(x.key) && x.status === "submitted" && !x.gone && !P.manual.includes(x.key) && counted(x)) : [];       // x.gone is only a guess: not "Moodle confirmed"
+  if (d && prevSt && motionOk()) flipList(render); else render();
+  if (d) updPulse();
+  if (conf.length) {
+    toast(conf.length === 1 ? t("subOk", conf[0].name) : t("subOkN", conf.length), 4500);
+    if (motionOk() && leftBefore > 0 && todayLeft() === 0) confetti();
+    else if (motionOk()) { const r = $("#upd").getBoundingClientRect(); if (r.width) burst($("#upd")); }
+  }
   if (REF_AGAIN) { REF_AGAIN = false; setTimeout(() => refresh(true), 0); }
-  if (d) { syncNow(); ping(); fbFlush(); if (socOn()) socEnsure(() => SOC.afterFetch(d, prevSt)); }
+  if (d) { syncNow(); ping(); fbFlush(); if (socOn()) socEnsure(() => setTimeout(() => SOC.afterFetch(d, prevSt), conf.length && motionOk() ? 2200 : 0)); }
   if (d) {
     const [c, n] = await Promise.all([fetchContents(d).catch(() => null), fetchNews(d).catch(() => null)]);
     V.newsLoading = false;
@@ -8227,25 +8239,49 @@ function toggleDone(k, hit, from) {
     from.classList.add("on", "pop"); burst(from); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
     setTimeout(() => { flipList(render); if (left > 0 && todayLeft() === 0) confetti(); }, 280);
   } else render();
-  if (!was) { toastUndo(t("doneToast"), () => { P.manual = P.manual.filter(y => y !== k); savePrefs(); if (motionOk()) flipList(render); else render(); }); if (socOn()) socEnsure(() => SOC.askTime(k, "done")); }
+  if (!was) {
+    toastUndo(t("doneToast"), () => {
+      clearTimeout(toggleDone.ask); P.manual = P.manual.filter(y => y !== k); savePrefs(); if (motionOk()) flipList(render); else render();
+      const q = $("#socTime"); if (q && !q.hidden) sheetClose(q);          // Pnina, 30.11: "undo" left "how long did it take?" open
+    });
+    // "how long did it take?" waits until the ✓ and the list have moved (Pnina, 30.11: it covered the whole animation), and not at all if undone by then
+    if (socOn()) { clearTimeout(toggleDone.ask); toggleDone.ask = setTimeout(() => { if (P.manual.includes(k)) socEnsure(() => SOC.askTime(k, "done")); }, from && motionOk() ? 1100 : 0); }
+  }
 }
 /* ---------- motion helpers (see the CSS "motion" block). Nothing here runs in calm mode or with reduced motion ---------- */
 const MV = { n: new Map(), r: new Map() };
 function todayLeft() { const d = V.data; if (!d) return 0; const now = nowS(); return d.tasks.filter(x => counted(x) && !isDone(x) && x.due && x.due >= now && groupOf(x, now) === "today").length; }
-function pageIn() {          // no forced layout: the browser starts it with the next frame
-  if (!motionOk()) return; const m = $("main"); m.classList.add("vin"); clearTimeout(pageIn.t); pageIn.t = setTimeout(() => m.classList.remove("vin"), 320);
-  try { m.animate([{ opacity: .35, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.23,1,.32,1)" }); } catch (e) {}
+/* "updated just now": a short glow after each refresh, so it's seen that it happened */
+function updPulse() {
+  const u = $("#upd"); if (!u || !motionOk()) return;
+  try { u.animate([{ color: "var(--ok)", transform: "scale(1.06)" }, { color: "", transform: "none" }], { duration: 900, easing: "cubic-bezier(.23,1,.32,1)" }); } catch (e) {}
+}
+function pageIn(fromBtn) {          // no forced layout: the browser starts it with the next frame
+  if (!motionOk()) return; const m = $("main"), big = document.body.classList.contains("app");
+  m.classList.add("vin"); clearTimeout(pageIn.t); pageIn.t = setTimeout(() => m.classList.remove("vin"), 420);
+  // a computer's pages (courses, grades…) are built a moment later: start when the new page is on screen; and a bigger screen needs a bit more to be seen (Pnina, 30.11)
+  requestAnimationFrame(() => { try { m.animate([{ opacity: big ? 0 : .35, transform: "translateY(" + (big ? 14 : 8) + "px)" }, { opacity: 1, transform: "none" }], { duration: big ? 340 : 260, easing: "cubic-bezier(.23,1,.32,1)" }); } catch (e) {} });
+  // the sidebar: the highlight slides from the item you left to the one you chose
+  const on = $("#tabbar button.on");
+  if (big && fromBtn && on && fromBtn !== on) try {
+    const a = fromBtn.getBoundingClientRect(), b = on.getBoundingClientRect();
+    on.animate([{ transform: "translateY(" + (a.top - b.top) + "px) scaleY(" + (a.height / b.height) + ")" }, { transform: "none" }], { pseudoElement: "::before", duration: 380, easing: getComputedStyle(document.documentElement).getPropertyValue("--e-soft").trim() || "ease-out" });
+    const ico = on.querySelector(".i"); if (ico) ico.animate([{ transform: "scale(.7)" }, { transform: "scale(1.12)", offset: .5 }, { transform: "none" }], { duration: 420, easing: "ease-out" });
+  } catch (e) {}
 }
 /* after each render: a count that changed counts to its new value, a progress ring fills from where it was */
 function motionAfter() {
   const on = motionOk();
   for (const el of $$("#stats .tile[data-fg] .n")) {
-    const k = el.parentNode.dataset.fg, v = Number(el.textContent), was = MV.n.get(k); MV.n.set(k, v);
-    if (on && was !== undefined && was !== v && el.offsetParent) countTo(el, was, v, "");
+    const k = el.parentNode.dataset.fg, v = Number(el.textContent), was = MV.n.get(k);
+    if (!el.offsetParent && was !== undefined) continue;          // hidden (another tab): keep the old number, so it counts when the overview is seen again (Pnina, 30.11)
+    MV.n.set(k, v); if (on && was !== undefined && was !== v) countTo(el, was, v, "");
   }
   $$("circle.mvr").forEach((c, i) => {
-    const key = i + ":" + c.r.baseVal.value, v = parseFloat(c.getAttribute("stroke-dasharray")) || 0, was = MV.r.get(key); MV.r.set(key, v);
-    if (!on || was === undefined || Math.abs(was - v) < .5 || !c.closest("svg").getBoundingClientRect().width) return;
+    const key = i + ":" + c.r.baseVal.value, v = parseFloat(c.getAttribute("stroke-dasharray")) || 0, was = MV.r.get(key);
+    if (was !== undefined && !c.closest("svg").getBoundingClientRect().width) return;      // hidden: the same, it fills when seen
+    MV.r.set(key, v);
+    if (!on || was === undefined || Math.abs(was - v) < .5) return;
     const tot = (c.getAttribute("stroke-dasharray") || "").split(" ")[1];
     try { c.animate([{ strokeDasharray: was + " " + tot }, { strokeDasharray: v + " " + tot }], { duration: 700, easing: "cubic-bezier(.23,1,.32,1)" }); } catch (e) {}
     const tx = c.parentNode.querySelector("text"), m = tx && /^(\d+)%$/.exec(tx.textContent);
@@ -8480,7 +8516,7 @@ $("#bFocusClear").onclick = () => {
 };
 $("#bNavSet").onclick = () => $("#bSet").click();
 window.addEventListener("resize", () => { const b = $("#dash"); if (b) for (const el of b.children) masonOne(el); });
-$("#tabbar").addEventListener("click", e => { if (e.target.closest("#bNavSet")) return; const b = e.target.closest("[data-v]"); if (b) { const was = V.view; setView(b.dataset.v); if (b.dataset.v === "dash") V.focus = null; render(); window.scrollTo(0, 0); if (V.view !== was) pageIn(); } });
+$("#tabbar").addEventListener("click", e => { if (e.target.closest("#bNavSet")) return; const b = e.target.closest("[data-v]"); if (b) { const was = V.view, wasB = $("#tabbar button.on"); setView(b.dataset.v); if (b.dataset.v === "dash") V.focus = null; render(); window.scrollTo(0, 0); if (V.view !== was) pageIn(wasB); } });
 /* back after a while away (1 hour by default): start again from the overview, like opening the app fresh, and quietly look for a new version */
 let awayAt = 0;
 /* went to Moodle from a task's page (usually to submit): coming back finds that same page, with its status fresh (proposal) */
