@@ -1656,8 +1656,13 @@ html.ios .sheet,html.ios .sheet > .box,html.ios .tour{transition:none!important}
 .fbtn{position:relative;display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:0 14px;font-weight:600;background:var(--card);border:1px solid var(--line)}
 .fbtn.act{border-color:var(--accent);color:var(--accent-t);background:var(--accent-soft)}
 /* the numbers on the tabs: red, or the theme's colour, or a quiet grey (Pnina, 30.11: "the red stresses me") */
-body[data-bdg=accent] .tabbar .badge{background:var(--accent);color:var(--on-accent)}
-body[data-bdg=gray] .tabbar .badge{background:#5f6673;color:#fff}
+/* one colour for every counter and dot – tabs, the course chips on Messages, the news/fresh counts, the "new" dots (Pnina, 1.12: "the circles don't follow the colour I chose") */
+body{--bdg:var(--err);--bdg-t:#fff}
+body[data-bdg=accent]{--bdg:var(--accent);--bdg-t:var(--on-accent)}
+body[data-bdg=gray]{--bdg:#5f6673;--bdg-t:#fff}
+.tabbar .badge,.pgchips .pgn,.nb{background:var(--bdg);color:var(--bdg-t)}
+/* rows that scroll sideways with a finger have no way to scroll with a mouse (Pnina, 1.12: "English is cut, no way to reach all the courses") – with a mouse they wrap */
+@media (hover:hover) and (pointer:fine){ .pgchips,.chips,.seg.cats,.acsoon{flex-wrap:wrap;overflow-x:visible} }
 .fbtn .badge{position:absolute;top:-6px;inset-inline-end:-6px;min-width:calc(18px*var(--tz));height:calc(18px*var(--tz));line-height:calc(18px*var(--tz));padding:0 5px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:calc(11px*var(--tz));font-weight:700;font-style:normal;text-align:center}
 #fSheet .seg{display:flex;width:100%}
 #fSheet .seg button{flex:1}
@@ -1673,9 +1678,9 @@ body[data-bdg=gray] .tabbar .badge{background:#5f6673;color:#fff}
 .sugr .mrow::after{content:none}
 .sugx{border:0;background:none;color:var(--muted);padding:10px 12px;flex:none}
 .sugx .i{width:16px;height:16px}
-.rdot{width:9px;height:9px;border-radius:50%;background:var(--err);flex:none}
+.rdot{width:9px;height:9px;border-radius:50%;background:var(--bdg);flex:none}
 .has-dot{position:relative}
-.has-dot::after{content:"";position:absolute;top:5px;inset-inline-end:5px;width:9px;height:9px;border-radius:50%;background:var(--err);box-shadow:0 0 0 2px var(--card)}
+.has-dot::after{content:"";position:absolute;top:5px;inset-inline-end:5px;width:9px;height:9px;border-radius:50%;background:var(--bdg);box-shadow:0 0 0 2px var(--card)}
 body.app .tabbar .sbset.has-dot::after{top:12px;inset-inline-end:12px}
 .sugmoved{display:none!important}
 .dfoot{text-align:center;margin:6px 0 4px}
@@ -4715,7 +4720,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.10.0";
+const APP_VERSION = "1.10.1-beta.1";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
