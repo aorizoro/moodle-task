@@ -27,10 +27,12 @@ const ZM_URL = "https://midrash.jct.ac.il/%D7%96%D7%9E%D7%A0%D7%99-%D7%94%D7%99%
 const ZM_Z = /עלות|טלית|זריחה|הנץ|קריאת שמע|ק["״׳']?ש|סוף זמן|חצות|מנחה גדולה|מנחה קטנה|פלג|שקיעה|צאת|כוכבים/;
 const ZM_P = [["shacharit", /שחרית|הודו|קרבנות|ותיקין|ותיקים/], ["mincha", /מנחה/], ["maariv", /ערבית|מעריב/]];
 const zmText = s => s.replace(/&nbsp;|&#160;/g, " ").replace(/&quot;|&#34;|&#8220;|&#8221;/g, '"').replace(/&#8211;|&#8212;|&ndash;|&mdash;/g, "-").replace(/&#039;|&#39;|&#8217;|&#8216;|&apos;/g, "'")
-  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&#(\d+);/g, (m, n) => String.fromCharCode(Number(n))).replace(/\s+/g, " ").trim();
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&#(\d+);/g, (m, n) => String.fromCharCode(Number(n))).replace(/&#x([0-9a-f]+);/gi, (m, n) => String.fromCharCode(parseInt(n, 16))).replace(/\s+/g, " ").trim();
+function zmSegs(html) {
+  return String(html).replace(/<(script|style|noscript|svg|head)\b[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, "\n").split("\n").map(zmText).filter(Boolean);
+}
 function zmParse(html) {
-  const segs = String(html).replace(/<(script|style|noscript|svg|head)\b[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, "\n")
-    .split("\n").map(zmText).filter(Boolean);
+  const segs = zmSegs(html);
   const T = /(^|[^\d:])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])/;
   const minyan = [], zmanim = [], note = [];
   let heb = "", label = "", pTime = "", lastP = "", lastI = -99, i = 0;
@@ -744,7 +746,14 @@ export default {
     const path = new URL(req.url).pathname;
     if (req.method === "GET" && path === "/key") return out({ key: (await vapid(env)).pub });
     if (req.method === "GET" && path === "/") return out({ ok: true });
-    if (req.method === "GET" && path === "/zmanim") return out(await zmanim(ctx));        // a public page's times: nothing private, so no origin check
+    if (req.method === "GET" && path === "/zmanim") {
+      if (new URL(req.url).searchParams.has("segs")) {             // the page's text lines (to see why a time wasn't read); a public page, nothing private
+        try { const r = await fetch(ZM_URL, { headers: { "User-Agent": "MoodlePro", Accept: "text/html" } }); const html = await r.text();
+          const k = html.search(/זמני תפילות|שחרית/), raw = k >= 0 ? html.slice(Math.max(0, k - 600), k + 3500) : "";
+          return out({ segs: zmSegs(html).slice(0, 220), raw: raw.replace(/\s+/g, " ").slice(0, 4000) }); } catch (e) { return out({ error: String(e) }); }
+      }
+      return out(await zmanim(ctx));
+    }        // a public page's times: nothing private, so no origin check
     { const m = /^\/feed\/([A-Za-z0-9_-]{24,64})\.ics$/.exec(path);
       if (m && (req.method === "GET" || req.method === "HEAD")) {
         const ics = await (await feed(env, m[1])).get();

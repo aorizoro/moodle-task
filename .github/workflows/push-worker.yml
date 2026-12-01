@@ -37,7 +37,7 @@ jobs:
           sleep 5; key=$(curl -fsS "$url/key" || echo FAILED)
           echo "::notice title=Push server /key::$key"
           # prayer times (read from the Beit Midrash page): how many minyanim / halachic times came out today
-          zm=$(curl -fsS "$url/zmanim" | head -c 3000 || echo FAILED)
+          zm=$(curl -fsS "$url/zmanim?segs=1" | head -c 9000 || echo FAILED)
           echo "::notice title=Push server /zmanim::$(echo "$zm" | sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g')"
           # the calendar feed, the way a calendar app sees it: upload a test calendar, read it back with a Google-like fetcher, empty it
           k=smoke$(head -c 18 /dev/urandom | base64 | tr '+/' '-_' | tr -d '=')
