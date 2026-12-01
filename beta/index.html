@@ -2358,7 +2358,7 @@ const I18N = {
     tkGone: "המודל הוריד את המועד הזה מרשימת ההגשות שלך, וזה קורה אחרי שמגישים. אם עוד לא הגשת, כדאי לבדוק במודל.", tkOpen: "פתיחה במודל", notSubBtn: "לא הגשתי – להחזיר לפתוחות", notSubDone: "חזרה לרשימת הפתוחות", tkSoc: "מה אחרים אומרים", snzQ: "עוד לא רלוונטית? דחייה:", snzW1: "שבוע", snzW2: "שבועיים", snzD: "עד", snzOn: d => "💤 נדחתה עד " + d + ", תחזור לבד", snzOff: "ביטול הדחייה", snzDone: d => "💤 עברה ל״בהמשך״ עד " + d, tkHide: "הסתרת המטלה", tkUnhide: "החזרה לרשימה", tkMore: "עוד", tkDueLbl: "הגשה עד",
     tkCrsSub: (o, l) => (o ? o + " פתוחות" : "אין מטלות פתוחות") + (l ? " · " + l + " באיחור" : ""), tkPageBtn: "עמוד המטלה",
     ex_task: "עמוד המטלה\nכל מה שקשור למטלה במקום אחד: מתי ההגשה, ההנחיות, הקבצים והחומרים מאותו נושא, כמה זמן זה לקח לאחרים והדיון עליה.\nמכאן אפשר לפתוח אותה במודל, לסמן שסיימת, להוסיף ליומן או לעבור לדף הקורס.",
-    tgN: n => n + " משימות", tgOpen: n => "הצגת " + n + " המשימות", tgClose: "הסתרה", tgEst: h => "⏳ ~" + h + " שע׳ בסה״כ", tgDoneN: (a, b) => a + "/" + b + " בוצעו",
+    tgN: n => n + " משימות", tgOpen: n => "הצגת " + n + " המשימות", tgClose: "הסתרה", tgEst: h => "⏳ ~" + h + " שע׳ בסה״כ", tgDoneN: (a, b) => a + "/" + b + " בוצעו", tgMix: "לא כולן באותה שעה – מוצגת הראשונה",
     lgTask: "מטלה", lgMine: "משימה שלי", lgExam: "מבחן / בוחן", lgDone: "הוגש / בוצע", tkExpand: "פתיחת עמוד המטלה",
     lang_he: "עברית", lang_en: "English", lang_fr: "Français", grpN: g => "קבוצה " + g, tipLangT: c => "ב" + c + " כל מטלה מופיעה בכמה שפות", tipLangS: "באיזו שפה להציג? השאר יוסתרו (אפשר לשנות בדף הקורס)", tipGrpT: c => "ב" + c + " יש מטלות לכמה קבוצות", tipGrpS: "באיזו קבוצה את/ה? מטלות של קבוצות אחרות יוסתרו (אפשר לשנות בדף הקורס)",
     tipAll: "להציג הכל", tipAllC: "להציג הכל", tipDone: c => "✓ ב" + c + " מוצג רק מה שבחרת. אפשר לשנות בדף הקורס", tipShowAllL: "כל השפות", tipShowAllG: "כל הקבוצות", crsPickH: "מוצג בקורס:",
@@ -2616,7 +2616,7 @@ const I18N = {
     tkGone: "Moodle removed this deadline from your list, which happens once you submit. If you haven't submitted yet, check in Moodle.", tkOpen: "Open in Moodle", notSubBtn: "I didn’t submit – back to open", notSubDone: "Back in the open list", tkSoc: "What others say", snzQ: "Not relevant yet? Put off:", snzW1: "A week", snzW2: "Two weeks", snzD: "Until", snzOn: d => "💤 Put off until " + d + ", it will come back", snzOff: "Cancel", snzDone: d => "💤 Moved to “Later” until " + d, tkHide: "Hide this task", tkUnhide: "Back to the list", tkMore: "More", tkDueLbl: "Due",
     tkCrsSub: (o, l) => (o ? o + " open" : "No open tasks") + (l ? " · " + l + " overdue" : ""), tkPageBtn: "Task page",
     ex_task: "The task page\nEverything about the task in one place: when it's due, the instructions, its files and materials from the same topic, how long it took others and the discussion about it.\nFrom here you can open it in Moodle, mark it done, add it to your calendar or go to the course page.",
-    tgN: n => n + " tasks", tgOpen: n => "Show all " + n, tgClose: "Hide", tgEst: h => "⏳ ~" + h + " h in all", tgDoneN: (a, b) => a + "/" + b + " done",
+    tgN: n => n + " tasks", tgOpen: n => "Show all " + n, tgClose: "Hide", tgEst: h => "⏳ ~" + h + " h in all", tgDoneN: (a, b) => a + "/" + b + " done", tgMix: "Not all at the same time – the first is shown",
     lgTask: "Task", lgMine: "My own task", lgExam: "Exam / quiz", lgDone: "Submitted / done", tkExpand: "Open the task page",
     lang_he: "עברית", lang_en: "English", lang_fr: "Français", grpN: g => "Group " + g, tipLangT: c => "In " + c + " every task comes in several languages", tipLangS: "Which language should show? The rest will be hidden (change it on the course page)", tipGrpT: c => "In " + c + " there are tasks for several groups", tipGrpS: "Which group are you in? Other groups' tasks will be hidden (change it on the course page)",
     tipAll: "Show everything", tipAllC: "Show everything", tipDone: c => "✓ " + c + " now shows only what you chose. Change it on the course page", tipShowAllL: "All languages", tipShowAllG: "All groups", crsPickH: "Shown in this course:",
@@ -2874,7 +2874,7 @@ const I18N = {
     tkGone: "Moodle a retiré cette échéance de votre liste, ce qui arrive après un rendu. Si vous n’avez pas encore rendu, vérifiez dans Moodle.", tkOpen: "Ouvrir dans Moodle", notSubBtn: "Je n’ai pas rendu – remettre en ouvert", notSubDone: "De retour dans la liste ouverte", tkSoc: "Ce qu’en disent les autres", snzQ: "Pas encore utile ? Reporter :", snzW1: "Une semaine", snzW2: "Deux semaines", snzD: "Jusqu’au", snzOn: d => "💤 Reporté au " + d + ", il reviendra", snzOff: "Annuler", snzDone: d => "💤 Déplacé dans « Plus tard » jusqu’au " + d, tkHide: "Masquer ce devoir", tkUnhide: "Remettre dans la liste", tkMore: "Plus", tkDueLbl: "À rendre",
     tkCrsSub: (o, l) => (o ? o + " ouverts" : "Rien d’ouvert") + (l ? " · " + l + " en retard" : ""), tkPageBtn: "Page du devoir",
     ex_task: "La page du devoir\nTout sur le devoir au même endroit : l’échéance, les consignes, ses fichiers et les ressources du même thème, le temps qu’il a pris aux autres et la discussion.\nDe là, ouvrez-le dans Moodle, marquez-le fait, ajoutez-le à l’agenda ou allez à la page du cours.",
-    tgN: n => n + " tâches", tgOpen: n => "Afficher les " + n, tgClose: "Masquer", tgEst: h => "⏳ ~" + h + " h au total", tgDoneN: (a, b) => a + "/" + b + " faites",
+    tgN: n => n + " tâches", tgOpen: n => "Afficher les " + n, tgClose: "Masquer", tgEst: h => "⏳ ~" + h + " h au total", tgDoneN: (a, b) => a + "/" + b + " faites", tgMix: "Pas toutes à la même heure – la première est affichée",
     lgTask: "Devoir", lgMine: "Ma tâche", lgExam: "Examen / test", lgDone: "Rendu / fait", tkExpand: "Ouvrir la page du devoir",
     lang_he: "עברית", lang_en: "English", lang_fr: "Français", grpN: g => "Groupe " + g, tipLangT: c => "Dans " + c + ", chaque devoir existe en plusieurs langues", tipLangS: "Quelle langue afficher ? Le reste sera masqué (modifiable sur la page du cours)", tipGrpT: c => "Dans " + c + ", il y a des devoirs pour plusieurs groupes", tipGrpS: "Dans quel groupe êtes-vous ? Les devoirs des autres groupes seront masqués (modifiable sur la page du cours)",
     tipAll: "Tout afficher", tipAllC: "Tout afficher", tipDone: c => "✓ " + c + " n’affiche plus que votre choix. Modifiable sur la page du cours", tipShowAllL: "Toutes les langues", tipShowAllG: "Tous les groupes", crsPickH: "Affiché dans ce cours :",
@@ -3714,15 +3714,16 @@ document.addEventListener("click", e => {
   socEnsure(() => SOC.postNote && SOC.postNote(cid, tk, txt));
 });
 /* ---------- tasks that are really one: "exercise 6, question 1 … 6" (feedback via Meir, 22.11: "make it one homework instead of 6, it just takes room").
-   Same course, the same deadline to the minute, and names that differ in ONE number only → one card ("6 tasks") that opens with an animation onto
+   Same course, the same DAY (Pnina, 1.12: question 2 at 23:59 and the rest at 23:00 stayed apart – "not grouped well"), and names that differ in ONE number only → one card ("6 tasks") that opens with an animation onto
    the separate tasks. Everything else stays per task: its status, reports, chat, marking done – it's only how the list shows them ---------- */
 const tgNorm = s => String(s || "").normalize("NFKC").replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/[\u2010-\u2015\u2212\u05be]/g, "-").replace(/\s*-\s*/g, " - ").replace(/\s+/g, " ").trim().toLowerCase();   // "שאלה 1 -  בודק" = "שאלה 2 – בודק"
 const tgParts = s => tgNorm(s).split(/(\d+)/);           // odd places = numbers
+const tgDay = d => new Date((d - 60) * 1000).toDateString();   // 00:00 counts as the evening before, like everywhere else
 function tgCluster(items) {
   const by = new Map(), out = [];
   for (const x of items) {
     if (!x.due || !(x.cid > 0) || x.mine) { out.push(x); continue; }
-    const k = x.cid + "|" + Math.floor(x.due / 60) + "|" + tgNorm(x.name).replace(/\d+/g, "#") + "|" + (isDone(x) ? 1 : 0) + (P.hidden.includes(x.key) ? 1 : 0);
+    const k = x.cid + "|" + tgDay(x.due) + "|" + tgNorm(x.name).replace(/\d+/g, "#") + "|" + (isDone(x) ? 1 : 0) + (P.hidden.includes(x.key) ? 1 : 0);
     let c = by.get(k); if (!c) { c = { k, items: [] }; by.set(k, c); out.push(c); }
     c.items.push(x);
   }
@@ -3744,7 +3745,8 @@ function tgCluster(items) {
 function tgCard(G, now, g) {
   const x = G.items[0], open = V.tgOpen.has(G.gk) || G.items.some(y => y.key === V.hl), n = G.items.length;
   const done = G.items.filter(isDone).length, est = G.items.reduce((a, y) => a + (estOf(y) || 0), 0);
-  const due = isDone(x) ? "<b>" + esc(when(x.due)) + "</b>" : "<b>" + esc(when(x.due)) + "</b><br>" + cdSpan(x.due, now);
+  const ds = G.items.map(y => y.due), d0 = Math.min(...ds), mix = new Set(ds).size > 1;        // different hours the same day: show the first one, and say so
+  const due = (isDone(x) ? "<b>" + esc(when(d0)) + "</b>" : "<b>" + esc(when(d0)) + "</b><br>" + cdSpan(d0, now)) + (mix ? '<br><span class="rel">' + esc(t("tgMix")) + "</span>" : "");
   const head = '<div class="task tgrp' + (open ? " open" : "") + (g === "done" ? " done" : "") + '" data-tgrp="' + esc(G.gk) + '" role="button" tabindex="0" aria-expanded="' + open + '" style="--c:' + colorOf(x.cid) + '">' +
     '<div class="tl"><span class="tname"><bdi>' + esc(G.title) + '</bdi></span><span class="tgn">' + esc(t("tgN", n)) + "</span>" + stChip(x, g) +
     '<span class="tc"><span class="crsl" data-crs="' + x.cid + '" role="button" tabindex="0"><bdi>' + esc(shortName(x.course)) + "</bdi></span> · " + esc(typeLabel(x)) + "</span>" +
@@ -4720,7 +4722,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.10.1-beta.1";
+const APP_VERSION = "1.10.1-beta.2";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
