@@ -4,7 +4,7 @@
    the Moodle token never leaves the device. The server is the same Cloudflare worker as the notifications (/social/…). */
 (() => {
 "use strict";
-const SOC_V = "1.9.3";
+const SOC_V = "1.10.0";
 const MIN_N = 1;                                                   // reports needed before an average is shown
 const HOURS = [[0.5, "⚡", "h1"], [2, "⏱️", "h2"], [4.5, "📚", "h3"], [8, "🔥", "h4"], [12, "💀", "h5"]];
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
@@ -49,8 +49,8 @@ Object.assign(I18N.he, {
   lgAdd: (f, r) => f + " הוסיף אצלו את ״" + r + "״", lgTime: r => "דיווח זמן על ״" + r + "״", lgWa: "קישור לקבוצת הוואטסאפ", lgSomeone: "מישהו",
   socMute: "השתק משתמש זה 🔇", socUnmute: "בטל השתקה", socMuted: n => n + " הושתק. לא תראה יותר את מה שהוא משתף.", socUnmuted: "ההשתקה בוטלה",
   socOnLbl: "הקהילה פעילה", socOnHint: "כשכבוי – אין שום חיבור לשרת הקהילה ושום דבר מזה לא מוצג.", socProfT: "הפרופיל שלי", socWaT: "קבוצות וואטסאפ לפי קורס",
-  socMuteT: "משתמשים מושתקים", socMuteNone: "אין", socPtsU: "נק׳", socHere: "את/ה כאן", adT: "ניהול הקהילה", lgAdmin: r => "🎁 בונוס מהצוות" + (r ? ": " + r : ""), svT: "השמורים שלי", svBtn: "שמירה לאחר כך", svDone: "נשמר 🔖 בצ׳אטים ← השמורים שלי", svOff: "הוסר מהשמורים", svNone: "עוד אין כאן כלום. 🔖 ליד הודעה בצ׳אט שומר אותה כאן, ואפשר גם לכתוב פתק לעצמך.", svNotePh: "פתק לעצמי…", svNoteAdd: "שמירה", svNoteT: "פתק שלי", svTo: "לצ׳אט ←", svDel: "הסרה", socHowT: "איך צוברים נקודות", socHow: ["\u2066+3\u2069 – מישהו הוסיף לשלו בוחן או משימה ששיתפת", "\u2066+1\u2069 – דיווח כמה זמן לקחה לך מטלה", "\u2066+1\u2069 – הוספת קישור לקבוצת הוואטסאפ של קורס", "\u2066+2\u2069 – מישהו סימן תשובה שלך בדיון כמועילה ⭐"],
-  shT: "נוסף ללוח שלך ✓", shBig: "שתף עם כל הסטודנטים בקורס", shBigSub: "כולם יוכלו להוסיף לעצמם בלחיצה אחת · \u2066+3\u2069 נק׳ על כל מי שמוסיף", shAuto: "לשתף אוטומטית כל בוחן ומשימה שאוסיף לקורס",
+  socMuteT: "משתמשים מושתקים", svGone: "הוסר מהשמורים", socMuteNone: "אין", socPtsU: "נק׳", socHere: "את/ה כאן", adT: "ניהול הקהילה", lgAdmin: r => "🎁 בונוס מהצוות" + (r ? ": " + r : ""), svT: "השמורים שלי", svBtn: "שמירה לאחר כך", svDone: "נשמר 🔖 בצ׳אטים ← השמורים שלי", svOff: "הוסר מהשמורים", svNone: "עוד אין כאן כלום. 🔖 ליד הודעה בצ׳אט שומר אותה כאן, ואפשר גם לכתוב פתק לעצמך.", svNotePh: "פתק לעצמי…", svNoteAdd: "שמירה", svNoteT: "פתק שלי", svTo: "לצ׳אט ←", svDel: "הסרה", socHowT: "איך צוברים נקודות", socHow: ["\u2066+3\u2069 – מישהו הוסיף לשלו בוחן או משימה ששיתפת", "\u2066+1\u2069 – דיווח כמה זמן לקחה לך מטלה", "\u2066+1\u2069 – הוספת קישור לקבוצת הוואטסאפ של קורס", "\u2066+2\u2069 – מישהו סימן תשובה שלך בדיון כמועילה ⭐"],
+  shT: "נוסף ללוח שלך ✓", shBig: "שתף עם כל הסטודנטים בקורס", shAudT: "למי?", shAud_all: "כל הקורס", shAud_camp: "הקמפוס שלי", shAud_cdy: "הקמפוס, התואר והשנה שלי", shAudNo: "כדי לשתף רק לקמפוס או לשנה שלך, צריך למלא קמפוס, תואר ושנה בפרופיל הקהילה", shBigSub: "כולם יוכלו להוסיף לעצמם בלחיצה אחת · \u2066+3\u2069 נק׳ על כל מי שמוסיף", shAuto: "לשתף אוטומטית כל בוחן ומשימה שאוסיף לקורס",
   shAutoOn: "שיתוף אוטומטי פעיל ✓", shLater: "לא עכשיו", shBtn: "שתף", shShared: "משותף", shUnshare: "הסר שיתוף", shNoCourse: "אפשר לשתף רק פריט ששייך לקורס",
   shTaskT: "המשימה נשמרה ✓", shMineArea: "שיתוף עם הקורס", shAutoT: "שיתוף אוטומטי",
   chatBtn: "דיון", chatCourse: "הצ'אט של הקורס", chatT: "💬 דיון", chatTC: "💬 הצ'אט של הקורס", chatPh: "כתוב הודעה…", chatEmpty: "עוד אין כאן הודעות. שאלה, טיפ או תשובה – תהיה הראשון!",
@@ -98,8 +98,8 @@ Object.assign(I18N.en, {
   lgAdd: (f, r) => f + " added “" + r + "” to theirs", lgTime: r => "Time report on “" + r + "”", lgWa: "WhatsApp group link", lgSomeone: "Someone",
   socMute: "Mute this user 🔇", socUnmute: "Unmute", socMuted: n => n + " is muted. You won’t see what they share.", socUnmuted: "Unmuted",
   socOnLbl: "Community on", socOnHint: "When off, nothing connects to the community server and none of this is shown.", socProfT: "My profile", socWaT: "WhatsApp groups by course",
-  socMuteT: "Muted users", socMuteNone: "None", socPtsU: "pts", socHere: "You’re here", adT: "Community admin", lgAdmin: r => "🎁 Bonus from the team" + (r ? ": " + r : ""), svT: "My saved", svBtn: "Save for later", svDone: "Saved 🔖 Chats → My saved", svOff: "Removed from saved", svNone: "Nothing here yet. 🔖 next to a chat message saves it here, and you can write yourself a note.", svNotePh: "A note to myself…", svNoteAdd: "Save", svNoteT: "My note", svTo: "To the chat →", svDel: "Remove", socHowT: "How to earn points", socHow: ["+3 – someone added a quiz or task you shared", "+1 – reporting how long a task took you", "+1 – adding a course’s WhatsApp group link", "+2 – someone marked your answer in a discussion helpful ⭐"],
-  shT: "Added to your board ✓", shBig: "Share with everyone in the course", shBigSub: "They can add it in one tap · +3 pts for each one who does", shAuto: "Share every quiz and task I add to a course automatically",
+  socMuteT: "Muted users", svGone: "Removed from saved", socMuteNone: "None", socPtsU: "pts", socHere: "You’re here", adT: "Community admin", lgAdmin: r => "🎁 Bonus from the team" + (r ? ": " + r : ""), svT: "My saved", svBtn: "Save for later", svDone: "Saved 🔖 Chats → My saved", svOff: "Removed from saved", svNone: "Nothing here yet. 🔖 next to a chat message saves it here, and you can write yourself a note.", svNotePh: "A note to myself…", svNoteAdd: "Save", svNoteT: "My note", svTo: "To the chat →", svDel: "Remove", socHowT: "How to earn points", socHow: ["+3 – someone added a quiz or task you shared", "+1 – reporting how long a task took you", "+1 – adding a course’s WhatsApp group link", "+2 – someone marked your answer in a discussion helpful ⭐"],
+  shT: "Added to your board ✓", shBig: "Share with everyone in the course", shAudT: "For whom?", shAud_all: "The whole course", shAud_camp: "My campus", shAud_cdy: "My campus, degree and year", shAudNo: "To share only with your campus or year, fill in campus, degree and year in your community profile", shBigSub: "They can add it in one tap · +3 pts for each one who does", shAuto: "Share every quiz and task I add to a course automatically",
   shAutoOn: "Auto-share is on ✓", shLater: "Not now", shBtn: "Share", shShared: "Shared", shUnshare: "Stop sharing", shNoCourse: "Only items that belong to a course can be shared",
   shTaskT: "Task saved ✓", shMineArea: "Share with the course", shAutoT: "Auto-share",
   chatBtn: "Discuss", chatCourse: "Course chat", chatT: "💬 Discussion", chatTC: "💬 Course chat", chatPh: "Write a message…", chatEmpty: "No messages yet. A question, a tip or an answer – be the first!",
@@ -148,8 +148,8 @@ Object.assign(I18N.fr, {
   lgAdd: (f, r) => f + " a ajouté « " + r + " » chez lui", lgTime: r => "Durée indiquée pour « " + r + " »", lgWa: "Lien du groupe WhatsApp", lgSomeone: "Quelqu’un",
   socMute: "Masquer cet utilisateur 🔇", socUnmute: "Ne plus masquer", socMuted: n => n + " est masqué. Vous ne verrez plus ses partages.", socUnmuted: "Plus masqué",
   socOnLbl: "Communauté activée", socOnHint: "Désactivée : aucune connexion au serveur de la communauté, et rien de tout cela n’est affiché.", socProfT: "Mon profil", socWaT: "Groupes WhatsApp par cours",
-  socMuteT: "Utilisateurs masqués", socMuteNone: "Aucun", socPtsU: "pts", socHere: "Vous êtes ici", adT: "Gestion de la communauté", lgAdmin: r => "🎁 Bonus de l’équipe" + (r ? " : " + r : ""), svT: "Mes enregistrés", svBtn: "Garder pour plus tard", svDone: "Enregistré 🔖 Chats → Mes enregistrés", svOff: "Retiré", svNone: "Rien pour l’instant. 🔖 à côté d’un message l’enregistre ici, et vous pouvez écrire une note pour vous.", svNotePh: "Une note pour moi…", svNoteAdd: "Enregistrer", svNoteT: "Ma note", svTo: "Vers le chat →", svDel: "Retirer", socHowT: "Comment gagner des points", socHow: ["+3 – quelqu’un a ajouté un quiz ou devoir que vous avez partagé", "+1 – indiquer combien de temps un devoir vous a pris", "+1 – ajouter le lien du groupe WhatsApp d’un cours", "+2 – quelqu’un a marqué votre réponse utile ⭐"],
-  shT: "Ajouté à votre tableau ✓", shBig: "Partager avec tout le cours", shBigSub: "Chacun peut l’ajouter en un geste · +3 pts par ajout", shAuto: "Partager automatiquement chaque quiz et devoir que j’ajoute à un cours",
+  socMuteT: "Utilisateurs masqués", svGone: "Retiré des enregistrés", socMuteNone: "Aucun", socPtsU: "pts", socHere: "Vous êtes ici", adT: "Gestion de la communauté", lgAdmin: r => "🎁 Bonus de l’équipe" + (r ? " : " + r : ""), svT: "Mes enregistrés", svBtn: "Garder pour plus tard", svDone: "Enregistré 🔖 Chats → Mes enregistrés", svOff: "Retiré", svNone: "Rien pour l’instant. 🔖 à côté d’un message l’enregistre ici, et vous pouvez écrire une note pour vous.", svNotePh: "Une note pour moi…", svNoteAdd: "Enregistrer", svNoteT: "Ma note", svTo: "Vers le chat →", svDel: "Retirer", socHowT: "Comment gagner des points", socHow: ["+3 – quelqu’un a ajouté un quiz ou devoir que vous avez partagé", "+1 – indiquer combien de temps un devoir vous a pris", "+1 – ajouter le lien du groupe WhatsApp d’un cours", "+2 – quelqu’un a marqué votre réponse utile ⭐"],
+  shT: "Ajouté à votre tableau ✓", shBig: "Partager avec tout le cours", shAudT: "Pour qui ?", shAud_all: "Tout le cours", shAud_camp: "Mon campus", shAud_cdy: "Mon campus, ma filière et mon année", shAudNo: "Pour partager seulement avec votre campus ou votre année, indiquez campus, filière et année dans votre profil", shBigSub: "Chacun peut l’ajouter en un geste · +3 pts par ajout", shAuto: "Partager automatiquement chaque quiz et devoir que j’ajoute à un cours",
   shAutoOn: "Partage automatique activé ✓", shLater: "Pas maintenant", shBtn: "Partager", shShared: "Partagé", shUnshare: "Ne plus partager", shNoCourse: "Seuls les éléments liés à un cours peuvent être partagés",
   shTaskT: "Devoir enregistré ✓", shMineArea: "Partager avec le cours", shAutoT: "Partage automatique",
   chatBtn: "Discuter", chatCourse: "Chat du cours", chatT: "💬 Discussion", chatTC: "💬 Chat du cours", chatPh: "Écrire un message…", chatEmpty: "Pas encore de messages. Une question, une astuce, une réponse – lancez-vous !",
@@ -349,6 +349,13 @@ function showNotes(L) {
 }
 
 /* ---------- shared quizzes and tasks ---------- */
+/* who a share is for (Pnina): the whole course, the sharer's campus, or campus + degree + year. Shown only to those it's for */
+const audOk = s => { const a = s.d && s.d.aud; if (!a || a === "all") return true; const p = prof(); if (!p.camp || p.camp !== s.camp) return false; return a === "camp" || (!!p.deg && p.deg === s.deg && !!p.yr && p.yr === s.yr); };
+function audPick() {
+  const p = prof(), can = { all: true, camp: !!p.camp, cdy: !!(p.camp && p.deg && p.yr) }, cur = can[P.soc_aud] ? P.soc_aud : "all";
+  return '<div class="shaud"><span>' + esc(t("shAudT")) + "</span>" + ["all", "camp", "cdy"].map(a => '<label class="shaudo' + (can[a] ? "" : " off") + '"><input type="radio" name="socAud" value="' + a + '"' + (a === cur ? " checked" : "") + (can[a] ? "" : " disabled") + "><span>" + esc(t("shAud_" + a)) + "</span></label>").join("") +
+    (can.cdy ? "" : '<small class="hint">' + esc(t("shAudNo")) + "</small>") + "</div>";
+}
 function offers(kind, now) {
   if (!ST.ov || !ST.ov.c) return [];
   const added = new Set(ST.ov.added || []), ign = P.soc_ign || [], out = [];
@@ -357,7 +364,7 @@ function offers(kind, now) {
   for (const c of myCourses()) {
     const cd = cdata(c.id); if (!cd) continue;
     for (const s of cd.sh || []) {
-      if (s.kind !== kind || isMe(s.uid) || mineSids.has(s.id) || muted(s.uid) || ign.includes(s.id) || added.has(s.id) || have.has(s.id) || s.at < now - DAY) continue;
+      if (s.kind !== kind || isMe(s.uid) || mineSids.has(s.id) || muted(s.uid) || !audOk(s) || ign.includes(s.id) || added.has(s.id) || have.has(s.id) || s.at < now - DAY) continue;
       out.push(Object.assign({ cid: c.id, cname: shortName(c.name) }, s));
     }
   }
@@ -389,7 +396,7 @@ const courseOf = cid => ((V.data && V.data.courses) || []).find(x => x.id === ci
 function shareBody(kind, item) {
   const c = courseOf(item.cid), cname = c ? shortName(c.name) : "";
   const b = kind === "xq"
-    ? { cid: item.cid, cname, kind: "xq", at: xqTs(item), d: { n: t("xq_" + item.k) + (item.note ? " · " + item.note : ""), k: item.k, note: item.note || "", s: item.at, allDay: !parseDT(item.at) } }
+    ? { cid: item.cid, cname, kind: "xq", at: xqTs(item), d: { n: t("xq_" + item.k) + (item.note ? " · " + item.note : ""), k: item.k, note: item.note || "", s: item.at, allDay: !parseDT(item.at), aud: item.aud || P.soc_aud || "all" } }
     : { cid: item.cid, cname, kind: "task", at: item.due, d: { n: item.title, note: (item.note || "").slice(0, 200) } };
   if (item.sid) b.id = item.sid;
   return b;
@@ -418,6 +425,7 @@ function askShare(kind, item) {
   sheet("socShare", "<h3><span>" + esc(t(kind === "xq" ? "shT" : "shTaskT")) + "</span>" + xbtn() + "</h3>" +
     '<div class="shitem" style="--c:' + colorOf(item.cid) + '"><i></i><div><b><bdi>' + esc(what) + '</bdi></b><small><bdi>' + esc(c ? shortName(c.name) : "") + "</bdi> · " + esc(when_) + "</small></div></div>" +
     '<button class="shbig" data-socsh="' + kind + "|" + esc(item.id) + '">' + ic("megaphone") + '<span><b>' + esc(t("shBig")) + "</b><small>" + esc(t("shBigSub")) + "</small></span></button>" +
+    (kind === "xq" ? audPick() : "") +
     '<label class="socchk"><input type="checkbox" id="socAutoBox"' + (P.soc_auto ? " checked" : "") + "><span>" + esc(t("shAuto")) + "</span></label>" +
     '<button class="link" data-socx style="width:100%;margin-top:4px">' + esc(t("shLater")) + "</button>");
   $("#socAutoBox").onchange = e => setAuto(e.target.checked);
@@ -462,7 +470,7 @@ async function saveWa(cid, del) {
 
 /* ---------- the tasks tab: shared tasks, and the WhatsApp group of the course in focus ---------- */
 function renderTop(now) {
-  const bd = $("#chatBadge"), tu = totalUnread(); if (bd) { bd.hidden = !tu; bd.textContent = tu; }
+  const bd = $("#chatBadge"), tu = P.appBadge === false ? 0 : totalUnread(); if (bd) { bd.hidden = !tu; bd.textContent = tu; }      // "numbers on the tabs" off: this one too
   const el = $("#socTop"); if (!el) return;
   const L = offers("task", now), f = V.focus && V.focus.kind === "course" ? V.focus.cid : null;
   el.innerHTML = (f ? '<div class="sfocus">' + chatBtnCourse(f) + waBar(f) + "</div>" : "") + (L.length ? '<div class="soffers">' + L.map(offerHTML).join("") + "</div>" : "");
@@ -541,7 +549,7 @@ function openChat(cid, tk) {
     '<span class="sep">›</span>' + (tk === "c" ? "<span>" + esc(t("chBread")) + "</span>" : "<span>" + esc(x ? typeLabel(x) : t("chDisc")) + "</span>" + (x && x.due ? '<span class="sep">·</span><span>' + esc(t("chvDue", shortDate(x.due))) + "</span>" : "") + (x ? '<button class="link schtk" data-tkgo="' + esc(x.key) + '">' + esc(t("tkPageBtn")) + "</button>" : "")) + '<button class="link schfl" data-socfiles="' + cid + '">' + esc("📚 " + t("fList")) + "</button>" +
     '</div><div class="schl" id="socChL"><div class="hint">' + esc(t("socLoading")) + "</div></div>" +
     '<div class="schc"><div class="schrep" id="socRep" hidden></div><div class="satt-pend" id="socAtt" hidden></div><div class="schin"><button class="sic sattb" data-socfile aria-label="' + esc(t("fAttach")) + '" title="' + esc(t("fAttach")) + '">' + ic("file-up") + '</button><input type="file" id="socFile" hidden accept="' + F_ACCEPT + '"><textarea id="socTx" rows="1" maxlength="2000" placeholder="' + esc(t("chatPh")) + '"></textarea>' +
-    '<button class="primary" data-socsend aria-label="send">' + ic("send") + "</button></div></div>");
+    '<button class="primary" data-socsend aria-label="' + esc(t("fbSend")) + '" title="' + esc(t("fbSend")) + '">' + ic("send") + "</button></div></div>");
   el.classList.add("chat");
   $("#socFile").onchange = e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) pickFile(f); };
   const tx = $("#socTx");
@@ -579,7 +587,7 @@ function drawChat() {
         (mine || isMeName(m.name) ? (m.stars ? '<span class="sstar on">' + ic("star") + m.stars + "</span>" : "") : '<button class="sstar' + (m.starred ? " on" : "") + '" data-socstar="' + m.id + '" title="' + esc(t("chatStarT")) + '">' + ic("star") + "<span>" + esc(t("chatStar")) + "</span>" + (m.stars ? " " + m.stars : "") + "</button>") +
         '<button class="sic" data-socpick="' + m.id + '" aria-label="' + esc(t("chatReact")) + '">' + ic("smile-plus") + '</button><button class="sic" data-socrep="' + m.id + '" aria-label="' + esc(t("chatReply")) + '">' + ic("reply") + "</button>" +
         '<button class="sic ssv' + (isSaved(ch.cid, ch.tk, m.id) ? " on" : "") + '" data-socsave="' + m.id + '" aria-pressed="' + isSaved(ch.cid, ch.tk, m.id) + '" aria-label="' + esc(t("svBtn")) + '" title="' + esc(t("svBtn")) + '">' + ic("bookmark") + "</button>" +
-        (mine ? '<button class="sic" data-socmdel="' + m.id + '" aria-label="delete">' + ic("trash-2") + "</button>" : "") + "</div>") +
+        (mine ? '<button class="sic" data-socmdel="' + m.id + '" aria-label="' + esc(t("del")) + '" title="' + esc(t("del")) + '">' + ic("trash-2") + "</button>" : "") + "</div>") +
       (!m.del && m.stars && (m.sb || []).length ? '<div class="ssb">' + ic("star") + "<span>" + esc(t("chatStarBy", m.sb.map(n => isMeName(n) ? t("chatYou") : n || t("lgSomeone")).join(", "))) + "</span></div>" : "") + "</div>";
   }).join("") : '<div class="hint schempty">' + esc(t("chatEmpty")) + "</div>";
   el.dataset.drawn = "1";
@@ -588,20 +596,23 @@ function drawChat() {
 function setReply(id) {
   const ch = ST.chat, m = ch && ch.msgs.find(x => x.id === id), el = $("#socRep"); if (!el) return;
   ch.reply = m ? id : 0; el.hidden = !m;
-  el.innerHTML = m ? "<span>" + esc(t("chatReplyTo", m.name || t("lgSomeone"))) + ": <i>" + esc((m.body || (m.att ? "📎 " + m.att.n : "")).slice(0, 60)) + '</i></span><button class="sic" data-socrepx aria-label="x">' + ic("x") + "</button>" : "";
+  el.innerHTML = m ? "<span>" + esc(t("chatReplyTo", m.name || t("lgSomeone"))) + ": <i>" + esc((m.body || (m.att ? "📎 " + m.att.n : "")).slice(0, 60)) + '</i></span><button class="sic" data-socrepx aria-label="' + esc(t("close")) + '">' + ic("x") + "</button>" : "";
   if (m) $("#socTx").focus();
 }
 async function sendMsg() {
-  const ch = ST.chat, tx = $("#socTx"), body = (tx.value || "").trim(); if (!ch) return; if (!body && !ch.file) { tx.focus(); return; }   // nothing written yet: the box, ready to type
-  const btn = $("[data-socsend]"); btn.disabled = true;
+  const ch = ST.chat, tx = $("#socTx"); let body = (tx.value || "").trim(); if (!ch || ST.sending) return; if (!body && !ch.file) { tx.focus(); return; }   // nothing written yet: the box, ready to type
+  const btn = $("[data-socsend]"); btn.disabled = true; ST.sending = true;       // Enter pressed again while it's going out (slow network) doesn't send it twice
+  try {
   let att = "";
   if (ch.file) {                                              // the file goes up first, then the message carries it
     if (!ch.file.id) { drawPend(true); try { ch.file.id = await uploadFile(ch, ch.file); } catch (e) { drawPend(false); btn.disabled = false; toast(e.msg || t("fErr_net"), 6000); return; } }
     att = ch.file.id;
   }
+  body = noTok(body);                                         // a file link with the student's token in it stays out of the chat (security review)
   try { await api("post", Object.assign({ cid: ch.cid, tk: ch.tk, body, reply: ch.reply || 0, ref: ch.tk === "c" ? "" : ch.title, cname: (courseOf(ch.cid) ? shortName(courseOf(ch.cid).name) : "") }, att ? { att } : {}));
     useHit(att ? "socFile_" + ch.file.kind : ch.tk === "c" ? "socMsgCourse" : "socMsgTask"); tx.value = ""; tx.style.height = "auto"; setReply(0); setFile(null); $("#socChL").dataset.drawn = ""; await loadChat(true); }
   catch (e) { toast(t("socNet")); drawPend(false); } finally { btn.disabled = false; }
+  } finally { ST.sending = false; }
 }
 /* ---------- summaries and solutions: a file attached to a chat message (kept on the community server, up to 10 MB) ---------- */
 const F_MAXB = 10 * 1024 * 1024, F_ACCEPT = ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,image/*";
@@ -641,7 +652,7 @@ function drawPend(busy) {
   const el = $("#socAtt"), f = ST.chat && ST.chat.file; if (!el) return;
   el.hidden = !f; if (!f) { el.innerHTML = ""; return; }
   el.innerHTML = '<div class="sap">' + ic(fIcon(f.type)) + '<span class="sapn"><bdi>' + esc(f.name) + "</bdi><small>" + esc(fSize(f.size)) + (busy ? " · " + esc(t("fUp")) : "") + "</small></span>" +
-    (busy ? '<span class="sspin"></span>' : '<button class="sic" data-socfx aria-label="x">' + ic("x") + "</button>") + "</div>" +
+    (busy ? '<span class="sspin"></span>' : '<button class="sic" data-socfx aria-label="' + esc(t("close")) + '">' + ic("x") + "</button>") + "</div>" +
     '<div class="sak"><span>' + esc(t("fKindQ")) + "</span>" + ["sum", "sol", "other"].map(k => '<button class="chip' + (f.kind === k ? " on" : "") + '" data-socfk="' + k + '"' + (busy ? " disabled" : "") + ">" + esc(t("fKind_" + k)) + "</button>").join("") + "</div>" +
     '<div class="sanote">' + esc(t("fNote")) + "</div>";
 }
@@ -660,8 +671,10 @@ async function uploadFile(ch, f) {
 }
 function attHTML(a) {
   const k = ["sum", "sol"].includes(a.k) ? a.k : "other";
-  return '<a class="satt" href="' + esc(fUrl(a)) + '" target="_blank" rel="noopener noreferrer"><span class="saic">' + ic(fIcon(a.t)) + '</span><span class="sapn"><bdi>' + esc(a.n) + "</bdi><small>" +
-    '<b class="sakt ' + k + '">' + esc(t("fKind_" + k)) + "</b> · " + esc(fSize(a.s)) + "</small></span>" + ic("external-link", "sago") + "</a>";
+  return '<div class="sattw"><a class="satt" href="' + esc(fUrl(a)) + '" target="_blank" rel="noopener noreferrer"><span class="saic">' + ic(fIcon(a.t)) + '</span><span class="sapn"><bdi>' + esc(a.n) + "</bdi><small>" +
+    '<b class="sakt ' + k + '">' + esc(t("fKind_" + k)) + "</b> · " + esc(fSize(a.s)) + "</small></span>" + ic("external-link", "sago") + "</a>" +
+    // download (Meir): the server sends it as a file to save (?dl), not to open
+    '<a class="fdl" href="' + esc(fUrl(a)) + '?dl=1" download="' + esc(a.n || "") + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t("dlFile", a.n || "")) + '" title="' + esc(t("dlFile", a.n || "")) + '" data-dl="1">' + ic("download") + "</a></div>";
 }
 /* every summary and solution of a course, from all its chats, newest first */
 async function openFiles(cid) {
@@ -686,7 +699,7 @@ function drawFiles() {
 /* a personal note from a task / course page, shared into that discussion (it earns points only if someone marks it ⭐, like any helpful answer) */
 async function postNote(cid, tk, txt) {
   try {
-    await api("post", { cid, tk, body: (t("noteSharedPre") + "\n" + txt).slice(0, 2000), reply: 0, ref: tk === "c" ? "" : chatTitle(cid, tk), cname: courseOf(cid) ? shortName(courseOf(cid).name) : "" });
+    await api("post", { cid, tk, body: noTok(t("noteSharedPre") + "\n" + txt).slice(0, 2000), reply: 0, ref: tk === "c" ? "" : chatTitle(cid, tk), cname: courseOf(cid) ? shortName(courseOf(cid).name) : "" });
     useHit("noteShare"); toast(t("noteShared")); openChat(cid, tk);
   } catch (e) { toast(t("socNet")); }
 }
@@ -811,9 +824,9 @@ function openBoard(cid) {
   if (cid !== undefined) ST.board.cid = String(cid || "");
   const cs = myCourses(), b = ST.board;
   sheet("socBoard", "<h3><span>" + esc(t("socBoardT")) + "</span>" + xbtn() + "</h3>" +
-    '<select id="socBc" aria-label="course"><option value="">' + esc(t("socAll")) + "</option>" + cs.map(c => '<option value="' + c.id + '">' + esc(shortName(c.name)) + "</option>").join("") + "</select>" +
+    '<select id="socBc" aria-label="' + esc(t("ttCourse")) + '"><option value="">' + esc(t("socAll")) + "</option>" + cs.map(c => '<option value="' + c.id + '">' + esc(shortName(c.name)) + "</option>").join("") + "</select>" +
     '<div class="seg" id="socBp" style="display:flex;margin:8px 0"><button data-per="sem">' + esc(t("socSem")) + '</button><button data-per="all">' + esc(t("socEver")) + "</button></div>" +
-    '<select id="socBd" aria-label="degree">' + degOptions(b.deg, true) + "</select>" + '<div id="socBl" class="sboard"><div class="hint">' + esc(t("socLoading")) + "</div></div>");
+    '<select id="socBd" aria-label="' + esc(t("socPickDeg")) + '">' + degOptions(b.deg, true) + "</select>" + '<div id="socBl" class="sboard"><div class="hint">' + esc(t("socLoading")) + "</div></div>");
   $("#socBc").value = b.cid; $("#socBd").value = b.deg;
   $$("#socBp button").forEach(x => x.classList.toggle("on", x.dataset.per === b.per));
   $("#socBc").onchange = () => { b.cid = $("#socBc").value; loadBoard(); };
@@ -889,6 +902,7 @@ function campAsk() {
   if (!socOn() || !P.soc_id || prof().camp) return;
   if (Date.now() - (Number(LS.get("socCampAsk", 0)) || 0) < 20 * 3600e3) return;
   if (!$("#tour").hidden || $$(".sheet").some(x => !x.hidden)) return;
+  if (window.popTake && !window.popTake("camp")) return;            // only one window opens by itself per visit (Mendi): another one already did, so next time
   LS.set("socCampAsk", Date.now()); useHit("socCampAsk");
   sheet("socCamp", "<h3><span>" + esc(t("cmAskT")) + "</span>" + xbtn() + '</h3><div class="hint">' + esc(t("cmAskP")) + '</div><div class="scamps">' +
     CAMPS.map(c => '<button class="btn" data-soccamp="' + c + '">' + esc(t(CAMPL[c])) + "</button>").join("") + '</div><button class="link" data-socx style="width:100%;margin-top:6px">' + esc(t("cmLater")) + "</button>");
@@ -956,7 +970,12 @@ function addNote() {
   const ta = $("#svNote"), v = ta ? ta.value.trim() : ""; if (!v) { if (ta) ta.focus(); return; }
   P.soc_saved = [{ k: "note:" + Date.now().toString(36), note: true, b: v.slice(0, 500), sv: Date.now() }].concat(P.soc_saved || []).slice(0, 80); savePrefs(); useHit("socNote2"); openSaved(); if (V.view === "chat") chatView();
 }
-function delSaved(k) { P.soc_saved = (P.soc_saved || []).filter(x => x.k !== k); savePrefs(); openSaved(); if (V.view === "chat") chatView(); if (ST.chat && !$("#socChat").hidden) drawChat(); }
+function delSaved(k) {
+  const old = P.soc_saved || [], i = old.findIndex(x => x.k === k), it = old[i];
+  const redraw = () => { savePrefs(); if (!$("#socSaved") || !$("#socSaved").hidden) openSaved(); if (V.view === "chat") chatView(); if (ST.chat && !$("#socChat").hidden) drawChat(); };
+  P.soc_saved = old.filter(x => x.k !== k); redraw();
+  if (it) toastUndo(t("svGone"), () => { if ((P.soc_saved || []).some(x => x.k === k)) return; const a = (P.soc_saved || []).slice(); a.splice(Math.min(i, a.length), 0, it); P.soc_saved = a; redraw(); });   // a note you wrote, gone in one tap: one tap brings it back
+}
 
 /* ---------- community management: only for an account the SERVER lists as admin. The screen itself is in admin.js, downloaded only after the server
    says so, and locked behind a passkey (Face ID / fingerprint) that the server checks too. Nobody else's app loads it or shows a way in ---------- */
@@ -999,7 +1018,10 @@ document.addEventListener("click", e => {
   if ((b = g("[data-socme]"))) return P.soc_id && openUser(P.soc_id.uid);
   if ((b = g("[data-socjoin]"))) return intro(true);
   if ((b = g("[data-socjoinnow]"))) return join();
-  if ((b = g("[data-socsh]"))) { const [k, id] = b.dataset.socsh.split("|"); close("socShare"); return shareItem(k, id); }
+  if ((b = g("[data-socsh]"))) { const [k, id] = b.dataset.socsh.split("|");
+    if (k === "xq" && b.classList.contains("sshtag")) { const it = findItem(k, id); if (it) return askShare(k, it); }     // from the quiz list: first choose who it's for
+    const r = document.querySelector('input[name="socAud"]:checked'), it = findItem(k, id); if (r && it) { it.aud = r.value; P.soc_aud = r.value; savePrefs(); }
+    close("socShare"); return shareItem(k, id); }
   if ((b = g("[data-socunsh]"))) { const [k, id] = b.dataset.socunsh.split("|"); return stopSharing(k, id); }
   if ((b = g("[data-soctimes]"))) { e.preventDefault(); return openTimes(b.dataset.soctimes); }
   if ((b = g("[data-socsave]"))) return toggleSave(Number(b.dataset.socsave));
@@ -1051,38 +1073,41 @@ document.addEventListener("click", e => {
 /* ---------- looks ---------- */
 const css = document.createElement("style");
 css.textContent = `
-.ssb{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:11.5px;color:#a26a12}.ssb .i{width:12px;height:12px;fill:#f6c34a;color:#f6c34a;flex:none}
-.tmbars{display:grid;gap:6px;margin:10px 0 14px}.tmb{display:grid;grid-template-columns:minmax(110px,auto) 1fr 24px;align-items:center;gap:8px;font-size:13px}
+.ssb{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:calc(11.5px*var(--tz));color:#a26a12}.ssb .i{width:12px;height:12px;fill:#f6c34a;color:#f6c34a;flex:none}
+.tmbars{display:grid;gap:6px;margin:10px 0 14px}.tmb{display:grid;grid-template-columns:minmax(110px,auto) 1fr 24px;align-items:center;gap:8px;font-size:calc(13px*var(--tz))}
 .tmb .b{height:10px;border-radius:99px;background:var(--track);overflow:hidden}.tmb .b i{display:block;height:100%;background:var(--accent);border-radius:99px}.tmb .n{text-align:end;font-weight:700}
-.tmr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.tmr .sw{flex:1;min-width:0;display:flex;flex-direction:column}.tmr .tma{font-weight:700;font-size:13.5px;white-space:nowrap}.tmr small{color:var(--muted);font-size:12px}
+.tmr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.tmr .sw{flex:1;min-width:0;display:flex;flex-direction:column}.tmr .tma{font-weight:700;font-size:calc(13.5px*var(--tz));white-space:nowrap}.tmr small{color:var(--muted);font-size:calc(12px*var(--tz))}
 .chme{margin:10px 0 4px;padding:12px;border-radius:16px;background:var(--row)}.chme1{display:flex;gap:12px;align-items:flex-start}.chme1 .sw{flex:1;min-width:0}.chme .sbtns{margin-top:8px}
-.snote{padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.5}.snote:last-of-type{border-bottom:0}.snote .link{padding:0;margin-top:4px}
+.snote{padding:10px 0;border-bottom:1px solid var(--line);font-size:calc(14.5px*var(--tz));line-height:1.5}.snote:last-of-type{border-bottom:0}.snote .link{padding:0;margin-top:4px}
 .stbtn.locked{opacity:.75;cursor:default}
-.tksest{display:flex;align-items:center;gap:8px;font-size:14px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--card));margin-bottom:8px}.tksest .i{width:18px;height:18px;color:var(--accent-t);flex:none}
+.tksest{display:flex;align-items:center;gap:8px;font-size:calc(14px*var(--tz));padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--card));margin-bottom:8px}.tksest .i{width:18px;height:18px;color:var(--accent-t);flex:none}
 .tksrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.tksrow .hint{margin:0}
-.sest{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent-t);margin-inline-start:6px;white-space:nowrap;vertical-align:middle}
+.sest{display:inline-flex;align-items:center;gap:4px;font-size:calc(12px*var(--tz));padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent-t);margin-inline-start:6px;white-space:nowrap;vertical-align:middle}
 .sest .i{width:13px;height:13px}
 .hero .sest{background:#ffffff2e;color:#fff;margin:6px 0 0}
 .soffers{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}
-.soffer{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,var(--card));border:1px solid color-mix(in srgb,var(--c) 28%,var(--line));font-size:14px;line-height:1.45}
-.soffer .se{font-size:18px;line-height:1.2}
+.soffer{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,var(--card));border:1px solid color-mix(in srgb,var(--c) 28%,var(--line));font-size:calc(14px*var(--tz));line-height:1.45}
+.soffer .se{font-size:calc(18px*var(--tz));line-height:1.2}
 .soffer .sb{flex:1;min-width:0}
 .soffer .sa{display:flex;gap:8px;align-items:center;margin-top:6px}
-.soffer .sa .primary{padding:6px 12px;font-size:13px}
+.soffer .sa .primary{padding:6px 12px;font-size:calc(13px*var(--tz))}
 .sname{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--text);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
-.sprof{display:block;color:var(--muted);font-size:12px}
+.sprof{display:block;color:var(--muted);font-size:calc(12px*var(--tz))}
 .swabar{display:flex;align-items:center;gap:10px;margin:0 0 10px}
-.swa{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;font-size:14px}
+.swa{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;font-size:calc(14px*var(--tz))}
 .swa .i{width:18px;height:18px}
 .swa.sm{padding:5px 8px;border-radius:9px}
 .swaadd{font-weight:600}
-.socchk{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.socchk{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:calc(14px*var(--tz))}
+.shaud{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;font-size:calc(13.5px*var(--tz))}.shaud > span{color:var(--muted);width:100%}
+.shaudo{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:38px;box-sizing:border-box}
+.shaudo input{margin:0;accent-color:var(--accent)}.shaudo:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}.shaudo.off{opacity:.45;cursor:default}.shaud .hint{width:100%}
 .socchk input{width:18px;height:18px;accent-color:var(--accent)}
 .stime{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .stime button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;font-weight:600}
 .stime button:last-child{grid-column:1/-1}
-.stime .e{font-size:22px}
-.srk{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin:4px 0;white-space:nowrap}
+.stime .e{font-size:calc(22px*var(--tz))}
+.srk{display:inline-block;font-size:calc(12px*var(--tz));font-weight:700;padding:2px 8px;border-radius:99px;margin:4px 0;white-space:nowrap}
 .srk.r0{background:#eceef2;color:#5b6270;border:1px solid #d5d9e0}.srk.r1{background:#e2f6e7;color:#1f7a37;border:1px solid #9fdcb0}.srk.r2{background:#e2eefd;color:#1757b8;border:1px solid #9cc2f5}
 .srk.r3{background:#efe4ff;color:#6d28d9;border:1px solid #c5a6f7}.srk.r4{background:#fff0dc;color:#b35000;border:1px solid #f7b36b}.srk.r5{background:#ffe3e3;color:#b4161e;border:1px solid #f39a9a}
 .srk.r6{background:linear-gradient(100deg,#fff1b0 0%,#ffcf3f 30%,#fff6cc 50%,#ffc21a 70%,#ffe68a 100%);background-size:220% 100%;color:#6b4300;border:1px solid #e0a800;box-shadow:0 0 0 1px #fff3 inset,0 0 10px #ffc21a88;animation:rk6 3.2s linear infinite}
@@ -1090,27 +1115,27 @@ css.textContent = `
 .sprofcard{display:flex;gap:12px;align-items:flex-start;padding:4px 0 8px}
 .sprofcard.spc{padding:12px;border-radius:16px;background:var(--row);margin-bottom:12px}
 .sprofcard .sw{flex:1;min-width:0}
-.sav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;color:#fff;background:linear-gradient(135deg,#5856d6,#af52de)}
-.spts{font-size:13px;color:var(--muted)}
+.sav{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:calc(20px*var(--tz));font-weight:800;color:#fff;background:linear-gradient(135deg,#5856d6,#af52de)}
+.spts{font-size:calc(13px*var(--tz));color:var(--muted)}
 .spts b{color:var(--text)}
-.ptsh{margin-top:4px;font-size:12.5px;color:var(--muted)}
+.ptsh{margin-top:4px;font-size:calc(12.5px*var(--tz));color:var(--muted)}
 .ptsh summary{cursor:pointer;color:var(--accent-t);font-weight:600}
 .ptsh p{margin:4px 0 0;line-height:1.5}
-.ptsb{margin-top:6px;color:var(--text);font-size:13px}.ptsb .stitle{margin:10px 0 4px}.ptsb ul.show{margin:0;padding-inline-start:18px;line-height:1.65}
+.ptsb{margin-top:6px;color:var(--text);font-size:calc(13px*var(--tz))}.ptsb .stitle{margin:10px 0 4px}.ptsb ul.show{margin:0;padding-inline-start:18px;line-height:1.65}
 .rklad{display:flex;flex-direction:column;gap:2px;max-width:380px}
 .rkl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:2px 6px;border-radius:10px;opacity:.55}.rkl small,.rkhere{white-space:nowrap}
 .rkl.done{opacity:.85}.rkl.cur{opacity:1;background:var(--accent-soft)}
 .rkgsel{font:inherit;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);color:inherit;margin-bottom:6px}
-.rkl .srk{margin:2px 0}.rkl small{color:var(--muted);font-size:12px}.rkl small.rkn{font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:99px;padding:0 7px}
-.rkhere{margin-inline-start:auto;font-size:12px;color:var(--accent-t)}.rkok{margin-inline-start:auto;color:var(--ok);font-weight:700}
+.rkl .srk{margin:2px 0}.rkl small{color:var(--muted);font-size:calc(12px*var(--tz))}.rkl small.rkn{font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:99px;padding:0 7px}
+.rkhere{margin-inline-start:auto;font-size:calc(12px*var(--tz));color:var(--accent-t)}.rkok{margin-inline-start:auto;color:var(--ok);font-weight:700}
 .rkbar{height:6px;border-radius:99px;background:var(--track);overflow:hidden;margin:8px 0 3px}
 .rkbar i{display:block;height:100%;background:linear-gradient(90deg,#5856d6,#af52de);border-radius:99px}
 .sbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.sbtns button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600}
+.sbtns button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;font-size:calc(13px*var(--tz));font-weight:600}
 .sbtns .i{width:16px;height:16px}
 .sbyc{display:flex;flex-wrap:wrap;gap:6px}
 .slog{display:flex;flex-direction:column}
-.sl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:calc(14px*var(--tz))}
 .sl .sp{flex:none;min-width:30px;color:var(--ok)}
 .sboard{margin-top:10px}
 #socBc,#socBd{width:100%}
@@ -1118,9 +1143,9 @@ css.textContent = `
 .sbr.me{background:color-mix(in srgb,var(--accent) 10%,var(--card));border-radius:12px}
 .sbr .sn{flex:none;width:28px;text-align:center;font-weight:800}
 .sbr .sw{flex:1;min-width:0;display:flex;flex-direction:column}
-.sbr .sw small{color:var(--muted);font-size:12px}
+.sbr .sw small{color:var(--muted);font-size:calc(12px*var(--tz))}
 .sbr .sw .srk{align-self:flex-start}
-.sbr .sv{font-weight:800;font-size:16px}
+.sbr .sv{font-weight:800;font-size:calc(16px*var(--tz))}
 .sme{text-align:center;margin-top:10px}
 .sswitch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:14px;background:var(--row)}
 .sswitch span{display:flex;flex-direction:column}
@@ -1132,12 +1157,12 @@ css.textContent = `
 .sprofrow .fld.sy{flex:0 0 34%}
 .sprofrow select{width:100%}
 .swalist{display:flex;flex-direction:column}
-.swarow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.swarow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:calc(14px*var(--tz))}
 .swarow>i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .swarow bdi{flex:1;min-width:0}
-.show{margin:4px 0;padding-inline-start:20px;font-size:14px;line-height:1.7}
+.show{margin:4px 0;padding-inline-start:20px;font-size:calc(14px*var(--tz));line-height:1.7}
 .sranks{display:flex;flex-wrap:wrap;gap:4px}
-.sintro{margin:10px 0;padding-inline-start:20px;line-height:1.8;font-size:15px}
+.sintro{margin:10px 0;padding-inline-start:20px;line-height:1.8;font-size:calc(15px*var(--tz))}
 body[data-density=clean] .task .sest span{display:none}
 .shitem{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--row);margin:6px 0 12px}
 .shitem>i{width:10px;align-self:stretch;border-radius:6px;background:var(--c);flex:none}
@@ -1145,77 +1170,78 @@ body[data-density=clean] .task .sest span{display:none}
 .shbig{display:flex;align-items:center;gap:12px;width:100%;padding:16px;border:0;border-radius:18px;color:#fff;text-align:start;cursor:pointer;
   background:linear-gradient(135deg,#5856d6,#af52de);box-shadow:0 8px 22px -8px #5856d6aa}
 .shbig .i{width:30px;height:30px;flex:none}
-.shbig span{display:flex;flex-direction:column;gap:3px}.shbig b{font-size:17px}.shbig small{opacity:.9;font-size:13px}
-.shbig.sm{padding:12px 14px;margin:8px 0}.shbig.sm b{font-size:15px}.shbig.sm .i{width:22px;height:22px}
+.shbig span{display:flex;flex-direction:column;gap:3px}.shbig b{font-size:calc(17px*var(--tz))}.shbig small{opacity:.9;font-size:calc(13px*var(--tz))}
+.shbig.sm{padding:12px 14px;margin:8px 0}.shbig.sm b{font-size:calc(15px*var(--tz))}.shbig.sm .i{width:22px;height:22px}
 .shbig:active{transform:scale(.98)}
 .shrow{display:flex;align-items:center;gap:10px;margin:8px 0}
-.sshtag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;border:0;font-size:12.5px;font-weight:700;background:color-mix(in srgb,#5856d6 12%,var(--card));color:#5856d6;white-space:nowrap}
+.sshtag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;border:0;font-size:calc(12.5px*var(--tz));font-weight:700;background:color-mix(in srgb,#5856d6 12%,var(--card));color:#5856d6;white-space:nowrap}
 .sshtag.on{background:#5856d6;color:#fff}.sshtag .i{width:14px;height:14px}
 .sfocus{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.sfocus .swabar{margin:0}
-.schatc{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;border:0;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent-t)}
+.schatc{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;border:0;font-weight:700;font-size:calc(14px*var(--tz));background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent-t)}
 .schatc .i{width:18px;height:18px}
-.scnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;font-size:11px;font-weight:800;background:var(--track);color:var(--text);margin-inline-start:4px}
+.scnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;font-size:calc(11px*var(--tz));font-weight:800;background:var(--track);color:var(--text);margin-inline-start:4px}
 .scnt.new{background:#ff3b30;color:#fff}
 .sheet.chat .box{height:min(88vh,760px);display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
 @media (max-width:759px){.sheet.chat .box{height:100%;padding-bottom:env(safe-area-inset-bottom)}}   /* phones: a full page like every other window (it stopped at 88% and the tab bar showed under the message box) */
-.schsub{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:-4px 0 6px}
+.schsub{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:calc(13px*var(--tz));margin:-4px 0 6px}
 .schsub>i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
 .schl{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px 10px;overscroll-behavior:contain}
 .schempty{text-align:center;margin:auto;padding:20px}
 .sm{align-self:flex-start;max-width:86%;padding:8px 12px;border-radius:16px 16px 16px 4px;background:var(--row);position:relative}
 .sm.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--accent) 14%,var(--card))}
 html[dir=rtl] .sm{border-radius:16px 16px 4px 16px}html[dir=rtl] .sm.me{border-radius:16px 16px 16px 4px}
-.smh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}.smh small{color:var(--muted);font-size:11px}.smh .srk{font-size:10.5px;padding:1px 6px;margin:0}
-.smb{white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.45;margin-top:2px}.smb.del{color:var(--muted);font-style:italic}
+.smh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:calc(13px*var(--tz))}.smh small{color:var(--muted);font-size:calc(11px*var(--tz))}.smh .srk{font-size:calc(10.5px*var(--tz));padding:1px 6px;margin:0}
+.smb{white-space:pre-wrap;word-break:break-word;font-size:calc(15px*var(--tz));line-height:1.45;margin-top:2px}.smb.del{color:var(--muted);font-style:italic}
 .smb a{color:var(--accent-t);word-break:break-all}
-.sq{font-size:12.5px;color:var(--muted);border-inline-start:3px solid var(--accent);padding:2px 8px;margin:4px 0;border-radius:4px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.sq{font-size:calc(12.5px*var(--tz));color:var(--muted);border-inline-start:3px solid var(--accent);padding:2px 8px;margin:4px 0;border-radius:4px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .smf{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
-.sre{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:1px 8px;font-size:13px}.sre.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
-.sstar{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:1px 8px;font-size:12px;font-weight:600;color:var(--muted)}
+.sre{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:1px 8px;font-size:calc(13px*var(--tz))}.sre.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.sstar{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:1px 8px;font-size:calc(12px*var(--tz));font-weight:600;color:var(--muted)}
 .sstar .i{width:13px;height:13px}.sstar.on{color:#b7791f;border-color:#f6c34a;background:color-mix(in srgb,#f6c34a 18%,var(--card))}.sstar.on .i{fill:#f6c34a}
 .sic{border:0;background:none;padding:3px;color:var(--muted);display:inline-grid;place-items:center}.sic .i{width:16px;height:16px}
 .sic.ssv.on{color:var(--accent-t)}.sic.ssv.on .i{fill:currentColor}
 .chsv{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0 4px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg,inherit);font:inherit;font-weight:600;cursor:pointer}
-.chsv .i{width:18px;height:18px;color:var(--accent-t)}.chsv .n{margin-inline-start:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chsv .i{width:18px;height:18px;color:var(--accent-t)}.chsv .n{margin-inline-start:auto;font-size:calc(12.5px*var(--tz));color:var(--muted);font-variant-numeric:tabular-nums}
 .svadd{display:flex;gap:8px;align-items:flex-end;margin-bottom:12px}.svadd textarea{flex:1;min-width:0;font:inherit;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--row);color:inherit;resize:vertical}
 .svi{border:1px solid var(--line);border-inline-start:4px solid var(--c,var(--accent));border-radius:12px;padding:8px 10px;margin-bottom:8px;background:var(--card)}
-.svh{font-size:13px;color:var(--muted)}.svh b{color:inherit;font-weight:700}
+.svh{font-size:calc(13px*var(--tz));color:var(--muted)}.svh b{color:inherit;font-weight:700}
 .svb{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0;line-height:1.5}
 .svf{display:flex;align-items:center;gap:10px}.svf small{flex:1;color:var(--muted)}
-.spick{display:flex;gap:4px;margin-top:6px}.spick button{border:0;background:var(--card);border-radius:10px;font-size:20px;padding:4px 7px}
+.spick{display:flex;gap:4px;margin-top:6px}.spick button{border:0;background:var(--card);border-radius:10px;font-size:calc(20px*var(--tz));padding:4px 7px}
 .schc{border-top:1px solid var(--line);padding:8px 0 calc(10px + env(safe-area-inset-bottom));background:inherit}
 html.kb .sheet.chat .box{padding-bottom:0!important}html.kb .schc{padding-bottom:6px!important}   /* keyboard open: no room kept for the iPhone's home bar – the keyboard covers it (David, 18.11: "too much space taken for nothing") */
-.chun{border:0;cursor:pointer;font-family:inherit;height:24px;padding:0 10px;font-size:13px;vertical-align:middle}.chreadall{display:block;margin:6px 0 0;font-size:13.5px}
-.schrep{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);padding:0 4px 6px}
+.chun{border:0;cursor:pointer;font-family:inherit;height:24px;padding:0 10px;font-size:calc(13px*var(--tz));vertical-align:middle}.chreadall{display:block;margin:6px 0 0;font-size:calc(13.5px*var(--tz))}
+.schrep{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:calc(12.5px*var(--tz));color:var(--muted);padding:0 4px 6px}
 .schin{display:flex;gap:8px;align-items:flex-end}
-.schin textarea{flex:1;resize:none;min-height:42px;max-height:120px;padding:10px 12px;border-radius:14px;font:inherit;font-size:16px}
+.schin textarea{flex:1;resize:none;min-height:42px;max-height:120px;padding:10px 12px;border-radius:14px;font:inherit;font-size:calc(16px*var(--tz))}
 .schin .primary{width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;flex:none}.schin .primary .i{width:20px;height:20px}
 html[dir=rtl] .schin .primary .i{transform:scaleX(-1)}
 .schin .sattb{width:40px;height:44px;flex:none;color:var(--accent-t);border-radius:12px}.schin .sattb .i{width:22px;height:22px}.schin .sattb:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .satt-pend{display:flex;flex-direction:column;gap:6px;padding:0 2px 8px}
 .sap{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 6%,var(--card))}.sap>.i{width:22px;height:22px;color:var(--accent-t);flex:none}
-.sapn{display:flex;flex-direction:column;min-width:0;flex:1}.sapn bdi{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sapn small{color:var(--muted);font-size:12px}
-.sak{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}.sak .chip{--c:var(--accent);padding:4px 11px;font-size:13px}.sak .chip.on{opacity:1}
-.sanote{font-size:11.5px;color:var(--muted)}
+.sapn{display:flex;flex-direction:column;min-width:0;flex:1}.sapn bdi{font-weight:700;font-size:calc(14px*var(--tz));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sapn small{color:var(--muted);font-size:calc(12px*var(--tz))}
+.sak{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:calc(12.5px*var(--tz));color:var(--muted)}.sak .chip{--c:var(--accent);padding:4px 11px;font-size:calc(13px*var(--tz))}.sak .chip.on{opacity:1}
+.sanote{font-size:calc(11.5px*var(--tz));color:var(--muted)}
 .sspin{width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--accent) 25%,transparent);border-top-color:var(--accent);animation:s .8s linear infinite;flex:none}
 .satt{display:flex;align-items:center;gap:10px;margin:6px 0 2px;padding:9px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none;max-width:340px}
 .sm.me .satt{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.sattw{display:flex;align-items:stretch;gap:4px;max-width:388px;margin:6px 0 2px}.sattw .satt{flex:1;min-width:0;margin:0;max-width:none}.sattw .fdl{border-radius:12px;min-width:44px;background:var(--card)}.sfr .sattw{max-width:none;margin:0 0 4px}
 .satt:hover{border-color:var(--accent)}.saic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent-t)}.saic .i{width:20px;height:20px}
 .satt .sago{width:15px;height:15px;color:var(--muted);flex:none}
 .sakt{font-weight:700;color:var(--accent-t)}.sakt.sol{color:var(--ok,#16a34a)}.sakt.other{color:var(--muted)}
-.schsub .schfl{font-size:13px;padding:0;margin-inline-start:auto;font-weight:600}.schsub .schtk+.schfl{margin-inline-start:10px}
-.sflf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.sflf .chip{--c:var(--accent);padding:5px 12px;font-size:13px}
+.schsub .schfl{font-size:calc(13px*var(--tz));padding:0;margin-inline-start:auto;font-weight:600}.schsub .schtk+.schfl{margin-inline-start:10px}
+.sflf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.sflf .chip{--c:var(--accent);padding:5px 12px;font-size:calc(13px*var(--tz))}
 .sfr{padding:4px 0 10px;border-bottom:1px solid var(--line);margin-bottom:6px}.sfr .satt{max-width:none;margin:0 0 4px}
-.sfm{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}.sfm .link{font-size:12.5px;padding:0}
-.sfh{margin-top:10px;font-size:12px}
+.sfm{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:calc(12.5px*var(--tz));color:var(--muted);flex-wrap:wrap}.sfm .link{font-size:calc(12.5px*var(--tz));padding:0}
+.sfh{margin-top:10px;font-size:calc(12px*var(--tz))}
 .schg{margin:10px 0}.schgh{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:4px}.schgh>i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .schr{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
-.schr .sw{flex:1;min-width:0;display:flex;flex-direction:column}.schr small{color:var(--muted);font-size:12px}.schr .i{width:18px;height:18px;color:var(--accent-t)}
+.schr .sw{flex:1;min-width:0;display:flex;flex-direction:column}.schr small{color:var(--muted);font-size:calc(12px*var(--tz))}.schr .i{width:18px;height:18px;color:var(--accent-t)}
 .task .act .scnt{margin-inline-start:2px}
-.schsub .bc{font-weight:700;color:var(--text);border:0;background:none;padding:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);cursor:pointer}.schsub{flex-wrap:wrap}.schsub .schtk{font-size:13px;padding:0;margin-inline-start:auto}.schsub .sep{opacity:.6}
+.schsub .bc{font-weight:700;color:var(--text);border:0;background:none;padding:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);cursor:pointer}.schsub{flex-wrap:wrap}.schsub .schtk{font-size:calc(13px*var(--tz));padding:0;margin-inline-start:auto}.schsub .sep{opacity:.6}
 .chvh h2{margin:4px 0 2px}.chvh p{margin:0 0 10px}.chvh input{width:100%;margin-bottom:12px}
 .chcard{background:var(--card);border-radius:18px;margin:0 0 12px;overflow:hidden;box-shadow:var(--shadow, 0 1px 3px #0000001a);border:1px solid var(--line)}
-.chhead{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border:0;border-radius:0;text-align:start;font-size:16.5px;font-weight:800;
+.chhead{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border:0;border-radius:0;text-align:start;font-size:calc(16.5px*var(--tz));font-weight:800;
   background:linear-gradient(to left,color-mix(in srgb,var(--c) 16%,var(--card)),var(--card));border-bottom:1px solid var(--line)}
 html[dir=ltr] .chhead{background:linear-gradient(to right,color-mix(in srgb,var(--c) 16%,var(--card)),var(--card))}
 .chhead .chdot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}.chhead .chname{flex:1;min-width:0}
@@ -1223,30 +1249,30 @@ html[dir=ltr] .chhead{background:linear-gradient(to right,color-mix(in srgb,var(
 .chbody{padding:6px 10px 10px}
 .chrow{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:10px 8px;border:0;border-radius:12px;background:none}
 .chrow:hover{background:var(--row)}
-.chrow .sw{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.chrow b{font-weight:650;font-size:14.5px}
+.chrow .sw{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.chrow b{font-weight:650;font-size:calc(14.5px*var(--tz))}
 .chrow.gen{background:color-mix(in srgb,var(--c) 8%,var(--card))}.chrow.gen b{font-weight:800}
 .chic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,var(--card));color:color-mix(in srgb,var(--c) 75%,var(--text))}
 .chic .i{width:18px;height:18px}
-.chpv,.chmeta{color:var(--muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chmeta{font-size:12px}
-.chwa{display:inline-flex;align-items:center;gap:6px;margin:6px 8px 0;padding:6px 12px;border-radius:10px;background:#25d36622;color:#128c4a;font-weight:700;font-size:13px;text-decoration:none}.chwa .i{width:16px;height:16px}
-.chsub{font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 8px 4px;text-transform:none}
+.chpv,.chmeta{color:var(--muted);font-size:calc(12.5px*var(--tz));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chmeta{font-size:calc(12px*var(--tz))}
+.chwa{display:inline-flex;align-items:center;gap:6px;margin:6px 8px 0;padding:6px 12px;border-radius:10px;background:#25d36622;color:#128c4a;font-weight:700;font-size:calc(13px*var(--tz));text-decoration:none}.chwa .i{width:16px;height:16px}
+.chsub{font-size:calc(12.5px*var(--tz));font-weight:700;color:var(--muted);margin:12px 8px 4px;text-transform:none}
 .chtree{margin-inline-start:22px;padding-inline-start:10px;border-inline-start:2px solid color-mix(in srgb,var(--c) 35%,var(--line))}
 .chmore{margin:4px 8px}
 .chfs{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto}
-.chf{flex:none;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:650;font-size:13.5px}
+.chf{flex:none;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:650;font-size:calc(13.5px*var(--tz))}
 .chf.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}.chf .n{opacity:.7;font-weight:500}
 .chlist{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .chrow2{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 .chrow2:last-child{border-bottom:0}.chrow2:hover{background:var(--row)}
-.chav{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:color-mix(in srgb,var(--c) 22%,var(--card));color:color-mix(in srgb,var(--c) 70%,var(--text))}
+.chav{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:calc(18px*var(--tz));background:color-mix(in srgb,var(--c) 22%,var(--card));color:color-mix(in srgb,var(--c) 70%,var(--text))}
 .chsubic{position:absolute;inset-block-end:-2px;inset-inline-end:-2px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--muted)}
 .chsubic .i{width:12px;height:12px}
 .chrow2 .sw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.chl1{display:flex;gap:8px;align-items:baseline}.chl1 b{flex:1;min-width:0;font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chl1 small{flex:none;color:var(--muted);font-size:12px}.chrow2.un .chl1 small{color:var(--accent-t);font-weight:700}
-.chwhere{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chtag{display:inline-block;padding:0 7px;border-radius:6px;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--c) 18%,var(--card));color:color-mix(in srgb,var(--c) 70%,var(--text))}
+.chl1{display:flex;gap:8px;align-items:baseline}.chl1 b{flex:1;min-width:0;font-size:calc(15px*var(--tz));font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chl1 small{flex:none;color:var(--muted);font-size:calc(12px*var(--tz))}.chrow2.un .chl1 small{color:var(--accent-t);font-weight:700}
+.chwhere{font-size:calc(12.5px*var(--tz));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chtag{display:inline-block;padding:0 7px;border-radius:6px;font-size:calc(11.5px*var(--tz));font-weight:700;background:color-mix(in srgb,var(--c) 18%,var(--card));color:color-mix(in srgb,var(--c) 70%,var(--text))}
 .chtag.t{background:var(--row);color:var(--muted)}
 .chl3{display:flex;gap:8px;align-items:center}.chl3 .chpv{flex:1;min-width:0}.chrow2.un .chpv{color:var(--text)}
 .crsoc{display:flex;gap:8px;flex-wrap:wrap}.crsoc .schatc,.crsbtn{flex:1 1 140px}
@@ -1256,5 +1282,5 @@ html[dir=ltr] .chhead{background:linear-gradient(to right,color-mix(in srgb,var(
 `;
 document.head.appendChild(css);
 
-window.SOC = { adminClaim, openAdmin, isAdmin, postNote, taskSoc, timeBtn, crsLinks, chatView, v: SOC_V, est, badge, examOffers, render: renderTop, afterFetch, askTime, afterSave, unshare, xqShareBtn, mineShare, taskAct, openChat, openChats, card, page, intro, openBoard, openUser, overview };
+window.SOC = { audOk, adminClaim, openAdmin, isAdmin, postNote, taskSoc, timeBtn, crsLinks, chatView, v: SOC_V, est, badge, examOffers, render: renderTop, afterFetch, askTime, afterSave, unshare, xqShareBtn, mineShare, taskAct, openChat, openChats, card, page, intro, openBoard, openUser, overview };
 })();

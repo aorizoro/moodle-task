@@ -4715,7 +4715,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.9.4-beta.24";
+const APP_VERSION = "1.10.0";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5943,6 +5943,37 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.10.0", at: "2026-12-01 12:00", th: ["פנינה", "מנדי", "מיכל", "עילאי", "טוהר", "שירה", "רוני", "אביגיל", "אברהם", "איתן", "פרי", "דוד", "אוראל"],
+    he: ["🔔 התראה על משימה חדשה ותאריך שזז: גם כשהאפליקציה סגורה, והתזכורות מתעדכנות לבד. ואין יותר תזכורת על מטלה שכבר הגשת",
+      "🕍 זמני תפילות: המניינים של היום בבית המדרש וזמני היום – ב״עוד״, או ככרטיס בסקירה",
+      "⬇️ הורדה בלחיצה: כפתור הורדה ליד כל קובץ מהמודל ומהקהילה",
+      "✨ האפליקציה חיה: ✓ שקופץ ומצייר, קונפטי כשסיימת את היום, מספרים שסופרים, ו״🎉 מודל אישר״ כשהגשה נקלטת",
+      "🔍 חיפוש אחד בסקירה: משימות, קורסים, קבצים והגדרות (במחשב גם / או Ctrl+K)",
+      "🔠 גודל הכתב: לפי הטלפון, או גדול יותר רק לאפליקציה (הגדרות ← מראה)",
+      "🎯 ״הבאה בתור״ מראה את כל מה שמוגש באותו יום, ומחליקים ביניהן. מטלות כמו ״שאלה 1–6״ בכרטיס אחד",
+      "💤 דחיית משימה ל״בהמשך״, ✓ ״עשיתי״ על בוחן, ״חדש״ על ציון חדש, ממוצע הכיתה בציונים",
+      "📱 טאב ״עוד״ בטלפון, משיכה למטה לרענון, חלונות שעולים מלמטה, ונגיעה בתזכורת פותחת את המשימה",
+      "🐞 עשרות תיקונים: מטלה עד 00:00, הארכה בבודק אוטומטי, ציונים בסולם, ״מתעדכן…״ שנתקע, מספרים אדומים תקועים – ואפשר לכבות את כולם או לבחור להם צבע"],
+    en: ["🔔 New tasks and moved deadlines: a notification even with the app closed, and your reminders update. No more reminders for something you already submitted",
+      "🕍 Prayer times: today’s minyanim at the Beit Midrash and the times of day – in More, or as an overview card",
+      "⬇️ One-tap downloads: a download button next to every file from Moodle and the community",
+      "✨ A livelier app: a ✓ that pops and draws, confetti when your day is done, counting numbers, and “🎉 Moodle confirmed” when a submission lands",
+      "🔍 One search on the overview: tasks, courses, files and settings (/ or Ctrl+K on a computer)",
+      "🔠 Text size: follows your phone, or bigger just for the app (Settings → Look)",
+      "🎯 “Up next” shows everything due that day, and you can swipe between them. Tasks like “Question 1–6” in one card",
+      "💤 Snooze a task to “later”, ✓ “Done” on a quiz, “New” on a new grade, the class average in grades",
+      "📱 A More tab on phones, pull to refresh, sheets that slide up, and tapping a reminder opens its task",
+      "🐞 Dozens of fixes: tasks due at 00:00, extensions on automatic checkers, scale grades, a stuck “Updating…”, stuck red numbers – and you can turn them all off or pick their colour"],
+    fr: ["🔔 Nouveaux devoirs et échéances déplacées : une notification même application fermée, et vos rappels se mettent à jour. Plus de rappel pour un devoir déjà rendu",
+      "🕍 Horaires des prières : les minyanim du jour au Beit Midrash et les horaires du jour – dans Plus, ou en carte sur l’aperçu",
+      "⬇️ Téléchargement en un geste : un bouton à côté de chaque fichier de Moodle et de la communauté",
+      "✨ Une app plus vivante : un ✓ qui saute et se dessine, des confettis quand la journée est finie, des nombres qui comptent, et « 🎉 Moodle confirme » à chaque rendu",
+      "🔍 Une seule recherche sur l’aperçu : devoirs, cours, fichiers et réglages (/ ou Ctrl+K sur ordinateur)",
+      "🔠 Taille du texte : celle du téléphone, ou plus grande pour l’app seulement (Réglages → Apparence)",
+      "🎯 « À venir » montre tout ce qui est dû ce jour-là, en glissant de l’un à l’autre. « Question 1–6 » dans une seule carte",
+      "💤 Reporter un devoir « plus tard », ✓ « Fait » sur un quiz, « Nouveau » sur une nouvelle note, la moyenne de la classe",
+      "📱 Un onglet Plus sur téléphone, tirer pour actualiser, des fenêtres qui montent du bas, et un rappel touché ouvre son devoir",
+      "🐞 Des dizaines de corrections : devoirs à 00:00, prolongations sur correcteur automatique, notes en barème, « Mise à jour… » bloqué, nombres rouges bloqués – que l’on peut aussi masquer ou recolorer"] },
   { v: "1.9.0", at: "2026-11-18 13:40", th: ["מיכאל", "יואל", "רוני", "איתן", "יעל", "מוריה", "דוד"],
     he: ["🗂 טאבים חדשים בטאבלט ובמחשב: מבחנים, ציונים, קורסים, הודעות, ו״עוד״ עם קיצורי דרך לכל השאר (במחשב גם מקשים 1–9)",
       "📚 סיכומים ופתרונות בצ׳אטים: ב-📎 ליד תיבת ההודעה מצרפים PDF, תמונה, Word, PowerPoint או Excel. כל הקבצים של קורס במקום אחד",
