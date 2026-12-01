@@ -20,6 +20,54 @@ const hmac = async (key, data) => new Uint8Array(await crypto.subtle.sign("HMAC"
 const clip = (s, n) => String(s == null ? "" : s).slice(0, n);
 const CAMPS = ["lev", "tal", "tvuna", "lustig"], okCamp = c => CAMPS.includes(c) ? c : "";
 
+/* today's prayer times at Lev (David Arking, 1.12): the Beit Midrash's public page, read here so the app itself never talks to another site.
+   No user data goes anywhere: a plain GET of a public page, kept 20 minutes per Israeli day. The page is plain HTML (labels then times):
+   minyanim (shacharit / mincha / maariv, with the place) and the day's halachic times; a label that can't be read is skipped, never guessed. */
+const ZM_URL = "https://midrash.jct.ac.il/%D7%96%D7%9E%D7%A0%D7%99-%D7%94%D7%99%D7%95%D7%9D/";
+const ZM_Z = /עלות|טלית|זריחה|הנץ|קריאת שמע|ק["״׳']?ש|סוף זמן|חצות|מנחה גדולה|מנחה קטנה|פלג|שקיעה|צאת|כוכבים/;
+const ZM_P = [["shacharit", /שחרית|הודו|קרבנות|ותיקין|ותיקים/], ["mincha", /מנחה/], ["maariv", /ערבית|מעריב/]];
+const zmText = s => s.replace(/&nbsp;|&#160;/g, " ").replace(/&quot;|&#34;|&#8220;|&#8221;/g, '"').replace(/&#8211;|&#8212;|&ndash;|&mdash;/g, "-").replace(/&#039;|&#39;|&#8217;|&#8216;|&apos;/g, "'")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&#(\d+);/g, (m, n) => String.fromCharCode(Number(n))).replace(/\s+/g, " ").trim();
+function zmParse(html) {
+  const segs = String(html).replace(/<(script|style|noscript|svg|head)\b[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, "\n")
+    .split("\n").map(zmText).filter(Boolean);
+  const T = /(^|[^\d:])([01]?\d|2[0-3]):([0-5]\d)(?![\d:])/;
+  const minyan = [], zmanim = [], note = [];
+  let heb = "", label = "", pTime = "", lastP = "", lastI = -99, i = 0;
+  const put = (lab, tm) => {
+    lab = lab.replace(/[\s:\-–—|·]+$/, "").replace(/^[\s:\-–—|·]+/, "").slice(0, 60); if (!lab || lab.length < 2) return;
+    if (ZM_Z.test(lab)) { lastI = -99; if (zmanim.length < 20 && !zmanim.some(z => z.n === lab)) zmanim.push({ n: lab, t: tm }); return; }
+    // a line without the prayer's name ("באודיטוריום") belongs to the prayer just above it – only right after it, never after the day's times
+    const hit = ZM_P.find(([, re]) => re.test(lab)), p = hit ? hit[0] : i - lastI <= 4 ? lastP : "";
+    if (!p) return; lastP = p; lastI = i;
+    if (minyan.length < 40) minyan.push({ p, n: lab, t: tm });
+  };
+  for (i = 0; i < segs.length; i++) {
+    const s = segs[i];
+    if (!heb && /התאריך היום/.test(s)) { const r = s.replace(/.*התאריך היום[:\s]*/, "").trim(); heb = (r && !T.test(r) ? r : (segs[i + 1] || "")).slice(0, 40); continue; }
+    if (/שינוי|שימו לב|לתשומת לב|מבוטל|לא תתקיים/.test(s) && s.length < 120 && note.length < 3 && !T.test(s)) { note.push(s); continue; }
+    const m = T.exec(s);
+    if (!m) { if (s.length <= 60) { label = s; if (pTime) { put(label, pTime); pTime = ""; label = ""; } } else label = ""; continue; }
+    const tm = m[2].padStart(2, "0") + ":" + m[3], rest = (s.slice(0, m.index + m[1].length) + " " + s.slice(m.index + m[0].length)).trim();
+    if (rest.length >= 2 && !/^[\d\s:.,\-]+$/.test(rest)) put(rest, tm);
+    else if (label) { put(label, tm); label = ""; }
+    else pTime = tm;
+  }
+  return { heb, minyan, zmanim, note };
+}
+async function zmanim(ctx) {
+  const day = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }), cache = caches.default, key = new Request("https://zmanim.cache/" + day);
+  const hit = await cache.match(key); if (hit) return await hit.json();
+  let o = { ok: false, day, src: ZM_URL, at: Date.now() };
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(ZM_URL, { headers: { "User-Agent": "MoodlePro (student app; prayer times shown with a link back)", Accept: "text/html" }, signal: ctl.signal });
+    clearTimeout(tm);
+    if (r.ok) { const z = zmParse(await r.text()); o = { ...o, ...z, ok: z.minyan.length > 0 || z.zmanim.length > 0 }; }
+  } catch (e) {}
+  ctx.waitUntil(cache.put(key, new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=" + (o.ok ? 1200 : 120) } })));
+  return o;
+}
 function okEndpoint(ep, env) {
   let u; try { u = new URL(ep); } catch (e) { return false; }
   if (env.TEST_PUSH === "1" && u.protocol === "http:" && u.hostname === "127.0.0.1") return true;
@@ -686,7 +734,7 @@ const community = env => env.COMMUNITY.get(env.COMMUNITY.idFromName("main"));
 
 /* ---------- the HTTP side the app talks to ---------- */
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const origin = req.headers.get("Origin") || "";
     // DEV_ORIGIN is set only on the test copy of this server (moodle-task-push-dev, its own empty data): "*.github.io" lets a helper's fork use it
     const allowed = ORIGINS.includes(origin) || (env.DEV_ORIGIN && (origin === env.DEV_ORIGIN || (env.DEV_ORIGIN === "*.github.io" && /^https:\/\/[a-z0-9-]+\.github\.io$/i.test(origin))));
@@ -696,6 +744,7 @@ export default {
     const path = new URL(req.url).pathname;
     if (req.method === "GET" && path === "/key") return out({ key: (await vapid(env)).pub });
     if (req.method === "GET" && path === "/") return out({ ok: true });
+    if (req.method === "GET" && path === "/zmanim") return out(await zmanim(ctx));        // a public page's times: nothing private, so no origin check
     { const m = /^\/feed\/([A-Za-z0-9_-]{24,64})\.ics$/.exec(path);
       if (m && (req.method === "GET" || req.method === "HEAD")) {
         const ics = await (await feed(env, m[1])).get();
