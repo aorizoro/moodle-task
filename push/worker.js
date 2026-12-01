@@ -58,7 +58,7 @@ function zmParse(html) {
   return { heb, minyan, zmanim, note };
 }
 async function zmanim(ctx) {
-  const day = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }), cache = caches.default, key = new Request("https://zmanim.cache/" + day);
+  const day = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" }), cache = caches.default, key = new Request("https://zmanim.cache/v2/" + day);
   const hit = await cache.match(key); if (hit) return await hit.json();
   let o = { ok: false, day, src: ZM_URL, at: Date.now() };
   try {
@@ -747,11 +747,6 @@ export default {
     if (req.method === "GET" && path === "/key") return out({ key: (await vapid(env)).pub });
     if (req.method === "GET" && path === "/") return out({ ok: true });
     if (req.method === "GET" && path === "/zmanim") {
-      if (new URL(req.url).searchParams.has("segs")) {             // the page's text lines (to see why a time wasn't read); a public page, nothing private
-        try { const r = await fetch(ZM_URL, { headers: { "User-Agent": "MoodlePro", Accept: "text/html" } }); const html = await r.text();
-          const k = html.search(/זמני תפילות|שחרית/), raw = k >= 0 ? html.slice(Math.max(0, k - 600), k + 3500) : "";
-          return out({ segs: zmSegs(html).slice(0, 220), raw: raw.replace(/\s+/g, " ").slice(0, 4000) }); } catch (e) { return out({ error: String(e) }); }
-      }
       return out(await zmanim(ctx));
     }        // a public page's times: nothing private, so no origin check
     { const m = /^\/feed\/([A-Za-z0-9_-]{24,64})\.ics$/.exec(path);
