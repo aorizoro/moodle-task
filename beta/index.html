@@ -1274,6 +1274,27 @@ body.nohint .hfade{display:none!important}
 .excard .exb{flex:1;min-width:0}.excard .exb b{display:block;font-size:calc(15px*var(--tz));margin-bottom:2px}.excard .exb p{margin:2px 0 0;font-size:calc(13.5px*var(--tz));line-height:1.45}
 .excard .exok{display:block;margin-top:8px;margin-inline-start:auto;padding:7px 16px;border-radius:10px;border:0;background:var(--accent);color:var(--on-accent,#fff);font-weight:700;font-size:calc(13px*var(--tz))}
 #exView{max-width:var(--maxw,1100px);margin-inline:auto}
+/* feedback conversations: the row at the top of the feedback window, the list of requests and one conversation (bubbles like the community chats) */
+.fbtrow{display:flex;align-items:center;gap:8px;width:100%;padding:11px 12px;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--row);color:inherit;font:inherit;font-weight:650;text-align:start;cursor:pointer}
+.fbtrow>span{flex:1}.fbtrow small{color:var(--muted);font-weight:500}.fbtrow>.i,.fbtr>.i{width:16px;height:16px;color:var(--muted);flex:none}
+html[dir=ltr] .fbtrow>.i,html[dir=ltr] .fbtr>.i{transform:scaleX(-1)}
+.fbtnew{display:inline-flex;align-items:center;gap:6px;margin-bottom:8px}
+.fbtr{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;text-align:start;cursor:pointer}
+.fbtr.un{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--card))}
+.fbtr .fk{font-size:20px;flex:none}.fbtr .sw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fbtr .sw b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fbtr small{color:var(--muted);font-size:calc(12.5px*var(--tz))}
+.fbtr .lb{font-size:calc(13px*var(--tz));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbth{font-weight:700;margin:6px 0 10px;overflow-wrap:anywhere}
+.fbtl{display:flex;flex-direction:column;gap:8px;padding:2px 0 10px}
+.fbm{align-self:flex-start;max-width:86%;padding:8px 12px;border-radius:16px 16px 16px 4px;background:var(--row)}
+.fbm.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--accent) 14%,var(--card))}
+html[dir=rtl] .fbm{border-radius:16px 16px 4px 16px}html[dir=rtl] .fbm.me{border-radius:16px 16px 16px 4px}
+.fbmh{display:flex;gap:8px;align-items:baseline;font-size:calc(12.5px*var(--tz))}.fbmh small{color:var(--muted)}
+.fbmb{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}.fbmb a{color:var(--accent-t)}
+.fbtin{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;padding:10px 0 max(4px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.fbtin textarea{flex:1;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--row);color:inherit;resize:none;min-height:42px;max-height:140px}
+.fbtin .primary{flex:none;min-width:76px}
+.pgmi .nb{margin-inline-start:auto;flex:none}
 .fbshot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 2px}.fbshot .btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .fbprevs{display:flex;flex-wrap:wrap;gap:12px}.fbprev{position:relative;display:inline-block}.fbprev img{max-height:72px;max-width:120px;border-radius:10px;border:1px solid var(--line);display:block}
 .fbprev .xbtn{position:absolute;inset-block-start:-10px;inset-inline-end:-10px;width:26px;height:26px;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--line)}
@@ -1886,7 +1907,7 @@ html.kb .schc{padding-bottom:8px}
   <button data-v="grades" class="b xtab"><span class="ti"><svg class="i"><use href="#i-award"/></svg><i class="badge" id="xbGrades" hidden></i></span><b data-i18n="tabGrades"></b></button>
   <button data-v="courses" class="b xtab"><span class="ti"><svg class="i"><use href="#i-book-open"/></svg></span><b data-i18n="tabCourses"></b></button>
   <button data-v="news" class="b xtab"><span class="ti"><svg class="i"><use href="#i-megaphone"/></svg><i class="badge" id="xbNews" hidden></i></span><b data-i18n="tabNews"></b></button>
-  <button data-v="more" class="b xtab"><span class="ti"><svg class="i"><use href="#i-layout-grid"/></svg></span><b data-i18n="tabMore"></b></button>
+  <button data-v="more" class="b xtab"><span class="ti"><svg class="i"><use href="#i-layout-grid"/></svg><i class="badge" id="xbMore" hidden></i></span><b data-i18n="tabMore"></b></button>
   <button class="b sbset" id="bNavSet"><span class="ti"><svg class="i"><use href="#i-settings"/></svg></span><b data-i18n="settings"></b></button>
 </nav>
 
@@ -2130,6 +2151,7 @@ html.kb .schc{padding-bottom:8px}
 <div class="sheet full" id="fbSheet" hidden>
   <div class="box form">
     <h3><span data-i18n="fbTitle"></span> <button class="xbtn" id="fbClose" data-i18n-aria="close" aria-label="סגירה"><svg class="i"><use href="#i-x"/></svg></button></h3>
+    <button type="button" class="fbtrow" id="fbtOpen" hidden></button>
     <div class="hint fbask" id="fbAskT" data-i18n="fbAskT" hidden></div>
     <div class="hint" data-i18n="fbHint"></div>
     <div class="hint fbmore" data-i18n="fbMore"></div>
@@ -2146,6 +2168,13 @@ html.kb .schc{padding-bottom:8px}
     <label class="fbcredit"><input type="checkbox" id="fbCredit" checked> <span data-i18n="fbCredit"></span></label>
     <button class="primary" id="fbSend" style="width:100%" data-i18n="fbSend"></button>
     <button class="link" id="fbLater" style="width:100%;margin-top:6px" data-i18n="fbLater" hidden></button>
+  </div>
+</div>
+<div class="sheet full" id="fbtSheet" hidden>
+  <div class="box">
+    <h3><span id="fbtTtl"></span> <button class="xbtn" id="fbtClose" data-i18n-aria="close" aria-label="סגירה"><svg class="i"><use href="#i-x"/></svg></button></h3>
+    <div id="fbtBody"></div>
+    <div class="fbtin" id="fbtIn" hidden><textarea id="fbtMsg" rows="2" maxlength="2000" dir="auto"></textarea><button class="primary" id="fbtSend"></button></div>
   </div>
 </div>
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
@@ -3432,7 +3461,7 @@ P.ccode = cleanColors(P.ccode, /^\d{5,7}$/); P.colors = cleanColors(P.colors, /^
 function cleanColors(o, keyRe) { const out = {}; for (const [k, v] of Object.entries(o || {})) if (keyRe.test(k) && /^#[0-9a-f]{6}$/i.test(v)) out[k] = v; return out; }
 const V = { tgOpen: new Set(), tgJust: null, data: LS.get("cache", null), q: "", cat: ({ assign: "file", quiz: "online" })[LS.get("cat", "all")] || LS.get("cat", "all"), showHid: false, openG: {}, loading: false, err: null, view: LS.get("view", "dash"), focus: null, monthOff: 0, hl: null, newsAll: false, newsOpen: new Set(), exAll: false, exSug: [], scan: [] };
 /* every synced setting carries the time it last changed on this device; sync keeps the newer one per setting */
-const SYNC_KEYS = ["tt", "ttv", "exams", "exDone", "bdgC", "sem", "manual", "hidden", "off", "colors", "ccode", "old_days", "sort", "rem", "theme", "mine", "dash", "feed", "kw", "campus", "zl", "old_hide", "xq", "snz", "zoomOff", "soc_on", "soc_id", "soc_prof", "soc_mute", "soc_ign", "soc_asked", "soc_rep", "soc_auto", "logo", "calm", "away", "appBadge", "newAl", "calf", "grades", "soc_old", "dash_w", "dash_t", "soc_saved", "rkg", "lang_keep", "grp", "prog", "notes", "soc_seen", "soc_ns", "rd", "notSub"];
+const SYNC_KEYS = ["tt", "ttv", "exams", "exDone", "bdgC", "sem", "manual", "hidden", "off", "colors", "ccode", "old_days", "sort", "rem", "theme", "mine", "dash", "feed", "kw", "campus", "zl", "old_hide", "xq", "snz", "zoomOff", "soc_on", "soc_id", "soc_prof", "soc_mute", "soc_ign", "soc_asked", "soc_rep", "soc_auto", "logo", "calm", "away", "appBadge", "newAl", "calf", "grades", "soc_old", "dash_w", "dash_t", "soc_saved", "rkg", "lang_keep", "grp", "prog", "notes", "soc_seen", "soc_ns", "rd", "notSub", "fbt"];
 if (!P._ts || typeof P._ts !== "object" || Array.isArray(P._ts)) P._ts = {};
 let syncSnap = null;
 const snapAll = () => { syncSnap = Object.fromEntries(SYNC_KEYS.map(k => [k, JSON.stringify(P[k])])); };
@@ -4722,7 +4751,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.10.1-beta.3";
+const APP_VERSION = "1.11.0-beta.1";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -4882,10 +4911,143 @@ async function sendFb(noPhone) {
   }
   if (FBSHOT.blobs.length > 1) useHit("fbShotN");
   FBSHOT.blobs = []; fbPrevDraw();
-  try { await fbPost(x.kind, x.msg, x.contact, x.meta, x.who); toast(t("fbThanks"), 4000); }
-  catch (e) { LS.set("fbQueue", LS.get("fbQueue", []).concat([x]).slice(-20)); toast(t("fbQueued"), 5000); }
-  $("#fbSend").disabled = false; $("#fbMsg").value = ""; LS.del("fbDraft"); $("#fbSheet").hidden = true; LS.set("fbSentAt", Date.now());
+  // the same message also opens a conversation on the app's server, so Meir can answer it in the app (its id goes into the form row too)
+  let tid = ""; try { tid = await fbtNew(x.kind, x.msg); const m = JSON.parse(x.meta); m.tid = tid; x.meta = JSON.stringify(m); } catch (e) {}
+  try { await fbPost(x.kind, x.msg, x.contact, x.meta, x.who); toast(t(tid ? "fbtSent" : "fbThanks"), tid ? 6000 : 4000); }
+  catch (e) { LS.set("fbQueue", LS.get("fbQueue", []).concat([x]).slice(-20)); toast(t(tid ? "fbtSent" : "fbQueued"), 5000); }
+  $("#fbSend").disabled = false; $("#fbMsg").value = ""; LS.del("fbDraft"); $("#fbSheet").hidden = true; LS.set("fbSentAt", Date.now()); fbtBadge();
 }
+
+/* ---------- feedback conversations (Meir, 3.12.2026: "a chat in the feedback: I answer, the student sees it in the app and can keep writing, one chat per request").
+   Every feedback opens a request on the app's server with a random key that only this user's devices hold (P.fbt, synced through their own Moodle
+   files, so the phone and the computer both see it). Meir answers from the community admin screen (admin.js, passkey); the answer comes as a push
+   notification when push is on, and always as a number on "More" and a line at the top of the feedback window. */
+Object.assign(I18N.he, {
+  fbtNewFb: "פידבק חדש", fbtSent: "נשלח, תודה! 🙏 אם תהיה תשובה, היא תופיע ב״עוד ← פידבק ← הפניות שלי״",
+  fbtMine: "💬 הפניות שלי", fbtNewN: n => n === 1 ? "תשובה חדשה" : n + " תשובות חדשות", fbtTitle: "הפניות שלי", fbtNone: "עוד לא שלחת פידבק מהמכשיר הזה.",
+  fbtSub: "כל פידבק ששלחת הוא שיחה: כשמאיר עונה, התשובה מופיעה כאן ואפשר להמשיך לכתוב.",
+  fbtAns: "✓ נענתה", fbtWait: "ממתינה לתשובה", fbtClosed: "סגורה", fbtMe: "את/ה", fbtTeam: "מאיר · MoodlePro", fbtPh: "כתיבת הודעה…", fbtSend: "שליחה",
+  fbtBack: "→ כל הפניות", fbtGone: "הפנייה הזאת כבר לא נמצאת בשרת", fbtNet: "אין חיבור כרגע. נסו שוב עוד מעט", fbtReplied: "💬 מאיר ענה על הפידבק שלך: ״עוד״ ← פידבק",
+  fbtPushOff: "רוצים לדעת מיד כשעונים? אפשר להפעיל תזכורות כהתראות בהגדרות.", fbtReopen: "כתיבה כאן פותחת את הפנייה מחדש",
+});
+Object.assign(I18N.en, {
+  fbtNewFb: "New feedback", fbtSent: "Sent, thank you! 🙏 Any reply will show in “More → Feedback → My requests”",
+  fbtMine: "💬 My requests", fbtNewN: n => n === 1 ? "new reply" : n + " new replies", fbtTitle: "My requests", fbtNone: "You haven’t sent feedback from this device yet.",
+  fbtSub: "Every feedback you sent is a conversation: when Meir replies, it shows here and you can keep writing.",
+  fbtAns: "✓ Replied", fbtWait: "Waiting for a reply", fbtClosed: "Closed", fbtMe: "You", fbtTeam: "Meir · MoodlePro", fbtPh: "Write a message…", fbtSend: "Send",
+  fbtBack: "← All requests", fbtGone: "This request is no longer on the server", fbtNet: "No connection right now. Try again soon", fbtReplied: "💬 Meir replied to your feedback: “More” → Feedback",
+  fbtPushOff: "Want to know right away? Turn on reminders as notifications in Settings.", fbtReopen: "Writing here reopens the request",
+});
+Object.assign(I18N.fr, {
+  fbtNewFb: "Nouveau retour", fbtSent: "Envoyé, merci ! 🙏 La réponse apparaîtra dans « Plus → Retours → Mes demandes »",
+  fbtMine: "💬 Mes demandes", fbtNewN: n => n === 1 ? "nouvelle réponse" : n + " nouvelles réponses", fbtTitle: "Mes demandes", fbtNone: "Vous n’avez pas encore envoyé de retour depuis cet appareil.",
+  fbtSub: "Chaque retour envoyé est une conversation : quand Meir répond, la réponse apparaît ici et vous pouvez continuer à écrire.",
+  fbtAns: "✓ Répondu", fbtWait: "En attente de réponse", fbtClosed: "Fermée", fbtMe: "Vous", fbtTeam: "Meir · MoodlePro", fbtPh: "Écrire un message…", fbtSend: "Envoyer",
+  fbtBack: "← Toutes les demandes", fbtGone: "Cette demande n’est plus sur le serveur", fbtNet: "Pas de connexion. Réessayez bientôt", fbtReplied: "💬 Meir a répondu à votre retour : « Plus » → Retours",
+  fbtPushOff: "Pour le savoir tout de suite, activez les rappels en notifications dans les réglages.", fbtReopen: "Écrire ici rouvre la demande",
+});
+const FBT = { st: {}, cur: "", t: null, msgs: null, at: 0, toastN: -1, timer: 0, sending: false };     // st[id] = {n, st, last, lastw, lb, gone}
+const FBT_KIND = { bug: "🐞", idea: "💡", question: "❓", praise: "❤️" };
+// synced settings are "last change wins" per key: requests made on two devices at once could drop one, so this device also keeps its own copy
+const fbtList = () => { const seen = new Set(), out = [];
+  for (const x of (Array.isArray(P.fbt) ? P.fbt : []).concat(LS.get("fbtLocal", []))) if (x && /^[a-f0-9]{24}$/.test(x.id) && /^[a-f0-9]{48}$/.test(x.k) && !seen.has(x.id)) { seen.add(x.id); out.push(x); }
+  return out.sort((a, b) => a.at - b.at); };
+const fbtUnread = () => fbtList().reduce((n, x) => n + ((FBT.st[x.id] || {}).n || 0), 0);
+const fbtHex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(x => x.toString(16).padStart(2, "0")).join("");
+async function fbtApi(op, body) {
+  const r = await tfetch(pushUrl() + "/fbt/" + op, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), credentials: "omit" }, 20000);
+  const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.error || String(r.status)); e.status = r.status; throw e; } return j;
+}
+async function fbtEp() {          // this device's push address, when push is on: the reply then comes as a notification
+  try { if (!pushOn()) return ""; const reg = await navigator.serviceWorker.ready, s = await reg.pushManager.getSubscription(); return s ? s.endpoint : ""; } catch (e) { return ""; }
+}
+async function fbtNew(kind, msg) {
+  const k = fbtHex(24), nm = String(senderInfo().name || "").trim().split(/\s+/)[0] || "";      // first name only
+  const j = await fbtApi("new", { k, kind, msg, name: nm, v: APP_VERSION, os: (JSON.parse(techMeta()).os || ""), lang: LANG, ep: await fbtEp() });
+  const it = { id: j.id, k, at: j.at || Date.now(), kind, m: msg.replace(/\n📎[^\n]*/g, "").slice(0, 90) };
+  P.fbt = fbtList().concat([it]).slice(-40); savePrefs(); LS.set("fbtLocal", LS.get("fbtLocal", []).concat([it]).slice(-40));
+  FBT.st[j.id] = { n: 0, st: "open", last: j.at, lastw: "u", lb: "" }; useHit("fbtNew");
+  return j.id;
+}
+async function fbtPoll(force) {
+  const L = fbtList(); if (!L.length || navigator.onLine === false) return fbtBadge();
+  if (!force && Date.now() - FBT.at < 5 * 60e3) return fbtBadge();
+  FBT.at = Date.now();
+  try {
+    const r = await fbtApi("poll", { ts: L.map(x => ({ id: x.id, k: x.k })) });
+    for (const s of r.ts || []) if (s && s.id) FBT.st[s.id] = s;      // a request that is gone stays in P.fbt (a test copy of the app talks to another server), only hidden
+  } catch (e) { return fbtBadge(); }
+  const n = fbtUnread(), seen = LS.get("fbtToastN", 0);
+  if (n > seen && $("#fbtSheet").hidden) { toast(t("fbtReplied"), 7000); useHit("fbtToast"); }
+  LS.set("fbtToastN", n); fbtBadge(); if (!$("#fbtSheet").hidden && !FBT.cur) fbtDraw();
+}
+function fbtBadge() {
+  const n = fbtUnread(), b = $("#xbMore"); if (b) { b.hidden = !n; b.textContent = n || ""; }
+  const row = $("#fbtOpen"), L = fbtList().filter(x => !(FBT.st[x.id] || {}).gone);
+  if (row) { row.hidden = !L.length; row.innerHTML = "<span>" + esc(t("fbtMine")) + " <small>(" + L.length + ")</small></span>" + (n ? '<i class="nb">' + esc(t("fbtNewN", n)) + "</i>" : "") + ic("chevron-left"); }
+  if (V.view === "more" && typeof render === "function" && FBT.lastN !== n) { FBT.lastN = n; render(); }
+  FBT.lastN = n;
+}
+const fbtLink = h => h.replace(/https:\/\/[^\s<>"']+/g, u => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + u + "</a>");   // h is already escaped
+function fbtTime(ms) { const d = new Date(ms); return d.toLocaleDateString(t("locale"), { day: "numeric", month: "numeric" }) + " " + d.toLocaleTimeString(t("locale"), { hour: "2-digit", minute: "2-digit" }); }
+function openFbt(id) {
+  $("#fbSheet").hidden = true; $("#sheet").hidden = true; $("#fbtSheet").hidden = false; useHit(id ? "fbtOpenId" : "fbtOpen");
+  FBT.cur = ""; FBT.t = null; FBT.msgs = null; fbtDraw(); fbtPoll(true);
+  if (id) fbtChat(id);
+  clearInterval(FBT.timer); FBT.timer = setInterval(() => { if ($("#fbtSheet").hidden) return clearInterval(FBT.timer); if (FBT.cur && document.visibilityState === "visible") fbtLoad(FBT.cur, true); }, 20000);
+}
+function fbtDraw() {
+  const el = $("#fbtBody"), inp = $("#fbtIn"); if (!el) return;
+  $("#fbtTtl").textContent = t("fbtTitle");
+  if (!FBT.cur) {
+    inp.hidden = true;
+    const L = fbtList().filter(x => !(FBT.st[x.id] || {}).gone).sort((a, b) => ((FBT.st[b.id] || {}).last || b.at) - ((FBT.st[a.id] || {}).last || a.at));
+    el.innerHTML = '<button class="btn fbtnew" data-fbtnew>' + ic("plus") + " " + esc(t("fbtNewFb")) + '</button><p class="hint">' + esc(t("fbtSub")) + "</p>" + (pushOn() ? "" : '<p class="hint">🔔 ' + esc(t("fbtPushOff")) + "</p>") + (L.length ? L.map(x => {
+      const s = FBT.st[x.id] || {}, stt = s.st === "closed" ? t("fbtClosed") : s.lastw === "a" ? t("fbtAns") : t("fbtWait");
+      return '<button class="fbtr' + (s.n ? " un" : "") + '" data-fbt="' + x.id + '"><span class="fk">' + (FBT_KIND[x.kind] || "💬") + '</span><span class="sw"><b><bdi>' + esc(x.m || "") + "</bdi></b><small>" + esc(fbtTime(s.last || x.at) + " · " + stt) +
+        "</small>" + (s.lb && s.lastw === "a" ? '<span class="lb"><bdi>' + esc(t("fbtTeam").split(" ·")[0] + ": " + s.lb) + "</bdi></span>" : "") + "</span>" + (s.n ? '<i class="nb">' + s.n + "</i>" : "") + ic("chevron-left") + "</button>";
+    }).join("") : '<p class="hint">' + esc(t("fbtNone")) + "</p>");
+    return;
+  }
+  inp.hidden = false; $("#fbtMsg").placeholder = t("fbtPh"); $("#fbtSend").textContent = t("fbtSend");
+  const x = fbtList().find(y => y.id === FBT.cur) || {};
+  let h = '<button class="link" data-fbtback>' + esc(t("fbtBack")) + '</button><div class="fbth"><span>' + (FBT_KIND[x.kind] || "💬") + "</span> <bdi>" + esc(x.m || "") + "</bdi></div>";
+  if (FBT.msgs === null) h += '<div class="hint">' + esc(t("socLoading")) + "</div>";
+  else if (FBT.msgs.err) h += '<p class="hint">' + esc(FBT.msgs.err) + "</p>";
+  else h += '<div class="fbtl">' + FBT.msgs.map(m => '<div class="fbm' + (m.w === "u" ? " me" : "") + '"><div class="fbmh"><b>' + esc(m.w === "u" ? t("fbtMe") : t("fbtTeam")) + "</b><small>" + esc(fbtTime(m.at)) + '</small></div><div class="fbmb">' + fbtLink(esc(m.body)) + "</div></div>").join("") + "</div>" +
+    (FBT.t && FBT.t.st === "closed" ? '<p class="hint" style="text-align:center">' + esc(t("fbtClosed") + " · " + t("fbtReopen")) + "</p>" : "");
+  el.innerHTML = h;
+}
+async function fbtLoad(id, quiet) {
+  const x = fbtList().find(y => y.id === id); if (!x) return;
+  try { const r = await fbtApi("get", { id, k: x.k, ep: await fbtEp() }); if (FBT.cur !== id) return;
+    const grew = !FBT.msgs || FBT.msgs.err || r.msgs.length !== FBT.msgs.length; FBT.t = r.t; FBT.msgs = r.msgs;
+    if (FBT.st[id]) { FBT.st[id].n = 0; FBT.st[id].st = r.t.st; }
+    if (grew || !quiet) { fbtDraw(); fbtScroll(); } fbtBadge(); LS.set("fbtToastN", fbtUnread());
+  } catch (e) { if (FBT.cur !== id || quiet) return; FBT.msgs = { err: t(e.status === 404 ? "fbtGone" : "fbtNet") }; if (e.status === 404) FBT.st[id] = Object.assign(FBT.st[id] || {}, { gone: 1 }); fbtDraw(); }
+}
+function fbtScroll() { const bx = $("#fbtSheet .box"); if (bx) bx.scrollTop = bx.scrollHeight; }
+function fbtChat(id) { FBT.cur = id; FBT.msgs = null; FBT.t = null; fbtDraw(); $("#fbtMsg").value = LS.get("fbtDraft_" + id, ""); fbtLoad(id); }
+async function fbtSay() {
+  const ta = $("#fbtMsg"), msg = noTok(ta.value.trim()), x = fbtList().find(y => y.id === FBT.cur); if (!msg || !x || FBT.sending) return;
+  FBT.sending = true; $("#fbtSend").disabled = true;
+  try { const r = await fbtApi("say", { id: x.id, k: x.k, msg, ep: await fbtEp() }); ta.value = ""; LS.del("fbtDraft_" + x.id);
+    if (Array.isArray(FBT.msgs)) FBT.msgs.push(r.m); if (FBT.t) FBT.t.st = "open"; FBT.st[x.id] = Object.assign(FBT.st[x.id] || {}, { last: r.m.at, lastw: "u", st: "open" }); useHit("fbtSay"); fbtDraw(); fbtScroll(); }
+  catch (e) { toast(t(e.status === 404 ? "fbtGone" : "fbtNet"), 5000); }
+  FBT.sending = false; $("#fbtSend").disabled = false;
+}
+document.addEventListener("click", e => {
+  const g = s => e.target.closest(s); let b;
+  if (g("#fbtOpen")) return openFbt();
+  if (!g("#fbtSheet")) return;
+  if ((b = g("[data-fbt]"))) return fbtChat(b.dataset.fbt);
+  if (g("[data-fbtnew]")) { $("#fbtSheet").hidden = true; return openFb(); }
+  if (g("[data-fbtback]")) { FBT.cur = ""; FBT.msgs = null; fbtDraw(); return; }
+  if (g("#fbtSend")) return fbtSay();
+  if (g("#fbtClose")) { $("#fbtSheet").hidden = true; clearInterval(FBT.timer); }
+});
+document.addEventListener("input", e => { if (e.target.id === "fbtMsg" && FBT.cur) LS.set("fbtDraft_" + FBT.cur, e.target.value.slice(0, 2000)); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") fbtPoll(); });
 
 /* ---------- announcements ---------- */
 const newsBase = () => { let b = LS.get("newsBase", 0); if (!b) { b = nowS() - 3 * DAY; LS.set("newsBase", b); } return b; };
@@ -5377,7 +5539,7 @@ const MORE = [
     { id: "board", ic: "trophy", c: "#ff9f0a", go: () => socEnsure(() => SOC.openBoard()), on: () => socOn() },
     { id: "mypts", ic: "award", c: "#34c759", go: () => socEnsure(() => SOC.openUser(P.soc_id.uid)), on: () => socOn() && !!(P.soc_id && P.soc_id.uid) },
     { id: "wa", ic: "message-circle", c: "#25a35a", go: () => openSetPage("soc"), on: () => socOn() },
-    { id: "admin", ic: "shield", c: "#1c7ed6", go: () => socEnsure(() => SOC.openAdmin()), on: () => socOn() && !!(window.SOC && SOC.isAdmin && SOC.isAdmin()) } ]],
+    { id: "admin", ic: "shield", c: "#1c7ed6", go: () => socEnsure(() => SOC.openAdmin(window.SOC && SOC.fbu && SOC.fbu() ? "fb" : undefined)), on: () => socOn() && !!(window.SOC && SOC.isAdmin && SOC.isAdmin()), bd: () => (window.SOC && SOC.fbu && SOC.fbu()) || 0 } ]],
   ["app", [
     { id: "dash", ic: "layout-dashboard", c: "#007aff", go: () => { setView("dash"); render(); setTimeout(() => openDashArr(), 50); } },
     { id: "look", ic: "palette", c: "#af52de", go: () => openThemes() },
@@ -5385,7 +5547,7 @@ const MORE = [
     { id: "acct", ic: "cloud", c: "#5ac8fa", go: () => openSetPage("acct") },
     { id: "wn", ic: "sparkles", c: "#ff9500", go: () => whatsNew(true) },
     { id: "tour", ic: "compass", c: "#34c759", go: () => openTour() },
-    { id: "fb", ic: "lightbulb", c: "#ffcc00", go: () => openFb() },
+    { id: "fb", ic: "lightbulb", c: "#ffcc00", go: () => fbtList().length ? openFbt() : openFb(), bd: () => fbtUnread() },
     { id: "help", ic: "life-buoy", c: "#ff3b30", go: () => openSetPage("help") } ]]];
 function pgMore() {
   let h = pgHead("layout-grid", t("tabMoreT"), esc(t("mrSub")), "");
@@ -5394,7 +5556,7 @@ function pgMore() {
     h += '<div class="pgsec">' + esc(t("mrg_" + g)) + '</div><div class="pgmg">' + items.map(x => {
       const st = x.st ? x.st() : null;
       return '<button class="pgmi" data-pgmore="' + x.id + '" style="--mc:' + x.c + '"><span class="mi">' + ic(x.ic) + '</span><span class="mt"><b>' + esc(t("mr_" + x.id)) + "</b><small>" + esc(t("mrd_" + x.id)) + "</small></span>" +
-        (st === null ? "" : '<span class="pgst' + (st ? " on" : "") + '">' + esc(t(st ? "mrOn" : "mrOff")) + "</span>") + "</button>";
+        (st === null ? "" : '<span class="pgst' + (st ? " on" : "") + '">' + esc(t(st ? "mrOn" : "mrOff")) + "</span>") + (x.bd && x.bd() ? '<i class="nb">' + x.bd() + "</i>" : "") + "</button>";
     }).join("") + "</div>";
   }
   return h;
@@ -5922,7 +6084,7 @@ async function refresh(manual) {
     else if (motionOk()) { const r = $("#upd").getBoundingClientRect(); if (r.width) burst($("#upd")); }
   }
   if (REF_AGAIN) { REF_AGAIN = false; setTimeout(() => refresh(true), 0); }
-  if (d) { syncNow(); ping(); fbFlush(); if (socOn()) socEnsure(() => setTimeout(() => SOC.afterFetch(d, prevSt), conf.length && motionOk() ? 2200 : 0)); }
+  if (d) { syncNow(); ping(); fbFlush(); fbtPoll(); if (socOn()) socEnsure(() => setTimeout(() => SOC.afterFetch(d, prevSt), conf.length && motionOk() ? 2200 : 0)); }
   if (d) {
     const [c, n] = await Promise.all([fetchContents(d).catch(() => null), fetchNews(d).catch(() => null)]);
     V.newsLoading = false;
@@ -5960,6 +6122,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.1", at: "2026-12-03 12:00", th: [],
+    he: ["💬 תשובות לפידבק בתוך האפליקציה: כל פידבק ששולחים הוא שיחה. כשמאיר עונה, מגיעה התראה (אם התראות פועלות), מספר על ״עוד״, והתשובה מחכה ב״עוד ← פידבק ← הפניות שלי״. אפשר להמשיך לכתוב באותה שיחה"],
+    en: ["💬 Replies to your feedback, in the app: every feedback you send is a conversation. When Meir replies you get a notification (if notifications are on) and a number on “More”, and the reply waits in “More → Feedback → My requests”. You can keep writing in the same conversation"],
+    fr: ["💬 Réponses à vos retours, dans l’application : chaque retour envoyé devient une conversation. Quand Meir répond, vous recevez une notification (si elles sont activées) et un nombre sur « Plus », et la réponse attend dans « Plus → Retours → Mes demandes ». Vous pouvez continuer à écrire dans la même conversation"] },
   { v: "1.10.0", at: "2026-12-01 12:00", th: ["פנינה", "מנדי", "מיכל", "עילאי", "טוהר", "שירה", "רוני", "אביגיל", "אברהם", "איתן", "פרי", "דוד", "אוראל"],
     he: ["🔔 התראה על משימה חדשה ותאריך שזז: גם כשהאפליקציה סגורה, והתזכורות מתעדכנות לבד. ואין יותר תזכורת על מטלה שכבר הגשת",
       "🕍 זמני תפילות: המניינים של היום בבית המדרש וזמני היום – ב״עוד״, או ככרטיס בסקירה",
@@ -8059,6 +8225,8 @@ function importFromHash() {
   const h = location.hash.slice(1); if (!h) return false;
   const q = new URLSearchParams(h), tk = q.get("t");
   if (q.get("tk") && !tk) { history.replaceState(null, "", location.pathname + location.search); openTaskSoon(q.get("tk")); return false; }
+  if (/^[a-f0-9]{24}$/.test(q.get("fba") || "") && !tk) { history.replaceState(null, "", location.pathname + location.search); const id = q.get("fba"); setTimeout(() => socOn() && socEnsure(() => SOC.openAdmin("fb:" + id)), 1500); return false; }
+  if (/^[a-f0-9]{24}$/.test(q.get("fbt") || "") && !tk) { history.replaceState(null, "", location.pathname + location.search); const id = q.get("fbt"); setTimeout(() => { if (fbtList().some(x => x.id === id)) { useHit("fbtNotif"); openFbt(id); } }, 800); return false; }
   history.replaceState(null, "", location.pathname + location.search);   // the token does not stay in the address bar or history
   if (q.get("tt") || q.get("cc")) importShared(q);
   { const ad = q.get("admin"); if (ad && /^[\w-]{10,100}$/.test(ad)) setTimeout(() => socOn() ? socEnsure(() => SOC.adminClaim(ad)) : toast(t("adJoinFirst"), 6000), 1500); }   // a one-time code that makes this community account an admin
@@ -8754,7 +8922,7 @@ window.addEventListener("online", () => { if (M.token) refresh(); });
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   const hadSw = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").catch(() => {});
-  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "updated") showUpd(); if (e.data && e.data.type === "openTask") openTaskSoon(e.data.key); });
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "updated") showUpd(); if (e.data && e.data.type === "openTask") openTaskSoon(e.data.key); if (e.data && e.data.type === "openFbt" && fbtList().some(x => x.id === e.data.id)) { useHit("fbtNotif"); openFbt(e.data.id); } if (e.data && e.data.type === "openFba" && /^[a-f0-9]{24}$/.test(e.data.id || "") && socOn()) socEnsure(() => SOC.openAdmin("fb:" + e.data.id)); });
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSw) showUpd(); });
 }
 function showUpd(line) {

@@ -327,6 +327,81 @@ export class Community extends DurableObject {
     try { this.sql.exec("ALTER TABLE msgs ADD COLUMN att TEXT"); } catch (e) {}
     try { this.sql.exec("ALTER TABLE users ADD COLUMN camp TEXT"); } catch (e) {}   // campus (lev / tal / tvuna / lustig): rank names are feminine for the women's campuses   // a file attached to a message (JSON: id, name, size, type, kind)
     for (const col of ["lb TEXT", "lt TEXT"]) try { this.sql.exec("ALTER TABLE thr ADD COLUMN " + col); } catch (e) {}   // the last message of a thread (who, what) for the chats list
+    /* feedback conversations (Meir, 3.12.2026: "I answer a feedback and the student sees it in the app and can keep writing, a chat per request").
+       A request is opened with a random key that only the sender's devices hold (kh = its hash); no community account is needed.
+       fbt: one request (ua / aa = the last message the user / the admin has seen); fbm: its messages (w = "u" user, "a" admin);
+       fbrl: new requests per hashed IP (abuse limit); adeps: where to notify an admin (their own push subscription) */
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS fbt (id TEXT PRIMARY KEY, kh TEXT, name TEXT, kind TEXT, v TEXT, os TEXT, lang TEXT, ep TEXT, at INTEGER, last INTEGER, lastw TEXT, st TEXT DEFAULT 'open', ua INTEGER DEFAULT 0, aa INTEGER DEFAULT 0);
+      CREATE INDEX IF NOT EXISTS fbt_last ON fbt (last);
+      CREATE TABLE IF NOT EXISTS fbm (id INTEGER PRIMARY KEY AUTOINCREMENT, t TEXT, w TEXT, body TEXT, at INTEGER, auid TEXT);
+      CREATE INDEX IF NOT EXISTS fbm_t ON fbm (t, id);
+      CREATE TABLE IF NOT EXISTS fbrl (k TEXT, at INTEGER);
+      CREATE TABLE IF NOT EXISTS adeps (uid TEXT PRIMARY KEY, ep TEXT, at INTEGER);`);
+  }
+  /* ---------- feedback conversations: the sender's side (no community account, the request's own key) ---------- */
+  fbMsgs(id) { return this.q("SELECT id, w, body, at FROM fbm WHERE t = ? ORDER BY id LIMIT 500", id); }
+  async fbPush(ep, msg) {            // a notification to one device that has push on (the Device object already holds its subscription)
+    if (!ep || !okEndpoint(ep, this.env)) return 0;
+    try { return await this.env.DEVICES.get(this.env.DEVICES.idFromName(await sha256(ep))).test(msg, 0); } catch (e) { return 0; }
+  }
+  async fbToAdmins(t, body) {
+    const L = this.q("SELECT ep FROM adeps"), title = "💬 " + (t.name || "?") + " · " + ({ bug: "באג", idea: "רעיון", question: "שאלה", praise: "מחמאה" }[t.kind] || t.kind);
+    for (const r of L) await this.fbPush(r.ep, { title, body: clip(body, 200), tag: "fba:" + t.id });
+  }
+  async fbt(op, b) {
+    const now = Date.now(), D = 864e5;
+    const KINDS = ["bug", "idea", "question", "praise"];
+    const auth = async x => {
+      if (!x || typeof x.id !== "string" || !/^[a-f0-9]{24}$/.test(x.id) || !okSec(x.k)) return null;
+      const t = this.one("SELECT * FROM fbt WHERE id = ?", x.id); return t && t.kh === await sha256("fbt:" + x.k) ? t : null;
+    };
+    if (op === "new") {
+      const msg = clip(b.msg, 2400).trim(), kind = KINDS.includes(b.kind) ? b.kind : "idea";
+      if (!okSec(b.k) || msg.length < 3) return [400, { error: "bad" }];
+      const ip = clip(b.__ip, 64);
+      this.sql.exec("DELETE FROM fbrl WHERE at < ?", now - D);
+      if (ip && this.one("SELECT COUNT(*) AS n FROM fbrl WHERE k = ?", ip).n >= 15) return [429, { error: "slow down" }];
+      if (this.one("SELECT COUNT(*) AS n FROM fbrl").n >= 400) return [429, { error: "busy" }];
+      this.sql.exec("INSERT INTO fbrl (k, at) VALUES (?, ?)", ip, now);
+      const id = hex(crypto.getRandomValues(new Uint8Array(12))), ep = typeof b.ep === "string" && okEndpoint(b.ep, this.env) ? b.ep : "";
+      const t = { id, name: clip(b.name, 40).trim(), kind };
+      this.sql.exec("INSERT INTO fbt (id, kh, name, kind, v, os, lang, ep, at, last, lastw) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'u')", id, await sha256("fbt:" + b.k), t.name, kind,
+        clip(b.v, 30), clip(b.os, 12), clip(b.lang, 5), ep, now, now);
+      const r = this.sql.exec("INSERT INTO fbm (t, w, body, at) VALUES (?, 'u', ?, ?) RETURNING id", id, msg, now).one();
+      this.sql.exec("UPDATE fbt SET ua = ? WHERE id = ?", r.id, id);
+      // a request nobody wrote in for a year goes, with its messages
+      const old = this.q("SELECT id FROM fbt WHERE last < ? LIMIT 50", now - 365 * D).map(x => x.id);
+      for (const o of old) { this.sql.exec("DELETE FROM fbm WHERE t = ?", o); this.sql.exec("DELETE FROM fbt WHERE id = ?", o); }
+      await this.fbToAdmins(t, msg);
+      return [200, { id, at: now }];
+    }
+    if (op === "poll") {             // the app's requests: what's new from the team in each (a request that is gone says so)
+      const L = (Array.isArray(b.ts) ? b.ts : []).slice(0, 60), out = [];
+      for (const x of L) {
+        const t = await auth(x);
+        if (!t) { out.push({ id: x && typeof x.id === "string" ? x.id.slice(0, 24) : "", gone: 1 }); continue; }
+        const n = this.one("SELECT COUNT(*) AS n FROM fbm WHERE t = ? AND w = 'a' AND id > ?", t.id, t.ua).n;
+        const lm = this.one("SELECT body FROM fbm WHERE t = ? ORDER BY id DESC LIMIT 1", t.id);
+        out.push({ id: t.id, st: t.st, last: t.last, lastw: t.lastw, n, lb: lm ? clip(lm.body, 90) : "" });
+      }
+      return [200, { ts: out }];
+    }
+    const t = await auth(b); if (!t) return [404, { error: "gone" }];
+    if (typeof b.ep === "string" && b.ep !== t.ep && okEndpoint(b.ep, this.env)) this.sql.exec("UPDATE fbt SET ep = ? WHERE id = ?", b.ep, t.id);   // push turned on later, or another device
+    if (op === "get") {
+      const msgs = this.fbMsgs(t.id), top = msgs.length ? msgs[msgs.length - 1].id : 0;
+      if (top > t.ua) this.sql.exec("UPDATE fbt SET ua = ? WHERE id = ?", top, t.id);
+      return [200, { t: { id: t.id, kind: t.kind, at: t.at, st: t.st }, msgs }];
+    }
+    if (op === "say") {
+      const msg = clip(b.msg, 2400).trim(); if (msg.length < 1) return [400, { error: "empty" }];
+      if (this.one("SELECT COUNT(*) AS n FROM fbm WHERE t = ? AND w = 'u' AND at > ?", t.id, now - D).n >= 60) return [429, { error: "slow down" }];
+      const r = this.sql.exec("INSERT INTO fbm (t, w, body, at) VALUES (?, 'u', ?, ?) RETURNING id", t.id, msg, now).one();
+      this.sql.exec("UPDATE fbt SET last = ?, lastw = 'u', ua = ?, st = 'open' WHERE id = ?", now, r.id, t.id);    // writing again reopens a closed request
+      await this.fbToAdmins(t, msg);
+      return [200, { m: { id: r.id, w: "u", body: msg, at: now } }];
+    }
+    return [404, { error: "not found" }];
   }
   /* a screenshot attached to a feedback message: kept 120 days, at most 3000, behind a link nobody can guess */
   putImg(type, buf) {
@@ -465,7 +540,7 @@ export class Community extends DurableObject {
       const since = Math.max(Number(b.ns) || 0, now - 14 * 86400e3);
       const notes = this.q(`SELECT n.id, n.kind, n.cid, n.tk, n.mid, n.body, n.at, u.name, t.ref FROM notes n LEFT JOIN users u ON u.uid = n.from_uid LEFT JOIN thr t ON t.cid = n.cid AND t.tk = n.tk
         WHERE n.uid = ? AND n.at > ? ORDER BY n.at DESC LIMIT 20`, me.uid, since).map(r => ({ id: r.id, kind: r.kind, cid: r.cid, tk: r.tk, mid: r.mid, body: r.body || "", at: r.at, name: r.name || "", ref: r.ref || "" }));
-      return [200, { me: { uid: me.uid, ...this.pts(me.uid), ...(this.isAdmin(me.uid) ? { admin: true } : {}) }, c: out, mine, added, notes, merged }];
+      return [200, { me: { uid: me.uid, ...this.pts(me.uid), ...(this.isAdmin(me.uid) ? { admin: true, fbu: this.one("SELECT COUNT(*) AS n FROM fbt t WHERE EXISTS (SELECT 1 FROM fbm m WHERE m.t = t.id AND m.w = 'u' AND m.id > t.aa)").n } : {}) }, c: out, mine, added, notes, merged }];
     }
     const cid = okCid(b.cid) ? String(b.cid) : "";
     if (op === "time") {
@@ -674,6 +749,43 @@ export class Community extends DurableObject {
       const cname = cid => (this.one("SELECT name FROM courses WHERE cid = ?", cid) || {}).name || "";
       const tname = (cid, tk) => tk === "c" ? "" : ((this.one("SELECT ref FROM thr WHERE cid = ? AND tk = ?", cid, tk) || {}).ref || tk);
       const msg = m => ({ id: m.id, cid: m.cid, cn: m.cname || cname(m.cid), tk: m.tk, tn: tname(m.cid, m.tk), uid: m.uid, name: m.name || nm(m.uid), body: m.del ? "" : m.body, del: !!m.del, at: m.at, stars: m.stars || 0 });
+      /* feedback conversations: the admin's side */
+      if (op === "admin/fb/list") {
+        const st = b.f === "closed" ? "closed" : b.f === "all" ? "" : "open";
+        const L = this.q(`SELECT t.id, t.name, t.kind, t.v, t.os, t.lang, t.at, t.last, t.lastw, t.st, t.ep != '' AS push,
+          (SELECT COUNT(*) FROM fbm m WHERE m.t = t.id AND m.w = 'u' AND m.id > t.aa) AS n,
+          (SELECT body FROM fbm m WHERE m.t = t.id ORDER BY m.id LIMIT 1) AS first,
+          (SELECT body FROM fbm m WHERE m.t = t.id ORDER BY m.id DESC LIMIT 1) AS lb,
+          (SELECT COUNT(*) FROM fbm m WHERE m.t = t.id) AS cnt
+          FROM fbt t ${st ? "WHERE t.st = ?" : ""} ORDER BY (t.lastw = 'u' AND n > 0) DESC, t.last DESC LIMIT 150`, ...(st ? [st] : []));
+        const unread = this.one("SELECT COUNT(*) AS n FROM fbt t WHERE EXISTS (SELECT 1 FROM fbm m WHERE m.t = t.id AND m.w = 'u' AND m.id > t.aa)").n;
+        return [200, { ts: L.map(r => ({ ...r, push: !!r.push, first: clip(r.first, 160), lb: clip(r.lb, 120) })), unread }];
+      }
+      if (op === "admin/fb/get" || op === "admin/fb/say" || op === "admin/fb/st") {
+        const t = typeof b.id === "string" && /^[a-f0-9]{24}$/.test(b.id) ? this.one("SELECT * FROM fbt WHERE id = ?", b.id) : null;
+        if (!t) return [404, { error: "gone" }];
+        if (op === "admin/fb/say") {
+          const body = clip(b.msg, 2400).trim(); if (!body) return [400, { error: "empty" }];
+          const r = this.sql.exec("INSERT INTO fbm (t, w, body, at, auid) VALUES (?, 'a', ?, ?, ?) RETURNING id", t.id, body, now, me.uid).one();
+          this.sql.exec("UPDATE fbt SET last = ?, lastw = 'a', aa = ? WHERE id = ?", now, r.id, t.id);
+          const he = !t.lang || t.lang === "he", fr = t.lang === "fr";
+          const pushed = await this.fbPush(t.ep, { title: he ? "💬 תשובה לפידבק שלך" : fr ? "💬 Réponse à votre message" : "💬 A reply to your feedback", body: clip(body, 200), tag: "fbt:" + t.id });
+          this.adlog(me.uid, "fbsay", JSON.stringify({ id: t.id, name: t.name }));
+          return [200, { m: { id: r.id, w: "a", body, at: now }, pushed: pushed >= 200 && pushed < 300 }];
+        }
+        if (op === "admin/fb/st") {
+          const st = b.st === "closed" ? "closed" : "open";
+          this.sql.exec("UPDATE fbt SET st = ? WHERE id = ?", st, t.id); return [200, { st }];
+        }
+        const msgs = this.fbMsgs(t.id), top = msgs.length ? msgs[msgs.length - 1].id : 0;
+        if (top > t.aa) this.sql.exec("UPDATE fbt SET aa = ? WHERE id = ?", top, t.id);
+        return [200, { t: { id: t.id, name: t.name, kind: t.kind, v: t.v, os: t.os, lang: t.lang, at: t.at, st: t.st, push: !!t.ep, ua: t.ua }, msgs }];
+      }
+      if (op === "admin/fb/ep") {          // this admin device's push subscription, to hear about new requests and replies (null = stop)
+        if (typeof b.ep === "string" && okEndpoint(b.ep, this.env)) this.sql.exec("INSERT INTO adeps (uid, ep, at) VALUES (?, ?, ?) ON CONFLICT (uid) DO UPDATE SET ep = excluded.ep, at = excluded.at", me.uid, b.ep, now);
+        else this.sql.exec("DELETE FROM adeps WHERE uid = ?", me.uid);
+        return [200, { ok: true }];
+      }
       if (op === "admin/ov") {
         const n = (sql, ...a) => this.one(sql, ...a).n || 0;
         const days = []; for (let i = 13; i >= 0; i--) { const a = new Date(now - i * D); a.setUTCHours(0, 0, 0, 0); const s0 = a.getTime(); days.push({ d: new Date(s0).toISOString().slice(0, 10), n: n("SELECT COUNT(*) AS n FROM msgs WHERE at >= ? AND at < ?", s0, s0 + D) }); }
@@ -799,6 +911,12 @@ export default {
       if (ics.length > MAX_ICS) return out({ error: "too big" }, 413);
       if (!/^BEGIN:VCALENDAR\r?\n/.test(ics) || !/END:VCALENDAR\r?\n?$/.test(ics) || /<\s*(script|html|iframe)/i.test(ics)) return out({ error: "not a calendar" }, 400);
       return out(await f.put(ics));
+    }
+    if (path.startsWith("/fbt/")) {          // feedback conversations: the sender's side, authorised by the request's own key
+      if (raw.length > 16 * 1024) return out({ error: "too big" }, 413);
+      const ip = await sha256("ip:" + (req.headers.get("CF-Connecting-IP") || ""));   // only for the "new requests a day" limit; never stored raw
+      const [st, o] = await community(env).fbt(path.slice(5), Object.assign(b && typeof b === "object" ? b : {}, { __ip: ip }));
+      return out(o, st);
     }
     if (path.startsWith("/social/")) {
       if (raw.length > 64 * 1024) return out({ error: "too big" }, 413);

@@ -12,5 +12,9 @@
 | `POST /sync` | `{sub, items:[{at, title, body, tag}], lang}`: מחליף את רשימת התזכורות של המכשיר |
 | `POST /unsub` | `{endpoint}`: שוכח את המכשיר |
 | `POST /test` | `{endpoint, title, body}`: התראה אחת עכשיו |
+| `POST /fbt/new` | `{k, kind, msg, name, v, os, lang, ep?}`: פידבק חדש נפתח כשיחה. `k` = מפתח אקראי (48 hex) שרק המכשירים של השולח מחזיקים; בשרת נשמר רק ה-hash שלו |
+| `POST /fbt/poll` | `{ts:[{id,k}]}`: כמה תשובות חדשות יש בכל פנייה |
+| `POST /fbt/get`, `/fbt/say` | `{id, k, msg?}`: השיחה, והודעה חדשה מהשולח |
+| `POST /social/admin/fb/list\|get\|say\|st\|ep` | הצד של מאיר (חשבון מנהל + מפתח גישה): רשימה, שיחה, תשובה (עם התראה לשולח), סגירה/פתיחה, והמכשיר שלו להתראות |
 
 **העלאה:** אוטומטית מ-GitHub Actions (`.github/workflows/push-worker.yml`) בכל שינוי בתיקייה. צריך Secret אחד, `CLOUDFLARE_API_TOKEN`; מספר החשבון כתוב ב-`wrangler.toml`. הכתובת של השרת, או השגיאה, מופיעה כהודעה בסיכום הריצה. אחרי ההעלאה הראשונה הכתובת `https://moodle-task-push.<subdomain>.workers.dev` נכנסת ל-`PUSH_URL` ב-`index.html`.

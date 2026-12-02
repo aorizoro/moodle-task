@@ -2,7 +2,7 @@
 // הבקשות ל-Moodle לא עוברות כאן ולא נשמרות במטמון.
 // the beta (…/beta/) and the regular app share one site: each keeps and cleans only its own cache
 const CH = /\/beta\/$/.test(self.registration.scope) ? "beta-" : "";
-const CACHE = "moodle-tasks-" + CH + "v130";
+const CACHE = "moodle-tasks-" + CH + "v131";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-any-192.png", "icon-any-512.png", "apple-touch-icon.png", "favicon-64.png", "badge-96.png", "logo.svg"];
 self.addEventListener("install", e => {
   // "reload": straight from the site, not from the browser's own 10-minute cache (else a new version could install an old page)
@@ -186,7 +186,9 @@ self.addEventListener("notificationclick", e => {
   const tg = (e.notification.data && e.notification.data.tag) || "", m = /^t:(.+):[^:]+$/.exec(tg) || /^(?:new|mv):((?:assign|quiz|event):\d+)$/.exec(tg), key = m ? m[1] : "";
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
     const c = cs.find(w => w.url.startsWith(self.registration.scope));
-    if (c) { if (key) c.postMessage({ type: "openTask", key }); return c.focus(); }
-    return self.clients.openWindow(self.registration.scope + (key ? "#tk=" + encodeURIComponent(key) : ""));
+    // a reply to the user's feedback opens that conversation; a new message for the admin opens it in the admin screen
+    const fb = /^(fbt|fba):([a-f0-9]{24})$/.exec(tg);
+    if (c) { if (key) c.postMessage({ type: "openTask", key }); if (fb) c.postMessage({ type: fb[1] === "fbt" ? "openFbt" : "openFba", id: fb[2] }); return c.focus(); }
+    return self.clients.openWindow(self.registration.scope + (key ? "#tk=" + encodeURIComponent(key) : fb ? "#" + fb[1] + "=" + fb[2] : ""));
   }));
 });
