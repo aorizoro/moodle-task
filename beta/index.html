@@ -4722,7 +4722,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.10.1-beta.2";
+const APP_VERSION = "1.10.1-beta.3";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -4865,10 +4865,20 @@ async function sendFb(noPhone) {
     who: senderInfo() };
   $("#fbSend").disabled = true;
   for (const blob of FBSHOT.blobs) {            // each screenshot goes to the app's server first; the message carries its link
-    try {
-      const r = await tfetch(pushUrl() + "/fbimg", { method: "POST", headers: { "Content-Type": blob.type }, body: blob, credentials: "omit" }, 30000);
-      const j = r.ok ? await r.json() : null; if (j && j.url) { x.msg += "\n📎 " + j.url; useHit("fbShot"); } else throw new Error(r.status);
-    } catch (e) { x.msg += "\n📎 (" + t("fbShotFail") + ")"; }
+    // 3 of 12 screenshots in two weeks were lost on a phone network (Matan, 1.10.0): try up to 3 times, and if it still fails
+    // say why in the message (status code / timeout / offline), so the next failure can be traced
+    let url = "", why = "";
+    for (let k = 0; k < 3 && !url; k++) {
+      if (k) await new Promise(ok => setTimeout(ok, k * 2000));
+      try {
+        const r = await tfetch(pushUrl() + "/fbimg", { method: "POST", headers: { "Content-Type": blob.type }, body: blob, credentials: "omit" }, 30000);
+        const j = r.ok ? await r.json().catch(() => null) : null;
+        if (j && j.url) url = j.url; else why = "http " + r.status;
+        if (r.status >= 400 && r.status < 500) break;   // 403/413/415: trying again won't help
+      } catch (e) { why = !navigator.onLine ? "offline" : e && e.name === "AbortError" ? "timeout" : String(e && e.message || e).slice(0, 40); }
+    }
+    if (url) { x.msg += "\n📎 " + url; useHit("fbShot"); }
+    else { x.msg += "\n📎 (" + t("fbShotFail") + " · " + why + ", " + Math.round(blob.size / 1024) + "KB)"; useHit("fbShotFail"); }
   }
   if (FBSHOT.blobs.length > 1) useHit("fbShotN");
   FBSHOT.blobs = []; fbPrevDraw();
