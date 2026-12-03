@@ -1346,7 +1346,7 @@ body[data-density=compact] .task .ck{inset-block-start:6px;width:24px;height:24p
 .sheet{position:fixed;inset:0;background:#0007;z-index:30;display:flex;align-items:flex-end;justify-content:center}
 .sheet .box:focus{outline:none}
 #ptr{position:fixed;top:60px;left:50%;z-index:9;width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--muted);box-shadow:0 2px 10px #0003;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50px);opacity:0;pointer-events:none;transition:opacity .15s}
-#ptr.show{opacity:1}#ptr.go{color:var(--accent)}#ptr .i{width:20px;height:20px}
+#ptr.show{opacity:1;margin:0;padding:0;font-size:inherit;line-height:normal}   /* the general .show (lists) gave it 20px of padding: the icon sat 10px off centre (Matan, 1.12) */#ptr.go{color:var(--accent)}#ptr .i{width:20px;height:20px}
 #ptr:not(.show){transition:opacity .15s,transform .2s}
 #ptr.spin .i{animation:s .8s linear infinite}
 @media (prefers-reduced-motion:reduce){#ptr.spin .i{animation:none}}
@@ -4751,7 +4751,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.1";
+const APP_VERSION = "1.11.0-beta.2";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
