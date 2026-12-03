@@ -754,6 +754,8 @@ body.dashed main{padding-bottom:150px}
 .hero .crs{display:inline-block;font-size:calc(12.5px*var(--tz));padding:2px 10px;border-radius:99px;background:#ffffff2e}
 .hero .big{display:block;margin-top:10px;font-size:calc(22px*var(--tzb));font-weight:800;font-variant-numeric:tabular-nums;color:#fff!important}
 .hero .when{font-size:calc(13.5px*var(--tz));opacity:.9}
+.hero button.hnd{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;min-height:40px;position:absolute;inset-inline-end:16px;bottom:12px;max-width:calc(100% - 32px);font-size:calc(12.5px*var(--tz));font-weight:700;color:#fff;opacity:.92}.hero button.hnd:hover,.hero button.hnd:focus-visible{text-decoration:underline;opacity:1}.hero button.hnd[hidden]{display:none}
+body[data-density=clean] .hero button.hnd{color:var(--accent-t);background:none;border:0}
 .hero .hsame{margin-top:10px;border-top:1px solid #ffffff40;padding-top:8px;display:flex;flex-direction:column;gap:4px}.hero .hsame[hidden],.hero .hsr[hidden],.hero .hsm[hidden]{display:none}
 .hero .hsh{font-size:calc(12.5px*var(--tz));font-weight:700;opacity:.9}
 .hero button.hsh{all:unset;box-sizing:border-box;cursor:pointer;font-size:calc(12.5px*var(--tz));font-weight:700;opacity:.9;min-height:24px}.hero button.hsh:hover,.hero button.hsh:focus-visible{text-decoration:underline;opacity:1}
@@ -2068,6 +2070,7 @@ html.kb .schc{padding-bottom:8px}
       <button data-f="open" class="on" data-i18n="fOpen"></button>
       <button data-f="all" data-i18n="fAll"></button>
       <button data-f="done" data-i18n="fDone"></button>
+      <button data-f="nodue" data-i18n="fNodue"></button>
     </div>
     <div class="stitle" data-i18n="fSortT"></div>
     <select id="sort" data-i18n-aria="sort">
@@ -2559,7 +2562,7 @@ const I18N = {
     step2hint: "אם נפתחה אפליקציית Moodle או הודעה כמו \u201cURL not valid\u201d, זה בסדר: חזור לדפדפן ועשה את הלחיצה הארוכה.",
     step3: "חזור לכאן:", pasteConnect: "📋 הדבק וחבר", manual: "או הדבק ידנית", tokPh: "moodlemobile://token=… או טוקן", connect: "התחבר",
     otherSite: "אתר אחר", pcHint: "יש לך את התוכנה במחשב? אפשר גם ללחוץ שם <b>📱 העבר לטלפון</b> ולסרוק את הקוד.",
-    fOpen: "לא הוגשו", fAll: "הכל", fDone: "הוגשו", sort: "מיון", sUrgency: "דחיפות", sCourse: "קורס", sDate: "תאריך", searchPh: "חיפוש משימה או קורס…",
+    fOpen: "לא הוגשו", fAll: "הכל", fDone: "הוגשו", fNodue: "בלי מועד", ndLine: n => "📌 " + (n === 1 ? "משימה אחת" : n + " משימות") + " בלי מועד הגשה", sort: "מיון", sUrgency: "דחיפות", sCourse: "קורס", sDate: "תאריך", searchPh: "חיפוש משימה או קורס…",
     oldLabel: "משימה עוברת ל״ישנות״ אחרי איחור של", never: "אף פעם", showHidden: "הצג משימות שהסתרתי", coursesColors: "קורסים וצבעים",
     coursesHint: "לחיצה על שם הקורס מציגה או מסתירה אותו. לחיצה על הצבע משנה אותו.", logout: "נתק את הטלפון הזה (מוחק את הטוקן ממנו)",
     logoutConfirm: "למחוק את הטוקן מהטלפון הזה? כדי לחזור תצטרך להתחבר שוב.",
@@ -2817,7 +2820,7 @@ const I18N = {
     step2hint: "If the Moodle app opens or a message like “URL not valid” appears, that’s fine: go back to the browser and do the long-press.",
     step3: "Come back here:", pasteConnect: "📋 Paste & connect", manual: "Or paste manually", tokPh: "moodlemobile://token=… or token", connect: "Connect",
     otherSite: "Other site", pcHint: "Have the program on your PC? You can also press <b>📱</b> there and scan the code.",
-    fOpen: "To do", fAll: "All", fDone: "Done", sort: "Sort", sUrgency: "Urgency", sCourse: "Course", sDate: "Date", searchPh: "Search task or course…",
+    fOpen: "To do", fAll: "All", fDone: "Done", fNodue: "No due date", ndLine: n => "📌 " + n + (n === 1 ? " task" : " tasks") + " with no due date", sort: "Sort", sUrgency: "Urgency", sCourse: "Course", sDate: "Date", searchPh: "Search task or course…",
     oldLabel: "Move overdue tasks to “Old” after", never: "Never", showHidden: "Show tasks I hid", coursesColors: "Courses & colours",
     coursesHint: "Tap a course name to show or hide it. Tap the colour to change it.", logout: "Disconnect this phone (deletes the token from it)",
     logoutConfirm: "Delete the token from this phone? You will need to connect again.",
@@ -3075,7 +3078,7 @@ const I18N = {
     step2hint: "Si l’application Moodle s’ouvre ou qu’un message comme « URL not valid » apparaît, c’est normal : revenez au navigateur et faites l’appui long.",
     step3: "Revenez ici :", pasteConnect: "📋 Coller et connecter", manual: "Ou collez manuellement", tokPh: "moodlemobile://token=… ou jeton", connect: "Se connecter",
     otherSite: "Autre site", pcHint: "Vous avez le programme sur votre PC ? Vous pouvez aussi y appuyer sur <b>📱</b> et scanner le code.",
-    fOpen: "À rendre", fAll: "Tout", fDone: "Rendus", sort: "Tri", sUrgency: "Urgence", sCourse: "Cours", sDate: "Date", searchPh: "Rechercher un devoir ou un cours…",
+    fOpen: "À rendre", fAll: "Tout", fDone: "Rendus", fNodue: "Sans date", ndLine: n => "📌 " + n + (n === 1 ? " tâche" : " tâches") + " sans date limite", sort: "Tri", sUrgency: "Urgence", sCourse: "Cours", sDate: "Date", searchPh: "Rechercher un devoir ou un cours…",
     oldLabel: "Classer en « Anciens » après un retard de", never: "Jamais", showHidden: "Afficher les devoirs masqués", coursesColors: "Cours et couleurs",
     coursesHint: "Appuyez sur un cours pour l’afficher ou le masquer, et sur la couleur pour la changer.", logout: "Déconnecter ce téléphone (supprime le jeton)",
     logoutConfirm: "Supprimer le jeton de ce téléphone ? Il faudra vous reconnecter.",
@@ -3584,7 +3587,10 @@ function groupOf(x, now) {
   return x.due <= wEnd.getTime() / 1000 ? "week" : x.due <= nEnd.getTime() / 1000 ? "next" : "later";
 }
 const GROUPS = [["late", "gLate"], ["today", "gToday"], ["week", "gWeek"], ["next", "gNext"], ["later", "gLater"], ["nodue", "gNodue"], ["old", "gOld"], ["done", "gDone"]];
-const G_OPEN = { late: true, today: true, week: true, next: true, later: true, nodue: false, old: false, done: false };
+const G_OPEN = { late: true, today: true, week: true, next: true, later: true, nodue: true, old: false, done: false };
+/* tasks with no due date (Pnina, 4.12: "they fall between the chairs – you can really forget them"): their group is open unless the student closed it,
+   and that choice is kept (P.ndOpen); a filter shows only them, and the overview says how many there are */
+const gDef = k => k === "nodue" ? P.ndOpen !== false : G_OPEN[k];
 const TYPE = { assign: "tAssign", quiz: "tQuiz", event: "tEvent", zoom: "tZoom", mine: "tMine" };
 const dueKey = x => x.due || 9e12;
 /* filtering rules: hidden words (+ "my campus"), zoom links posted as assignments, old overdue tasks */
@@ -3679,6 +3685,7 @@ function visible(x, now) {
   if (!V.focus || V.focus.kind === "course") {
     if (P.filter === "open" && isDone(x)) return false;
     if (P.filter === "done" && !isDone(x)) return false;
+    if (P.filter === "nodue" && (isDone(x) || x.due)) return false;
   }
   const q = V.q.toLowerCase();
   return !q || (x.name + " " + x.course).toLowerCase().includes(q);
@@ -3828,6 +3835,8 @@ function renderDash(d, now) {
   const late = open.filter(x => groupOf(x, now) === "late"), today = open.filter(x => groupOf(x, now) === "today");
   const next7 = open.filter(x => x.due >= now && x.due < now + 7 * 86400);
   const next = open.filter(x => x.due >= now && !snzUntil(x, now)).sort((a, b) => a.due - b.due)[0];
+  const ndN = rl.filter(x => !isDone(x) && !x.due && !snzUntil(x, now) && visible(x, now)).length;
+  const ndL = ndN ? '<button class="hnd" data-fg="nodue">' + esc(t("ndLine", ndN)) + "</button>" : "";
   /* the other deadlines of that same day (Tohar, 24.11: "several tasks end the same day – show them all"), as many as fit (heroFit) */
   function heroSame(nx, deck, now) {
     const L = deck.filter(x => x !== nx && x.due >= now);
@@ -3851,7 +3860,7 @@ function renderDash(d, now) {
       const keep = [...hero.children].filter(c => c.matches(".dtool,.drsz,.dxx,.dmore"));        // the card's own edit and "more" controls stay
       hero.innerHTML = hi + '<div class="lbl">' + esc(t("upNext")) + '</div><div class="nm"><bdi>' + esc(cur.name) + "</bdi></div>" +
         '<span class="crs"><bdi>' + esc(shortName(cur.course)) + "</bdi></span>" + S("badge", cur) + cdSpan(cur.due, nw, "big") + '<div class="when">' + esc(when(cur.due)) + "</div>" + heroSame(cur, deck, nw) +
-        '<button data-tk="' + esc(cur.key) + '">' + esc(t("openTask")) + "</button>" +
+        '<button data-tk="' + esc(cur.key) + '">' + esc(t("openTask")) + "</button>" + ndL +
         (deck.length > 1 ? '<div class="hpg" role="group" aria-label="' + esc(t("heroSame", deck.length - 1)) + '"><button class="hpb" data-hnav="-1" aria-label="' + esc(t("heroPrev")) + '">' + ic("chevron-left") + '</button><span class="hpn" aria-live="polite">' +
           esc(t("heroPos", i + 1, deck.length)) + '</span><button class="hpb" data-hnav="1" aria-label="' + esc(t("heroNext")) + '">' + ic("chevron-right") + "</button></div>" : "");
       keep.forEach(c => hero.append(c));
@@ -3860,7 +3869,7 @@ function renderDash(d, now) {
   } else {
     HERO.deck = []; HERO.paint = null; heroAuto();
     hero.className = "dcard hero done"; hero.style.removeProperty("--c");
-    hero.innerHTML = hi + '<div class="emo">🎉</div><div class="nm">' + esc(t("allDone")) + '</div><div class="when">' + esc(t("allDoneSub")) + "</div>";
+    hero.innerHTML = hi + '<div class="emo">🎉</div><div class="nm">' + esc(t("allDone")) + '</div><div class="when">' + esc(t("allDoneSub")) + "</div>" + ndL;
   }
   // tiles + weekly progress ring (this calendar week: submitted / due)
   const ws = weekStartDate(now).getTime() / 1000, we = ws + 7 * 86400;
@@ -4751,7 +4760,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.2";
+const APP_VERSION = "1.11.0-beta.3";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5662,7 +5671,7 @@ function renderNow() {
     let txt = "";
     if (f.kind === "day") { const [y, m, dd] = f.d.split("-").map(Number); txt = t("focusDay", dayLabel(new Date(y, m - 1, dd))); }
     else if (f.kind === "course") txt = t("focusCourse", shortName((d.courses.find(x => x.id === f.cid) || {}).name));
-    else txt = t("focusGroup", f.g === "next7" ? t("weekTitle") : t(f.g === "late" ? "gLate" : "gToday"));
+    else txt = t("focusGroup", f.g === "next7" ? t("weekTitle") : t(f.g === "late" ? "gLate" : f.g === "nodue" ? "gNodue" : "gToday"));
     fb.hidden = false; $("#focusTxt").textContent = txt; $("#bFocusCrs").hidden = f.kind !== "course";
   } else fb.hidden = true;
   // course chips: courses that have tasks, in enrolment order
@@ -5685,7 +5694,7 @@ function renderNow() {
   if (SORT === "urgency") {
     const by = {}; GROUPS.forEach(([k]) => by[k] = []);
     shown.forEach(x => by[groupOf(x, now)].push(x));
-    for (const [k, label] of GROUPS) if (by[k].length) buckets.push({ key: "u:" + k, label: t(label), cls: k, items: by[k].sort((a, b) => k === "done" ? b.due - a.due : dueKey(a) - dueKey(b)), open: isOpen("u:" + k, G_OPEN[k]) });
+    for (const [k, label] of GROUPS) if (by[k].length) buckets.push({ key: "u:" + k, label: t(label), cls: k, items: by[k].sort((a, b) => k === "done" ? b.due - a.due : dueKey(a) - dueKey(b)), open: isOpen("u:" + k, gDef(k)) });
   } else if (SORT === "est") {
     const est = x => isDone(x) ? 1e6 : estOf(x) || 1e5;
     buckets.push({ key: "d", label: "", cls: "plain", items: shown.slice().sort((a, b) => est(a) - est(b) || dueKey(a) - dueKey(b)), open: true });
@@ -7192,6 +7201,7 @@ function heroFit() {
   el.classList.remove(...HERO_FIT); delete el.dataset.tk;
   const hs = el.querySelector(".hsame"), rows = hs ? [...hs.querySelectorAll(".hsr")] : [], more = hs && hs.querySelector(".hsm");
   if (hs) { hs.hidden = false; rows.forEach(r => { r.hidden = false; }); more.hidden = true; }
+  const nd = el.querySelector(".hnd"); if (nd) nd.hidden = false;
   if (el.dataset.mode !== "full" || el.classList.contains("dexp")) return;
   // the greeting and the "up next" label go first, then the same-day list's last rows become "+N" (at least two stay if they can),
   // then the rest of the list, then the remaining levels
@@ -7204,6 +7214,15 @@ function heroFit() {
   if (hs && rows.every(r => r.hidden)) { more.hidden = true; if (over()) hs.hidden = true; }      // no row fits: the title alone says how many
   for (const c of HERO_FIT) { if (!over()) break; el.classList.add(c); }
   const b = el.querySelector(":scope > button[data-tk]"); if (el.classList.contains("hf5") && b) el.dataset.tk = b.dataset.tk;
+  // "📌 N with no due date" sits in the free corner beside the button (on its line), and only if it doesn't touch it
+  if (nd) {
+    nd.style.top = ""; nd.style.bottom = "";
+    const bv = b && b.offsetParent !== null && getComputedStyle(b).display !== "none";
+    if (bv) { nd.style.top = Math.round(b.offsetTop + (b.offsetHeight - nd.offsetHeight) / 2) + "px"; nd.style.bottom = "auto"; }
+    const n = nd.getBoundingClientRect(), r = bv ? b.getBoundingClientRect() : null, last = [...el.children].filter(c => c !== nd && !c.hidden && c.offsetParent !== null && !c.matches(".dtool,.drsz,.dxx,.dmore,.hpg")).pop();
+    const hit = (a, c) => c && a.left < c.right - 1 && a.right > c.left + 1 && a.top < c.bottom - 1 && a.bottom > c.top + 1;
+    if (hit(n, r) || (!bv && last && hit(n, last.getBoundingClientRect())) || n.left < el.getBoundingClientRect().left) nd.hidden = true;
+  }
 }
 function todayFit() {
   for (const ls of document.querySelectorAll(".dw .wlist[data-tfit]")) {
@@ -8591,7 +8610,7 @@ $("#list").addEventListener("click", e => {
   if (dn) return toggleDone(dn.dataset.done, dn.classList.contains("ck") ? "doneQuick" : "doneBtn", dn.classList.contains("ck") ? dn : null);
   const g = e.target.closest("[data-g]");
   if (e.target.closest("[data-showdone]")) { P.filter = "done"; useHit("showDone"); savePrefs(); render(); window.scrollTo(0, 0); return; }
-  if (g) { const k = g.dataset.g, def = k.startsWith("u:") ? G_OPEN[k.slice(2)] : true; V.openG[k] = !(V.openG[k] === undefined ? def : V.openG[k]); render(); return; }
+  if (g) { const k = g.dataset.g, def = k.startsWith("u:") ? gDef(k.slice(2)) : true; V.openG[k] = !(V.openG[k] === undefined ? def : V.openG[k]); if (k === "u:nodue") { P.ndOpen = V.openG[k]; savePrefs(); } render(); return; }
   // a tap anywhere on a task that isn't a button, a link or an open/close part: its page
   const tk = e.target.closest(".task[data-key]");
   if (tk && !e.target.closest("a,button,input,select,textarea,summary,details,label")) openTask(tk.dataset.key);
