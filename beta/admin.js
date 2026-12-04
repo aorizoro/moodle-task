@@ -15,6 +15,11 @@ Object.assign(I18N.he, {
   adChats: "צ׳אטים",
   adUsers: "משתמשים",
   adLog: "יומן פעולות",
+  adGd: "☁️ דרייב", adGdT: "Google Drive לקבצים גדולים", adGdConf: "חסרים GD_ID ו-GD_SECRET בשרת (Cloudflare → Workers → moodle-task-push → Settings → Variables and Secrets)",
+  adGdLink: "חיבור Google Drive", adGdLinkHint: "נפתח דף של גוגל: בוחרים את החשבון, מאשרים גישה לקבצים שהאפליקציה יוצרת, וחוזרים לכאן", adGdLinked: e => "מחובר" + (e ? ": " + e : ""),
+  adGdRevoked: "גוגל ביטל את ההרשאה – צריך לחבר מחדש", adGdUnlink: "ניתוק", adGdFiles: (n, sz) => n + " קבצים בדרייב · " + sz, adGdQuota: (u, m) => "בחשבון: " + u + " מתוך " + m,
+  adGdServer: (u, m, n) => "אחסון בשרת (קבצים קטנים): " + u + " מתוך " + m + " · " + n + " קבצים", adGdUsers: "מורשים להעלות לדרייב", adGdNone: "עוד אין. מאשרים בלשונית ״משתמשים״ ← ☁️",
+  adGdOn: "☁️ מורשה", adGdOff: "☁️ אישור לדרייב", adGdRm: "הסרה", adGdOkT: n => "☁️ " + n + " יכול/ה עכשיו להעלות לדרייב", adGdNoT: n => n + " כבר לא מעלה לדרייב", adGdOpened: "נפתח דף ההרשאה של גוגל. אחרי האישור חוזרים לכאן", adGdSure: "לנתק? לחצו שוב",
   adOk: "🛡 מעכשיו את/ה מנהל/ת הקהילה",
   adBad: "הקוד לא נכון או שכבר השתמשו בו",
   adTries: "יותר מדי ניסיונות היום. נסו מחר",
@@ -62,6 +67,11 @@ Object.assign(I18N.en, {
   adChats: "Chats",
   adUsers: "People",
   adLog: "Action log",
+  adGd: "☁️ Drive", adGdT: "Google Drive for big files", adGdConf: "GD_ID and GD_SECRET are missing on the server (Cloudflare → Workers → moodle-task-push → Settings → Variables and Secrets)",
+  adGdLink: "Connect Google Drive", adGdLinkHint: "A Google page opens: pick the account, allow access to the files this app makes, and come back here", adGdLinked: e => "Connected" + (e ? ": " + e : ""),
+  adGdRevoked: "Google revoked the access – connect again", adGdUnlink: "Disconnect", adGdFiles: (n, sz) => n + " files in the Drive · " + sz, adGdQuota: (u, m) => "Account: " + u + " of " + m,
+  adGdServer: (u, m, n) => "Server storage (small files): " + u + " of " + m + " · " + n + " files", adGdUsers: "Allowed to upload to the Drive", adGdNone: "None yet. Approve them in “Users” → ☁️",
+  adGdOn: "☁️ Allowed", adGdOff: "☁️ Allow Drive", adGdRm: "Remove", adGdOkT: n => "☁️ " + n + " can now upload to the Drive", adGdNoT: n => n + " no longer uploads to the Drive", adGdOpened: "Google's consent page opened. Come back here after allowing", adGdSure: "Disconnect? Tap again",
   adOk: "🛡 You are now the community admin",
   adBad: "Wrong or already used code",
   adTries: "Too many tries today. Try tomorrow",
@@ -105,6 +115,11 @@ Object.assign(I18N.fr, {
   adChats: "Chats",
   adUsers: "Membres",
   adLog: "Journal",
+  adGd: "☁️ Drive", adGdT: "Google Drive pour les gros fichiers", adGdConf: "GD_ID et GD_SECRET manquent sur le serveur (Cloudflare → Workers → moodle-task-push → Settings → Variables and Secrets)",
+  adGdLink: "Connecter Google Drive", adGdLinkHint: "Une page Google s’ouvre : choisissez le compte, autorisez l’accès aux fichiers créés par l’app, puis revenez ici", adGdLinked: e => "Connecté" + (e ? " : " + e : ""),
+  adGdRevoked: "Google a retiré l’accès – reconnectez", adGdUnlink: "Déconnecter", adGdFiles: (n, sz) => n + " fichiers sur le Drive · " + sz, adGdQuota: (u, m) => "Compte : " + u + " sur " + m,
+  adGdServer: (u, m, n) => "Stockage du serveur (petits fichiers) : " + u + " sur " + m + " · " + n + " fichiers", adGdUsers: "Autorisés à envoyer vers le Drive", adGdNone: "Personne pour l’instant. À approuver dans « Utilisateurs » → ☁️",
+  adGdOn: "☁️ Autorisé", adGdOff: "☁️ Autoriser le Drive", adGdRm: "Retirer", adGdOkT: n => "☁️ " + n + " peut maintenant envoyer vers le Drive", adGdNoT: n => n + " n’envoie plus vers le Drive", adGdOpened: "La page d’autorisation Google est ouverte. Revenez ici ensuite", adGdSure: "Déconnecter ? Touchez encore",
   adFb: "Demandes", adFbOpen: "Ouvertes", adFbClosed: "Fermées", adFbAll: "Toutes", adFbNone: "Aucune demande", adFbPh: "Réponse…", adFbSend: "Envoyer",
   adFbClose: "✓ Fermer la demande", adFbReopen: "Rouvrir", adFbPushed: "Envoyé ✓ avec une notification", adFbNoPush: "Envoyé ✓ (sans notification : visible à la prochaine ouverture)",
   adFbUser: "Expéditeur", adFbYou: "Vous", adFbMsgs: n => n + " messages", adFbWaits: "En attente de vous", adFbAns: "Répondu", adFbPushOn: "🔔 Chaque nouvelle demande est notifiée sur cet appareil",
@@ -153,6 +168,8 @@ css.textContent = `
 .adtile{background:var(--row);border-radius:12px;padding:8px;text-align:center}.adtile b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.adtile span{font-size:12px;color:var(--muted)}
 .addays{display:flex;align-items:flex-end;gap:4px;height:64px;padding:2px 0;border-bottom:1px solid var(--line)}.addays i{flex:1;background:var(--accent);border-radius:4px 4px 0 0;min-width:4px}
 .adrow{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;margin-bottom:6px;cursor:pointer}
+.adgbar{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:6px;overflow:hidden}.adgbar i{display:block;height:100%;background:linear-gradient(90deg,#4285f4,#34a853);border-radius:6px}
+.btn.sm.on{border-color:#34a853;color:color-mix(in srgb,#34a853 60%,var(--text));font-weight:700}
 .adrow.st{cursor:default}.adrow .sw{flex:1;min-width:0;display:flex;flex-direction:column}.adrow small{color:var(--muted);font-size:12.5px}.adrow .dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--accent));flex:none}.adrow>.i{width:16px;height:16px;color:var(--muted);flex:none}
 .adm{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px;background:var(--card)}.adm.del{opacity:.55}.admh{font-size:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}.admh small{color:var(--muted);margin-inline-start:auto}
 .admb{white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0}
@@ -215,20 +232,48 @@ function openAdmin(tab) {
   if (tab) AD.tab = tab; if (fbId) AD.fbWant = fbId; useHit("adOpen");
   if (!AD.at || Date.now() > AD.exp - 5000) return adBegin();      // no passkey session (or it ran out): the lock first
   sheet("socAdmin", "<h3><span>" + ic("shield") + " " + esc(t("adT")) + "</span>" + xbtn() + '</h3><div class="adtabs">' +
-    [["fb", "adFb"], ["ov", "adOv"], ["chats", "adChats"], ["users", "adUsers"], ["log", "adLog"]].map(([k, l]) => '<button class="chf" data-adtab="' + k + '">' + esc(t(l)) + (k === "fb" ? ' <i class="nb" id="adFbN"' + (window.SOC && SOC.fbu && SOC.fbu() ? "" : " hidden") + ">" + ((window.SOC && SOC.fbu && SOC.fbu()) || "") + "</i>" : "") + "</button>").join("") + '</div><div id="adBody"><div class="hint">' + esc(t("socLoading")) + "</div></div>");
+    [["fb", "adFb"], ["ov", "adOv"], ["chats", "adChats"], ["users", "adUsers"], ["gd", "adGd"], ["log", "adLog"]].map(([k, l]) => '<button class="chf" data-adtab="' + k + '">' + esc(t(l)) + (k === "fb" ? ' <i class="nb" id="adFbN"' + (window.SOC && SOC.fbu && SOC.fbu() ? "" : " hidden") + ">" + ((window.SOC && SOC.fbu && SOC.fbu()) || "") + "</i>" : "") + "</button>").join("") + '</div><div id="adBody"><div class="hint">' + esc(t("socLoading")) + "</div></div>");
   adGo(AD.tab);
 }
 function adGo(tab) {
   AD.tab = tab; AD.th = null; AD.crs = null; AD.fbt = null;
   $$("#socAdmin [data-adtab]").forEach(b => b.classList.toggle("on", b.dataset.adtab === tab));
   if (tab === "fb") { adFbList(); adFbEp(); if (AD.fbWant) { const id = AD.fbWant; AD.fbWant = ""; adFbOpen(id); } return; }
+  if (tab === "gd") { AD.gd = null; adDraw(); return adLoad("admin/gd/st", {}, "gd"); }
   if (tab === "ov" || tab === "chats") adLoad("admin/ov", {}, "ov"); else if (tab === "users") adLoad("admin/users", { q: AD.q }, "users"); else adLoad("admin/log", {}, "log");
 }
 const adMsg = m => '<div class="adm' + (m.del ? " del" : "") + '"><div class="admh"><b><bdi>' + esc(m.name || "?") + "</bdi></b> · <bdi>" + esc(shortName(m.cn || "")) + "</bdi>" + (m.tn ? " · <bdi>" + esc(m.tn) + "</bdi>" : "") +
   '<small>' + esc(msgTime(m.at)) + (m.stars ? " · ⭐" + m.stars : "") + '</small></div><div class="admb">' + (m.del ? esc(t("chatDel")) : linkify(esc(m.body || ""))) + '</div><button class="link" data-adth="' + esc(m.cid) + "|" + esc(m.tk) + '">' + esc(t("adOpenTh")) + "</button></div>";
+const gb = n => { n = Number(n) || 0; return "\u2066" + (n >= 1099511627776 ? (n / 1099511627776).toFixed(2) + " TB" : n >= 1073741824 ? (n / 1073741824).toFixed(2) + " GB" : (n / 1048576).toFixed(n >= 104857600 ? 0 : 1) + " MB") + "\u2069"; };
+/* Google Drive for big files (Meir 4.12): connected or not, how much is used (the Drive and the server), and who may upload */
+function adGdDraw(el) {
+  const o = AD.gd; if (!o) { el.innerHTML = '<div class="hint">' + esc(t("socLoading")) + "</div>"; return; } if (o.err && !o.users) { el.innerHTML = '<p class="hint">' + esc(o.err) + "</p>"; return; }
+  const bar = (u, m) => m ? '<span class="adgbar"><i style="width:' + Math.max(1, Math.min(100, u / m * 100)).toFixed(1) + '%"></i></span>' : "";
+  el.innerHTML = '<div class="stitle">' + esc(t("adGdT")) + "</div>" +
+    (!o.conf ? '<p class="hint">' + esc(t("adGdConf")) + "</p>" :
+      !o.linked || o.err ? (o.err ? '<p class="hint">⚠️ ' + esc(t("adGdRevoked")) + "</p>" : "") + '<button class="primary" data-adgdlink>' + esc(t("adGdLink")) + '</button><p class="hint">' + esc(t("adGdLinkHint")) + "</p>" :
+      '<div class="adrow st"><span class="sw"><b>✅ ' + esc(t("adGdLinked", o.email)) + "</b><small>" + esc(t("adGdFiles", o.files, gb(o.bytes))) + "</small>" +
+        (o.quota ? "<small>" + esc(t("adGdQuota", gb(o.quota.used), gb(o.quota.max))) + "</small>" + bar(o.quota.used, o.quota.max) : "") + '</span><button class="btn sm" data-adgdunlink>' + esc(t("adGdUnlink")) + "</button></div>") +
+    (o.server ? '<div class="adrow st"><span class="sw"><small>' + esc(t("adGdServer", gb(o.server.used), gb(o.server.max), o.server.files)) + "</small>" + bar(o.server.used, o.server.max) + "</span></div>" : "") +
+    '<div class="stitle">' + esc(t("adGdUsers")) + " · " + o.users.length + "</div>" +
+    (o.users.length ? o.users.map(u => '<div class="adrow st"><span class="sw"><b><bdi>' + esc(u.name || "?") + "</bdi></b><small>" + esc([u.deg ? degLabel(u.deg) : "", u.yr ? yrTxt(u.yr) : "", msgTime(u.at)].filter(Boolean).join(" · ")) + "</small></span>" +
+      '<button class="btn sm" data-adgd="' + esc(u.uid) + '|0" data-n="' + esc(u.name || "") + '">' + esc(t("adGdRm")) + "</button></div>").join("") : '<p class="hint">' + esc(t("adGdNone")) + "</p>");
+}
+async function adGdLink() {
+  const w = window.open("about:blank", "_blank");           // opened from the tap itself (a popup blocker lets that through); the address comes a moment later
+  try { const r = await adApi("admin/gd/link", { base: pushUrl() }); if (w) w.location.href = r.url; else location.href = r.url; toast(t("adGdOpened"), 6000); useHit("adGdLink"); }
+  catch (e) { if (w) w.close(); toast(e.status === 400 ? t("adGdConf") : t("socNet"), 6000); }
+}
+async function adGdSet(uid, on, name) {
+  try { await adApi("admin/gd/ok", { to: uid, on }); toast(t(on ? "adGdOkT" : "adGdNoT", name || "?"), 4000); useHit(on ? "adGdOk" : "adGdNo"); }
+  catch (e) { toast(t("socNet")); return; }
+  if (AD.users && AD.users.users) AD.users.users.forEach(u => { if (u.uid === uid) u.gd = on; });
+  if (AD.tab === "gd") return adLoad("admin/gd/st", {}, "gd"); adDraw();
+}
 function adDraw() {
   const el = $("#adBody"); if (!el) return;
   if (AD.tab === "fb") return adFbDraw(el);
+  if (AD.tab === "gd") return adGdDraw(el);
   if (AD.th) {                                  // one conversation, read only
     const x = AD.th; if (x.err) { el.innerHTML = '<p class="hint">' + esc(x.err) + "</p>"; return; }
     el.innerHTML = '<button class="link" data-adback>' + esc(t("adBack")) + '</button><div class="stitle"><bdi>' + esc(shortName(x.name || "")) + "</bdi>" + (x.tn ? " · <bdi>" + esc(x.tn) + "</bdi>" : " · " + esc(t("chatCourse"))) + "</div>" +
@@ -256,7 +301,8 @@ function adDraw() {
     const o = AD.users;
     el.innerHTML = '<input type="search" id="adQ" placeholder="' + esc(t("adSearch")) + '" value="' + esc(AD.q) + '">' + (!o ? '<div class="hint">' + esc(t("socLoading")) + "</div>" : o.err ? '<p class="hint">' + esc(o.err) + "</p>" :
       o.users.map(u => '<div class="aduser"><div class="adrow st"><span class="sw"><b><bdi>' + esc(u.name) + "</bdi>" + (u.admin ? " 🛡" : "") + "</b><small>" + esc([t("socPts", u.pts), u.deg ? degLabel(u.deg) : "", u.yr ? yrTxt(u.yr) : "", t("adNMsgs", u.msgs), u.seen ? t("adSeen", msgTime(u.seen)) : ""].filter(Boolean).join(" · ")) + "</small></span>" +
-        rankTag(u.pts, femOf(u.uid, u.camp)) + '<button class="btn sm" data-adgive="' + esc(u.uid) + '">' + esc(t("adGive")) + "</button></div>" + (AD.grantTo === u.uid ? adGrantForm(u) : "") + "</div>").join("") || '<p class="hint">' + esc(t("adNone")) + "</p>");
+        rankTag(u.pts, femOf(u.uid, u.camp)) + '<button class="btn sm' + (u.gd ? " on" : "") + '" data-adgd="' + esc(u.uid) + "|" + (u.gd ? "0" : "1") + '" data-n="' + esc(u.name || "") + '" aria-pressed="' + !!u.gd + '">' + esc(t(u.gd ? "adGdOn" : "adGdOff")) + "</button>" +
+        '<button class="btn sm" data-adgive="' + esc(u.uid) + '">' + esc(t("adGive")) + "</button></div>" + (AD.grantTo === u.uid ? adGrantForm(u) : "") + "</div>").join("") || '<p class="hint">' + esc(t("adNone")) + "</p>");
     const q = $("#adQ"); if (q) { q.oninput = () => { AD.q = q.value; clearTimeout(AD.qt); AD.qt = setTimeout(() => adLoad("admin/users", { q: AD.q }, "users"), 350); }; if (document.activeElement !== q && AD.qFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
     return;
   }
@@ -347,6 +393,10 @@ document.addEventListener("click", e => {
   if (g("[data-adback]")) { if (AD.th && AD.crs) { AD.th = null; return adDraw(); } AD.th = null; AD.crs = null; return adDraw(); }
   if ((b = g("[data-adcrs]"))) { AD.crs = { name: "", thr: [] }; adApi("admin/course", { cid: b.dataset.adcrs }).then(r => { AD.crs = r; adDraw(); }).catch(() => { AD.crs = { err: t("socNet") }; adDraw(); }); return adDraw(); }
   if ((b = g("[data-adth]"))) { const [cid, tk] = b.dataset.adth.split("|"); AD.th = { name: "", msgs: [] }; adApi("admin/thread", { cid, tk }).then(r => { AD.th = r; adDraw(); const bx = $("#socAdmin .box"); if (bx) bx.scrollTop = bx.scrollHeight; }).catch(() => { AD.th = { err: t("socNet") }; adDraw(); }); return adDraw(); }
+  if (g("[data-adgdlink]")) return adGdLink();
+  if ((b = g("[data-adgdunlink]"))) { if (!AD.unl) { AD.unl = true; b.textContent = t("adGdSure"); setTimeout(() => { AD.unl = false; }, 4000); return; } AD.unl = false;     // a second tap to be sure
+    return adApi("admin/gd/unlink", {}).then(() => adLoad("admin/gd/st", {}, "gd")).catch(() => toast(t("socNet"))); }
+  if ((b = g("[data-adgd]"))) { const [uid, on] = b.dataset.adgd.split("|"); return adGdSet(uid, on === "1", b.dataset.n); }
   if ((b = g("[data-adgive]"))) { AD.grantTo = AD.grantTo === b.dataset.adgive ? null : b.dataset.adgive; AD.qFocus = false; return adDraw(); }
   if ((b = g("[data-adpts]"))) { const i = $("#adPts"); if (i) i.value = b.dataset.adpts; return; }
   if ((b = g("[data-adwhy]"))) { const i = $("#adWhy"); if (i) i.value = b.dataset.adwhy; return; }

@@ -4,7 +4,7 @@
    the Moodle token never leaves the device. The server is the same Cloudflare worker as the notifications (/social/…). */
 (() => {
 "use strict";
-const SOC_V = "1.10.0";
+const SOC_V = "1.11.0-beta.4";
 const MIN_N = 1;                                                   // reports needed before an average is shown
 const HOURS = [[0.5, "⚡", "h1"], [2, "⏱️", "h2"], [4.5, "📚", "h3"], [8, "🔥", "h4"], [12, "💀", "h5"]];
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
@@ -170,6 +170,9 @@ Object.assign(I18N.he, {
   fList: "סיכומים ופתרונות", fListT: c => "📚 סיכומים ופתרונות · " + c, fListNone: "עוד אין כאן סיכומים או פתרונות. יש לך סיכום טוב? אפשר לצרף אותו בצ'אט עם 📎, וכולם ירוויחו",
   fListAll: "הכל", fInChat: "בצ'אט הקורס", fInTask: r => "בדיון: " + r, fToChat: "להודעה ←", fMine: (u, m) => "השתמשת ב-" + u + " מתוך " + m + " MB", fHint: "📎 עד 10 MB לקובץ: PDF, תמונה, Word, PowerPoint, Excel",
   fNote: "משתפים חומר שכתבת בעצמך, או שמותר לשתף. לא מבחנים שלא פורסמו",
+  gdNote: "☁️ יישמר בדרייב של MoodlePro, בתיקיית הקורס" , gdNoteT: "☁️ יישמר בדרייב של MoodlePro, בתיקיית הקורס והמטלה", gdDesc: "כמה מילים על הקובץ (מה יש בו, לאיזה פרקים)…",
+  gdUp: p => "מעלה לדרייב… " + p + "%", gdFin: "מסיים…", gdBadge: "קובץ גדול · מאושר", gdFrom: "Google Drive", gdOpen: "פתיחה בדרייב", gdErr: "ההעלאה לדרייב לא הצליחה. נסו שוב",
+  gdErr_off: "הדרייב לא מחובר כרגע. קבצים עד 10 MB עדיין אפשר לצרף", gdErr_day: n => "אפשר להעלות לדרייב עד " + n + " קבצים ביום", gdBig: "☁️ קבצים גדולים",
 });
 Object.assign(I18N.en, {
   fAttach: "Attach a summary or a solution", fKind_sum: "Summary", fKind_sol: "Solution", fKind_other: "File", fKindQ: "What is it?", fUp: "Uploading…",
@@ -179,6 +182,9 @@ Object.assign(I18N.en, {
   fList: "Summaries & solutions", fListT: c => "📚 Summaries & solutions · " + c, fListNone: "No summaries or solutions here yet. Got a good summary? Attach it in the chat with 📎 and everyone benefits",
   fListAll: "All", fInChat: "In the course chat", fInTask: r => "In: " + r, fToChat: "To the message →", fMine: (u, m) => "You’ve used " + u + " of " + m + " MB", fHint: "📎 Up to 10 MB per file: PDF, picture, Word, PowerPoint, Excel",
   fNote: "Share material you wrote yourself, or may share. No unpublished exams",
+  gdNote: "☁️ Saved to MoodlePro's Drive, in the course folder", gdNoteT: "☁️ Saved to MoodlePro's Drive, in the course and task folder", gdDesc: "A few words about the file (what's in it, which chapters)…",
+  gdUp: p => "Uploading to Drive… " + p + "%", gdFin: "Finishing…", gdBadge: "Big file · approved", gdFrom: "Google Drive", gdOpen: "Open in Drive", gdErr: "The upload to Drive didn't work. Try again",
+  gdErr_off: "The Drive isn't connected right now. Files up to 10 MB can still be attached", gdErr_day: n => "Up to " + n + " Drive uploads a day", gdBig: "☁️ Big files",
 });
 Object.assign(I18N.fr, {
   fAttach: "Joindre un résumé ou une solution", fKind_sum: "Résumé", fKind_sol: "Solution", fKind_other: "Fichier", fKindQ: "C’est quoi ?", fUp: "Envoi…",
@@ -188,6 +194,9 @@ Object.assign(I18N.fr, {
   fList: "Résumés et solutions", fListT: c => "📚 Résumés et solutions · " + c, fListNone: "Pas encore de résumés ni de solutions. Vous avez un bon résumé ? Joignez-le dans le chat avec 📎",
   fListAll: "Tout", fInChat: "Dans le chat du cours", fInTask: r => "Dans : " + r, fToChat: "Vers le message →", fMine: (u, m) => "Utilisé : " + u + " sur " + m + " Mo", fHint: "📎 Jusqu’à 10 Mo par fichier : PDF, image, Word, PowerPoint, Excel",
   fNote: "Partagez ce que vous avez écrit, ou avez le droit de partager. Pas d’examens non publiés",
+  gdNote: "☁️ Enregistré sur le Drive de MoodlePro, dans le dossier du cours", gdNoteT: "☁️ Enregistré sur le Drive de MoodlePro, dans le dossier du cours et du devoir", gdDesc: "Quelques mots sur le fichier (contenu, chapitres)…",
+  gdUp: p => "Envoi vers le Drive… " + p + " %", gdFin: "Finalisation…", gdBadge: "Gros fichier · approuvé", gdFrom: "Google Drive", gdOpen: "Ouvrir dans le Drive", gdErr: "L’envoi vers le Drive a échoué. Réessayez",
+  gdErr_off: "Le Drive n’est pas connecté pour le moment. Les fichiers jusqu’à 10 Mo restent possibles", gdErr_day: n => "Jusqu’à " + n + " envois vers le Drive par jour", gdBig: "☁️ Gros fichiers",
 });
 
 /* ---------- state and the server ---------- */
@@ -605,7 +614,7 @@ async function sendMsg() {
   try {
   let att = "";
   if (ch.file) {                                              // the file goes up first, then the message carries it
-    if (!ch.file.id) { drawPend(true); try { ch.file.id = await uploadFile(ch, ch.file); } catch (e) { drawPend(false); btn.disabled = false; toast(e.msg || t("fErr_net"), 6000); return; } }
+    if (!ch.file.id) { drawPend(true); try { ch.file.id = await uploadFile(ch, ch.file, body); } catch (e) { drawPend(false); btn.disabled = false; toast(e.msg || t("fErr_net"), 6000); return; } }
     att = ch.file.id;
   }
   body = noTok(body);                                         // a file link with the student's token in it stays out of the chat (security review)
@@ -624,6 +633,8 @@ const fType = f => { const ext = (/\.([a-z0-9]+)$/i.exec(f.name || "") || [])[1]
 const fSize = n => "\u2066" + (n >= 1048576 ? (n / 1048576).toFixed(n >= 10485760 ? 0 : 1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB") + "\u2069";   // "781 KB" stays left-to-right in Hebrew
 const fIcon = ty => /^image\//.test(ty) ? "image" : /presentation|powerpoint/.test(ty) ? "presentation" : /sheet|excel/.test(ty) ? "sheet" : "file-text";
 const fUrl = a => pushUrl() + "/sfile/" + a.id + "/" + encodeURIComponent(a.n || "file");
+/* people Meir approved upload to MoodlePro's Google Drive (big files, in folders by course and task): the server says so and up to what size */
+const gdMax = () => (ST.ov && ST.ov.me && Number(ST.ov.me.gd)) || 0;
 /* a picture from the phone (often 4–8 MB, or HEIC that other phones can't open): a JPEG of at most 2400 px */
 async function shrinkImg(file) {
   const url = URL.createObjectURL(file);
@@ -643,21 +654,59 @@ async function pickFile(f) {
     try { const b = await shrinkImg(f); if (b) { blob = b; ty = "image/jpeg"; name = name.replace(/\.[a-z0-9]+$/i, "") + ".jpg"; } } catch (e) {}
     if (!["image/jpeg", "image/png", "image/webp"].includes(ty)) return toast(t("fBadType"), 5000);
   }
-  if (blob.size > F_MAXB) { useHit("socFileBig"); return toast(t("fTooBig", 10), 7000); }
+  const gd = gdMax(), max = gd || F_MAXB;
+  if (blob.size > max) { useHit("socFileBig"); return toast(t("fTooBig", Math.round(max / 1048576)), 7000); }
   const guess = /פתרון|פתרונות|תשובות|solution|answers/i.test(name) ? "sol" : /סיכום|summary|résumé/i.test(name) ? "sum" : ch.tk === "c" ? "sum" : "sol";
-  setFile({ blob, name, type: ty, size: blob.size, kind: guess, id: "" });
+  setFile({ blob, name, type: ty, size: blob.size, kind: guess, id: "", gd: !!gd });
+  if (gd) { const tx = $("#socTx"); if (tx && !tx.value.trim()) { tx.placeholder = t("gdDesc"); tx.focus(); } }       // a few words about it: they go into the message and the file's description
 }
 function setFile(f) { if (!ST.chat) return; ST.chat.file = f; drawPend(false); }
 function drawPend(busy) {
   const el = $("#socAtt"), f = ST.chat && ST.chat.file; if (!el) return;
   el.hidden = !f; if (!f) { el.innerHTML = ""; return; }
-  el.innerHTML = '<div class="sap">' + ic(fIcon(f.type)) + '<span class="sapn"><bdi>' + esc(f.name) + "</bdi><small>" + esc(fSize(f.size)) + (busy ? " · " + esc(t("fUp")) : "") + "</small></span>" +
+  const pct = f.gd && busy ? (f.pct >= 100 ? t("gdFin") : t("gdUp", Math.round(f.pct || 0))) : t("fUp");
+  el.innerHTML = '<div class="sap' + (f.gd ? " gd" : "") + '">' + ic(f.gd ? "cloud" : fIcon(f.type)) + '<span class="sapn"><bdi>' + esc(f.name) + "</bdi><small>" + esc(fSize(f.size)) + (busy ? ' · <span class="sapp">' + esc(pct) + "</span>" : "") + "</small>" +
+      (f.gd && busy ? '<span class="sgbar"><i style="width:' + Math.max(2, Math.min(100, f.pct || 0)) + '%"></i></span>' : "") + "</span>" +
     (busy ? '<span class="sspin"></span>' : '<button class="sic" data-socfx aria-label="' + esc(t("close")) + '">' + ic("x") + "</button>") + "</div>" +
     '<div class="sak"><span>' + esc(t("fKindQ")) + "</span>" + ["sum", "sol", "other"].map(k => '<button class="chip' + (f.kind === k ? " on" : "") + '" data-socfk="' + k + '"' + (busy ? " disabled" : "") + ">" + esc(t("fKind_" + k)) + "</button>").join("") + "</div>" +
-    '<div class="sanote">' + esc(t("fNote")) + "</div>";
+    '<div class="sanote">' + (f.gd ? esc(t(ST.chat && ST.chat.tk !== "c" ? "gdNoteT" : "gdNote")) + "<br>" : "") + esc(t("fNote")) + "</div>";
 }
-async function uploadFile(ch, f) {
+function gdProg(f, p) {                                    // the bar moves without redrawing the whole box
+  f.pct = p; const el = $("#socAtt"); if (!el) return;
+  const b = el.querySelector(".sgbar i"), x = el.querySelector(".sapp"); if (b) b.style.width = Math.max(2, Math.min(100, p)) + "%"; if (x) x.textContent = p >= 100 ? t("gdFin") : t("gdUp", Math.round(p));
+}
+/* a big file of an approved person: the server opens a one-time upload address in MoodlePro's Drive (folder by course and task, the file named with who
+   uploaded it), the phone sends the bytes straight to Google, then the server checks it arrived and opens it to anyone with the link */
+async function gdUpload(ch, f, desc) {
+  const c = courseOf(ch.cid), pr = prof();
+  let j;
+  try { j = await api("gd/begin", { cid: ch.cid, tk: ch.tk, ref: ch.tk === "c" ? "" : ch.title, fn: f.name, type: f.type, size: f.size, kind: f.kind, desc: (desc || "").slice(0, 600),
+    cname: c ? shortName(c.name) : "", lbl: { deg: degLabel(pr.deg), yr: pr.yr ? t("yr" + pr.yr) : "" } }); }
+  catch (e) { useHit("gdErr_" + (e.message || e.status)); throw Object.assign(new Error(e.message), { gd: e.message, status: e.status }); }
+  await new Promise((ok, no) => {
+    const x = new XMLHttpRequest(); x.open("PUT", j.up); x.setRequestHeader("Content-Type", f.type);
+    x.upload.onprogress = e => { if (e.lengthComputable) gdProg(f, e.loaded / e.total * 100); };
+    x.onload = () => x.status >= 200 && x.status < 300 ? ok() : no(new Error("put " + x.status));
+    x.onerror = () => no(new Error("net")); x.send(f.blob);
+  }).catch(e => { useHit("gdErr_put"); throw { msg: t("gdErr") }; });
+  gdProg(f, 100);
+  for (let i = 0; i < 6; i++) {                             // Google may take a moment to show the new file
+    try { await api("gd/done", { id: j.id }); useHit("gdUp"); return j.id; }
+    catch (e) { if (e.message !== "notyet") { useHit("gdErr_done"); throw { msg: t("gdErr") }; } await new Promise(r => setTimeout(r, 1500)); }
+  }
+  throw { msg: t("gdErr") };
+}
+async function uploadFile(ch, f, desc) {
   const id = ensureId(); if (!id) throw { msg: t("socNet") };
+  if (f.gd) {
+    try { return await gdUpload(ch, f, desc); }
+    catch (e) {
+      if (!e.gd) throw e;                                   // the upload itself failed: say so
+      if (e.gd === "day") throw { msg: t("gdErr_day", 20) };
+      if (f.size > F_MAXB) throw { msg: e.gd === "gd-off" || e.gd === "gd" ? t("gdErr_off") : t("gdErr") };
+      f.gd = false; drawPend(true);                          // not approved any more / Drive off: a small file still goes to the server as before
+    }
+  }
   const meta = { uid: id.uid, sec: id.sec, name: myName() || "?", cid: ch.cid, fn: f.name, kind: f.kind, cname: courseOf(ch.cid) ? shortName(courseOf(ch.cid).name) : "" };
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 120000);
   let r, j;
@@ -671,6 +720,11 @@ async function uploadFile(ch, f) {
 }
 function attHTML(a) {
   const k = ["sum", "sol"].includes(a.k) ? a.k : "other";
+  /* a big file from MoodlePro's Drive (an approved person, Meir 4.12): a bigger card that says so – the cloud, "big file · approved", where it opens */
+  if (a.g) return '<div class="sattw gdw"><a class="satt gd" href="' + esc(fUrl(a)) + '" target="_blank" rel="noopener noreferrer"><span class="saic">' + ic(fIcon(a.t)) + '<i class="sgc">' + ic("cloud") + "</i></span>" +
+    '<span class="sapn"><span class="sgb">' + ic("check") + esc(t("gdBadge")) + "</span><bdi>" + esc(a.n) + "</bdi><small>" +
+    '<b class="sakt ' + k + '">' + esc(t("fKind_" + k)) + "</b> · " + esc(fSize(a.s)) + " · " + esc(t("gdFrom")) + "</small></span>" + ic("external-link", "sago") + "</a>" +
+    '<a class="fdl" href="' + esc(fUrl(a)) + '?dl=1" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t("dlFile", a.n || "")) + '" title="' + esc(t("dlFile", a.n || "")) + '" data-dl="1">' + ic("download") + "</a></div>";
   return '<div class="sattw"><a class="satt" href="' + esc(fUrl(a)) + '" target="_blank" rel="noopener noreferrer"><span class="saic">' + ic(fIcon(a.t)) + '</span><span class="sapn"><bdi>' + esc(a.n) + "</bdi><small>" +
     '<b class="sakt ' + k + '">' + esc(t("fKind_" + k)) + "</b> · " + esc(fSize(a.s)) + "</small></span>" + ic("external-link", "sago") + "</a>" +
     // download (Meir): the server sends it as a file to save (?dl), not to open
@@ -1228,6 +1282,16 @@ html[dir=rtl] .schin .primary .i{transform:scaleX(-1)}
 .sattw{display:flex;align-items:stretch;gap:4px;max-width:388px;margin:6px 0 2px}.sattw .satt{flex:1;min-width:0;margin:0;max-width:none}.sattw .fdl{border-radius:12px;min-width:44px;background:var(--card)}.sfr .sattw{max-width:none;margin:0 0 4px}
 .satt:hover{border-color:var(--accent)}.saic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent-t)}.saic .i{width:20px;height:20px}
 .satt .sago{width:15px;height:15px;color:var(--muted);flex:none}
+/* a big file from the Drive: a stronger card (gradient edge, cloud, "approved" badge) so everyone sees it's something bigger */
+.sattw.gdw{max-width:420px}
+.satt.gd{position:relative;padding:12px 13px;border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#4285f4,#34a853 45%,#fbbc04 75%,#ea4335) border-box;box-shadow:0 4px 14px color-mix(in srgb,#4285f4 16%,transparent)}
+.sm.me .satt.gd{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#4285f4,#34a853 45%,#fbbc04 75%,#ea4335) border-box}
+.satt.gd .saic{position:relative;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,#4285f4 12%,var(--card))}.satt.gd .saic>svg{width:24px;height:24px}
+.sgc{position:absolute;bottom:-4px;inset-inline-end:-5px;display:flex;width:20px;height:20px;border-radius:50%;background:#4285f4;color:#fff;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--card)}.sgc svg{width:12px;height:12px}
+.sgb{display:inline-flex;align-items:center;gap:3px;align-self:flex-start;font-size:11px;font-weight:800;padding:1px 7px 1px 8px;border-radius:99px;background:color-mix(in srgb,#34a853 16%,transparent);color:color-mix(in srgb,#34a853 55%,var(--text));margin-bottom:2px}.sgb svg{width:11px;height:11px}
+.sattw.gdw .fdl{border:1.5px solid color-mix(in srgb,#4285f4 40%,var(--line))}
+.sap.gd{border-color:color-mix(in srgb,#4285f4 45%,var(--line))}.sap.gd>svg{color:#4285f4}
+.sgbar{display:block;height:5px;border-radius:5px;background:var(--line);margin-top:5px;overflow:hidden}.sgbar i{display:block;height:100%;background:linear-gradient(90deg,#4285f4,#34a853);border-radius:5px;transition:width .2s}
 .sakt{font-weight:700;color:var(--accent-t)}.sakt.sol{color:var(--ok,#16a34a)}.sakt.other{color:var(--muted)}
 .schsub .schfl{font-size:calc(13px*var(--tz));padding:0;margin-inline-start:auto;font-weight:600}.schsub .schtk+.schfl{margin-inline-start:10px}
 .sflf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.sflf .chip{--c:var(--accent);padding:5px 12px;font-size:calc(13px*var(--tz))}

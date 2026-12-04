@@ -220,6 +220,14 @@ const F_USER = 150 * 1024 * 1024, F_DAY = 15;            // one person: 150 MB i
 const F_COURSE = 700 * 1024 * 1024;                      // one course (one object)
 const F_ALL = 3 * 1024 * 1024 * 1024;                    // the whole server: 3 GB of files (the free plan has 5 GB for everything)
 const F_CHUNK = 1536 * 1024;
+/* big files go to the owner's Google Drive (Meir, 4.12.2026: "people I approve upload to my Drive, in folders by course and task, the file named with who, year,
+   course and degree"). Only accounts the admin approved (gdok). The server holds the Drive key (a refresh token for the drive.file scope: it can only see
+   files and folders this app itself made); the student's phone gets a one-time upload address for one file and sends the bytes straight to Google, so
+   nothing big passes through here. GD_ID / GD_SECRET are Cloudflare secrets (Workers → Settings → Variables), never in the repository. */
+const GD_MAX = 1024 * 1024 * 1024, GD_DAY = 20;            // one file: 1 GB; 20 uploads a day each
+const GD_SCOPE = "https://www.googleapis.com/auth/drive.file", GD_API = "https://www.googleapis.com/drive/v3", GD_UP = "https://www.googleapis.com/upload/drive/v3";
+const GD_ROOT = "MoodlePro – סיכומים וקבצים", CAMP_HE = { lev: "לב", tal: "טל", tvuna: "תבונה", lustig: "לוסטיג" };
+const gdSafe = (s, n) => clip(String(s == null ? "" : s).replace(/[\u0000-\u001f\/\\]/g, " ").replace(/\s+/g, " ").trim(), n);
 const F_TYPES = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx", "application/msword": "doc",
   "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx", "application/vnd.ms-powerpoint": "ppt",
@@ -325,6 +333,11 @@ export class Community extends DurableObject {
       CREATE INDEX IF NOT EXISTS files_c ON files (cid, del, at);
       CREATE TABLE IF NOT EXISTS fsum (k TEXT PRIMARY KEY, v INTEGER);`);
     try { this.sql.exec("ALTER TABLE msgs ADD COLUMN att TEXT"); } catch (e) {}
+    try { this.sql.exec("ALTER TABLE files ADD COLUMN gd TEXT DEFAULT ''"); } catch (e) {}      // the file's id in Google Drive (big files of approved people), else ''
+    // gdok: who may upload to the Drive (the admin approves each one); gdf: the Drive folders made so far (root, course, course+task); gdst: one-time states of "connect Drive"
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS gdok (uid TEXT PRIMARY KEY, by TEXT, at INTEGER);
+      CREATE TABLE IF NOT EXISTS gdf (k TEXT PRIMARY KEY, id TEXT);
+      CREATE TABLE IF NOT EXISTS gdst (h TEXT PRIMARY KEY, uid TEXT, exp INTEGER);`);
     try { this.sql.exec("ALTER TABLE users ADD COLUMN camp TEXT"); } catch (e) {}   // campus (lev / tal / tvuna / lustig): rank names are feminine for the women's campuses   // a file attached to a message (JSON: id, name, size, type, kind)
     for (const col of ["lb TEXT", "lt TEXT"]) try { this.sql.exec("ALTER TABLE thr ADD COLUMN " + col); } catch (e) {}   // the last message of a thread (who, what) for the chats list
     /* feedback conversations (Meir, 3.12.2026: "I answer a feedback and the student sees it in the app and can keep writing, a chat per request").
@@ -411,6 +424,122 @@ export class Community extends DurableObject {
     this.sql.exec("DELETE FROM imgs WHERE id NOT IN (SELECT id FROM imgs ORDER BY at DESC LIMIT 3000)");
     return id;
   }
+  /* ---------- Google Drive (big files of approved people) ---------- */
+  gdOn(uid) { return !!this.one("SELECT uid FROM gdok WHERE uid = ?", uid); }
+  async gdKey() { return (await this.ctx.storage.get("gd")) || null; }             // { rt, email, at, by, err }
+  async gdTok() {                                       // an access token from the stored refresh token (kept in memory until a minute before it ends)
+    if (this.gdA && this.gdA.exp > Date.now() + 60e3) return this.gdA.tok;
+    const k = await this.gdKey(); if (!k || !k.rt || !this.env.GD_ID || !this.env.GD_SECRET) return null;
+    const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ client_id: this.env.GD_ID, client_secret: this.env.GD_SECRET, refresh_token: k.rt, grant_type: "refresh_token" }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.access_token) { if (j.error === "invalid_grant") await this.ctx.storage.put("gd", Object.assign(k, { err: "revoked" })); return null; }
+    if (k.err) { delete k.err; await this.ctx.storage.put("gd", k); }
+    this.gdA = { tok: j.access_token, exp: Date.now() + (Number(j.expires_in) || 3000) * 1000 };
+    return this.gdA.tok;
+  }
+  async gdFetch(url, init) {
+    const tok = await this.gdTok(); if (!tok) throw new Error("gd-off");
+    const h = Object.assign({ Authorization: "Bearer " + tok }, (init && init.headers) || {});
+    return fetch(url, Object.assign({}, init || {}, { headers: h }));
+  }
+  /* a folder by key (root / c:<cid> / t:<cid>:<tk>), made once and remembered; made again if someone deleted it in Drive */
+  async gdFolder(k, name, parent) {
+    const r = this.one("SELECT id FROM gdf WHERE k = ?", k);
+    if (r) {
+      const c = await this.gdFetch(GD_API + "/files/" + encodeURIComponent(r.id) + "?fields=id,trashed");
+      const j = c.ok ? await c.json().catch(() => ({})) : {};
+      if (c.ok && j.id && !j.trashed) return r.id;
+      this.sql.exec("DELETE FROM gdf WHERE k = ?", k);
+    }
+    const m = { name: gdSafe(name, 120) || "—", mimeType: "application/vnd.google-apps.folder", appProperties: { mp: "1", k: clip(k, 100) } };
+    if (parent) m.parents = [parent];
+    const c = await this.gdFetch(GD_API + "/files?fields=id", { method: "POST", headers: { "Content-Type": "application/json; charset=UTF-8" }, body: JSON.stringify(m) });
+    const j = await c.json().catch(() => ({})); if (!c.ok || !j.id) throw new Error("gd-folder");
+    this.sql.exec("INSERT INTO gdf (k, id) VALUES (?, ?) ON CONFLICT (k) DO UPDATE SET id = excluded.id", k, j.id);
+    return j.id;
+  }
+  async gdTrash(gid) { try { await this.gdFetch(GD_API + "/files/" + encodeURIComponent(gid), { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ trashed: true }) }); } catch (e) {} }
+  /* step 1: may this person upload this file here? the folders, then a one-time upload address straight to Google for exactly this file */
+  async gdBegin(me, b) {
+    if (!this.gdOn(me.uid)) return [403, { error: "gd" }];
+    const k = await this.gdKey(); if (!k || !k.rt || k.err) return [503, { error: "gd-off" }];
+    const cid = okCid(b.cid) ? String(b.cid) : "", tk = okTk(b.tk) ? b.tk : "", type = String(b.type || ""), size = Math.trunc(Number(b.size)), kind = F_KINDS.includes(b.kind) ? b.kind : "other";
+    if (!cid || !tk) return [400, { error: "bad" }];
+    if (!F_TYPES[type]) return [415, { error: "type" }];
+    if (!(size > 0) || size > GD_MAX) return [413, { error: "size", max: GD_MAX }];
+    const origin = String(b.__o || ""); if (!/^https:\/\/[a-z0-9.-]+$/i.test(origin)) return [400, { error: "origin" }];
+    const now = Date.now();
+    if (this.one("SELECT COUNT(*) AS n FROM files WHERE uid = ? AND at > ? AND gd != ''", me.uid, now - 864e5).n >= GD_DAY) return [429, { error: "day", max: GD_DAY }];
+    this.course(cid, b.cname);
+    const fn = gdSafe(b.fn, 120) || "file." + F_TYPES[type], ext = "." + F_TYPES[type], base = fn.toLowerCase().endsWith(ext) ? fn.slice(0, -ext.length) : fn;
+    const cn = gdSafe((this.one("SELECT name FROM courses WHERE cid = ?", cid) || {}).name || b.cname || cid, 80), tn = tk === "c" ? "" : gdSafe(b.ref || (this.one("SELECT ref FROM thr WHERE cid = ? AND tk = ?", cid, tk) || {}).ref || tk, 80);
+    const L = b.lbl && typeof b.lbl === "object" ? b.lbl : {}, deg = gdSafe(L.deg || me.deg, 50), yr = gdSafe(L.yr || me.yr, 20), camp = CAMP_HE[me.camp] || gdSafe(L.camp, 20);
+    const kindHe = { sum: "סיכום", sol: "פתרון", other: "קובץ" }[kind];
+    // the name says it all in Drive: what, who, degree, year, campus, course (the chat shows the file's own name)
+    const dname = [base, kindHe, gdSafe(me.name, 60), deg, yr, camp, cn].filter(Boolean).join(" · ").slice(0, 230) + ext;
+    const desc = ["MoodlePro", kindHe + ": " + fn, "הועלה ע״י: " + gdSafe(me.name, 60), deg && "תואר: " + deg, yr && "שנה: " + yr, camp && "קמפוס: " + camp,
+      "קורס: " + cn + " (" + cid + ")", tn && "מטלה: " + tn, "תאריך: " + new Date(now).toISOString().slice(0, 10), b.desc && "תיאור: " + gdSafe(b.desc, 600)].filter(Boolean).join("\n");
+    let parent;
+    try {
+      const root = await this.gdFolder("root", GD_ROOT, "");
+      parent = await this.gdFolder("c:" + cid, cn, root);
+      if (tk !== "c") parent = await this.gdFolder("t:" + cid + ":" + tk, tn, parent);
+    } catch (e) { return [502, { error: e.message === "gd-off" ? "gd-off" : "gd-api" }]; }
+    const id = [...crypto.getRandomValues(new Uint8Array(18))].map(x => x.toString(16).padStart(2, "0")).join("");
+    const meta = { name: dname, parents: [parent], description: desc.slice(0, 3000), mimeType: type,
+      appProperties: { mp: "1", fid: id, uid: me.uid, cid, tk: clip(tk, 60), kind } };
+    let up;
+    try {
+      const r = await this.gdFetch(GD_UP + "/files?uploadType=resumable&fields=id,size", { method: "POST",
+        headers: { "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": type, "X-Upload-Content-Length": String(size), Origin: origin }, body: JSON.stringify(meta) });
+      up = r.ok ? r.headers.get("Location") : "";
+      if (!up) return [502, { error: "gd-api", st: r.status }];
+    } catch (e) { return [502, { error: e.message === "gd-off" ? "gd-off" : "gd-api" }]; }
+    this.sql.exec("DELETE FROM files WHERE ok = 0 AND at < ?", now - 86400e3);   // big uploads that never finished (a day: they can be slow)
+    this.sql.exec("INSERT INTO files (id, cid, uid, name, type, size, kind, at, gd) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'up')", id, cid, me.uid, fn, type, size, kind, now);
+    return [200, { id, up, max: GD_MAX }];
+  }
+  /* step 2: the phone says it finished; the file is looked up by its own mark (not by what the phone says), checked, opened to anyone with the link */
+  async gdDone(me, b) {
+    const id = okFid(b.id) ? b.id : "", f = id ? this.one("SELECT id, uid, size, ok, gd FROM files WHERE id = ? AND uid = ? AND del = 0", id, me.uid) : null;
+    if (!f) return [404, { error: "file" }];
+    if (f.ok) return [200, { id }];
+    let g;
+    try {
+      const q = "appProperties has { key='fid' and value='" + id + "' } and trashed = false";
+      const r = await this.gdFetch(GD_API + "/files?q=" + encodeURIComponent(q) + "&fields=files(id,size)&pageSize=2");
+      const j = await r.json().catch(() => ({})); g = r.ok && j.files && j.files[0];
+    } catch (e) { return [502, { error: "gd-api" }]; }
+    if (!g) return [409, { error: "notyet" }];
+    const size = Number(g.size) || 0;
+    if (!(size > 0) || size > GD_MAX) { await this.gdTrash(g.id); this.sql.exec("DELETE FROM files WHERE id = ?", id); return [413, { error: "size", max: GD_MAX }]; }
+    try {
+      const r = await this.gdFetch(GD_API + "/files/" + encodeURIComponent(g.id) + "/permissions?fields=id", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: "reader", type: "anyone" }) });
+      if (!r.ok) return [502, { error: "gd-api", st: r.status }];
+    } catch (e) { return [502, { error: "gd-api" }]; }
+    this.sql.exec("UPDATE files SET ok = 1, gd = ?, size = ? WHERE id = ?", g.id, size, id);
+    return [200, { id, s: size }];
+  }
+  /* "connect Google Drive" from the admin screen: Google sends the browser back here with a code; the state proves it was this admin, just now */
+  async gdCb(code, state, base) {
+    const page = (ok, msg) => ({ ok, msg });              // the worker turns it into a small page
+    if (!code || !state || !this.env.GD_ID || !this.env.GD_SECRET) return page(false, "חסרים פרטים");
+    const h = await sha256("gdst:" + state), st = this.one("SELECT uid, exp FROM gdst WHERE h = ?", h);
+    this.sql.exec("DELETE FROM gdst WHERE h = ? OR exp < ?", h, Date.now());
+    if (!st || st.exp < Date.now() || !this.isAdmin(st.uid)) return page(false, "הקישור פג – התחילו שוב ממסך הניהול");
+    const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ code, client_id: this.env.GD_ID, client_secret: this.env.GD_SECRET, redirect_uri: base + "/gd/cb", grant_type: "authorization_code" }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.refresh_token) return page(false, "גוגל לא נתן הרשאה (" + clip(j.error || r.status, 40) + ")");
+    if (!String(j.scope || "").split(" ").includes(GD_SCOPE)) return page(false, "לא אושרה גישה לקבצים בדרייב – נסו שוב וסמנו את התיבה");
+    this.gdA = { tok: j.access_token, exp: Date.now() + (Number(j.expires_in) || 3000) * 1000 };
+    let email = "";
+    try { const a = await fetch(GD_API + "/about?fields=user(emailAddress)", { headers: { Authorization: "Bearer " + j.access_token } }); const aj = await a.json(); email = clip(((aj || {}).user || {}).emailAddress, 120); } catch (e) {}
+    await this.ctx.storage.put("gd", { rt: j.refresh_token, email, at: Date.now(), by: st.uid });
+    this.adlog(st.uid, "gdlink", email);
+    return page(true, "Google Drive מחובר" + (email ? " (" + email + ")" : ""));
+  }
   fsz(k) { const r = this.one("SELECT v FROM fsum WHERE k = ?", k); return r ? r.v : 0; }
   fadd(k, n) { this.sql.exec("INSERT INTO fsum (k, v) VALUES (?, ?) ON CONFLICT (k) DO UPDATE SET v = MAX(0, v + excluded.v)", k, n); }
   /* before the bytes are stored: who, where, what, and whether it still fits (each person, each course, the whole server) */
@@ -422,7 +551,7 @@ export class Community extends DurableObject {
     if (!F_TYPES[type]) return [415, { error: "type" }];
     if (!(size > 0) || size > F_MAX) return [413, { error: "size", max: F_MAX }];
     const now = Date.now();
-    if (this.one("SELECT COUNT(*) AS n FROM files WHERE uid = ? AND at > ?", me.uid, now - 864e5).n >= F_DAY) return [429, { error: "day", max: F_DAY }];
+    if (this.one("SELECT COUNT(*) AS n FROM files WHERE uid = ? AND at > ? AND (gd IS NULL OR gd = '')", me.uid, now - 864e5).n >= F_DAY) return [429, { error: "day", max: F_DAY }];
     if (this.fsz("u:" + me.uid) + size > F_USER) return [413, { error: "user", max: F_USER }];
     if (this.fsz("c:" + cid) + size > F_COURSE) return [507, { error: "course" }];
     if (this.fsz("all") + size > F_ALL) return [507, { error: "full" }];
@@ -438,11 +567,12 @@ export class Community extends DurableObject {
     this.ctx.storage.transactionSync(() => { this.sql.exec("UPDATE files SET ok = 1 WHERE id = ?", id); for (const k of ["u:" + f.uid, "c:" + f.cid, "all"]) this.fadd(k, f.size); });
   }
   fileAbort(id) { this.sql.exec("DELETE FROM files WHERE id = ? AND ok = 0", id); }
-  fileMeta(id) { const f = this.one("SELECT cid, name, type, size FROM files WHERE id = ? AND ok = 1 AND del = 0", id); return f || null; }
+  fileMeta(id) { const f = this.one("SELECT cid, name, type, size, gd FROM files WHERE id = ? AND ok = 1 AND del = 0", id); return f || null; }
   /* a file stops being shared (its message was deleted): the bytes go too, and the space comes back */
   async fileDrop(id) {
-    const f = this.one("SELECT uid, cid, size, ok, del FROM files WHERE id = ?", id); if (!f || f.del) return;
+    const f = this.one("SELECT uid, cid, size, ok, del, gd FROM files WHERE id = ?", id); if (!f || f.del) return;
     this.sql.exec("UPDATE files SET del = 1 WHERE id = ?", id);
+    if (f.gd) { if (f.gd !== "up") await this.gdTrash(f.gd); return; }        // Drive: to its trash (kept there 30 days)
     if (f.ok) for (const k of ["u:" + f.uid, "c:" + f.cid, "all"]) this.fadd(k, -f.size);
     try { await filesOf(this.env, f.cid).del(id); } catch (e) {}
   }
@@ -540,7 +670,8 @@ export class Community extends DurableObject {
       const since = Math.max(Number(b.ns) || 0, now - 14 * 86400e3);
       const notes = this.q(`SELECT n.id, n.kind, n.cid, n.tk, n.mid, n.body, n.at, u.name, t.ref FROM notes n LEFT JOIN users u ON u.uid = n.from_uid LEFT JOIN thr t ON t.cid = n.cid AND t.tk = n.tk
         WHERE n.uid = ? AND n.at > ? ORDER BY n.at DESC LIMIT 20`, me.uid, since).map(r => ({ id: r.id, kind: r.kind, cid: r.cid, tk: r.tk, mid: r.mid, body: r.body || "", at: r.at, name: r.name || "", ref: r.ref || "" }));
-      return [200, { me: { uid: me.uid, ...this.pts(me.uid), ...(this.isAdmin(me.uid) ? { admin: true, fbu: this.one("SELECT COUNT(*) AS n FROM fbt t WHERE EXISTS (SELECT 1 FROM fbm m WHERE m.t = t.id AND m.w = 'u' AND m.id > t.aa)").n } : {}) }, c: out, mine, added, notes, merged }];
+      const gk = this.gdOn(me.uid) ? await this.gdKey() : null;
+      return [200, { me: { uid: me.uid, ...this.pts(me.uid), ...(gk && gk.rt && !gk.err ? { gd: GD_MAX } : {}), ...(this.isAdmin(me.uid) ? { admin: true, fbu: this.one("SELECT COUNT(*) AS n FROM fbt t WHERE EXISTS (SELECT 1 FROM fbm m WHERE m.t = t.id AND m.w = 'u' AND m.id > t.aa)").n } : {}) }, c: out, mine, added, notes, merged }];
     }
     const cid = okCid(b.cid) ? String(b.cid) : "";
     if (op === "time") {
@@ -623,12 +754,12 @@ export class Community extends DurableObject {
     if (op === "post") {
       const tk = b.tk, body = noTok(String(b.body || "").trim().slice(0, 2000));
       // a file uploaded just before (POST /sfile): mine, in this course, finished, and not attached to another message
-      const f = b.att ? this.one("SELECT id, name, size, type, kind FROM files WHERE id = ? AND uid = ? AND cid = ? AND ok = 1 AND del = 0 AND mid = 0", okFid(b.att) ? b.att : "", me.uid, cid) : null;
+      const f = b.att ? this.one("SELECT id, name, size, type, kind, gd FROM files WHERE id = ? AND uid = ? AND cid = ? AND ok = 1 AND del = 0 AND mid = 0", okFid(b.att) ? b.att : "", me.uid, cid) : null;
       if (b.att && !f) return [400, { error: "file" }];
       if (!cid || !okTk(tk) || (!body && !f)) return [400, { error: "bad" }];
       this.course(cid, b.cname);
       const reply = Number(b.reply) > 0 && this.one("SELECT id FROM msgs WHERE id = ? AND cid = ? AND tk = ?", Number(b.reply), cid, tk) ? Number(b.reply) : 0;
-      const att = f ? JSON.stringify({ id: f.id, n: f.name, s: f.size, t: f.type, k: f.kind }) : null;
+      const att = f ? JSON.stringify(Object.assign({ id: f.id, n: f.name, s: f.size, t: f.type, k: f.kind }, f.gd ? { g: 1 } : {})) : null;
       this.sql.exec("INSERT INTO msgs (cid, tk, uid, body, reply, at, att) VALUES (?, ?, ?, ?, ?, ?, ?)", cid, tk, me.uid, body, reply, now, att);
       const id = this.one("SELECT last_insert_rowid() AS id").id;
       if (f) this.sql.exec("UPDATE files SET mid = ?, tk = ? WHERE id = ?", id, tk, f.id);
@@ -664,11 +795,13 @@ export class Community extends DurableObject {
       }
       return [200, { ok: true }];
     }
+    if (op === "gd/begin") return this.gdBegin(me, b);
+    if (op === "gd/done") return this.gdDone(me, b);
     if (op === "files") {                                   // every summary and solution shared in a course's chats (newest first)
       if (!cid) return [400, { error: "bad" }];
-      const rows = this.q(`SELECT f.id, f.name, f.size, f.type, f.kind, f.at, f.mid, f.tk, f.uid, u.name AS who, t.ref, m.stars FROM files f LEFT JOIN users u ON u.uid = f.uid
+      const rows = this.q(`SELECT f.id, f.name, f.size, f.type, f.kind, f.at, f.mid, f.tk, f.uid, f.gd, u.name AS who, t.ref, m.stars FROM files f LEFT JOIN users u ON u.uid = f.uid
         LEFT JOIN thr t ON t.cid = f.cid AND t.tk = f.tk LEFT JOIN msgs m ON m.id = f.mid WHERE f.cid = ? AND f.del = 0 AND f.ok = 1 AND f.mid > 0 ORDER BY f.at DESC LIMIT 200`, cid);
-      return [200, { files: rows.map(r => ({ id: r.id, n: r.name, s: r.size, t: r.type, k: r.kind, at: r.at, mid: r.mid, tk: r.tk, uid: r.uid, who: r.who || "", ref: r.ref || "", stars: r.stars || 0 })),
+      return [200, { files: rows.map(r => ({ id: r.id, n: r.name, s: r.size, t: r.type, k: r.kind, ...(r.gd ? { g: 1 } : {}), at: r.at, mid: r.mid, tk: r.tk, uid: r.uid, who: r.who || "", ref: r.ref || "", stars: r.stars || 0 })),
         mine: { used: this.fsz("u:" + me.uid), max: F_USER } }];
     }
     if (op === "board") {
@@ -811,7 +944,38 @@ export class Community extends DurableObject {
         const q = clip(b.q, 40).trim();
         const L = this.q(`SELECT u.uid, u.name, u.deg, u.yr, u.camp, u.seen, (SELECT pts FROM tot t WHERE t.uid = u.uid AND t.cid = '' AND t.per = 'all') AS pts,
           (SELECT COUNT(*) FROM msgs m WHERE m.uid = u.uid) AS msgs FROM users u ${q ? "WHERE u.name LIKE ?" : ""} ORDER BY u.seen DESC LIMIT 60`, ...(q ? ["%" + q.replace(/[%_]/g, "") + "%"] : []));
-        return [200, { users: L.map(u => ({ ...u, pts: u.pts || 0, admin: this.isAdmin(u.uid) })) }];
+        return [200, { users: L.map(u => ({ ...u, pts: u.pts || 0, admin: this.isAdmin(u.uid), gd: this.gdOn(u.uid) })) }];
+      }
+      /* Google Drive: its state, connecting it, and who may upload to it */
+      if (op === "admin/gd/st") {
+        const k = await this.gdKey(), ok = this.q("SELECT g.uid, g.at, u.name, u.deg, u.yr FROM gdok g LEFT JOIN users u ON u.uid = g.uid ORDER BY g.at DESC");
+        const n = this.one("SELECT COUNT(*) AS n, COALESCE(SUM(size), 0) AS s FROM files WHERE gd != '' AND gd != 'up' AND ok = 1 AND del = 0");
+        let quota = null;
+        if (k && k.rt && !k.err) try { const r = await this.gdFetch(GD_API + "/about?fields=storageQuota"); const j = await r.json(); if (r.ok && j.storageQuota) quota = { used: Number(j.storageQuota.usage) || 0, max: Number(j.storageQuota.limit) || 0 }; } catch (e) {}
+        return [200, { conf: !!(this.env.GD_ID && this.env.GD_SECRET), linked: !!(k && k.rt), err: (k && k.err) || "", email: (k && k.email) || "", at: (k && k.at) || 0,
+          files: n.n, bytes: n.s, quota, users: ok.map(u => ({ uid: u.uid, at: u.at, name: u.name || "", deg: u.deg || "", yr: u.yr || "" })),
+          server: { used: this.fsz("all"), max: F_ALL, files: this.one("SELECT COUNT(*) AS n FROM files WHERE ok = 1 AND del = 0 AND (gd IS NULL OR gd = '')").n } }];
+      }
+      if (op === "admin/gd/link") {
+        if (!this.env.GD_ID || !this.env.GD_SECRET) return [400, { error: "conf" }];
+        const base = clip(b.base, 120); if (!/^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(base)) return [400, { error: "base" }];
+        const state = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, "0")).join("");
+        this.sql.exec("DELETE FROM gdst WHERE exp < ?", now);
+        this.sql.exec("INSERT INTO gdst (h, uid, exp) VALUES (?, ?, ?)", await sha256("gdst:" + state), me.uid, now + 10 * 60e3);
+        const u = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({ client_id: this.env.GD_ID, redirect_uri: base + "/gd/cb", response_type: "code", scope: GD_SCOPE,
+          access_type: "offline", prompt: "consent", include_granted_scopes: "false", state });
+        return [200, { url: u }];
+      }
+      if (op === "admin/gd/unlink") {
+        const k = await this.gdKey();
+        if (k && k.rt) { try { await fetch("https://oauth2.googleapis.com/revoke", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ token: k.rt }) }); } catch (e) {} }
+        await this.ctx.storage.delete("gd"); this.gdA = null; this.adlog(me.uid, "gdunlink", ""); return [200, { ok: true }];
+      }
+      if (op === "admin/gd/ok") {
+        const to = okId(b.to) ? b.to : ""; if (!to || !this.one("SELECT uid FROM users WHERE uid = ?", to)) return [404, { error: "no such user" }];
+        if (b.on) this.sql.exec("INSERT INTO gdok (uid, by, at) VALUES (?, ?, ?) ON CONFLICT (uid) DO NOTHING", to, me.uid, now);
+        else this.sql.exec("DELETE FROM gdok WHERE uid = ?", to);
+        this.adlog(me.uid, b.on ? "gdok" : "gdno", to); return [200, { ok: true, on: !!b.on }];
       }
       if (op === "admin/grant") {         // points by hand (beta testers, steady feedback givers): a reason, -500..500, shown in their points log
         const to = okId(b.to) ? b.to : "", pts = Math.trunc(Number(b.pts)), why = clip(b.why, 80).trim();
@@ -867,6 +1031,14 @@ export default {
         return new Response(req.method === "HEAD" ? null : ics, { headers: { "Content-Type": "text/calendar; charset=utf-8", "Cache-Control": "max-age=600",
           "Content-Disposition": 'inline; filename="moodlepro.ics"', "X-Content-Type-Options": "nosniff", "Access-Control-Allow-Origin": "*" } });
       } }
+    if (req.method === "GET" && path === "/gd/cb") {          // Google sends the admin's browser back here after "connect Drive"
+      const u = new URL(req.url);
+      const r = await community(env).gdCb(clip(u.searchParams.get("code"), 600), clip(u.searchParams.get("state"), 100), u.origin);
+      const e = x => String(x).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MoodlePro</title>' +
+        '<body style="font-family:system-ui,sans-serif;text-align:center;padding:40px 16px;direction:rtl"><div style="font-size:48px">' + (r.ok ? "✅" : "⚠️") + "</div><h2>" + e(r.msg) + "</h2><p>אפשר לסגור את הדף ולחזור לאפליקציה.</p></body>",
+        { status: r.ok ? 200 : 400, headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" } });
+    }
     { const m = /^\/fbimg\/([0-9a-f]{36})$/.exec(path);
       if (m && req.method === "GET") {
         const im = await community(env).getImg(m[1]); if (!im) return new Response("not found", { status: 404 });
@@ -875,6 +1047,10 @@ export default {
     { const m = /^\/sfile\/([0-9a-f]{36})(?:\/[^/]*)?$/.exec(path);       // a shared summary / solution: behind a link nobody can guess (only community members see it in a chat)
       if (m && req.method === "GET") {
         const f = await community(env).fileMeta(m[1]); if (!f) return new Response("not found", { status: 404 });
+        if (f.gd && f.gd !== "up") {             // a big file in the Drive: straight to Google (its viewer, or the download with ?dl)
+          const dl = new URL(req.url).searchParams.has("dl"), g = encodeURIComponent(f.gd);
+          return new Response(null, { status: 302, headers: { Location: dl ? "https://drive.google.com/uc?export=download&id=" + g : "https://drive.google.com/file/d/" + g + "/view", "Cache-Control": "private, max-age=3600", "Referrer-Policy": "no-referrer" } });
+        }
         const data = await filesOf(env, f.cid).get(m[1]); if (!data) return new Response("not found", { status: 404 });
         const inline = f.type === "application/pdf" || f.type.startsWith("image/"), dl = new URL(req.url).searchParams.has("dl");
         return new Response(data, { headers: { "Content-Type": f.type, "Content-Length": String(data.byteLength), "Cache-Control": "private, max-age=604800",
