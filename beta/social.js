@@ -4,7 +4,7 @@
    the Moodle token never leaves the device. The server is the same Cloudflare worker as the notifications (/social/…). */
 (() => {
 "use strict";
-const SOC_V = "1.11.0-beta.4";
+const SOC_V = "1.11.0-beta.6";
 const MIN_N = 1;                                                   // reports needed before an average is shown
 const HOURS = [[0.5, "⚡", "h1"], [2, "⏱️", "h2"], [4.5, "📚", "h3"], [8, "🔥", "h4"], [12, "💀", "h5"]];
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
@@ -54,7 +54,7 @@ Object.assign(I18N.he, {
   shAutoOn: "שיתוף אוטומטי פעיל ✓", shLater: "לא עכשיו", shBtn: "שתף", shShared: "משותף", shUnshare: "הסר שיתוף", shNoCourse: "אפשר לשתף רק פריט ששייך לקורס",
   shTaskT: "המשימה נשמרה ✓", shMineArea: "שיתוף עם הקורס", shAutoT: "שיתוף אוטומטי",
   chatBtn: "דיון", chatCourse: "הצ'אט של הקורס", chatT: "💬 דיון", chatTC: "💬 הצ'אט של הקורס", chatPh: "כתוב הודעה…", chatEmpty: "עוד אין כאן הודעות. שאלה, טיפ או תשובה – תהיה הראשון!",
-  chatDel: "ההודעה נמחקה", chatReply: "הגב", chatReplyTo: n => "תגובה ל" + n, chatStar: "מועיל", chatStarT: "סמן כתשובה מועילה (\u2066+2\u2069 לכותב)", chatStarred: "סימנת כמועיל ⭐", chatDelQ: "למחוק את ההודעה?",
+  chatDel: "ההודעה נמחקה", mmCopy: "העתקה", mmCopied: "ההודעה הועתקה", mmShare: "שיתוף", mmHint: "טיפ: לחיצה ארוכה על הודעה פותחת תפריט – תגובה, העתקה, שמירה ועוד", mmMenu: "פעולות על ההודעה", chatReply: "הגב", chatReplyTo: n => "תגובה ל" + n, chatStar: "מועיל", chatStarT: "סמן כתשובה מועילה (\u2066+2\u2069 לכותב)", chatStarred: "סימנת כמועיל ⭐", chatDelQ: "למחוק את ההודעה?",
   chatReact: "הוסף תגובה", chatsT: "💬 צ'אטים ודיונים", chatsBtn: "צ'אטים", chatsNone: "עוד אין דיונים בקורסים שלך", chatMsgs: n => n + " הודעות", chatYou: "את/ה",
   lgStar: (f, r) => f + " סימן את התשובה שלך כמועילה" + (r ? " ב״" + r + "״" : ""),
   chvT: "💬 צ'אטים", chvHint: "לכל קורס יש צ'אט כללי, ולכל מטלה בקורס יש דיון משלה.", chvSearch: "חיפוש קורס או מטלה", chvGeneral: "הצ'אט הכללי של הקורס", chvGeneralSub: "שאלות, עדכונים ותיאומים לכל הקורס",
@@ -103,7 +103,7 @@ Object.assign(I18N.en, {
   shAutoOn: "Auto-share is on ✓", shLater: "Not now", shBtn: "Share", shShared: "Shared", shUnshare: "Stop sharing", shNoCourse: "Only items that belong to a course can be shared",
   shTaskT: "Task saved ✓", shMineArea: "Share with the course", shAutoT: "Auto-share",
   chatBtn: "Discuss", chatCourse: "Course chat", chatT: "💬 Discussion", chatTC: "💬 Course chat", chatPh: "Write a message…", chatEmpty: "No messages yet. A question, a tip or an answer – be the first!",
-  chatDel: "Message deleted", chatReply: "Reply", chatReplyTo: n => "Replying to " + n, chatStar: "Helpful", chatStarT: "Mark as a helpful answer (+2 to the writer)", chatStarred: "Marked helpful ⭐", chatDelQ: "Delete this message?",
+  chatDel: "Message deleted", mmCopy: "Copy", mmCopied: "Message copied", mmShare: "Share", mmHint: "Tip: press and hold a message for a menu – reply, copy, save and more", mmMenu: "Message actions", chatReply: "Reply", chatReplyTo: n => "Replying to " + n, chatStar: "Helpful", chatStarT: "Mark as a helpful answer (+2 to the writer)", chatStarred: "Marked helpful ⭐", chatDelQ: "Delete this message?",
   chatReact: "React", chatsT: "💬 Chats & discussions", chatsBtn: "Chats", chatsNone: "No discussions in your courses yet", chatMsgs: n => n + " messages", chatYou: "you",
   lgStar: (f, r) => f + " marked your answer helpful" + (r ? " in “" + r + "”" : ""),
   chvT: "💬 Chats", chvHint: "Every course has a general chat, and every task in it has its own discussion.", chvSearch: "Search a course or task", chvGeneral: "The course’s general chat", chvGeneralSub: "Questions, updates and plans for the whole course",
@@ -153,7 +153,7 @@ Object.assign(I18N.fr, {
   shAutoOn: "Partage automatique activé ✓", shLater: "Pas maintenant", shBtn: "Partager", shShared: "Partagé", shUnshare: "Ne plus partager", shNoCourse: "Seuls les éléments liés à un cours peuvent être partagés",
   shTaskT: "Devoir enregistré ✓", shMineArea: "Partager avec le cours", shAutoT: "Partage automatique",
   chatBtn: "Discuter", chatCourse: "Chat du cours", chatT: "💬 Discussion", chatTC: "💬 Chat du cours", chatPh: "Écrire un message…", chatEmpty: "Pas encore de messages. Une question, une astuce, une réponse – lancez-vous !",
-  chatDel: "Message supprimé", chatReply: "Répondre", chatReplyTo: n => "En réponse à " + n, chatStar: "Utile", chatStarT: "Marquer comme réponse utile (+2 pour l’auteur)", chatStarred: "Marqué utile ⭐", chatDelQ: "Supprimer ce message ?",
+  chatDel: "Message supprimé", mmCopy: "Copier", mmCopied: "Message copié", mmShare: "Partager", mmHint: "Astuce : un appui long sur un message ouvre un menu – répondre, copier, enregistrer…", mmMenu: "Actions sur le message", chatReply: "Répondre", chatReplyTo: n => "En réponse à " + n, chatStar: "Utile", chatStarT: "Marquer comme réponse utile (+2 pour l’auteur)", chatStarred: "Marqué utile ⭐", chatDelQ: "Supprimer ce message ?",
   chatReact: "Réagir", chatsT: "💬 Chats et discussions", chatsBtn: "Chats", chatsNone: "Pas encore de discussions dans vos cours", chatMsgs: n => n + " messages", chatYou: "vous",
   lgStar: (f, r) => f + " a marqué votre réponse comme utile" + (r ? " dans « " + r + " »" : ""),
   chvT: "💬 Chats", chvHint: "Chaque cours a un chat général, et chaque devoir du cours a sa propre discussion.", chvSearch: "Chercher un cours ou un devoir", chvGeneral: "Le chat général du cours", chvGeneralSub: "Questions, nouvelles et organisation pour tout le cours",
@@ -166,9 +166,9 @@ Object.assign(I18N.he, {
   fAttach: "צירוף סיכום או פתרון", fKind_sum: "סיכום", fKind_sol: "פתרון", fKind_other: "קובץ", fKindQ: "מה זה?", fUp: "מעלה…",
   fTooBig: mb => "הקובץ גדול מדי. אפשר עד " + mb + " MB (סריקה? אפשר לשמור אותה כ-PDF באיכות נמוכה יותר)", fBadType: "אפשר לצרף PDF, תמונה, Word, PowerPoint או Excel",
   fErr_day: n => "הגעת ל-" + n + " קבצים היום. אפשר להמשיך מחר", fErr_user: "נגמר המקום שלך לקבצים (150 MB). מחיקה של הודעה עם קובץ ישן מפנה מקום",
-  fErr_full: "האחסון של הקהילה מלא כרגע. מאיר כבר יודע ומטפל בזה", fErr_course: "האחסון של הקורס הזה מלא כרגע", fErr_net: "הקובץ לא עלה. כדאי לבדוק את החיבור ולנסות שוב",
+  fErr_full: "האחסון של הקהילה מלא כרגע. אורי מאיר כבר יודע ומטפל בזה", fErr_course: "האחסון של הקורס הזה מלא כרגע", fErr_net: "הקובץ לא עלה. כדאי לבדוק את החיבור ולנסות שוב",
   fList: "סיכומים ופתרונות", fListT: c => "📚 סיכומים ופתרונות · " + c, fListNone: "עוד אין כאן סיכומים או פתרונות. יש לך סיכום טוב? אפשר לצרף אותו בצ'אט עם 📎, וכולם ירוויחו",
-  fListAll: "הכל", fInChat: "בצ'אט הקורס", fInTask: r => "בדיון: " + r, fToChat: "להודעה ←", fMine: (u, m) => "השתמשת ב-" + u + " מתוך " + m + " MB", fHint: "📎 עד 10 MB לקובץ: PDF, תמונה, Word, PowerPoint, Excel",
+  fListAll: "הכל", fSortNew: "החדשים", fSortTop: "הכי מועילים", fStarT: "מועיל ⭐ – מדרג את הסיכום (ונותן נקודות למי ששיתף)", fStarOwn: "אי אפשר לדרג סיכום שלך", fInChat: "בצ'אט הקורס", fInTask: r => "בדיון: " + r, fToChat: "להודעה ←", fMine: (u, m) => "השתמשת ב-" + u + " מתוך " + m + " MB", fHint: "📎 עד 10 MB לקובץ: PDF, תמונה, Word, PowerPoint, Excel",
   fNote: "משתפים חומר שכתבת בעצמך, או שמותר לשתף. לא מבחנים שלא פורסמו",
   gdNote: "☁️ יישמר בדרייב של MoodlePro, בתיקיית הקורס" , gdNoteT: "☁️ יישמר בדרייב של MoodlePro, בתיקיית הקורס והמטלה", gdDesc: "כמה מילים על הקובץ (מה יש בו, לאיזה פרקים)…",
   gdUp: p => "מעלה לדרייב… " + p + "%", gdFin: "מסיים…", gdBadge: "קובץ גדול · מאושר", gdFrom: "Google Drive", gdOpen: "פתיחה בדרייב", gdErr: "ההעלאה לדרייב לא הצליחה. נסו שוב",
@@ -178,9 +178,9 @@ Object.assign(I18N.en, {
   fAttach: "Attach a summary or a solution", fKind_sum: "Summary", fKind_sol: "Solution", fKind_other: "File", fKindQ: "What is it?", fUp: "Uploading…",
   fTooBig: mb => "That file is too big. Up to " + mb + " MB (a scan? try saving it as a lower-quality PDF)", fBadType: "You can attach a PDF, a picture, Word, PowerPoint or Excel",
   fErr_day: n => "You’ve shared " + n + " files today. You can go on tomorrow", fErr_user: "Your file space is full (150 MB). Deleting a message with an old file frees it",
-  fErr_full: "The community storage is full right now. Meir knows and is on it", fErr_course: "This course’s storage is full right now", fErr_net: "The file didn’t upload. Check the connection and try again",
+  fErr_full: "The community storage is full right now. Ori Meir knows and is on it", fErr_course: "This course’s storage is full right now", fErr_net: "The file didn’t upload. Check the connection and try again",
   fList: "Summaries & solutions", fListT: c => "📚 Summaries & solutions · " + c, fListNone: "No summaries or solutions here yet. Got a good summary? Attach it in the chat with 📎 and everyone benefits",
-  fListAll: "All", fInChat: "In the course chat", fInTask: r => "In: " + r, fToChat: "To the message →", fMine: (u, m) => "You’ve used " + u + " of " + m + " MB", fHint: "📎 Up to 10 MB per file: PDF, picture, Word, PowerPoint, Excel",
+  fListAll: "All", fSortNew: "Newest", fSortTop: "Most helpful", fStarT: "Helpful ⭐ – rates the summary (and gives points to whoever shared it)", fStarOwn: "You can’t rate your own summary", fInChat: "In the course chat", fInTask: r => "In: " + r, fToChat: "To the message →", fMine: (u, m) => "You’ve used " + u + " of " + m + " MB", fHint: "📎 Up to 10 MB per file: PDF, picture, Word, PowerPoint, Excel",
   fNote: "Share material you wrote yourself, or may share. No unpublished exams",
   gdNote: "☁️ Saved to MoodlePro's Drive, in the course folder", gdNoteT: "☁️ Saved to MoodlePro's Drive, in the course and task folder", gdDesc: "A few words about the file (what's in it, which chapters)…",
   gdUp: p => "Uploading to Drive… " + p + "%", gdFin: "Finishing…", gdBadge: "Big file · approved", gdFrom: "Google Drive", gdOpen: "Open in Drive", gdErr: "The upload to Drive didn't work. Try again",
@@ -190,9 +190,9 @@ Object.assign(I18N.fr, {
   fAttach: "Joindre un résumé ou une solution", fKind_sum: "Résumé", fKind_sol: "Solution", fKind_other: "Fichier", fKindQ: "C’est quoi ?", fUp: "Envoi…",
   fTooBig: mb => "Fichier trop gros. Jusqu’à " + mb + " Mo (un scan ? essayez un PDF de qualité plus basse)", fBadType: "Vous pouvez joindre un PDF, une image, Word, PowerPoint ou Excel",
   fErr_day: n => "Vous avez partagé " + n + " fichiers aujourd’hui. Vous pourrez continuer demain", fErr_user: "Votre espace fichiers est plein (150 Mo). Supprimer un message avec un ancien fichier libère de la place",
-  fErr_full: "Le stockage de la communauté est plein pour l’instant. Meir est au courant", fErr_course: "Le stockage de ce cours est plein pour l’instant", fErr_net: "Le fichier n’a pas été envoyé. Vérifiez la connexion et réessayez",
+  fErr_full: "Le stockage de la communauté est plein pour l’instant. Ori Meir est au courant", fErr_course: "Le stockage de ce cours est plein pour l’instant", fErr_net: "Le fichier n’a pas été envoyé. Vérifiez la connexion et réessayez",
   fList: "Résumés et solutions", fListT: c => "📚 Résumés et solutions · " + c, fListNone: "Pas encore de résumés ni de solutions. Vous avez un bon résumé ? Joignez-le dans le chat avec 📎",
-  fListAll: "Tout", fInChat: "Dans le chat du cours", fInTask: r => "Dans : " + r, fToChat: "Vers le message →", fMine: (u, m) => "Utilisé : " + u + " sur " + m + " Mo", fHint: "📎 Jusqu’à 10 Mo par fichier : PDF, image, Word, PowerPoint, Excel",
+  fListAll: "Tout", fSortNew: "Récents", fSortTop: "Les plus utiles", fStarT: "Utile ⭐ – note le résumé (et donne des points à qui l’a partagé)", fStarOwn: "Impossible de noter votre propre résumé", fInChat: "Dans le chat du cours", fInTask: r => "Dans : " + r, fToChat: "Vers le message →", fMine: (u, m) => "Utilisé : " + u + " sur " + m + " Mo", fHint: "📎 Jusqu’à 10 Mo par fichier : PDF, image, Word, PowerPoint, Excel",
   fNote: "Partagez ce que vous avez écrit, ou avez le droit de partager. Pas d’examens non publiés",
   gdNote: "☁️ Enregistré sur le Drive de MoodlePro, dans le dossier du cours", gdNoteT: "☁️ Enregistré sur le Drive de MoodlePro, dans le dossier du cours et du devoir", gdDesc: "Quelques mots sur le fichier (contenu, chapitres)…",
   gdUp: p => "Envoi vers le Drive… " + p + " %", gdFin: "Finalisation…", gdBadge: "Gros fichier · approuvé", gdFrom: "Google Drive", gdOpen: "Ouvrir dans le Drive", gdErr: "L’envoi vers le Drive a échoué. Réessayez",
@@ -550,6 +550,7 @@ function chatTitle(cid, tk) {
   const x = V.data && V.data.tasks.find(y => y.key === tk); return x ? x.name : thInfo(cid, tk).ref;
 }
 function openChat(cid, tk) {
+  if (matchMedia("(pointer: coarse)").matches && !LS.get("mmHint", false)) { LS.set("mmHint", true); setTimeout(() => toast(t("mmHint"), 6000), 900); }
   const c = courseOf(cid), title = chatTitle(cid, tk);
   if (ST.chat && ST.chat.timer) clearInterval(ST.chat.timer);
   ST.chat = { cid, tk, title, ver: null, msgs: [], reply: 0, file: null };
@@ -733,7 +734,7 @@ function attHTML(a) {
 /* every summary and solution of a course, from all its chats, newest first */
 async function openFiles(cid) {
   const c = courseOf(cid);
-  ST.fl = { cid, k: "", L: null, mine: null };
+  ST.fl = { cid, k: "", L: null, mine: null, top: LS.get("sfTop", false) === true };
   sheet("socFiles", "<h3><span>" + esc(t("fListT", c ? shortName(c.name) : "")) + "</span>" + xbtn() + '</h3><div id="socFL"><div class="hint">' + esc(t("socLoading")) + "</div></div>");
   useHit("socFiles");
   try { const r = await api("files", { cid }); if (!ST.fl || ST.fl.cid !== cid) return; ST.fl.L = r.files || []; ST.fl.mine = r.mine; }
@@ -742,11 +743,16 @@ async function openFiles(cid) {
 }
 function drawFiles() {
   const F = ST.fl, el = $("#socFL"); if (!F || !el || !F.L) return;
-  const L = F.L.filter(f => !F.k || f.k === F.k), n = k => F.L.filter(f => f.k === k).length;
+  /* summaries rated by stars (Shulamit, 2.12: "share our summaries in the course, with a rating"; Meir: the rating is the number of stars): sort by most helpful, and star one right here */
+  const L = F.L.filter(f => !F.k || f.k === F.k).sort((a, b) => F.top ? (b.stars || 0) - (a.stars || 0) || b.at - a.at : b.at - a.at), n = k => F.L.filter(f => f.k === k).length;
+  const sv = LS.get("sfStar", []) || [];
+  const star = f => isMe(f.uid) || isMeName(f.who) ? '<span class="sstar' + (f.stars ? " on" : "") + '" title="' + esc(t("fStarOwn")) + '">' + ic("star") + (f.stars || 0) + "</span>"
+    : '<button class="sstar' + (sv.includes(f.mid) ? " on" : "") + '" data-sflstar="' + f.mid + '" title="' + esc(t("fStarT")) + '" aria-label="' + esc(t("fStarT")) + '">' + ic("star") + "<span>" + (f.stars || 0) + "</span></button>";
   el.innerHTML = (F.L.length ? '<div class="sflf">' + [["", t("fListAll") + " " + F.L.length], ["sum", t("fKind_sum") + " " + n("sum")], ["sol", t("fKind_sol") + " " + n("sol")], ["other", t("fKind_other") + " " + n("other")]]
-      .filter(([k]) => !k || n(k)).map(([k, l]) => '<button class="chip' + (F.k === k ? " on" : "") + '" data-socflk="' + k + '">' + esc(l) + "</button>").join("") + "</div>" : "") +
+      .filter(([k]) => !k || n(k)).map(([k, l]) => '<button class="chip' + (F.k === k ? " on" : "") + '" data-socflk="' + k + '">' + esc(l) + "</button>").join("") + "</div>" +
+      (F.L.length > 1 ? '<div class="sflf sfls">' + [[0, "fSortNew"], [1, "fSortTop"]].map(([v, k]) => '<button class="chip' + (!!F.top === !!v ? " on" : "") + '" data-sflsort="' + v + '">' + esc(t(k)) + "</button>").join("") + "</div>" : "") : "") +
     (L.length ? L.map(f => '<div class="sfr">' + attHTML({ id: f.id, n: f.n, s: f.s, t: f.t, k: f.k }) + '<div class="sfm"><span>' + (isMe(f.uid) ? esc(t("chatYou")) : nameBtn(f.uid, f.who)) + " · " + esc(msgTime(f.at)) +
-      (f.stars ? ' · <span class="sstar on">' + ic("star") + f.stars + "</span>" : "") + " · " + esc(f.tk === "c" ? t("fInChat") : t("fInTask", f.ref || t("chDisc"))) + '</span><button class="link" data-socchat="' + F.cid + "|" + esc(f.tk) + '">' + esc(t("fToChat")) + "</button></div></div>").join("")
+      " · " + esc(f.tk === "c" ? t("fInChat") : t("fInTask", f.ref || t("chDisc"))) + '</span>' + star(f) + '<button class="link" data-socchat="' + F.cid + "|" + esc(f.tk) + '">' + esc(t("fToChat")) + "</button></div></div>").join("")
       : '<div class="hint">' + esc(t("fListNone")) + "</div>") +
     '<div class="hint sfh">' + esc(t("fHint")) + (F.mine && F.mine.used ? "<br>" + esc(t("fMine", Math.round(F.mine.used / 1048576 * 10) / 10, Math.round(F.mine.max / 1048576))) : "") + "</div>";
 }
@@ -758,6 +764,44 @@ async function postNote(cid, tk, txt) {
   } catch (e) { toast(t("socNet")); }
 }
 async function chatAct(op, body) { try { await api(op, body); useHit(op === "star" ? "socStar" : op === "react" ? "socReact" : "socMsgDel"); if (op === "star") toast(t("chatStarred")); await loadChat(true); } catch (e) { toast(t("socNet")); } }
+/* press and hold a message (or right-click it) for a menu, like WhatsApp (David, 3.12: "a long press on a message opens a pop-up menu – delete, copy, share, react – instead of all of it under the message").
+   On touch screens the small icons under each message give way to it; reactions and "helpful" stay where they were */
+function msgMenu(id, x, y) {
+  closeMsgMenu(); const ch = ST.chat, m = ch && ch.msgs.find(q => q.id === id); if (!m || m.del) return;
+  const mine = isMe(m.uid), el = document.createElement("div"); el.className = "smenu"; el.setAttribute("role", "menu"); el.setAttribute("aria-label", t("mmMenu"));
+  const it = (attr, icn, txt, cls) => '<button role="menuitem" class="' + (cls || "") + '" ' + attr + ">" + ic(icn) + "<span>" + esc(txt) + "</span></button>";
+  el.innerHTML = '<div class="smemo">' + ["👍", "❤️", "🔥", "😂", "🙏"].map(e => '<button data-socemo="' + id + "|" + e + '">' + e + "</button>").join("") + "</div>" +
+    it('data-socrep="' + id + '"', "reply", t("chatReply")) + (m.body ? it('data-smcopy="' + id + '"', "copy", t("mmCopy")) : "") + (m.body && navigator.share ? it('data-smshare="' + id + '"', "share-2", t("mmShare")) : "") +
+    it('data-socsave="' + id + '"', "bookmark", t("svBtn")) + (!mine && !isMeName(m.name) && !m.starred ? it('data-socstar="' + id + '"', "star", t("chatStar")) : "") + (mine ? it('data-socmdel="' + id + '"', "trash-2", t("del"), "danger") : "");
+  document.body.appendChild(el);
+  const w = el.offsetWidth, h = el.offsetHeight, vw = innerWidth, vh = innerHeight;
+  el.style.left = Math.max(8, Math.min(vw - w - 8, x - w / 2)) + "px"; el.style.top = Math.max(8, y + h + 12 > vh ? y - h - 12 : y + 12) + "px";
+  const sm = $("#sm" + id); if (sm) sm.classList.add("held");
+  const f = el.querySelector("button"); if (f && !matchMedia("(pointer: coarse)").matches) f.focus({ preventScroll: true });
+  useHit("msgMenu");
+}
+function closeMsgMenu() { const o = $(".smenu"); if (o) o.remove(); $$(".sm.held").forEach(x => x.classList.remove("held")); }
+{ let tm = 0, sx = 0, sy = 0, fired = false;
+  const clear = () => { clearTimeout(tm); tm = 0; };
+  document.addEventListener("pointerdown", e => {
+    const sm = e.target.closest && e.target.closest("#socChL .sm"); fired = false; if (!sm || e.button > 0 || e.target.closest("button, a, input, video, audio")) return;
+    sx = e.clientX; sy = e.clientY; clear(); tm = setTimeout(() => { tm = 0; fired = true; try { navigator.vibrate && navigator.vibrate(12); } catch (er) {} msgMenu(Number(sm.id.slice(2)), sx, sy); }, 480);
+  }, { passive: true });
+  document.addEventListener("pointermove", e => { if (tm && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) clear(); }, { passive: true });
+  ["pointerup", "pointercancel"].forEach(k => document.addEventListener(k, clear, { passive: true }));
+  document.addEventListener("scroll", () => { clear(); closeMsgMenu(); }, true);
+  document.addEventListener("contextmenu", e => { const sm = e.target.closest && e.target.closest("#socChL .sm"); if (!sm || e.target.closest("a")) return; e.preventDefault(); clear(); if (!fired) msgMenu(Number(sm.id.slice(2)), e.clientX, e.clientY); fired = true; });
+  document.addEventListener("click", e => { if (fired && e.target.closest && e.target.closest("#socChL .sm")) { e.preventDefault(); e.stopImmediatePropagation(); fired = false; } }, true);
+  document.addEventListener("click", e => {
+    const mn = $(".smenu"); if (!mn) return;
+    if (!mn.contains(e.target)) { closeMsgMenu(); return; }
+    const b = e.target.closest("[data-smcopy], [data-smshare]"), ch = ST.chat;
+    if (b) { const m = ch && ch.msgs.find(q => q.id === Number(b.dataset.smcopy || b.dataset.smshare));
+      if (m && b.dataset.smcopy) { (navigator.clipboard ? navigator.clipboard.writeText(m.body) : Promise.reject()).then(() => toast(t("mmCopied")), () => {}); useHit("msgCopy"); }
+      else if (m) { navigator.share({ text: m.body }).catch(() => {}); useHit("msgShare"); } }
+    setTimeout(closeMsgMenu, 0);
+  }, true);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && $(".smenu")) { e.stopPropagation(); closeMsgMenu(); } }, true); }
 function pickEmoji(id) {
   const old = $(".spick"); if (old) { const same = old.dataset.mid === String(id); old.remove(); if (same) return; }
   const row = document.createElement("div"); row.className = "spick"; row.dataset.mid = id;
@@ -1094,6 +1138,10 @@ document.addEventListener("click", e => {
   if ((b = g("[data-socfk]"))) { if (ST.chat && ST.chat.file && !ST.chat.file.id) { ST.chat.file.kind = b.dataset.socfk; drawPend(false); } return; }
   if ((b = g("[data-socfiles]"))) return openFiles(Number(b.dataset.socfiles));
   if ((b = g("[data-socflk]"))) { if (ST.fl) { ST.fl.k = b.dataset.socflk; drawFiles(); } return; }
+  if ((b = g("[data-sflsort]"))) { if (ST.fl) { ST.fl.top = b.dataset.sflsort === "1"; LS.set("sfTop", ST.fl.top); drawFiles(); useHit("sfSort" + b.dataset.sflsort); } return; }
+  if ((b = g("[data-sflstar]"))) { const mid = Number(b.dataset.sflstar), sv = LS.get("sfStar", []) || []; if (sv.includes(mid) || b.disabled) return; b.disabled = true;
+    api("star", { id: mid }).then(r => { const f = ST.fl && ST.fl.L.find(x => x.mid === mid); if (f && !r.again) f.stars = (f.stars || 0) + 1; LS.set("sfStar", sv.concat(mid).slice(-500)); useHit("sfStar"); if (!r.again) toast(t("chatStarred")); drawFiles(); })
+      .catch(e => { b.disabled = false; toast(e.status === 400 ? t("fStarOwn") : t("socNet")); }); return; }
   if ((b = g(".satt"))) { useHit("socFileOpen"); return; }
   if ((b = g("[data-socrep]"))) return setReply(Number(b.dataset.socrep));
   if ((b = g("[data-socrepx]"))) return setReply(0);
@@ -1261,6 +1309,14 @@ html[dir=rtl] .sm{border-radius:16px 16px 4px 16px}html[dir=rtl] .sm.me{border-r
 .svh{font-size:calc(13px*var(--tz));color:var(--muted)}.svh b{color:inherit;font-weight:700}
 .svb{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0;line-height:1.5}
 .svf{display:flex;align-items:center;gap:10px}.svf small{flex:1;color:var(--muted)}
+.smenu{position:fixed;z-index:9999;min-width:200px;max-width:min(300px,calc(100vw - 16px));background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:6px;animation:smin .16s var(--e-out,ease-out)}
+@keyframes smin{from{opacity:0;transform:scale(.94)}}
+.smenu .smemo{display:flex;justify-content:space-between;gap:2px;padding:2px 2px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}.smenu .smemo button{border:0;background:none;font-size:calc(22px*var(--tz));min-width:40px;min-height:40px;border-radius:12px}
+.smenu > button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:calc(15px*var(--tz));padding:10px 12px;min-height:44px;border-radius:10px;text-align:start}.smenu > button .i{width:18px;height:18px;color:var(--muted)}
+.smenu > button:hover,.smenu > button:focus-visible,.smenu .smemo button:hover{background:var(--row)}.smenu > button.danger,.smenu > button.danger .i{color:var(--danger,#d63031)}
+.sm.held{transform:scale(.98);box-shadow:0 0 0 2px var(--accent)}
+@media (pointer:coarse){ #socChL .sm{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none} #socChL .smf .sic{display:none} }
+@media (prefers-reduced-motion:reduce){ .smenu{animation:none} }
 .spick{display:flex;gap:4px;margin-top:6px}.spick button{border:0;background:var(--card);border-radius:10px;font-size:calc(20px*var(--tz));padding:4px 7px}
 .schc{border-top:1px solid var(--line);padding:8px 0 calc(10px + env(safe-area-inset-bottom));background:inherit}
 html.kb .sheet.chat .box{padding-bottom:0!important}html.kb .schc{padding-bottom:6px!important}   /* keyboard open: no room kept for the iPhone's home bar – the keyboard covers it (David, 18.11: "too much space taken for nothing") */
