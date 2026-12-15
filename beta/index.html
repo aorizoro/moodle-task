@@ -4786,7 +4786,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.7";
+const APP_VERSION = "1.11.0-beta.8";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -6218,6 +6218,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.8", at: "2026-12-15 20:00", th: [],
+    he: ["💬 בצ׳אט של מטלה רואים אם כבר הגשת: ״הוגש ✓״ או ״לא הוגש״, גם בחלון הצ׳אט וגם ברשימת הצ׳אטים"],
+    en: ["💬 A task’s chat shows whether you’ve submitted: “Submitted ✓” or “Not submitted”, in the chat and in the chat list"],
+    fr: ["💬 La discussion d’un devoir indique si vous l’avez rendu : « Rendu ✓ » ou « Non rendu », dans la discussion et dans la liste"] },
   { v: "1.11.0-beta.7", at: "2026-12-15 18:00", th: [],
     he: ["✍️ בפידבק, הסוג נבחר לבד לפי מה שכותבים (באג, שאלה, מחמאה). אפשר תמיד לשנות", "🏁 ״מה אפשר לשפר״: מטלה שהוגשה באיחור וקיבלה ציון מתחת ל-100 מופיעה פעם אחת, ו״טיפלתי״ מוריד אותה", "◀️ בכרטיס ״הבא בתור״ בטלפון, החיצים לא נשארים מודגשים אחרי לחיצה"],
     en: ["✍️ Feedback picks its type by itself from what you write (bug, question, compliment). You can always change it", "🏁 “What you can improve”: a task submitted late that got under 100 shows once, and “Handled” takes it off", "◀️ On the “Up next” card on phones, the arrows no longer stay highlighted after a tap"],

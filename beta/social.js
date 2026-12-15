@@ -545,6 +545,18 @@ function crsLinks(cid) {
     '<p class="hint">' + esc(n || tn ? t("crsChatN", n, tn) : t("crsChatNone")) + (u ? " · " + esc(t("chvUnread", u)) : "") + "</p>" + waBar(cid);
 }
 function totalUnread() { let n = 0; for (const c of myCourses()) { const cd = cdata(c.id); if (!cd || !cd.th) continue; for (const tk in cd.th) n += unread(c.id, tk); } return n; }
+/* Roni, 15.12: "in the chats about submission boxes, some mark whether I submitted the task or not":
+   the chat of an assignment or quiz shows its status – in the chat's header (the same chip as on the task) and on its row in the chat list */
+const chSubOk = x => !!x && (x.type === "assign" || x.type === "quiz") && x.status !== "na" && x.status !== "unknown";
+function chSubChip(x) {
+  if (!chSubOk(x) && !(x && isManual(x))) return "";
+  return '<span class="schst">' + stChip(x, x.due && x.due < nowS() && !isDone(x) ? "late" : "") + "</span>";
+}
+function chSubMark(x) {
+  if (!chSubOk(x) && !(x && isManual(x))) return "";
+  const done = isDone(x), dr = !done && x.status === "draft";
+  return ' <span class="chst ' + (done ? "ok" : dr ? "dr" : "no") + '">' + esc(done ? t(x.status === "submitted" ? "stSubmitted" : "stManual") : t(dr ? "stDraft" : "stNone")) + "</span>";
+}
 function chatTitle(cid, tk) {
   if (tk === "c") { const c = courseOf(cid); return c ? shortName(c.name) : ""; }
   const x = V.data && V.data.tasks.find(y => y.key === tk); return x ? x.name : thInfo(cid, tk).ref;
@@ -556,7 +568,7 @@ function openChat(cid, tk) {
   ST.chat = { cid, tk, title, ver: null, msgs: [], reply: 0, file: null };
   const x = tk !== "c" && V.data ? V.data.tasks.find(y => y.key === tk) : null;
   const el = sheet("socChat", "<h3><span>" + esc(tk === "c" ? t("chatTC") : "💬 " + title) + "</span>" + xbtn() + '</h3><div class="schsub" style="--c:' + colorOf(cid) + '"><i></i>' + (c ? '<button class="bc" data-crs="' + cid + '"><bdi>' + esc(shortName(c.name)) + "</bdi></button>" : '<bdi class="bc"></bdi>') +
-    '<span class="sep">›</span>' + (tk === "c" ? "<span>" + esc(t("chBread")) + "</span>" : "<span>" + esc(x ? typeLabel(x) : t("chDisc")) + "</span>" + (x && x.due ? '<span class="sep">·</span><span>' + esc(t("chvDue", shortDate(x.due))) + "</span>" : "") + (x ? '<button class="link schtk" data-tkgo="' + esc(x.key) + '">' + esc(t("tkPageBtn")) + "</button>" : "")) + '<button class="link schfl" data-socfiles="' + cid + '">' + esc("📚 " + t("fList")) + "</button>" +
+    '<span class="sep">›</span>' + (tk === "c" ? "<span>" + esc(t("chBread")) + "</span>" : "<span>" + esc(x ? typeLabel(x) : t("chDisc")) + "</span>" + chSubChip(x) + (x && x.due ? '<span class="sep">·</span><span>' + esc(t("chvDue", shortDate(x.due))) + "</span>" : "") + (x ? '<button class="link schtk" data-tkgo="' + esc(x.key) + '">' + esc(t("tkPageBtn")) + "</button>" : "")) + '<button class="link schfl" data-socfiles="' + cid + '">' + esc("📚 " + t("fList")) + "</button>" +
     '</div><div class="schl" id="socChL"><div class="hint">' + esc(t("socLoading")) + "</div></div>" +
     '<div class="schc"><div class="schrep" id="socRep" hidden></div><div class="satt-pend" id="socAtt" hidden></div><div class="schin"><button class="sic sattb" data-socfile aria-label="' + esc(t("fAttach")) + '" title="' + esc(t("fAttach")) + '">' + ic("file-up") + '</button><input type="file" id="socFile" hidden accept="' + F_ACCEPT + '"><textarea id="socTx" rows="1" maxlength="2000" placeholder="' + esc(t("chatPh")) + '"></textarea>' +
     '<button class="primary" data-socsend aria-label="' + esc(t("fbSend")) + '" title="' + esc(t("fbSend")) + '">' + ic("send") + "</button></div></div>");
@@ -838,7 +850,7 @@ function chatView() {
   const row = r => {
     const ini = (r.cname.replace(/^[^\p{L}\p{N}]+/u, "")[0] || "?").toUpperCase();
     const where = r.kind === "c" ? '<span class="chwhere"><span class="chtag">' + esc(t("chvTagCourse")) + "</span></span>"
-      : '<span class="chwhere"><span class="chtag t">' + esc(t("chvTagTask")) + '</span> · <bdi>' + esc(r.cname) + "</bdi>" + (r.x && r.x.due ? " · " + esc(t("chvDue", shortDate(r.x.due))) : "") + "</span>";
+      : '<span class="chwhere"><span class="chtag t">' + esc(t("chvTagTask")) + '</span>' + chSubMark(r.x) + ' · <bdi>' + esc(r.cname) + "</bdi>" + (r.x && r.x.due ? " · " + esc(t("chvDue", shortDate(r.x.due))) : "") + "</span>";
     return '<button class="chrow2' + (r.u ? " un" : "") + '" data-socchat="' + r.c.id + "|" + esc(r.tk) + '" style="--c:' + colorOf(r.c.id) + '">' +
       '<span class="chav">' + esc(ini) + (r.kind === "t" ? '<i class="chsubic">' + ic(r.x && r.x.type === "quiz" ? "circle-check" : "file-text") + "</i>" : "") + "</span>" +
       '<span class="sw"><span class="chl1"><b><bdi>' + esc(r.title) + "</bdi></b><small>" + esc(r.i.last ? msgTime(r.i.last) : "") + "</small></span>" + where +
@@ -1394,6 +1406,8 @@ html[dir=ltr] .chhead{background:linear-gradient(to right,color-mix(in srgb,var(
 .chwhere{font-size:calc(12.5px*var(--tz));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chtag{display:inline-block;padding:0 7px;border-radius:6px;font-size:calc(11.5px*var(--tz));font-weight:700;background:color-mix(in srgb,var(--c) 18%,var(--card));color:color-mix(in srgb,var(--c) 70%,var(--text))}
 .chtag.t{background:var(--row);color:var(--muted)}
+.chst{font-weight:700;font-size:calc(11.5px*var(--tz))}.chst.ok{color:var(--ok)}.chst.no{color:color-mix(in srgb,var(--new) 70%,var(--text))}.chst.dr{color:color-mix(in srgb,var(--warn) 70%,var(--text))}
+.schst{display:inline-flex}.schst .st{font-size:calc(11.5px*var(--tz));padding:1px 8px}
 .chl3{display:flex;gap:8px;align-items:center}.chl3 .chpv{flex:1;min-width:0}.chrow2.un .chpv{color:var(--text)}
 .crsoc{display:flex;gap:8px;flex-wrap:wrap}.crsoc .schatc,.crsbtn{flex:1 1 140px}
 .stime button.on{outline:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card))}
