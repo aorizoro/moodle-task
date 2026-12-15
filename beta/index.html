@@ -762,7 +762,7 @@ body[data-density=clean] .hero button.hnd{color:var(--accent-t);background:none;
 /* the deck's arrows: in the free top corner, 40px to tap, the card's colour behind them */
 .hero .hpg{position:absolute;top:6px;inset-inline-end:6px;z-index:2;display:flex;align-items:center;gap:0;border-radius:99px;background:#0000002e;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .hero .hpg .hpb{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:99px;color:#fff}
-.hero .hpg .hpb:hover{background:#ffffff26}.hero .hpg .hpb:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media (hover:hover){.hero .hpg .hpb:hover{background:#ffffff26}}.hero .hpg .hpb:active{background:#ffffff26}.hero .hpg .hpb:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .hero .hpg .hpb .i{width:18px;height:18px}
 html[dir=rtl] .hero .hpg .hpb .i{transform:scaleX(-1)}
 .hero .hpg .hpn{font-size:calc(12.5px*var(--tz));font-weight:700;font-variant-numeric:tabular-nums;min-width:26px;text-align:center}
@@ -1218,6 +1218,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 .grrow.none{opacity:.7}.grsub{margin:12px 2px 2px;font-size:calc(12.5px*var(--tz));font-weight:800;color:var(--muted)}
 .crsgrp{margin:8px 0;padding:10px 12px;border-radius:14px;background:var(--row)}.crsgrp > b{display:flex;align-items:center;gap:6px;font-size:calc(14px*var(--tz))}.crsgrp > b .i{width:16px;height:16px}.crsgrp .pchips{margin:8px 0 4px}.crsgrp small{display:block}
 .tkgrp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.tkgrp .i{width:15px;height:15px;flex:none}
+#fbKind.fbkflash{animation:fbkf .9s ease}@keyframes fbkf{0%,40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:none}}@media (prefers-reduced-motion:reduce){#fbKind.fbkflash{animation:none}}
 .fixbox{margin:10px 0 4px}.fixbox > summary{cursor:pointer;list-style:none}.fixbox > summary::-webkit-details-marker{display:none}.fixr{display:flex;align-items:center;gap:6px}.fixr > .grrow{flex:1;min-width:0}.fixok{flex:none;min-height:40px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:calc(13px*var(--tz));cursor:pointer}.fixok .i{width:15px;height:15px}
 .grsec{display:flex;align-items:center;gap:8px;margin:14px 2px 4px;font-weight:800;font-size:calc(15.5px*var(--tz))}.grsec .i{width:18px;height:18px;color:var(--accent-t)}
 .grrow[style*="--c"]{border-inline-start:3px solid var(--c);padding-inline-start:8px}
@@ -4785,7 +4786,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.6";
+const APP_VERSION = "1.11.0-beta.7";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -4875,11 +4876,29 @@ async function ping() {
     LS.set("pingDay", today); LS.set("pingSig", sig); LS.set("pingAt", Date.now()); LS.set("useCnt", {}); } catch (e) {}
 }
 const FB_KINDS = [["idea", "fbIdea"], ["bug", "fbBug"], ["question", "fbQuestion"], ["praise", "fbPraise"]];
+/* most messages were sent as "idea" (the first in the list) even when they were a bug or a thank-you (Meir, 15.12): until the student picks a kind
+   themselves, it follows the text (and a screenshot leans to "bug"). The guess is marked in meta (ka:1) so it can be told apart */
+const FB_AUTO = { on: true, did: false };
+function fbGuess(txt, shot) {
+  const s = " " + String(txt || "").toLowerCase() + " ";
+  const bug = /באג|לא (עובד|נפתח|נטענ|מופיע|מתעדכן|נכון|תואם|מסתדר|נשלח|נשמר|מגיע|רואה|רואים)|נתקע|קריסה|קורסת|תקלה|שגיאה|בעיה|מוזר|זז |חתוך|\bbugs?\b|doesn.?t work|not working|broken|error|crash|stuck|glitch|wrong|issue|ne marche|ne fonctionne|erreur|bogue|plant/;
+  const praise = /תודה|אוהב|אוהבת|מדהים|מושלם|אחלה|כל הכבוד|גאון|הכי טוב|אחד הטובים|תותח|❤|♥|😍|🥰|🙏|\blove\b|thank|awesome|amazing|great app|perfect|merci|génial|super appli|j.adore/;
+  const ask = /\?|^\s*(איך|למה|מה |האם|אפשר|יש דרך|מתי|איפה|how|why|what|can i|is there|where|when|comment|pourquoi|est-ce)/;
+  if (bug.test(s)) return "bug";
+  if (praise.test(s) && !ask.test(s)) return "praise";
+  if (ask.test(s)) return "question";
+  return shot ? "bug" : praise.test(s) ? "praise" : "idea";
+}
+function fbAutoKind() {
+  if (!FB_AUTO.on) return;
+  const k = fbGuess($("#fbMsg").value, FBSHOT.blobs.length > 0), el = $("#fbKind"); if (el.value === k) return;
+  el.value = k; FB_AUTO.did = k !== "idea"; el.classList.remove("fbkflash"); void el.offsetWidth; el.classList.add("fbkflash");
+}
 function openFb(ask) {
   useHit(ask === true ? "fbAsk" : "fb"); $("#fbAskT").hidden = $("#fbLater").hidden = ask !== true;
-  $("#fbKind").innerHTML = FB_KINDS.map(k => '<option value="' + k[0] + '">' + esc(t(k[1])) + "</option>").join("");
+  $("#fbKind").innerHTML = FB_KINDS.map(k => '<option value="' + k[0] + '">' + esc(t(k[1])) + "</option>").join(""); FB_AUTO.on = true; FB_AUTO.did = false;
   FBSHOT.blobs = []; fbPrevDraw(); $("#fbShot").value = "";
-  $("#fbMsg").value = LS.get("fbDraft", ""); $("#fbErr").textContent = ""; FB_PH.asked = false; $("#fbPhAsk").hidden = true; $("#fbPhL").classList.remove("need");
+  $("#fbMsg").value = LS.get("fbDraft", ""); fbAutoKind(); $("#fbErr").textContent = ""; FB_PH.asked = false; $("#fbPhAsk").hidden = true; $("#fbPhL").classList.remove("need");
   if (!$("#fbContact").value) $("#fbContact").value = LS.get("fbPhone", "") || ""; $("#sheet").hidden = true; $("#fbSheet").hidden = false; if (PLAT !== "ios") $("#fbMsg").focus();   // iPhone: no keyboard popping up by itself (it shifts the page under the window)
 }
 /* a screenshot from the gallery, made smaller on the phone (at most 1400 px, JPEG) before it is sent */
@@ -4906,7 +4925,7 @@ $("#fbShot").onchange = async e => {
   $("#fbErr").textContent = ""; let bad = 0, over = 0;
   for (const f of files) { if (FBSHOT.blobs.length >= FBSHOT.max) { over++; continue; } let b = null; try { b = await fbShrink(f); } catch (x) {} if (b) FBSHOT.blobs.push(b); else bad++; }
   $("#fbErr").textContent = bad ? t("fbShotBad") : over ? t("fbShotMax", FBSHOT.max) : "";
-  $("#fbShot").value = ""; fbPrevDraw();
+  $("#fbShot").value = ""; fbPrevDraw(); fbAutoKind();
 };
 $("#fbPrevs").addEventListener("click", e => { const b = e.target.closest("[data-fbx]"); if (!b) return; e.preventDefault(); FBSHOT.blobs.splice(Number(b.dataset.fbx), 1); fbPrevDraw(); });
 $("#fbShotBtn").onclick = () => { useHit("fbShotBtn"); $("#fbShot").click(); };   // a real button that opens the picker, like the Levnet file (a label around a hidden input did nothing on some iPhones)
@@ -4924,7 +4943,7 @@ async function sendFb(noPhone) {
   }
   if (phone) { LS.set("fbPhone", phone); if (FB_PH.asked) useHit("fbPhAdded"); } else useHit("fbNoPh");
   $("#fbPhAsk").hidden = true; $("#fbPhL").classList.remove("need");
-  const x = { kind: $("#fbKind").value, msg, contact: phone, meta: techMeta({ credit: $("#fbCredit").checked ? 1 : 0 }),
+  const x = { kind: $("#fbKind").value, msg, contact: phone, meta: techMeta(Object.assign({ credit: $("#fbCredit").checked ? 1 : 0 }, FB_AUTO.on && FB_AUTO.did ? { ka: 1 } : {})),
     who: senderInfo() };
   $("#fbSend").disabled = true;
   for (const blob of FBSHOT.blobs) {            // each screenshot goes to the app's server first; the message carries its link
@@ -5387,18 +5406,23 @@ function grBodyHTML(page) {
 }
 /* "what you can improve" (Michal, 7.12: "a small place with tasks submitted late, or with a grade under 100, to deal with those annoying things one by one"):
    this semester's tasks submitted after their deadline and graded work under 100%, lowest first. "Handled" takes one off (synced), and they can come back */
-const fixK = (k) => (P.fixd || []).includes(k);
+const fixK = (k) => String(k).split(" ").some(x => (P.fixd || []).includes(x));
+/* a task submitted late that also got a grade under 100 showed twice, so "handled" on one row left the other one there (Avinoam, 15.12):
+   it is one row now (the grade, with how late it was), and "handled" takes off both */
 function fixList(cs, g) {
-  const now = nowS(), ids = new Set(cs.map(c => c.id)), out = [];
-  for (const x of V.data.tasks) if (ids.has(x.cid) && x.type === "assign" && x.status === "submitted" && x.subAt && x.due && x.subAt > x.due + 60) out.push({ k: "l:" + x.key, x, late: x.subAt - x.due, p: -1 });
-  for (const c of cs) for (const it of ((g.c[c.id] || {}).items || [])) { const p = grPct(it); if (p != null && p < 99.5 && !grIsAtt(it)) out.push({ k: "g:" + c.id + ":" + it.id, it, cid: c.id, p }); }
+  const ids = new Set(cs.map(c => c.id)), out = [], byCm = new Map();
+  for (const c of cs) for (const it of ((g.c[c.id] || {}).items || [])) { const p = grPct(it); if (p != null && p < 99.5 && !grIsAtt(it)) { const f = { k: "g:" + c.id + ":" + it.id, it, cid: c.id, p }; out.push(f); if (it.cmid) byCm.set(c.id + ":" + it.cmid, f); } }
+  for (const x of V.data.tasks) if (ids.has(x.cid) && x.type === "assign" && x.status === "submitted" && x.subAt && x.due && x.subAt > x.due + 60) {
+    const f = x.cmid && byCm.get(x.cid + ":" + x.cmid);
+    if (f) { f.k += " l:" + x.key; f.late = x.subAt - x.due; } else out.push({ k: "l:" + x.key, x, late: x.subAt - x.due, p: -1 });
+  }
   return out.sort((a, b) => a.p - b.p);
 }
 function fixHTML(cs, g) {
   const all = fixList(cs, g), sh = all.filter(f => !fixK(f.k)), hid = all.length - sh.length;
   if (!all.length) return "";
   const done = k => '<button class="chipb fixok" data-fixd="' + esc(k) + '">' + ic("check") + esc(t("fixDone")) + "</button>";
-  const row = f => f.it ? '<div class="fixr">' + grRow(f.it, f.cid, true) + done(f.k) + "</div>"
+  const row = f => f.it ? '<div class="fixr">' + grRow(f.it, f.cid, true).replace(/<\/small>/, m => f.late ? esc(" · " + t("fixLate", durTxt(f.late))) + m : m) + done(f.k) + "</div>"
     : '<div class="fixr"><div class="grrow" data-tkgo="' + esc(f.x.key) + '" role="button" tabindex="0" style="--c:' + colorOf(f.x.cid) + '"><span class="sw"><b><bdi>' + esc(f.x.name) + "</bdi></b><small>" + esc(shortName(courseName(f.x.cid)) + " · " + t("fixLate", durTxt(f.late))) + '</small></span><span class="grv g-mid"><b>' + ic("clock") + "</b></span></div>" + done(f.k) + "</div>";
   return '<details class="fixbox"' + (GP.fixOpen ? " open" : "") + ' data-fixbox><summary class="grsec">' + ic("flag") + "<span>" + esc(t("fixT", sh.length)) + "</span></summary>" +
     '<p class="hint">' + esc(t("fixHint")) + "</p>" + (sh.length ? sh.map(row).join("") : '<p class="hint">' + esc(t("fixNone")) + "</p>") +
@@ -5408,7 +5432,8 @@ const durTxt = sec => { const d = Math.floor(sec / DAY), h = Math.round(sec % DA
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-fixd]"), bk = e.target.closest("[data-fixback]"); if (!b && !bk) return;
   e.preventDefault(); e.stopPropagation(); GP.fixOpen = true;
-  P.fixd = bk ? [] : (P.fixd || []).filter(k => k !== b.dataset.fixd).concat(b.dataset.fixd).slice(-300); savePrefs(); useHit(bk ? "fixBack" : "fixDone");
+  const ks = b ? b.dataset.fixd.split(" ") : [];
+  P.fixd = bk ? [] : (P.fixd || []).filter(k => !ks.includes(k)).concat(ks).slice(-300); savePrefs(); useHit(bk ? "fixBack" : "fixDone");
   if (!$("#grSheet").hidden) renderGrades(); if (V.view === "grades") renderPage();
 }, true);
 document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("[data-fixbox]")) GP.fixOpen = e.target.open; }, true);
@@ -6193,6 +6218,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.7", at: "2026-12-15 18:00", th: [],
+    he: ["✍️ בפידבק, הסוג נבחר לבד לפי מה שכותבים (באג, שאלה, מחמאה). אפשר תמיד לשנות", "🏁 ״מה אפשר לשפר״: מטלה שהוגשה באיחור וקיבלה ציון מתחת ל-100 מופיעה פעם אחת, ו״טיפלתי״ מוריד אותה", "◀️ בכרטיס ״הבא בתור״ בטלפון, החיצים לא נשארים מודגשים אחרי לחיצה"],
+    en: ["✍️ Feedback picks its type by itself from what you write (bug, question, compliment). You can always change it", "🏁 “What you can improve”: a task submitted late that got under 100 shows once, and “Handled” takes it off", "◀️ On the “Up next” card on phones, the arrows no longer stay highlighted after a tap"],
+    fr: ["✍️ Le retour choisit son type tout seul d’après ce que vous écrivez (bug, question, compliment). Vous pouvez toujours le changer", "🏁 « Ce que vous pouvez améliorer » : un devoir rendu en retard et noté sous 100 n’apparaît qu’une fois, et « Traité » le retire", "◀️ Sur la carte « À suivre » au téléphone, les flèches ne restent plus surlignées après un appui"] },
   { v: "1.11.0-beta.6", at: "2026-12-15 12:00", th: [],
     he: ["📅 כרטיס הסמסטר חזר לסקירה בגודל מלא, עם ספירה לאחור לחופשה הבאה", "👥 ״הקבוצה שלי״ בכל קורס עם כמה קבוצות או מסלול פרונטלי/היברידי: מטלות וזום של קבוצה אחרת נעלמים, גם מההתראות. גם מדף המטלה: ״לא הקבוצה שלי״", "🔁 מטלה שהוגשה חלקית או קיבלה הארכה: ״עוד דורש טיפול״ מחזיר אותה למשימות", "🏁 בציונים: ״מה אפשר לשפר״ – מה שהוגש באיחור וציונים מתחת ל-100", "🕐 מערכת השעות: אפשר להסתיר את השיעורים שהוספת בעצמך (״תצוגה וסדר״)", "💬 לחיצה ארוכה על הודעה בצ׳אט פותחת תפריט: תגובה, העתקה, שיתוף, שמירה ומחיקה", "⭐ סיכומים: דירוג בכוכבים ישר מהרשימה, ומיון לפי הכי מועילים", "📁 דף הקורס: תיקיות המודל כתיקיות, ו״כל הקבצים״ ברשימה אחת", "✋ נוכחות: כל רישום נוכחות בנפרד, מה היה קודם וקישור לפירוט במודל"],
     en: ["📅 The semester card is back on the overview at full size, with a countdown to the next break", "👥 “My group” in every course with several groups or a frontal/hybrid track: other groups’ tasks and Zoom disappear, from reminders too. Also from a task: “Not my group”", "🔁 Submitted only part, or got an extension? “Still needs work” puts it back in your tasks", "🏁 In grades: “What you can improve” – late submissions and grades under 100", "🕐 Timetable: hide the classes you added yourself (“Display & order”)", "💬 Press and hold a chat message for a menu: reply, copy, share, save, delete", "⭐ Summaries: rate with stars right from the list, and sort by most helpful", "📁 Course page: Moodle folders as folders, and “All files” in one list", "✋ Attendance: each register on its own, what it was before, and a link to the details in Moodle"],
@@ -9013,7 +9042,8 @@ $("#bSyncNow").onclick = () => syncNow(true);
 $("#bFb").onclick = openFb; $("#bFb2").onclick = openFb;
 $("#fbClose").onclick = () => $("#fbSheet").hidden = true;
 $("#fbSheet").addEventListener("click", e => { if (e.target.id === "fbSheet") $("#fbSheet").hidden = true; });
-$("#fbMsg").addEventListener("input", e => LS.set("fbDraft", e.target.value));
+$("#fbMsg").addEventListener("input", e => { LS.set("fbDraft", e.target.value); fbAutoKind(); });
+$("#fbKind").addEventListener("change", () => { FB_AUTO.on = false; useHit("fbKind"); });
 $("#fbSend").onclick = () => sendFb(); $("#fbNoPh").onclick = () => sendFb(true);
 $("#fbContact").addEventListener("input", () => { if ($("#fbContact").value.trim()) $("#fbPhL").classList.remove("need"); });
 $("#bSemAuto").onclick = () => { P.sem = {}; savePrefs(); render(); renderSheet(); };
