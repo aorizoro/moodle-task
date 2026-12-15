@@ -322,6 +322,9 @@ summary{cursor:pointer;padding:4px 0;font-weight:600}
 .pgchips .chip{opacity:.8}.pgchips .chip.on{opacity:1}
 .pgchips .pgn{font-size:calc(11.5px*var(--tz));font-weight:700;color:#fff;background:var(--err);border-radius:99px;padding:0 7px;line-height:18px}
 .pgnews{display:grid;gap:16px;align-items:start}
+.pgnews1{max-width:860px}.pgnews1 .ngh{margin:16px 2px 8px;font-size:calc(13.5px*var(--tz))}.pgnews1 .ngh:first-child{margin-top:6px}
+.pgnews1 .ni summary{align-items:center}.pgnews1 .ni .nt{flex:1;min-width:0}
+.nkchips .chip .i{width:15px;height:15px}.nkchips .nkc{font-size:calc(11.5px*var(--tz));font-weight:700;color:var(--muted);background:var(--track);border-radius:99px;padding:0 7px;line-height:18px}.nkchips .chip.on .nkc{color:inherit;background:color-mix(in srgb,currentColor 18%,transparent)}
 @media (min-width:1000px){ .pgnews{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} }
 .pgnews .pgbox > .hint{padding:6px 0}
 #pgv .ni{margin-bottom:6px}
@@ -2613,7 +2616,7 @@ const I18N = {
     semDates: "תאריכי הסמסטר", semHint: "לפי לוח השנה האקדמי של המוסד. מה שתזין כאן גובר על ברירת המחדל.", semStart: "תחילת הסמסטר", semEnd: "יום הלימודים האחרון",
     exStart: "תחילת המבחנים", exEnd: "סוף המבחנים", semAuto: "↺ מחק את מה שהזנתי",
     tabMore: "עוד", tabMoreT: "עוד דברים", mrSub: "קיצורי דרך לדפים שימושיים שלא צריך כל יום", mrOn: "פועל", mrOff: "כבוי", mrg_study: "לימודים", mrg_alerts: "תזכורות ויומן", mrg_soc: "קהילה", mrg_app: "האפליקציה", mrg_pages: "דפים", mr_set: "הגדרות", mrd_set: "כל ההגדרות של האפליקציה", mr_exams: "מבחנים", mrd_exams: "הבחנים והמבחנים הקרובים", mr_grades: "ציונים", mrd_grades: "כל הציונים לפי קורס", mr_courses: "קורסים", mrd_courses: "חומרים, קבצים ופעילויות", mr_news: "הודעות", mrd_news: "הודעות המרצים וחדש בקורסים", mr_mine: "משימה אישית", mrd_mine: "להוסיף משימה משלך, עם תאריך, לצד המטלות מהמודל", mr_ai: "שליחה ל-AI", mrd_ai: "כל המטלות, המבחנים והמערכת כטקסט ל-ChatGPT, Gemini, Claude", mr_levnet: "מועדים מלב נט", mrd_levnet: "איך להביא את מועדי המבחנים הרשמיים מלב נט", mr_sem: "תאריכי הסמסטר", mrd_sem: "מתי הסמסטר מתחיל ונגמר ומתי המבחנים", mr_filter: "מה מוצג ברשימה", mrd_filter: "סוגי מטלות, ישנות, מוסתרות ומיון", mr_rem: "תזכורות", mrd_rem: "התראה לפני הגשה, מבחן או שיעור", mr_cal: "סנכרון ליומן", mrd_cal: "המטלות והמבחנים ביומן של גוגל או אפל, מתעדכן לבד", mr_join: "הצטרפות לקהילה", mrd_join: "צ׳אט לכל קורס ומטלה, סיכומים, נקודות ודירוג", mr_board: "טבלת הדירוג", mrd_board: "מי עזר הכי הרבה, כללית ולכל קורס", mr_mypts: "הנקודות והדרגה שלי", mrd_mypts: "יומן הנקודות, הדרגה ומה חסר לבאה", mr_wa: "קבוצות וואטסאפ וקהילה", mrd_wa: "הקבוצות של הקורסים, משתמשים מושתקים והגדרות", mr_dash: "עריכת הסקירה", mrd_dash: "אילו כרטיסים מופיעים, בכמה גודל ובאיזה סדר", mr_look: "מראה וצבעים", mrd_look: "ערכת נושא, צבעים משלך ולוגו", mr_inst: "התקנה כאפליקציה", mrd_inst: "אייקון במסך הבית או בשולחן העבודה", mr_acct: "חשבון וסנכרון", mrd_acct: "סנכרון בין המכשירים, גיבוי והתנתקות", mr_wn: "מה חדש", mrd_wn: "מה השתנה בגרסאות האחרונות", mr_tour: "סיור באפליקציה", mrd_tour: "הסבר קצר מההתחלה", mr_fb: "רעיון או באג", mrd_fb: "לשלוח לאורי מאיר הצעה, בעיה או מחמאה", mr_admin: "ניהול הקהילה", mrd_admin: "נקודות ידניות, כל הצ׳אטים והפעילות", adJoinFirst: "צריך קודם להצטרף לקהילה, ואז לפתוח שוב את הקישור", mr_help: "עזרה", mrd_help: "שאלות נפוצות ופתרון בעיות",
-    tabExams: "מבחנים", tabGrades: "ציונים", tabCourses: "קורסים", tabNews: "הודעות", pgGrOn: "להפעיל את הציונים", pgNew: n => n + " חדש", pgChat: "צ׳אט", pgCrsN: n => n + " קורסים פעילים", pgCrsOld: n => "קורסים קודמים (" + n + ")", pgCrsHid: n => n === 1 ? "קורס אחד מוסתר." : n + " קורסים מוסתרים.", pgManage: "ניהול הקורסים", pgAll: "הכל", pgAnn: "הודעות מהמרצים", pgFresh: "חדש בקורסים (שבוע אחרון)", pgFreshNone: "אין משהו חדש בשבוע האחרון", pgExAdd: "בוחן או מבחן", pgExEdit: "מועדי המבחנים",
+    tabExams: "מבחנים", tabGrades: "ציונים", tabCourses: "קורסים", tabNews: "הודעות", pgGrOn: "להפעיל את הציונים", pgNew: n => n + " חדש", pgChat: "צ׳אט", pgCrsN: n => n + " קורסים פעילים", pgCrsOld: n => "קורסים קודמים (" + n + ")", pgCrsHid: n => n === 1 ? "קורס אחד מוסתר." : n + " קורסים מוסתרים.", pgManage: "ניהול הקורסים", pgAll: "הכל", pgAnn: "הודעות מהמרצים", pgFresh: "חדש בקורסים (שבוע אחרון)", nkSub: "מהחדש לישן, עד חודשיים אחורה", nkAll: "כל הסוגים", nkAnn: "הודעות", nkFile: "קבצים", nkLink: "קישורים", nkTask: "מטלות ובחנים", nkGrade: "ציונים", nkDue: "מועדים שזזו", nkNone: "אין כאן פריטים מהסוג הזה", ngToday: "היום", ngWeek: "השבוע האחרון", ngMonth: "החודש האחרון", ngOld: "קודם", pgFreshNone: "אין משהו חדש בשבוע האחרון", pgExAdd: "בוחן או מבחן", pgExEdit: "מועדי המבחנים",
     newsTitle: "הודעות מהקורסים", newsNone: "אין הודעות ב-45 הימים האחרונים", newsOff: "לא הצלחתי לטעון הודעות", markAllRead: "סמן הכל כנקרא", newsOpen: "פתח בפורום ↗",
     newsMore: n => "עוד " + n + " הודעות", newsLess: "הצג פחות", newsLoading: "טוען הודעות…",
     examsTitle: "מבחנים", exNone: "עוד לא הוזנו מועדי מבחנים. Moodle לא מפרסם אותם, אז מזינים פעם אחת לכל קורס.", exAddBtn: "📝 הזן מועדי מבחנים",
@@ -2871,7 +2874,7 @@ const I18N = {
     semDates: "Semester dates", semHint: "From your institution’s academic calendar. What you enter here overrides the default.", semStart: "Semester start", semEnd: "Last day of classes",
     exStart: "Exams start", exEnd: "Exams end", semAuto: "↺ Clear what I entered",
     tabMore: "More", tabMoreT: "More", mrSub: "Shortcuts to useful pages you don’t need every day", mrOn: "On", mrOff: "Off", mrg_study: "Studies", mrg_alerts: "Reminders & calendar", mrg_soc: "Community", mrg_app: "The app", mrg_pages: "Pages", mr_set: "Settings", mrd_set: "All the app’s settings", mr_exams: "Exams", mrd_exams: "Upcoming quizzes and exams", mr_grades: "Grades", mrd_grades: "All grades by course", mr_courses: "Courses", mrd_courses: "Materials, files and activities", mr_news: "Announcements", mrd_news: "Lecturers’ posts and what’s new", mr_mine: "My own task", mrd_mine: "Add a task of your own, with a date, next to Moodle’s", mr_ai: "Send to AI", mrd_ai: "All tasks, exams and timetable as text for ChatGPT, Gemini, Claude", mr_levnet: "Dates from LevNet", mrd_levnet: "How to bring in the official exam dates from LevNet", mr_sem: "Semester dates", mrd_sem: "When the semester starts and ends, and the exams", mr_filter: "What the list shows", mrd_filter: "Task types, old and hidden items, sorting", mr_rem: "Reminders", mrd_rem: "A heads-up before a deadline, exam or class", mr_cal: "Calendar sync", mrd_cal: "Tasks and exams in Google or Apple Calendar, kept up to date", mr_join: "Join the community", mrd_join: "A chat for every course and task, summaries, points and boards", mr_board: "Leaderboard", mrd_board: "Who helped most, overall and per course", mr_mypts: "My points & rank", mrd_mypts: "Your points log, rank and what’s left to the next", mr_wa: "WhatsApp groups & community", mrd_wa: "Course groups, muted users and settings", mr_dash: "Edit the overview", mrd_dash: "Which cards show, their size and order", mr_look: "Look & colours", mrd_look: "Theme, your own colours and logo", mr_inst: "Install the app", mrd_inst: "An icon on your home screen or desktop", mr_acct: "Account & sync", mrd_acct: "Sync between devices, backup and sign out", mr_wn: "What’s new", mrd_wn: "What changed in recent versions", mr_tour: "App tour", mrd_tour: "A short walk-through from the start", mr_fb: "Idea or bug", mrd_fb: "Send Ori Meir a suggestion, a problem or a compliment", mr_admin: "Community admin", mrd_admin: "Manual points, all chats and activity", adJoinFirst: "Join the community first, then open the link again", mr_help: "Help", mrd_help: "Common questions and fixes",
-    tabExams: "Exams", tabGrades: "Grades", tabCourses: "Courses", tabNews: "News", pgGrOn: "Turn grades on", pgNew: n => n + " new", pgChat: "Chat", pgCrsN: n => n + " active courses", pgCrsOld: n => "Earlier courses (" + n + ")", pgCrsHid: n => n === 1 ? "1 course is hidden." : n + " courses are hidden.", pgManage: "Manage courses", pgAll: "All", pgAnn: "From the lecturers", pgFresh: "New in your courses (last week)", pgFreshNone: "Nothing new in the last week", pgExAdd: "Quiz or exam", pgExEdit: "Exam dates",
+    tabExams: "Exams", tabGrades: "Grades", tabCourses: "Courses", tabNews: "News", pgGrOn: "Turn grades on", pgNew: n => n + " new", pgChat: "Chat", pgCrsN: n => n + " active courses", pgCrsOld: n => "Earlier courses (" + n + ")", pgCrsHid: n => n === 1 ? "1 course is hidden." : n + " courses are hidden.", pgManage: "Manage courses", pgAll: "All", pgAnn: "From the lecturers", pgFresh: "New in your courses (last week)", nkSub: "Newest first, going back two months", nkAll: "All kinds", nkAnn: "Announcements", nkFile: "Files", nkLink: "Links", nkTask: "Tasks & quizzes", nkGrade: "Grades", nkDue: "Moved deadlines", nkNone: "Nothing of this kind here", ngToday: "Today", ngWeek: "Last 7 days", ngMonth: "Last 30 days", ngOld: "Earlier", pgFreshNone: "Nothing new in the last week", pgExAdd: "Quiz or exam", pgExEdit: "Exam dates",
     newsTitle: "Course announcements", newsNone: "No announcements in the last 45 days", newsOff: "Couldn’t load announcements", markAllRead: "Mark all read", newsOpen: "Open in forum ↗",
     newsMore: n => n + " more", newsLess: "Show less", newsLoading: "Loading announcements…",
     examsTitle: "Exams", exNone: "No exam dates yet. Moodle doesn’t publish them, so you enter them once per course.", exAddBtn: "📝 Enter exam dates",
@@ -3129,7 +3132,7 @@ const I18N = {
     semDates: "Dates du semestre", semHint: "Selon le calendrier académique de l’établissement. Ce que vous saisissez ici remplace la valeur par défaut.", semStart: "Début du semestre", semEnd: "Dernier jour de cours",
     exStart: "Début des examens", exEnd: "Fin des examens", semAuto: "↺ Effacer mes dates",
     tabMore: "Plus", tabMoreT: "Plus", mrSub: "Des raccourcis vers des pages utiles dont on n’a pas besoin chaque jour", mrOn: "Activé", mrOff: "Désactivé", mrg_study: "Études", mrg_alerts: "Rappels et agenda", mrg_soc: "Communauté", mrg_app: "L’application", mrg_pages: "Pages", mr_set: "Réglages", mrd_set: "Tous les réglages de l’application", mr_exams: "Examens", mrd_exams: "Contrôles et examens à venir", mr_grades: "Notes", mrd_grades: "Toutes les notes par cours", mr_courses: "Cours", mrd_courses: "Supports, fichiers et activités", mr_news: "Annonces", mrd_news: "Messages des enseignants et nouveautés", mr_mine: "Tâche perso", mrd_mine: "Ajouter votre propre tâche, avec une date, à côté de Moodle", mr_ai: "Envoyer à l’IA", mrd_ai: "Devoirs, examens et emploi du temps en texte pour ChatGPT, Gemini, Claude", mr_levnet: "Dates de LevNet", mrd_levnet: "Comment importer les dates d’examen officielles de LevNet", mr_sem: "Dates du semestre", mrd_sem: "Début et fin du semestre, et les examens", mr_filter: "Ce que montre la liste", mrd_filter: "Types de devoirs, anciens et masqués, tri", mr_rem: "Rappels", mrd_rem: "Une alerte avant une échéance, un examen ou un cours", mr_cal: "Synchro agenda", mrd_cal: "Devoirs et examens dans Google ou Apple Agenda, à jour", mr_join: "Rejoindre la communauté", mrd_join: "Un chat par cours et devoir, résumés, points et classements", mr_board: "Classement", mrd_board: "Qui a le plus aidé, général et par cours", mr_mypts: "Mes points et rang", mrd_mypts: "Journal des points, rang et ce qui manque", mr_wa: "Groupes WhatsApp et communauté", mrd_wa: "Groupes des cours, utilisateurs masqués, réglages", mr_dash: "Modifier l’aperçu", mrd_dash: "Quelles cartes, leur taille et leur ordre", mr_look: "Apparence et couleurs", mrd_look: "Thème, vos couleurs et logo", mr_inst: "Installer l’app", mrd_inst: "Une icône sur l’écran d’accueil ou le bureau", mr_acct: "Compte et synchro", mrd_acct: "Synchro entre appareils, sauvegarde et déconnexion", mr_wn: "Nouveautés", mrd_wn: "Ce qui a changé récemment", mr_tour: "Visite de l’app", mrd_tour: "Une courte présentation depuis le début", mr_fb: "Idée ou bug", mrd_fb: "Envoyer à Ori Meir une idée, un problème ou un compliment", mr_admin: "Gestion de la communauté", mrd_admin: "Points manuels, tous les chats, l’activité", adJoinFirst: "Rejoignez d’abord la communauté, puis rouvrez le lien", mr_help: "Aide", mrd_help: "Questions fréquentes et solutions",
-    tabExams: "Examens", tabGrades: "Notes", tabCourses: "Cours", tabNews: "Annonces", pgGrOn: "Activer les notes", pgNew: n => n + " nouv.", pgChat: "Chat", pgCrsN: n => n + " cours actifs", pgCrsOld: n => "Cours précédents (" + n + ")", pgCrsHid: n => n === 1 ? "1 cours masqué." : n + " cours masqués.", pgManage: "Gérer les cours", pgAll: "Tout", pgAnn: "Des enseignants", pgFresh: "Nouveau dans vos cours (7 jours)", pgFreshNone: "Rien de nouveau cette semaine", pgExAdd: "Contrôle ou examen", pgExEdit: "Dates d’examen",
+    tabExams: "Examens", tabGrades: "Notes", tabCourses: "Cours", tabNews: "Annonces", pgGrOn: "Activer les notes", pgNew: n => n + " nouv.", pgChat: "Chat", pgCrsN: n => n + " cours actifs", pgCrsOld: n => "Cours précédents (" + n + ")", pgCrsHid: n => n === 1 ? "1 cours masqué." : n + " cours masqués.", pgManage: "Gérer les cours", pgAll: "Tout", pgAnn: "Des enseignants", pgFresh: "Nouveau dans vos cours (7 jours)", nkSub: "Du plus récent au plus ancien, jusqu’à deux mois", nkAll: "Tous les types", nkAnn: "Annonces", nkFile: "Fichiers", nkLink: "Liens", nkTask: "Devoirs et quiz", nkGrade: "Notes", nkDue: "Échéances déplacées", nkNone: "Rien de ce type ici", ngToday: "Aujourd’hui", ngWeek: "7 derniers jours", ngMonth: "30 derniers jours", ngOld: "Plus ancien", pgFreshNone: "Rien de nouveau cette semaine", pgExAdd: "Contrôle ou examen", pgExEdit: "Dates d’examen",
     newsTitle: "Annonces des cours", newsNone: "Aucune annonce depuis 45 jours", newsOff: "Impossible de charger les annonces", markAllRead: "Tout marquer comme lu", newsOpen: "Ouvrir dans le forum ↗",
     newsMore: n => n + " de plus", newsLess: "Afficher moins", newsLoading: "Chargement des annonces…",
     examsTitle: "Examens", exNone: "Aucune date d’examen. Moodle ne les publie pas : saisissez-les une fois par cours.", exAddBtn: "📝 Saisir les dates d’examen",
@@ -3405,7 +3408,9 @@ async function fetchAll() {
   LS.set("uid", info.userid); applyZl(tasks, now);
   return { tasks, diag: [...diag], courses, user: info.fullname || "", userid: info.userid, at: now, contents: (V.data && V.data.contents) || {}, news: (V.data && V.data.news) || null };
 }
-/* announcements: the "news" forum of every current course (the one teachers post to) */
+/* announcements: the "news" forum of every current course (the one teachers post to).
+   Further back since 1.11.0-beta.9 (a student, 15.12: "to see messages older than a week too"): two months, up to 12 per course, 60 in all */
+const NEWS_DAYS = 60;
 async function fetchNews(d) {
   const now = nowS();
   const cids = d.courses.filter(c => !isOff(c.id) && (!c.end || c.end > now - 14 * DAY)).map(c => c.id);
@@ -3413,20 +3418,20 @@ async function fetchNews(d) {
   const fr = await call("mod_forum_get_forums_by_courses", { courseids: cids });
   const forums = (Array.isArray(fr) ? fr : []).filter(f => f.type === "news" && cids.includes(Number(f.course)));
   const res = await pool(forums, 3, async f => {
-    try { return [f, await call("mod_forum_get_forum_discussions", { forumid: f.id, page: 0, perpage: 6 })]; }
+    try { return [f, await call("mod_forum_get_forum_discussions", { forumid: f.id, page: 0, perpage: 12 })]; }
     catch (e) {
       if (e.code === "invalidtoken" || e.code === "network") throw e;
-      try { return [f, await call("mod_forum_get_forum_discussions_paginated", { forumid: f.id, sortby: "timemodified", sortdirection: "DESC", page: 0, perpage: 6 })]; } catch (e2) { return [f, null]; }
+      try { return [f, await call("mod_forum_get_forum_discussions_paginated", { forumid: f.id, sortby: "timemodified", sortdirection: "DESC", page: 0, perpage: 12 })]; } catch (e2) { return [f, null]; }
     }
   });
   const out = [];
   for (const [f, r] of res) for (const p of (r && r.discussions) || []) {
-    const at = Number(p.created || p.timemodified) || 0; if (at < now - 45 * DAY) continue;
+    const at = Number(p.created || p.timemodified) || 0; if (at < now - NEWS_DAYS * DAY) continue;
     out.push({ id: Number(p.discussion || p.id), cid: Number(f.course), subj: stripHtml(p.subject || p.name || ""), msg: stripHtml(p.message || "").slice(0, 3000),
       by: stripHtml(p.userfullname || ""), at, pinned: !!p.pinned, url: M.url + "/mod/forum/discuss.php?d=" + Number(p.discussion || p.id),
       files: (p.attachments || []).map(a => ({ n: a.filename || "", u: a.fileurl || "", s: a.filesize || 0 })).filter(a => a.u).slice(0, 6), links: introLinks(p.message) });
   }
-  return out.sort((a, b) => b.at - a.at).slice(0, 25);
+  return out.sort((a, b) => b.at - a.at).slice(0, 60);
 }
 /* the course topic (section) that holds a task usually also holds its exercise sheet / slides: keep those files per task */
 async function fetchContents(d) {
@@ -4786,7 +4791,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.8";
+const APP_VERSION = "1.11.0-beta.9";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5114,7 +5119,7 @@ function markRead(ids) { const r = newsRead(); for (const i of ids) if (!r.inclu
 const FR_LBL = { task: "frTask", quiz: "frQuiz", file: "frFile", link: "frLink", grade: "frGrade", due: "frDue" };
 const FR_IC = { task: "file-up", quiz: "circle-check", file: "file-text", link: "link", grade: "award", due: "calendar-range" };
 const frLbl = x => x.k === "due" ? t(x.nd > x.old ? "frDueLater" : "frDueEarlier", clockTxt(x.nd)) : t(FR_LBL[x.k]);      // Ilai: "an alert when a deadline is moved"   // "new in your courses": an icon in the course colour, so a new file never looks like an announcement
-const freshAll = () => (LS.get("fresh", []) || []).filter(x => x && !isOff(x.cid) && nowS() - x.at < 7 * DAY).map(x => x.seen || !rdHas("f|" + x.id) ? x : Object.assign({}, x, { seen: 1 }));
+const freshAll = (days) => (LS.get("fresh", []) || []).filter(x => x && !isOff(x.cid) && nowS() - x.at < (days || 7) * DAY).map(x => x.seen || !rdHas("f|" + x.id) ? x : Object.assign({}, x, { seen: 1 }));
 async function freshScan(d) {
   const now = nowS(), add = [], acts = d.tasks.filter(isAct);           // assignments, quizzes and other Moodle activities with a deadline (the automatic checker…)
   let known = LS.get("knownT", null);
@@ -5154,7 +5159,7 @@ async function freshScan(d) {
     LS.set("knownFAt", Date.now());
   }
   if (!add.length) return;
-  const seen = new Set(), list = add.concat(LS.get("fresh", []) || []).filter(x => x && now - x.at < 10 * DAY && !seen.has(x.id) && seen.add(x.id)).slice(0, 40);
+  const seen = new Set(), list = add.concat(LS.get("fresh", []) || []).filter(x => x && now - x.at < NEWS_DAYS * DAY && !seen.has(x.id) && seen.add(x.id)).slice(0, 200);
   LS.set("fresh", list); useHit("fresh");
   if (P.newAl === false) return;
   if (V.data === d) render();
@@ -5221,7 +5226,7 @@ async function gradeScan(d, force, only) {
     }
     try { LS.set("grades", out); } catch (e) {}
     if (add.length) {
-      const seen = new Set(), list = add.concat(LS.get("fresh", []) || []).filter(x => x && now - x.at < 10 * DAY && !seen.has(x.id) && seen.add(x.id)).slice(0, 40);
+      const seen = new Set(), list = add.concat(LS.get("fresh", []) || []).filter(x => x && now - x.at < NEWS_DAYS * DAY && !seen.has(x.id) && seen.add(x.id)).slice(0, 200);
       LS.set("fresh", list); useHit("gradeNew");
       if (pushOn()) try {
         const reg = await navigator.serviceWorker.ready, shown = add.filter(x => !isOff(x.cid));
@@ -5489,9 +5494,9 @@ function freshItemHTML(x) {
     : x.k === "grade" ? '<button class="' + cls + '" data-frcrs="' + x.cid + '" data-frid="' + esc(x.id) + '" style="--c:' + colorOf(x.cid) + '">' + inner + "</button>"
     : (x => x.k === "file" && isMoodleFile(x.u) ? '<div class="frw">' + x.a + dlBtn(x.u, x.n) + "</div>" : x.a)({ k: x.k, u: x.u, n: x.n, a: '<a class="' + cls + '" href="' + esc(fileHref(x.u)) + '" target="_blank" rel="noopener noreferrer" data-frid="' + esc(x.id) + '" style="--c:' + colorOf(x.cid) + '">' + inner + "</a>" });
 }
-function newsItemHTML(n, d) {
+function newsItemHTML(n, d, withIc) {
   const c = d.courses.find(y => y.id === n.cid), own = (n.files || []).concat((n.links || []).map(l => ({ n: l.n, u: l.u, link: /\/pluginfile\.php\//.test(l.u) ? 0 : 1 })));
-  return '<details class="ni' + (isNewNews(n) ? " new" : "") + '" data-nid="' + n.id + '" style="--c:' + colorOf(n.cid) + '"' + (V.newsOpen.has(n.id) ? " open" : "") + '><summary><span class="nt"><b><bdi>' + esc(n.subj) + "</bdi></b><small><bdi>" +
+  return '<details class="ni' + (isNewNews(n) ? " new" : "") + '" data-nid="' + n.id + '" style="--c:' + colorOf(n.cid) + '"' + (V.newsOpen.has(n.id) ? " open" : "") + '><summary>' + (withIc ? '<span class="fric">' + ic("megaphone") + "</span>" : "") + '<span class="nt"><b><bdi>' + esc(n.subj) + "</bdi></b><small><bdi>" +
     esc(shortName(c ? c.name : "")) + "</bdi>" + (n.by ? " · <bdi>" + esc(n.by) + "</bdi>" : "") + " · " + esc(ago(n.at)) + '</small></span></summary><div class="nm"><pre>' + esc(n.msg) + "</pre>" +
     (own.length ? '<div class="files">' + own.map(fileLink).join("") + "</div>" : "") + '<a class="op" href="' + esc(n.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t("newsOpen")) + "</a></div></details>";
 }
@@ -5539,7 +5544,7 @@ function setView(v, fromHistory) {
 /* ---------- tablet & computer: more tabs. There's room for them, so grades, courses, announcements and exams – which on a phone are windows – get a page each ---------- */
 const XTABS = ["exams", "grades", "courses", "news", "more"], XT_T = { exams: "tabExams", grades: "tabGrades", courses: "tabCourses", news: "tabNews", more: "tabMore" };
 const xtabsOn = () => document.body.classList.contains("app") && matchMedia("(min-width:600px)").matches;
-const PG = { nc: 0, old: false, enter: 0 };
+const PG = { nc: 0, nk: "", nAll: false, old: false, enter: 0 };
 function goGrades(cid) {
   $$(".sheet:not([hidden])").forEach(sh => sh.hidden = true);
   if (cid) GP.open[cid] = true;
@@ -5593,18 +5598,34 @@ function pgCourses(d, now) {
   if (hid) h += '<p class="hint" style="margin-top:14px">' + esc(t("pgCrsHid", hid)) + ' <button class="link" data-pgset="courses">' + esc(t("pgManage")) + "</button></p>";
   return h;
 }
+/* the announcements page (a student, 15.12, Meir: "make it clear"): one list, newest first, in time groups (today, this week, this month, earlier),
+   going back two months; filtered by course and by kind (announcements, files, links, tasks and quizzes, grades, moved deadlines) */
+const NK = [["ann", "megaphone", "nkAnn"], ["file", "file-text", "nkFile"], ["link", "link", "nkLink"], ["task", "file-up", "nkTask"], ["grade", "award", "nkGrade"], ["due", "calendar-range", "nkDue"]];
+const nkOf = it => it.n ? "ann" : it.x.k === "quiz" ? "task" : it.x.k;
 function pgNews(d) {
-  const all = (d.news || []).filter(n => !isOff(n.cid)), fr = freshAll().filter(x => x.k === "grade" ? grOn() : P.newAl !== false);
+  const all = (d.news || []).filter(n => !isOff(n.cid)), fr = freshAll(NEWS_DAYS).filter(x => x.k === "grade" ? grOn() : P.newAl !== false);
   const cids = [...new Set(all.map(n => n.cid).concat(fr.map(x => x.cid)))], cs = d.courses.filter(c => cids.includes(c.id));
   if (PG.nc && !cids.includes(PG.nc)) PG.nc = 0;
-  const L = all.filter(n => !PG.nc || n.cid === PG.nc), F = fr.filter(x => !PG.nc || x.cid === PG.nc);
-  const nNew = all.filter(isNewNews).length + fr.filter(x => !x.seen).length;
-  const cnt = cid => all.filter(n => n.cid === cid && isNewNews(n)).length + fr.filter(x => x.cid === cid && !x.seen).length;
-  let h = pgHead("megaphone", t("newsTitle"), d.news ? "" : esc(V.loading || V.newsLoading ? t("newsLoading") : t("newsOff")), nNew ? '<button class="btn" data-pgread>' + ic("check") + " " + esc(t("markAllRead")) + "</button>" : "");
+  const items = all.map(n => ({ at: n.at, cid: n.cid, n })).concat(fr.map(x => ({ at: x.at, cid: x.cid, x }))).sort((a, b) => b.at - a.at);
+  const byC = items.filter(it => !PG.nc || it.cid === PG.nc), kinds = NK.filter(k => byC.some(it => nkOf(it) === k[0]));
+  if (PG.nk && !kinds.some(k => k[0] === PG.nk)) PG.nk = "";
+  const L = byC.filter(it => !PG.nk || nkOf(it) === PG.nk);
+  const isNew = it => it.n ? isNewNews(it.n) : !it.x.seen;
+  const nNew = items.filter(isNew).length, cnt = cid => items.filter(it => it.cid === cid && isNew(it)).length;
+  let h = pgHead("megaphone", t("newsTitle"), d.news ? esc(t("nkSub")) : esc(V.loading || V.newsLoading ? t("newsLoading") : t("newsOff")), nNew ? '<button class="btn" data-pgread>' + ic("check") + " " + esc(t("markAllRead")) + "</button>" : "");
   if (cs.length > 1) h += '<div class="pgchips"><button class="chip' + (!PG.nc ? " on" : "") + '" data-pgnc="0">' + esc(t("pgAll")) + "</button>" +
     cs.map(c => { const n = cnt(c.id); return '<button class="chip' + (PG.nc === c.id ? " on" : "") + '" data-pgnc="' + c.id + '" style="--c:' + colorOf(c.id) + '"><i class="cd0"></i><bdi>' + esc(shortName(c.name)) + "</bdi>" + (n ? '<span class="pgn">' + n + "</span>" : "") + "</button>"; }).join("") + "</div>";
-  h += '<div class="pgnews"><div><div class="pgsec">' + ic("megaphone") + esc(t("pgAnn")) + "</div>" + (L.length ? L.map(n => newsItemHTML(n, d)).join("") : '<p class="hint">' + esc(t("newsNone")) + "</p>") + "</div>";
-  h += '<div><div class="pgsec">' + ic("sparkles") + esc(t("pgFresh")) + '</div><div class="frl">' + (F.length ? F.map(freshItemHTML).join("") : '<p class="hint">' + esc(t("pgFreshNone")) + "</p>") + "</div></div></div>";
+  if (kinds.length > 1) h += '<div class="pgchips nkchips"><button class="chip' + (!PG.nk ? " on" : "") + '" data-pgnk="">' + esc(t("nkAll")) + '<span class="nkc">' + byC.length + "</span></button>" +
+    kinds.map(k => '<button class="chip' + (PG.nk === k[0] ? " on" : "") + '" data-pgnk="' + k[0] + '">' + ic(k[1]) + esc(t(k[2])) + '<span class="nkc">' + byC.filter(it => nkOf(it) === k[0]).length + "</span></button>").join("") + "</div>";
+  const now = nowS(), t0 = new Date(); t0.setHours(0, 0, 0, 0); const today = t0.getTime() / 1000;
+  const grp = at => at >= today ? "ngToday" : at >= now - 7 * DAY ? "ngWeek" : at >= now - 30 * DAY ? "ngMonth" : "ngOld";
+  const N = PG.nAll ? L.length : 40; let last = "", body = "";
+  for (const it of L.slice(0, N)) {
+    const gk = grp(it.at); if (gk !== last) { body += '<div class="pgsec ngh">' + esc(t(gk)) + "</div>"; last = gk; }
+    body += it.n ? newsItemHTML(it.n, d, true) : freshItemHTML(it.x);
+  }
+  h += '<div class="pgnews1 frl">' + (L.length ? body : '<p class="hint">' + esc(t(items.length ? "nkNone" : "newsNone")) + "</p>") +
+    (L.length > N ? '<button class="link" data-pgnmore>' + esc(t("newsMore", L.length - N)) + "</button>" : "") + "</div>";
   return h;
 }
 /* "More": the useful pages people rarely find (they were only in Settings or behind a card), as clear shortcuts in groups */
@@ -5669,7 +5690,9 @@ $("#pgv").addEventListener("click", e => {
   { const b = g("[data-pgchat]"); if (b) { const cid = Number(b.dataset.pgchat); useHit("pgChat"); return socEnsure(() => SOC.openChat(cid, "c")); } }
   if (g("[data-pgold]")) { PG.old = !PG.old; return renderPage(); }
   { const b = g("[data-pgset]"); if (b) return openSetPage(b.dataset.pgset); }
-  { const b = g("[data-pgnc]"); if (b) { PG.nc = Number(b.dataset.pgnc); useHit("pgNewsCrs"); return renderPage(); } }
+  { const b = g("[data-pgnc]"); if (b) { PG.nc = Number(b.dataset.pgnc); PG.nAll = false; useHit("pgNewsCrs"); return renderPage(); } }
+  { const b = g("[data-pgnk]"); if (b) { PG.nk = b.dataset.pgnk; PG.nAll = false; useHit("pgNewsKind"); return renderPage(); } }
+  if (g("[data-pgnmore]")) { PG.nAll = true; useHit("pgNewsMore"); return renderPage(); }
   if (g("[data-pgread]")) { markRead(((V.data && V.data.news) || []).map(n => n.id)); freshSeen(null); return render(); }
   if (g("[data-pgexadd]")) return openExams(true);
   { const b = g("[data-exdone]"); if (b) return exDoneTap(b); }
@@ -6218,6 +6241,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.9", at: "2026-12-15 22:00", th: [],
+    he: ["📢 עמוד ההודעות מסודר מחדש: רשימה אחת מהחדש לישן, מחולקת להיום, השבוע, החודש וקודם, עד חודשיים אחורה. אפשר לסנן לפי קורס ולפי סוג: הודעות, קבצים, קישורים, מטלות, ציונים ומועדים שזזו"],
+    en: ["📢 The announcements page is tidied up: one list, newest first, split into today, this week, this month and earlier, going back two months. Filter by course and by kind: announcements, files, links, tasks, grades and moved deadlines"],
+    fr: ["📢 La page des annonces est réorganisée : une seule liste, du plus récent au plus ancien, par aujourd’hui, cette semaine, ce mois et avant, jusqu’à deux mois. Filtrez par cours et par type : annonces, fichiers, liens, devoirs, notes et échéances déplacées"] },
   { v: "1.11.0-beta.8", at: "2026-12-15 20:00", th: [],
     he: ["💬 בצ׳אט של מטלה רואים אם כבר הגשת: ״הוגש ✓״ או ״לא הוגש״, גם בחלון הצ׳אט וגם ברשימת הצ׳אטים"],
     en: ["💬 A task’s chat shows whether you’ve submitted: “Submitted ✓” or “Not submitted”, in the chat and in the chat list"],
