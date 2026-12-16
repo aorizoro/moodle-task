@@ -1042,7 +1042,8 @@ export default {
     { const m = /^\/fbimg\/([0-9a-f]{36})$/.exec(path);
       if (m && req.method === "GET") {
         const im = await community(env).getImg(m[1]); if (!im) return new Response("not found", { status: 404 });
-        return new Response(im.data, { headers: { "Content-Type": im.type, "Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'" } });
+        // ...H: the app itself may read it (CORS), so Meir's requests screen shows the picture inside the app instead of a link (17.12: the link failed in his browser)
+        return new Response(im.data, { headers: { ...H, "Content-Type": im.type, "Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'" } });
       } }
     { const m = /^\/sfile\/([0-9a-f]{36})(?:\/[^/]*)?$/.exec(path);       // a shared summary / solution: behind a link nobody can guess (only community members see it in a chat)
       if (m && req.method === "GET") {
