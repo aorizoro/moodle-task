@@ -1219,6 +1219,8 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 .grv.dim{background:none;color:var(--muted);font-size:calc(12px*var(--tz));font-weight:600}.grt.dim{color:var(--muted);font-weight:600}
 .g-hi{color:#1e8e3e}.grv.g-hi{background:color-mix(in srgb,#1e8e3e 13%,var(--card))}.g-mid{color:#b06000}.grv.g-mid{background:color-mix(in srgb,#f29900 15%,var(--card))}.g-lo{color:#c5221f}.grv.g-lo{background:color-mix(in srgb,#d93025 13%,var(--card))}
 .grrow.none{opacity:.7}.grsub{margin:12px 2px 2px;font-size:calc(12.5px*var(--tz));font-weight:700;color:var(--muted)}
+.fixcta .i{width:18px;height:18px;color:var(--accent-t);flex:none}.fixcta b{color:var(--text)}
+.gsrow{padding:10px 0;border-bottom:1px solid var(--line)}.gsrow:last-child{border-bottom:0}.gsrow > b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:calc(14px*var(--tz))}.gsrow .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}.gsrow .pchips{margin-top:8px}.gsrow .pchips button{min-height:36px}
 .crsgrp{margin:8px 0;padding:10px 12px;border-radius:14px;background:var(--row)}.crsgrp > b{display:flex;align-items:center;gap:6px;font-size:calc(14px*var(--tz))}.crsgrp > b .i{width:16px;height:16px}.crsgrp .pchips{margin:8px 0 4px}.crsgrp small{display:block}
 .tkgrp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.tkgrp .i{width:15px;height:15px;flex:none}
 #fbKind.fbkflash{animation:fbkf .9s ease}@keyframes fbkf{0%,40%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:none}}@media (prefers-reduced-motion:reduce){#fbKind.fbkflash{animation:none}}
@@ -2099,6 +2101,9 @@ input[type=text]:focus,input[type=search]:focus,input[type=password]:focus,input
       <div class="stitle" data-i18n="campusTitle"></div>
       <div class="hint" data-i18n="campusHint"></div>
       <div class="srow"><select id="campus" style="width:100%"></select></div>
+      <div class="stitle" data-i18n="grpSetT"></div>
+      <div class="hint" data-i18n="grpSetH"></div>
+      <div id="grpSet"></div>
       <div class="stitle" data-i18n="kwTitle"></div>
       <div class="hint" data-i18n="kwHint"></div>
       <div class="kwadd"><input type="text" id="kwIn" maxlength="40" autocomplete="off" data-i18n-ph="kwPh"><button class="primary" id="kwAdd" data-i18n="kwAdd"></button></div>
@@ -2523,7 +2528,7 @@ const I18N = {
     oldTitle: "מטלות ישנות", oldHideLbl: "הסתר לגמרי מטלות ישנות שלא הוגשו",
     zlTitle: "קישורי זום שמופיעים כמטלה", zlHint: "חלק מהמרצים מעלים קישור לשיעור כמטלה במודל, ואז זה נראה כמו משהו להגיש.",
     zlZoom: "הצג כשיעור זום (לא כמטלה)", zlShow: "הצג כמטלה רגילה", zlHide: "הסתר לגמרי",
-    campusTitle: "המכון שלי", campusHint: "מסתיר מטלות של המכון השני לפי שם הקורס. שימושי אם מופיעים כאן קורסים של מכון אחר.",
+    campusTitle: "המכון שלי", grpSetT: "הקבוצות שלי", grpSetH: "בקורס שיש בו כמה קבוצות או מסלול פרונטלי/היברידי, בוחרים כאן את הקבוצה שלך, ומטלות וזום של קבוצות אחרות לא יופיעו (גם לא בהתראות). זה לא קשור לבחירת המכון. אפשר לבחור גם בדף של כל קורס.", grpSetNone: "לא מצאנו כרגע קורס שיש בו כמה קבוצות. כשיהיה כזה, הוא יופיע כאן.", grpSetNot: "עוד לא נבחרה", ft_grp: "הקבוצה שלי בקורס", ft_fix: "מה אפשר לשפר", fd_fix: "בציונים: מטלות שהוגשו באיחור וציונים מתחת ל-100, במקום אחד, עם ״טיפלתי״.", fixCta: n => n === 1 ? "דבר אחד שאפשר לשפר" : n + " דברים שאפשר לשפר", fixCtaS: "הוגש באיחור או ציון מתחת ל-100", fd_grp: "הגדרות ← סינון מטלות ← הקבוצות שלי: בקורס עם כמה קבוצות רואים רק את מה ששייך לקבוצה שלך.", campusHint: "מסתיר מטלות של המכון השני לפי שם הקורס. שימושי אם מופיעים כאן קורסים של מכון אחר.",
     campusAny: "לא משנה — הצג הכל", campusLev: "מכון לב (מסתיר טל ותבונה)", campusTal: "מכון טל (מסתיר לב)",
     kwTitle: "הסתרה לפי מילים", kwHint: "מטלה שבשמה או בשם הקורס שלה מופיעה אחת המילים (כמילה שלמה) לא תוצג. למשל ״קבוצה ב״ או שם של מרצה.",
     kwPh: "מילה או ביטוי", kwAdd: "הוסף", kwSug: "הצעות:", kwRemove: "הסר", hidTitle: "מה שהסתרתי ידנית", acctTitle: "החשבון שלי",
@@ -2781,7 +2786,7 @@ const I18N = {
     oldTitle: "Old tasks", oldHideLbl: "Hide old unsubmitted tasks completely",
     zlTitle: "Zoom links posted as tasks", zlHint: "Some lecturers post a class link as an assignment in Moodle, so it looks like something to submit.",
     zlZoom: "Show as a Zoom class (not a task)", zlShow: "Show as a normal task", zlHide: "Hide completely",
-    campusTitle: "My campus", campusHint: "Hides the other campus’s tasks by course name. Handy if you see courses from another campus.",
+    campusTitle: "My campus", grpSetT: "My groups", grpSetH: "In a course with several groups or a frontal/hybrid track, pick your group here, and other groups’ tasks and Zoom won’t show (in reminders either). This has nothing to do with the campus choice. You can also pick it on each course’s page.", grpSetNone: "No course with several groups found right now. When there is one, it will show here.", grpSetNot: "Not picked yet", ft_grp: "My group in a course", ft_fix: "What you can improve", fd_fix: "In grades: tasks submitted late and grades under 100, in one place, with “Handled”.", fixCta: n => n === 1 ? "1 thing you can improve" : n + " things you can improve", fixCtaS: "Submitted late or graded under 100", fd_grp: "Settings → Task filters → My groups: in a course with several groups, see only what belongs to yours.", campusHint: "Hides the other campus’s tasks by course name. Handy if you see courses from another campus.",
     campusAny: "Doesn’t matter — show all", campusLev: "Machon Lev (hides Tal and Tavuna)", campusTal: "Machon Tal (hides Lev)",
     kwTitle: "Hide by words", kwHint: "A task whose name or course name contains one of these words (as a whole word) is not shown. For example “Group B” or a lecturer’s name.",
     kwPh: "Word or phrase", kwAdd: "Add", kwSug: "Suggestions:", kwRemove: "Remove", hidTitle: "What I hid by hand", acctTitle: "My account",
@@ -3039,7 +3044,7 @@ const I18N = {
     oldTitle: "Anciens devoirs", oldHideLbl: "Masquer complètement les anciens devoirs non rendus",
     zlTitle: "Liens Zoom publiés comme devoirs", zlHint: "Certains enseignants publient un lien de cours comme devoir dans Moodle, ce qui ressemble à quelque chose à rendre.",
     zlZoom: "Afficher comme cours Zoom (pas un devoir)", zlShow: "Afficher comme un devoir normal", zlHide: "Masquer complètement",
-    campusTitle: "Mon campus", campusHint: "Masque les devoirs de l’autre campus d’après le nom du cours. Utile si vous voyez des cours d’un autre campus.",
+    campusTitle: "Mon campus", grpSetT: "Mes groupes", grpSetH: "Dans un cours à plusieurs groupes ou à cursus présentiel/hybride, choisissez ici votre groupe : les devoirs et Zoom des autres groupes ne s’afficheront plus (ni dans les rappels). Sans rapport avec le choix du campus. Aussi possible sur la page de chaque cours.", grpSetNone: "Aucun cours à plusieurs groupes pour l’instant. S’il y en a un, il apparaîtra ici.", grpSetNot: "Pas encore choisi", ft_grp: "Mon groupe dans un cours", ft_fix: "Ce que vous pouvez améliorer", fd_fix: "Dans les notes : devoirs rendus en retard et notes sous 100, au même endroit, avec « Traité ».", fixCta: n => n === 1 ? "1 point à améliorer" : n + " points à améliorer", fixCtaS: "Rendu en retard ou note sous 100", fd_grp: "Réglages → Filtres → Mes groupes : dans un cours à plusieurs groupes, ne voir que ce qui concerne le vôtre.", campusHint: "Masque les devoirs de l’autre campus d’après le nom du cours. Utile si vous voyez des cours d’un autre campus.",
     campusAny: "Peu importe — tout afficher", campusLev: "Machon Lev (masque Tal et Tavuna)", campusTal: "Machon Tal (masque Lev)",
     kwTitle: "Masquer par mots", kwHint: "Un devoir dont le nom ou le cours contient l’un de ces mots (mot entier) n’est pas affiché. Par exemple « Groupe B » ou le nom d’un enseignant.",
     kwPh: "Mot ou expression", kwAdd: "Ajouter", kwSug: "Suggestions :", kwRemove: "Retirer", hidTitle: "Ce que j’ai masqué à la main", acctTitle: "Mon compte",
@@ -4890,7 +4895,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.14";
+const APP_VERSION = "1.11.0-beta.15";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5220,7 +5225,7 @@ Object.assign(I18N.he, {
   fbtNewFb: "פידבק חדש", fbtSent: "נשלח, תודה! אם תהיה תשובה, היא תופיע ב״עוד ← פידבק ← הפניות שלי״",
   fbtMine: "הפניות שלי", fbtNewN: n => n === 1 ? "תשובה חדשה" : n + " תשובות חדשות", fbtTitle: "הפניות שלי", fbtNone: "עוד לא שלחת פידבק מהמכשיר הזה.",
   fbtSub: "כל פידבק ששלחת הוא שיחה: כשאורי מאיר עונה, התשובה מופיעה כאן ואפשר להמשיך לכתוב.",
-  fbtAns: "✓ נענתה", fbtWait: "ממתינה לתשובה", fbtClosed: "סגורה", fbtMe: "את/ה", fbtTeam: "אורי מאיר · MoodlePro", fbtPh: "כתיבת הודעה…", fbtSend: "שליחה",
+  fbtAns: "✓ נענתה", fbtWait: "ממתינה לתשובה", fbtUnk: "לא מעודכן כרגע", fbtChk: "בודק…", fbtUnkF: "לא הצלחנו לבדוק עכשיו אם יש תשובות.", fbtRetry: "לנסות שוב", fbtClosed: "סגורה", fbtMe: "את/ה", fbtTeam: "אורי מאיר · MoodlePro", fbtPh: "כתיבת הודעה…", fbtSend: "שליחה",
   fbtBack: "→ כל הפניות", fbtGone: "הפנייה הזאת כבר לא נמצאת בשרת", fbtNet: "אין חיבור כרגע. נסו שוב עוד מעט", fbtReplied: "אורי מאיר ענה על הפידבק שלך: ״עוד״ ← פידבק",
   fbtPushOff: "רוצים לדעת מיד כשעונים? אפשר להפעיל תזכורות כהתראות בהגדרות.", fbtReopen: "כתיבה כאן פותחת את הפנייה מחדש",
 });
@@ -5228,7 +5233,7 @@ Object.assign(I18N.en, {
   fbtNewFb: "New feedback", fbtSent: "Sent, thank you! Any reply will show in “More → Feedback → My requests”",
   fbtMine: "My requests", fbtNewN: n => n === 1 ? "new reply" : n + " new replies", fbtTitle: "My requests", fbtNone: "You haven’t sent feedback from this device yet.",
   fbtSub: "Every feedback you sent is a conversation: when Meir replies, it shows here and you can keep writing.",
-  fbtAns: "✓ Replied", fbtWait: "Waiting for a reply", fbtClosed: "Closed", fbtMe: "You", fbtTeam: "Ori Meir · MoodlePro", fbtPh: "Write a message…", fbtSend: "Send",
+  fbtAns: "✓ Replied", fbtWait: "Waiting for a reply", fbtUnk: "Not up to date right now", fbtChk: "Checking…", fbtUnkF: "Couldn’t check for replies right now.", fbtRetry: "Try again", fbtClosed: "Closed", fbtMe: "You", fbtTeam: "Ori Meir · MoodlePro", fbtPh: "Write a message…", fbtSend: "Send",
   fbtBack: "← All requests", fbtGone: "This request is no longer on the server", fbtNet: "No connection right now. Try again soon", fbtReplied: "Ori Meir replied to your feedback: “More” → Feedback",
   fbtPushOff: "Want to know right away? Turn on reminders as notifications in Settings.", fbtReopen: "Writing here reopens the request",
 });
@@ -5236,7 +5241,7 @@ Object.assign(I18N.fr, {
   fbtNewFb: "Nouveau retour", fbtSent: "Envoyé, merci ! La réponse apparaîtra dans « Plus → Retours → Mes demandes »",
   fbtMine: "Mes demandes", fbtNewN: n => n === 1 ? "nouvelle réponse" : n + " nouvelles réponses", fbtTitle: "Mes demandes", fbtNone: "Vous n’avez pas encore envoyé de retour depuis cet appareil.",
   fbtSub: "Chaque retour envoyé est une conversation : quand Meir répond, la réponse apparaît ici et vous pouvez continuer à écrire.",
-  fbtAns: "✓ Répondu", fbtWait: "En attente de réponse", fbtClosed: "Fermée", fbtMe: "Vous", fbtTeam: "Ori Meir · MoodlePro", fbtPh: "Écrire un message…", fbtSend: "Envoyer",
+  fbtAns: "✓ Répondu", fbtWait: "En attente de réponse", fbtUnk: "Pas à jour pour l’instant", fbtChk: "Vérification…", fbtUnkF: "Impossible de vérifier les réponses pour l’instant.", fbtRetry: "Réessayer", fbtClosed: "Fermée", fbtMe: "Vous", fbtTeam: "Ori Meir · MoodlePro", fbtPh: "Écrire un message…", fbtSend: "Envoyer",
   fbtBack: "← Toutes les demandes", fbtGone: "Cette demande n’est plus sur le serveur", fbtNet: "Pas de connexion. Réessayez bientôt", fbtReplied: "Ori Meir a répondu à votre retour : « Plus » → Retours",
   fbtPushOff: "Pour le savoir tout de suite, activez les rappels en notifications dans les réglages.", fbtReopen: "Écrire ici rouvre la demande",
 });
@@ -5266,11 +5271,12 @@ async function fbtNew(kind, msg) {
 async function fbtPoll(force) {
   const L = fbtList(); if (!L.length || navigator.onLine === false) return fbtBadge();
   if (!force && Date.now() - FBT.at < 5 * 60e3) return fbtBadge();
-  FBT.at = Date.now();
+  FBT.at = Date.now(); FBT.busy = true; if (!$("#fbtSheet").hidden && !FBT.cur) fbtDraw();
   try {
     const r = await fbtApi("poll", { ts: L.map(x => ({ id: x.id, k: x.k })) });
     for (const s of r.ts || []) if (s && s.id) FBT.st[s.id] = s;      // a request that is gone stays in P.fbt (a test copy of the app talks to another server), only hidden
-  } catch (e) { return fbtBadge(); }
+    FBT.ok = Date.now(); FBT.busy = false;
+  } catch (e) { FBT.busy = false; FBT.ok = 0; FBT.at = 0; fbtBadge(); if (!$("#fbtSheet").hidden && !FBT.cur) fbtDraw(); return; }
   const n = fbtUnread(), seen = LS.get("fbtToastN", 0);
   if (n > seen && $("#fbtSheet").hidden) { toast(t("fbtReplied"), 7000, "message-circle"); useHit("fbtToast"); }
   LS.set("fbtToastN", n); fbtBadge(); if (!$("#fbtSheet").hidden && !FBT.cur) fbtDraw();
@@ -5297,10 +5303,11 @@ function fbtDraw() {
     inp.hidden = true;
     const L = fbtList().filter(x => !(FBT.st[x.id] || {}).gone).sort((a, b) => ((FBT.st[b.id] || {}).last || b.at) - ((FBT.st[a.id] || {}).last || a.at));
     el.innerHTML = '<button class="btn fbtnew" data-fbtnew>' + ic("plus") + " " + esc(t("fbtNewFb")) + '</button><p class="hint">' + esc(t("fbtSub")) + "</p>" + (pushOn() ? "" : '<p class="hint">' + ic("bell", "lic") + esc(t("fbtPushOff")) + "</p>") + (L.length ? L.map(x => {
-      const s = FBT.st[x.id] || {}, stt = s.st === "closed" ? t("fbtClosed") : s.lastw === "a" ? t("fbtAns") : t("fbtWait");
+      /* Roni, 16.12: "a feedback you already answered says it's waiting for a reply" – when this device couldn't ask the server (yet), it says so instead of guessing "waiting" */
+      const s = FBT.st[x.id] || {}, known = !!s.lastw, stt = !known ? t(FBT.busy ? "fbtChk" : "fbtUnk") : s.st === "closed" ? t("fbtClosed") : s.lastw === "a" ? t("fbtAns") : t("fbtWait");
       return '<button class="fbtr' + (s.n ? " un" : "") + '" data-fbt="' + x.id + '"><span class="fk">' + (FBT_KIND[x.kind] || ic("message-circle")) + '</span><span class="sw"><b><bdi>' + esc(x.m || "") + "</bdi></b><small>" + esc(fbtTime(s.last || x.at) + " · " + stt) +
         "</small>" + (s.lb && s.lastw === "a" ? '<span class="lb"><bdi>' + esc(t("fbtTeam").split(" ·")[0] + ": " + s.lb) + "</bdi></span>" : "") + "</span>" + (s.n ? '<i class="nb">' + s.n + "</i>" : "") + ic("chevron-left") + "</button>";
-    }).join("") : '<p class="hint">' + esc(t("fbtNone")) + "</p>");
+    }).join("") + (!FBT.busy && L.some(x => !(FBT.st[x.id] || {}).lastw) ? '<p class="hint">' + esc(t("fbtUnkF")) + ' <button class="link" data-fbtre>' + esc(t("fbtRetry")) + "</button></p>" : "") : '<p class="hint">' + esc(t("fbtNone")) + "</p>");
     return;
   }
   inp.hidden = false; $("#fbtMsg").placeholder = t("fbtPh"); $("#fbtSend").textContent = t("fbtSend");
@@ -5316,7 +5323,7 @@ async function fbtLoad(id, quiet) {
   const x = fbtList().find(y => y.id === id); if (!x) return;
   try { const r = await fbtApi("get", { id, k: x.k, ep: await fbtEp() }); if (FBT.cur !== id) return;
     const grew = !FBT.msgs || FBT.msgs.err || r.msgs.length !== FBT.msgs.length; FBT.t = r.t; FBT.msgs = r.msgs;
-    if (FBT.st[id]) { FBT.st[id].n = 0; FBT.st[id].st = r.t.st; }
+    { const lm = r.msgs[r.msgs.length - 1]; FBT.st[id] = Object.assign(FBT.st[id] || {}, { n: 0, st: r.t.st }, lm ? { lastw: lm.w, last: lm.at } : {}); }      // what the conversation itself shows is the status in the list too
     if (grew || !quiet) { fbtDraw(); fbtScroll(); } fbtBadge(); LS.set("fbtToastN", fbtUnread());
   } catch (e) { if (FBT.cur !== id || quiet) return; FBT.msgs = { err: t(e.status === 404 ? "fbtGone" : "fbtNet") }; if (e.status === 404) FBT.st[id] = Object.assign(FBT.st[id] || {}, { gone: 1 }); fbtDraw(); }
 }
@@ -5336,6 +5343,7 @@ document.addEventListener("click", e => {
   if (!g("#fbtSheet")) return;
   if ((b = g("[data-fbt]"))) return fbtChat(b.dataset.fbt);
   if (g("[data-fbtnew]")) { $("#fbtSheet").hidden = true; return openFb(); }
+  if (g("[data-fbtre]")) { useHit("fbtRetry"); return fbtPoll(true); }
   if (g("[data-fbtback]")) { FBT.cur = ""; FBT.msgs = null; fbtDraw(); return; }
   if (g("#fbtSend")) return fbtSay();
   if (g("#fbtClose")) { $("#fbtSheet").hidden = true; clearInterval(FBT.timer); }
@@ -5483,7 +5491,9 @@ function renderGradesCard() {
     const gt = grTot(cg), tot = gt ? '<b class="grt">' + esc(grNum(gt.p)) + "</b>" : '<b class="grt dim">—</b>';
     return '<button class="crsrow" data-grall="' + c.id + '" style="--c:' + colorOf(c.id) + '"><i class="dot"></i><span class="sw"><b><bdi>' + esc(shortName(c.name)) + "</bdi></b><small><bdi>" + esc(sub) + "</bdi></small></span>" + tot + "</button>";
   }).join("");
-  el.innerHTML = (rows || '<p class="hint">' + esc(t("crsNone")) + "</p>") + '<p class="hint grfoot">' + esc(t("grAt", ago(Math.floor(g.at / 1000)))) + " · " + esc(t("grTotHint")) + "</p>";
+  /* Roni, 15.12: "what you can improve" was hard to notice inside the grades page – so the grades card says how many there are (quietly, no red number), and a tap opens them */
+  const nf = fixList(cs, g).filter(f => !fixK(f.k)).length, fx = nf ? '<button class="crsrow fixcta" data-fixgo>' + ic("flag") + '<span class="sw"><b>' + esc(t("fixCta", nf)) + "</b><small>" + esc(t("fixCtaS")) + "</small></span>" + ic(t("dir") === "rtl" ? "chevron-left" : "chevron-right") + "</button>" : "";
+  el.innerHTML = fx + (rows || '<p class="hint">' + esc(t("crsNone")) + "</p>") + '<p class="hint grfoot">' + esc(t("grAt", ago(Math.floor(g.at / 1000)))) + " · " + esc(t("grTotHint")) + "</p>";
 }
 /* a grade's place between the lowest and the highest it can be. Usually 0–100, but a scale starts at 1: "pass/fail" is 1–2, so "fail" (1 of 2) is 0%, not 50%,
    and a letter scale F…A (1–5) gives B 75%, as Moodle itself shows */
@@ -5665,6 +5675,7 @@ function fixHTML(cs, g) {
   const done = k => '<button class="chipb fixok" data-fixd="' + esc(k) + '">' + ic("check") + esc(t("fixDone")) + "</button>";
   const row = f => f.it ? '<div class="fixr">' + grRow(f.it, f.cid, true).replace(/<\/small>/, m => f.late ? esc(" · " + t("fixLate", durTxt(f.late))) + m : m) + done(f.k) + "</div>"
     : '<div class="fixr"><div class="grrow" data-tkgo="' + esc(f.x.key) + '" role="button" tabindex="0" style="--c:' + colorOf(f.x.cid) + '"><span class="sw"><b><bdi>' + esc(f.x.name) + "</bdi></b><small>" + esc(shortName(courseName(f.x.cid)) + " · " + t("fixLate", durTxt(f.late))) + '</small></span><span class="grv g-mid"><b>' + ic("clock") + "</b></span></div>" + done(f.k) + "</div>";
+  if (GP.fixOpen === undefined) { GP.fixOpen = !LS.get("fixSeen", false) && sh.length > 0; if (GP.fixOpen) LS.set("fixSeen", true); }      // open by itself the first time, so people find out it exists
   return '<details class="fixbox"' + (GP.fixOpen ? " open" : "") + ' data-fixbox><summary class="grsec">' + ic("flag") + "<span>" + esc(t("fixT", sh.length)) + "</span></summary>" +
     '<p class="hint">' + esc(t("fixHint")) + "</p>" + (sh.length ? sh.map(row).join("") : '<p class="hint">' + esc(t("fixNone")) + "</p>") +
     (hid ? '<button class="link" data-fixback>' + esc(t("fixBack", hid)) + "</button>" : "") + "</details>";
@@ -5677,7 +5688,10 @@ document.addEventListener("click", e => {
   P.fixd = bk ? [] : (P.fixd || []).filter(k => !ks.includes(k)).concat(ks).slice(-300); savePrefs(); useHit(bk ? "fixBack" : "fixDone");
   if (!$("#grSheet").hidden) renderGrades(); if (V.view === "grades") renderPage();
 }, true);
-document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("[data-fixbox]")) GP.fixOpen = e.target.open; }, true);
+document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("[data-fixbox]")) { GP.fixOpen = e.target.open; if (e.target.open) LS.set("fixSeen", true); } }, true);
+function openFix() { GP.fixOpen = true; LS.set("fixSeen", true); useHit("fixGo"); openGrades();
+  setTimeout(() => { const el = $("[data-fixbox]"); if (el) el.scrollIntoView({ block: "start", behavior: smoothB() }); }, 150); }
+document.addEventListener("click", e => { if (e.target.closest("[data-fixgo]")) { e.preventDefault(); e.stopPropagation(); openFix(); } }, true);
 $("#grSheet").addEventListener("click", e => {
   const g = sel => e.target.closest(sel);
   if (e.target.id === "grSheet" || g("[data-grx]")) { $("#grSheet").hidden = true; return; }
@@ -6093,6 +6107,19 @@ function renderKw() {
   const sug = ["טל", "תבונה", "לב"].filter(w => !(P.kw || []).includes(w));
   $("#kwSug").innerHTML = sug.length ? esc(t("kwSug")) + " " + sug.map(w => '<button class="kwchip add" data-kwsug="' + esc(w) + '">+ ' + esc(w) + "</button>").join(" ") : "";
 }
+/* Settings → task filters → "my groups" (Roni, 15.12: "I didn't understand if the campus question picked my group, or if there's somewhere I'm not noticing to pick it"):
+   every current course where groups were found, with its groups to pick from – or a line saying there is none, so it is never a mystery */
+function renderGrpSet() {
+  const el = $("#grpSet"); if (!el) return; const now = nowS();
+  const cs = V.data ? V.data.courses.filter(c => !isOff(c.id) && courseCurrent(c, now) && groupsIn(c.id)) : [];
+  el.innerHTML = cs.length ? cs.map(c => { const G = Object.keys(groupsIn(c.id)).sort(), gk = (P.grp || {})[c.id];
+    return '<div class="gsrow" style="--c:' + colorOf(c.id) + '"><b><i class="dot"></i><bdi>' + esc(shortName(c.name)) + "</bdi>" + (gk ? "" : '<small class="hint">' + esc(t("grpSetNot")) + "</small>") + '</b><div class="pchips">' +
+      G.map(k => '<button data-gsc="' + c.id + '" data-gsv="' + esc(k) + '"' + (gk === k ? ' class="on" aria-pressed="true"' : "") + ">" + esc(grpLbl(k)) + "</button>").join("") +
+      '<button data-gsc="' + c.id + '" data-gsv="all"' + (gk === "all" ? ' class="on" aria-pressed="true"' : "") + ">" + esc(t("tipShowAllG")) + "</button></div></div>"; }).join("")
+    : '<p class="hint">' + esc(t("grpSetNone")) + "</p>";
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-gsc]"); if (!b) return;
+  P.grp = Object.assign({}, P.grp || {}, { [b.dataset.gsc]: b.dataset.gsv }); savePrefs(); useHit("grpSet"); render(); renderGrpSet(); });
 function renderSheet() {
   applyDensity();
   const d = V.data; $("#old").value = String(P.old_days); $("#hidn").textContent = P.hidden.length; $("#showHid").checked = V.showHid;
@@ -6100,7 +6127,7 @@ function renderSheet() {
   $("#away").innerHTML = AWAY_OPTS.map(m => '<option value="' + m + '">' + esc(t("away_" + m)) + "</option>").join(""); $("#away").value = String(AWAY_OPTS.includes(P.away) ? P.away : 5);
   $("#zl").innerHTML = [["zoom", "zlZoom"], ["show", "zlShow"], ["hide", "zlHide"]].map(o => '<option value="' + o[0] + '">' + esc(t(o[1])) + "</option>").join(""); $("#zl").value = P.zl;
   $("#campus").innerHTML = [["", "campusAny"], ["lev", "campusLev"], ["tal", "campusTal"]].map(o => '<option value="' + o[0] + '">' + esc(t(o[1])) + "</option>").join(""); $("#campus").value = P.campus;
-  renderKw(); $("#ruleInfo").textContent = t("ruleInfo", ruleCount());
+  renderKw(); renderGrpSet(); $("#ruleInfo").textContent = t("ruleInfo", ruleCount());
   $("#who").innerHTML = d ? (d.user ? "<bdi>" + esc(d.user) + "</bdi> · " : "") + "<bdi>" + esc(M.url.replace(/^https?:\/\//, "")) + "</bdi>" : esc(M.url);
   renderSyncStatus();
   $("#sumSoc").textContent = t(socOn() ? "socOnSum" : "socOffSum");
@@ -6477,6 +6504,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.15", at: "2026-12-17 14:00", th: [],
+    he: ["👥 ״הקבוצות שלי״ בהגדרות ← סינון מטלות: כל הקורסים שיש בהם כמה קבוצות, ובחירה של הקבוצה שלך בכל אחד", "🏁 ״מה אפשר לשפר״ בולט יותר: שורה בכרטיס הציונים בסקירה, והחלק נפתח לבד בפעם הראשונה"],
+    en: ["👥 “My groups” in Settings → Task filters: every course with several groups, and your group in each", "🏁 “What you can improve” is easier to find: a line on the grades card, and it opens by itself the first time"],
+    fr: ["👥 « Mes groupes » dans Réglages → Filtres : chaque cours à plusieurs groupes, et votre groupe dans chacun", "🏁 « Ce que vous pouvez améliorer » est plus visible : une ligne sur la carte des notes, et il s’ouvre tout seul la première fois"] },
   { v: "1.11.0-beta.14", at: "2026-12-17 03:30", th: [],
     he: ["✨ ליטוש בכל האפליקציה: טקסט חד יותר, כותרות ומספרים נקיים שלא קופצים כשהם סופרים, כרטיסים עם צל רך במקום קו, מסגרת אחידה לשדה שבו כותבים, ומסכים ריקים עם אייקון רגוע במקום טקסט לבד"],
     en: ["✨ A polish across the app: crisper text, clean titles and numbers that don’t jump while they count, cards lifted by a soft shadow instead of a line, one focus ring on every field, and empty screens with a calm icon instead of bare text"],
@@ -7179,6 +7210,8 @@ const FEATS = [
   { id: "progress", k: "התקדמות במטלה אחוז אחוזים שלבים כמה עשיתי progress avancement", used: () => Object.keys(P.prog || {}).length > 0 },
   { id: "lang", k: "אנגלית english צרפתית français french שפה esp", used: () => false },
   { id: "zoom", k: "זום zoom", go: () => openSetPage("filter"), used: () => false },
+  { id: "fix", k: "מה אפשר לשפר לשפר ציון נמוך באיחור הוגש באיחור improve late low grade améliorer", go: () => openFix(), used: () => LS.get("fixSeen", false) === true || (P.fixd || []).length > 0 },
+  { id: "grp", k: "קבוצה הקבוצה שלי קבוצות מסלול פרונטלי היברידי group groups groupe hybrid frontal", go: () => { openSetPage("filter"); setTimeout(() => { const el = $("#grpSet"); if (el) el.scrollIntoView({ block: "center", behavior: smoothB() }); }, 120); }, used: () => Object.keys(P.grp || {}).length > 0 },
   { id: "kw", k: "מילה מסוימת לסנן סינון להסתיר מטלות filter keyword", go: () => openSetPage("filter"), used: () => (P.kw || []).length > 0 },
   { id: "mine", k: "משימה משלי משימות משלי להוסיף משימה משימה אישית personal task", go: () => openMine(), used: () => (P.mine || []).length > 0 },
 ];
