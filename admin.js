@@ -6,6 +6,11 @@ window.SOC_ADMIN = K => {
 delete window.SOC_ADMIN;
 const { api, ST, sheet, xbtn, overview, msgTime, linkify, rankTag, degLabel, close, femOf } = K;
 Object.assign(I18N.he, {
+  adImgOpen: "הגדלת התמונה", adImgFail: "התמונה לא נטענה – לחיצה לנסות שוב", adImgSave: "שמירה", adImgPic: "📷 תמונה",
+  adFb: "פניות", adFbOpen: "פתוחות", adFbClosed: "סגורות", adFbAll: "הכול", adFbNone: "אין פניות כאן", adFbPh: "תשובה…", adFbSend: "שליחה",
+  adFbClose: "✓ סגירת הפנייה", adFbReopen: "פתיחה מחדש", adFbPushed: "נשלח ✓ והגיעה לו/ה התראה", adFbNoPush: "נשלח ✓ (בלי התראה: יראו את זה כשיפתחו את האפליקציה)",
+  adFbUser: "פונה", adFbYou: "אתה", adFbMsgs: n => n + " הודעות", adFbWaits: "מחכה לתשובה", adFbAns: "ענית", adFbPushOn: "🔔 התראה על כל פנייה והודעה חדשה מגיעה למכשיר הזה",
+  adFbPushOff: "כדי לקבל התראה על פנייה חדשה, צריך להפעיל תזכורות כהתראות במכשיר הזה", adFbHasPush: "מקבל/ת התראות", adFbClosedNote: "הפנייה סגורה. אם יכתבו בה שוב, היא תיפתח מחדש",
   adCancel: "ביטול",
   adOv: "סקירה",
   adChats: "צ׳אטים",
@@ -49,6 +54,11 @@ Object.assign(I18N.he, {
   adPkAsk: "כדי לפתוח את הניהול צריך לאמת שזה אתה: \u2068Face\u00a0ID\u2069, טביעת אצבע או קוד הנעילה של המכשיר. השרת בודק את האימות, ובלעדיו הוא לא מחזיר כלום.", adPkNew: "פעם ראשונה: יוצרים מפתח גישה (Passkey) במכשיר הזה. מעכשיו הניהול נפתח רק אחרי \u2068Face\u00a0ID\u2069 / טביעת אצבע שלך – גם אם מישהו יקבל איכשהו את החשבון שלך בקהילה.", adPkAdd: "מפתח גישה למכשיר נוסף: אחרי זה גם המכשיר הזה יוכל לפתוח את הניהול בלי הטלפון.", adPkBtn: "🔐 אימות", adPkBtnNew: "🔐 יצירת מפתח גישה", adPkCancel: "האימות בוטל או לא הצליח. אפשר לנסות שוב.", adPkNoSup: "המכשיר או הדפדפן הזה לא תומכים במפתחות גישה", adPkBad: "השרת לא קיבל את האימות", adPkEnd: "עברה חצי שעה – צריך לאמת שוב", adPkMore: "＋ מפתח גישה למכשיר נוסף", adPkOk: "מפתח הגישה נשמר ✓", adLogPkAdd: "נוסף מפתח גישה", adLogPkIn: "כניסה לניהול (מפתח גישה)",
 });
 Object.assign(I18N.en, {
+  adImgOpen: "Enlarge the picture", adImgFail: "The picture didn't load – tap to try again", adImgSave: "Save", adImgPic: "📷 Picture",
+  adFb: "Requests", adFbOpen: "Open", adFbClosed: "Closed", adFbAll: "All", adFbNone: "No requests here", adFbPh: "Reply…", adFbSend: "Send",
+  adFbClose: "✓ Close the request", adFbReopen: "Reopen", adFbPushed: "Sent ✓ and they got a notification", adFbNoPush: "Sent ✓ (no notification: they'll see it when they open the app)",
+  adFbUser: "Sender", adFbYou: "You", adFbMsgs: n => n + " messages", adFbWaits: "Waiting for you", adFbAns: "You replied", adFbPushOn: "🔔 Every new request and message is notified on this device",
+  adFbPushOff: "To be notified about new requests, turn on reminders as notifications on this device", adFbHasPush: "gets notifications", adFbClosedNote: "Closed. If they write again it reopens",
   adCancel: "Cancel",
   adOv: "Overview",
   adChats: "Chats",
@@ -92,11 +102,16 @@ Object.assign(I18N.en, {
   adPkAsk: "To open admin, confirm it’s you: Face ID, fingerprint or the device’s lock code. The server checks it and returns nothing without it.", adPkNew: "First time: create a passkey on this device. From now on admin opens only after your Face ID / fingerprint – even if someone somehow got your community account.", adPkAdd: "A passkey for another device: afterwards this device can open admin without the phone.", adPkBtn: "🔐 Verify", adPkBtnNew: "🔐 Create a passkey", adPkCancel: "Verification was cancelled or failed. You can try again.", adPkNoSup: "This device or browser doesn’t support passkeys", adPkBad: "The server didn’t accept the verification", adPkEnd: "Half an hour passed – verify again", adPkMore: "＋ Passkey for another device", adPkOk: "Passkey saved ✓", adLogPkAdd: "Passkey added", adLogPkIn: "Opened admin (passkey)",
 });
 Object.assign(I18N.fr, {
+  adImgOpen: "Agrandir l'image", adImgFail: "L'image ne s'est pas chargée – touchez pour réessayer", adImgSave: "Enregistrer", adImgPic: "📷 Image",
   adCancel: "Annuler",
   adOv: "Aperçu",
   adChats: "Chats",
   adUsers: "Membres",
   adLog: "Journal",
+  adFb: "Demandes", adFbOpen: "Ouvertes", adFbClosed: "Fermées", adFbAll: "Toutes", adFbNone: "Aucune demande", adFbPh: "Réponse…", adFbSend: "Envoyer",
+  adFbClose: "✓ Fermer la demande", adFbReopen: "Rouvrir", adFbPushed: "Envoyé ✓ avec une notification", adFbNoPush: "Envoyé ✓ (sans notification : visible à la prochaine ouverture)",
+  adFbUser: "Expéditeur", adFbYou: "Vous", adFbMsgs: n => n + " messages", adFbWaits: "En attente de vous", adFbAns: "Répondu", adFbPushOn: "🔔 Chaque nouvelle demande est notifiée sur cet appareil",
+  adFbPushOff: "Pour être notifié, activez les rappels en notifications sur cet appareil", adFbHasPush: "reçoit les notifications", adFbClosedNote: "Fermée. Si on y écrit, elle se rouvre",
   adOk: "🛡 Vous gérez maintenant la communauté",
   adBad: "Code faux ou déjà utilisé",
   adTries: "Trop d’essais aujourd’hui",
@@ -146,6 +161,15 @@ css.textContent = `
 .admb{white-space:pre-wrap;overflow-wrap:anywhere;margin:3px 0}
 #adQ,#adWhy,#adPts{font:inherit;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--row);color:inherit}#adQ{width:100%;margin-bottom:8px;box-sizing:border-box}#adWhy{width:100%;box-sizing:border-box}#adPts{width:90px}
 .adgf{display:grid;gap:8px;padding:10px;margin:-2px 0 8px;border:1px dashed var(--line);border-radius:12px}.adchips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.adfbr.un{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--card))}.adfbr .fk{font-size:19px;flex:none}.adfbr .sw b,.adfbr .sw .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adfbl{display:flex;flex-direction:column;gap:8px;padding:4px 0 10px}.adfbm{align-self:flex-start;max-width:86%;padding:8px 12px;border-radius:16px 16px 16px 4px;background:var(--row)}
+.adfbm.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--accent) 14%,var(--card))}html[dir=rtl] .adfbm{border-radius:16px 16px 4px 16px}html[dir=rtl] .adfbm.me{border-radius:16px 16px 16px 4px}
+.adimgs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.adimg{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);cursor:zoom-in;width:132px;height:176px;display:grid;place-items:center;color:var(--muted);font:inherit;font-size:12.5px}
+.adimg img{width:100%;height:100%;object-fit:cover;display:block}.adimg.err{cursor:pointer;padding:8px;text-align:center;line-height:1.35}.adimgl{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:adspin .8s linear infinite}@keyframes adspin{to{transform:rotate(360deg)}}
+#adImgV{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}#adImgV img{max-width:100%;max-height:calc(100dvh - 90px);object-fit:contain;border-radius:8px}
+#adImgV .vb{position:absolute;top:max(10px,env(safe-area-inset-top));inset-inline:12px;display:flex;justify-content:space-between;gap:8px}#adImgV .vb a,#adImgV .vb button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;text-decoration:none;cursor:pointer}
+.adfbin{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;padding:10px 0 max(4px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.adfbin textarea{flex:1;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--row);color:inherit;resize:none;min-height:42px;max-height:160px}
 .adlock{display:grid;justify-items:center;gap:12px;text-align:center;padding:18px 6px 8px}.adlock>.i{width:44px;height:44px;color:var(--accent-t)}.adlock p{margin:0;max-width:36ch;line-height:1.5}.adlock .primary{min-width:200px}
 `;
 document.head.appendChild(css);
@@ -191,24 +215,27 @@ async function adminClaim(code) {
   catch (e) { toast(e.status === 429 ? t("adTries") : t("adBad"), 6000); }
 }
 
-const AD = { tab: "ov", ov: null, users: null, q: "", log: null, th: null, crs: null, grantTo: null, at: "", exp: 0, pk: null, adding: false };
+const AD = { fb: null, fbf: "open", fbt: null, fbSending: false, fbEp: false, tab: "ov", ov: null, users: null, q: "", log: null, th: null, crs: null, grantTo: null, at: "", exp: 0, pk: null, adding: false };
 async function adLoad(op, body, key) { try { AD[key] = await adApi(op, body); } catch (e) { AD[key] = { err: e.status === 403 ? t("adNo") : t("socNet") }; } adDraw(); }
 function openAdmin(tab) {
-  if (tab) AD.tab = tab; useHit("adOpen");
+  let fbId = ""; if (typeof tab === "string" && /^fb:[a-f0-9]{24}$/.test(tab)) { fbId = tab.slice(3); tab = "fb"; }
+  if (tab) AD.tab = tab; if (fbId) AD.fbWant = fbId; useHit("adOpen");
   if (!AD.at || Date.now() > AD.exp - 5000) return adBegin();      // no passkey session (or it ran out): the lock first
   sheet("socAdmin", "<h3><span>" + ic("shield") + " " + esc(t("adT")) + "</span>" + xbtn() + '</h3><div class="adtabs">' +
-    [["ov", "adOv"], ["chats", "adChats"], ["users", "adUsers"], ["log", "adLog"]].map(([k, l]) => '<button class="chf" data-adtab="' + k + '">' + esc(t(l)) + "</button>").join("") + '</div><div id="adBody"><div class="hint">' + esc(t("socLoading")) + "</div></div>");
+    [["fb", "adFb"], ["ov", "adOv"], ["chats", "adChats"], ["users", "adUsers"], ["log", "adLog"]].map(([k, l]) => '<button class="chf" data-adtab="' + k + '">' + esc(t(l)) + (k === "fb" ? ' <i class="nb" id="adFbN"' + (window.SOC && SOC.fbu && SOC.fbu() ? "" : " hidden") + ">" + ((window.SOC && SOC.fbu && SOC.fbu()) || "") + "</i>" : "") + "</button>").join("") + '</div><div id="adBody"><div class="hint">' + esc(t("socLoading")) + "</div></div>");
   adGo(AD.tab);
 }
 function adGo(tab) {
-  AD.tab = tab; AD.th = null; AD.crs = null;
+  AD.tab = tab; AD.th = null; AD.crs = null; AD.fbt = null;
   $$("#socAdmin [data-adtab]").forEach(b => b.classList.toggle("on", b.dataset.adtab === tab));
+  if (tab === "fb") { adFbList(); adFbEp(); if (AD.fbWant) { const id = AD.fbWant; AD.fbWant = ""; adFbOpen(id); } return; }
   if (tab === "ov" || tab === "chats") adLoad("admin/ov", {}, "ov"); else if (tab === "users") adLoad("admin/users", { q: AD.q }, "users"); else adLoad("admin/log", {}, "log");
 }
 const adMsg = m => '<div class="adm' + (m.del ? " del" : "") + '"><div class="admh"><b><bdi>' + esc(m.name || "?") + "</bdi></b> · <bdi>" + esc(shortName(m.cn || "")) + "</bdi>" + (m.tn ? " · <bdi>" + esc(m.tn) + "</bdi>" : "") +
   '<small>' + esc(msgTime(m.at)) + (m.stars ? " · ⭐" + m.stars : "") + '</small></div><div class="admb">' + (m.del ? esc(t("chatDel")) : linkify(esc(m.body || ""))) + '</div><button class="link" data-adth="' + esc(m.cid) + "|" + esc(m.tk) + '">' + esc(t("adOpenTh")) + "</button></div>";
 function adDraw() {
   const el = $("#adBody"); if (!el) return;
+  if (AD.tab === "fb") return adFbDraw(el);
   if (AD.th) {                                  // one conversation, read only
     const x = AD.th; if (x.err) { el.innerHTML = '<p class="hint">' + esc(x.err) + "</p>"; return; }
     el.innerHTML = '<button class="link" data-adback>' + esc(t("adBack")) + '</button><div class="stitle"><bdi>' + esc(shortName(x.name || "")) + "</bdi>" + (x.tn ? " · <bdi>" + esc(x.tn) + "</bdi>" : " · " + esc(t("chatCourse"))) + "</div>" +
@@ -244,6 +271,121 @@ function adDraw() {
   el.innerHTML = '<button class="btn sm" data-adpkadd style="margin-bottom:10px">' + esc(t("adPkMore")) + "</button>" + (o.log.length ? o.log.map(l => { let d = {}; try { d = JSON.parse(l.d || "{}"); } catch (e) {}
     return '<div class="adrow st"><span class="sw"><b>' + esc(l.act === "grant" ? t("adLogGrant", d.pts > 0 ? "+" + d.pts : String(d.pts), d.name || "?") : l.act === "claim" ? t("adLogClaim") : l.act === "pkadd" ? t("adLogPkAdd") : l.act === "pkin" ? t("adLogPkIn") : l.act) + "</b><small><bdi>" + esc((d.why ? d.why + " · " : "") + (l.name || "") + " · " + msgTime(l.at)) + "</bdi></small></span></div>"; }).join("") : '<p class="hint">' + esc(t("adNone")) + "</p>");
 }
+/* ---------- feedback requests: every feedback is a conversation; the sender sees the answer in the app (and a notification when they have push on) ---------- */
+const FBK = { bug: "🐞", idea: "💡", question: "❓", praise: "❤️" };
+const fbTime = ms => { const d = new Date(ms); return d.toLocaleDateString(t("locale"), { day: "numeric", month: "numeric" }) + " " + d.toLocaleTimeString(t("locale"), { hour: "2-digit", minute: "2-digit" }); };
+async function adFbList() {
+  try { AD.fb = await adApi("admin/fb/list", { f: AD.fbf }); const n = $("#adFbN"); if (n) { n.hidden = !AD.fb.unread; n.textContent = AD.fb.unread || ""; }
+    if (ST.ov && ST.ov.me) ST.ov.me.fbu = AD.fb.unread; if (typeof fbtBadge === "function") fbtBadge(); }
+  catch (e) { AD.fb = { err: e.status === 403 ? t("adNo") : t("socNet") }; }
+  if (!AD.fbt) adDraw();
+}
+async function adFbEp() {            // this device's push address, so a new request or reply reaches Meir as a notification
+  if (AD.fbEp) return; AD.fbEp = true;
+  const ep = typeof fbtEp === "function" ? await fbtEp() : ""; AD.fbPush = !!ep;
+  if (ep) adApi("admin/fb/ep", { ep }).catch(() => {});
+}
+async function adFbOpen(id) {
+  AD.fbt = { id, t: null, msgs: null }; adDraw();
+  try { const r = await adApi("admin/fb/get", { id }); if (!AD.fbt || AD.fbt.id !== id) return; AD.fbt = { id, t: r.t, msgs: r.msgs }; adDraw(); adFbScroll(); adFbList(); }
+  catch (e) { if (AD.fbt && AD.fbt.id === id) { AD.fbt.err = t("socNet"); adDraw(); } }
+}
+/* screenshots in a request: the message carries "📎 <server>/fbimg/<id>" lines. The app may not show a picture from a link (its CSP, DESIGN.md rule 9),
+   and opening the link in a browser tab failed on Meir's phone (ERR_QUIC_PROTOCOL_ERROR, 17.12) – so this screen fetches each picture from the app's own
+   server like any other call and shows it from memory (blob:), with a full-screen view on tap. Only links to that server are fetched, never another address. */
+const FBIMG = new Map();              // url → { u: blob URL } | { err: true } | { p: true } (loading)
+const fbOrg = () => { try { return new URL(pushUrl()).origin; } catch (e) { return ""; } };
+const FBIMG_RE = /^[ \t]*📎[ \t]*(https:\/\/\S+\/fbimg\/[0-9a-f]{36})[ \t]*$/gmu;
+const fbIsImg = u => { try { return !!fbOrg() && new URL(u).origin === fbOrg(); } catch (e) { return false; } };
+const fbShort = s => String(s || "").replace(/📎?\s*https:\/\/\S+\/fbimg\/[0-9a-f]{36}/gu, u => fbIsImg(u.replace(/^📎?\s*/u, "")) ? t("adImgPic") : u);   // a list line: "📷 Picture", not the link
+function fbImgIn(u) {
+  const c = FBIMG.get(u);
+  return c && c.u ? '<img alt="" src="' + esc(c.u) + '">' : c && c.err ? esc(t("adImgFail")) : '<span class="adimgl"></span>';
+}
+function fbBody(body) {
+  const imgs = [], txt = String(body || "").replace(FBIMG_RE, (all, u) => fbIsImg(u) ? (imgs.push(u), "") : all).replace(/\s+$/, "");
+  return (txt ? '<div class="admb">' + linkify(esc(txt)) + "</div>" : "") + (imgs.length ? '<div class="adimgs">' + imgs.map(u => {
+    const c = FBIMG.get(u);
+    return '<button class="adimg' + (c && c.err ? " err" : "") + '" data-adimg="' + esc(u) + '" aria-label="' + esc(t(c && c.err ? "adImgFail" : "adImgOpen")) + '">' + fbImgIn(u) + "</button>";
+  }).join("") + "</div>" : "");
+}
+function fbImgPaint(u) {
+  const c = FBIMG.get(u);
+  for (const b of document.querySelectorAll("#socAdmin [data-adimg]")) if (b.dataset.adimg === u) {
+    b.innerHTML = fbImgIn(u); b.classList.toggle("err", !!(c && c.err)); b.setAttribute("aria-label", t(c && c.err ? "adImgFail" : "adImgOpen"));
+  }
+}
+async function fbImgGet(u) {
+  const c = FBIMG.get(u); if (c && (c.u || c.p)) return;
+  FBIMG.set(u, { p: true }); fbImgPaint(u);
+  let out = { err: true };
+  for (let k = 0; k < 2 && out.err; k++) {          // a second try: a phone network drops one now and then
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 30000);
+    try {
+      const r = await fetch(u, { credentials: "omit", referrerPolicy: "no-referrer", signal: ctl.signal });
+      const b = r.ok ? await r.blob() : null;
+      if (b && /^image\//.test(b.type)) out = { u: URL.createObjectURL(b) };
+    } catch (e) {} finally { clearTimeout(tm); }
+  }
+  FBIMG.set(u, out); fbImgPaint(u);
+}
+const fbImgsLoad = () => { for (const b of document.querySelectorAll("#socAdmin [data-adimg]")) if (!FBIMG.has(b.dataset.adimg)) fbImgGet(b.dataset.adimg); };
+function fbImgView(u) {
+  const c = FBIMG.get(u); if (!c || !c.u) return;
+  fbImgClose(); const v = document.createElement("div"); v.id = "adImgV"; v.setAttribute("role", "dialog"); v.setAttribute("aria-label", t("adImgOpen"));
+  v.innerHTML = '<div class="vb"><button data-adimgx aria-label="' + esc(t("close")) + '">' + ic("x") + esc(t("close")) + '</button><a href="' + esc(c.u) + '" download="moodlepro-' + esc(u.slice(-8)) + '.jpg">' + ic("download") + esc(t("adImgSave")) + "</a></div>" +
+    '<img alt="" src="' + esc(c.u) + '">';
+  document.body.appendChild(v); v.querySelector("[data-adimgx]").focus();
+}
+const fbImgClose = () => { const v = $("#adImgV"); if (v) v.remove(); };
+document.addEventListener("click", e => {
+  const v = e.target.closest("#adImgV"); if (!v) return;
+  if (!e.target.closest("a")) { e.preventDefault(); fbImgClose(); }        // anywhere but "Save" closes it (the button, the dark edge, the picture itself)
+});
+window.addEventListener("keydown", e => { if (e.key === "Escape" && $("#adImgV")) { e.stopImmediatePropagation(); e.preventDefault(); fbImgClose(); } }, true);   // only the picture closes, not the screen under it
+const adFbScroll = () => { const bx = $("#socAdmin .box"); if (bx) bx.scrollTop = bx.scrollHeight; };
+function adFbDraw(el) {
+  if (AD.fbt) {
+    const x = AD.fbt, tt = x.t;
+    if (x.err) { el.innerHTML = '<button class="link" data-adfbback>' + esc(t("adBack")) + '</button><p class="hint">' + esc(x.err) + "</p>"; return; }
+    if (!tt) { el.innerHTML = '<button class="link" data-adfbback>' + esc(t("adBack")) + '</button><div class="hint">' + esc(t("socLoading")) + "</div>"; return; }
+    const keep = $("#adFbMsg") ? $("#adFbMsg").value : (LS.get("adFbDraft_" + x.id, "") || "");
+    el.innerHTML = '<button class="link" data-adfbback>' + esc(t("adBack")) + '</button><div class="stitle">' + (FBK[tt.kind] || "💬") + " <bdi>" + esc(tt.name || "?") + "</bdi></div>" +
+      '<p class="hint" style="margin-top:-4px"><bdi>' + esc([tt.v, tt.os, tt.lang, fbTime(tt.at), tt.push ? "🔔 " + t("adFbHasPush") : ""].filter(Boolean).join(" · ")) + "</bdi></p>" +
+      '<div class="adfbl">' + x.msgs.map(m => '<div class="adfbm' + (m.w === "a" ? " me" : "") + '"><div class="admh"><b>' + esc(m.w === "a" ? t("adFbYou") : tt.name || t("adFbUser")) + "</b><small>" + esc(fbTime(m.at)) + '</small></div>' + fbBody(m.body) + "</div>").join("") + "</div>" +
+      (tt.st === "closed" ? '<p class="hint" style="text-align:center">' + esc(t("adFbClosedNote")) + "</p>" : "") +
+      '<div class="adchips" style="margin:4px 0 8px"><button class="btn sm" data-adfbst="' + (tt.st === "closed" ? "open" : "closed") + '">' + esc(t(tt.st === "closed" ? "adFbReopen" : "adFbClose")) + "</button></div>" +
+      '<div class="adfbin"><textarea id="adFbMsg" rows="2" maxlength="2400" dir="auto" placeholder="' + esc(t("adFbPh")) + '"></textarea><button class="primary" data-adfbsend>' + esc(t("adFbSend")) + "</button></div>";
+    $("#adFbMsg").value = keep; fbImgsLoad();
+    return;
+  }
+  const o = AD.fb;
+  let h = '<div class="adchips" style="margin-bottom:8px">' + [["open", "adFbOpen"], ["closed", "adFbClosed"], ["all", "adFbAll"]].map(([k, l]) => '<button class="chf' + (AD.fbf === k ? " on" : "") + '" data-adfbf="' + k + '">' + esc(t(l)) + "</button>").join("") + "</div>" +
+    '<p class="hint">' + esc(t(AD.fbPush ? "adFbPushOn" : "adFbPushOff")) + "</p>";
+  if (!o) h += '<div class="hint">' + esc(t("socLoading")) + "</div>";
+  else if (o.err) h += '<p class="hint">' + esc(o.err) + "</p>";
+  else h += o.ts.length ? o.ts.map(r => '<button class="adrow adfbr' + (r.n ? " un" : "") + '" data-adfb="' + esc(r.id) + '"><span class="fk">' + (FBK[r.kind] || "💬") + '</span><span class="sw"><b><bdi>' + esc(r.name || "?") + "</bdi> · <bdi>" + esc(fbShort(r.first)) + "</bdi></b>" +
+      "<small>" + esc([fbTime(r.last), r.v, t("adFbMsgs", r.cnt), r.st === "closed" ? t("adFbClosed") : r.lastw === "u" ? t("adFbWaits") : t("adFbAns"), r.push ? "🔔" : ""].filter(Boolean).join(" · ")) + "</small>" +
+      (r.cnt > 1 ? '<span class="lb"><small><bdi>' + esc((r.lastw === "a" ? t("adFbYou") : r.name || "") + ": " + fbShort(r.lb)) + "</bdi></small></span>" : "") + "</span>" + (r.n ? '<i class="nb">' + r.n + "</i>" : "") + ic("chevron-left") + "</button>").join("")
+    : '<p class="hint">' + esc(t("adFbNone")) + "</p>";
+  el.innerHTML = h;
+}
+async function adFbSay() {
+  const ta = $("#adFbMsg"), x = AD.fbt; if (!ta || !x || AD.fbSending) return; const msg = ta.value.trim(); if (!msg) return;
+  AD.fbSending = true; const b = $("[data-adfbsend]"); if (b) b.disabled = true;
+  try { const r = await adApi("admin/fb/say", { id: x.id, msg }); ta.value = ""; LS.del("adFbDraft_" + x.id); x.msgs.push(r.m); toast(t(r.pushed ? "adFbPushed" : "adFbNoPush"), 4500); useHit("adFbSay"); adDraw(); adFbScroll(); }
+  catch (e) { toast(t("socNet")); }
+  AD.fbSending = false; const b2 = $("[data-adfbsend]"); if (b2) b2.disabled = false;
+}
+async function adFbSt(st) {
+  const x = AD.fbt; if (!x || !x.t) return;
+  try { await adApi("admin/fb/st", { id: x.id, st }); x.t.st = st; useHit("adFbSt"); if (st === "closed") { AD.fbt = null; adFbList(); } else adDraw(); } catch (e) { toast(t("socNet")); }
+}
+setInterval(async () => {          // an open conversation picks up new messages while it's on screen
+  const sh = $("#socAdmin"), x = AD.fbt; if (!sh || sh.hidden || !x || !x.t || document.visibilityState !== "visible" || AD.tab !== "fb") return;
+  try { const r = await adApi("admin/fb/get", { id: x.id }); if (AD.fbt === x && r.msgs.length !== x.msgs.length) { x.msgs = r.msgs; x.t = r.t; adDraw(); adFbScroll(); } } catch (e) {}
+}, 20000);
+document.addEventListener("input", e => { if (e.target.id === "adFbMsg" && AD.fbt) LS.set("adFbDraft_" + AD.fbt.id, e.target.value.slice(0, 2400)); });
 const yrTxt = y => /^\d$/.test(String(y)) ? ({ he: "שנה ", en: "Year ", fr: "Année " }[LANG] || "") + y : String(y || "");
 const adGrantForm = u => '<div class="adgf"><div class="adchips">' + [10, 25, 50, 100].map(n => '<button class="chf" data-adpts="' + n + '">+' + n + "</button>").join("") +
   '<input type="number" id="adPts" value="25" min="-500" max="500" step="1" aria-label="' + esc(t("adAmount")) + '"></div><div class="adchips">' + ["adWhyBeta", "adWhyFb", "adWhyHelp"].map(k => '<button class="chf" data-adwhy="' + esc(t(k)) + '">' + esc(t(k)) + "</button>").join("") + "</div>" +
@@ -257,6 +399,12 @@ async function adGrant(uid) {
 document.addEventListener("click", e => {
   const g = s => e.target.closest(s); if (!g("#socAdmin")) return; let b;
   if ((b = g("[data-adtab]"))) return adGo(b.dataset.adtab);
+  if ((b = g("[data-adimg]"))) { const u = b.dataset.adimg, c = FBIMG.get(u); if (c && c.err) { FBIMG.delete(u); return fbImgGet(u); } return fbImgView(u); }
+  if ((b = g("[data-adfb]"))) return adFbOpen(b.dataset.adfb);
+  if ((b = g("[data-adfbf]"))) { AD.fbf = b.dataset.adfbf; AD.fb = null; adDraw(); return adFbList(); }
+  if (g("[data-adfbback]")) { AD.fbt = null; adDraw(); return adFbList(); }
+  if (g("[data-adfbsend]")) return adFbSay();
+  if ((b = g("[data-adfbst]"))) return adFbSt(b.dataset.adfbst);
   if (g("[data-adback]")) { if (AD.th && AD.crs) { AD.th = null; return adDraw(); } AD.th = null; AD.crs = null; return adDraw(); }
   if ((b = g("[data-adcrs]"))) { AD.crs = { name: "", thr: [] }; adApi("admin/course", { cid: b.dataset.adcrs }).then(r => { AD.crs = r; adDraw(); }).catch(() => { AD.crs = { err: t("socNet") }; adDraw(); }); return adDraw(); }
   if ((b = g("[data-adth]"))) { const [cid, tk] = b.dataset.adth.split("|"); AD.th = { name: "", msgs: [] }; adApi("admin/thread", { cid, tk }).then(r => { AD.th = r; adDraw(); const bx = $("#socAdmin .box"); if (bx) bx.scrollTop = bx.scrollHeight; }).catch(() => { AD.th = { err: t("socNet") }; adDraw(); }); return adDraw(); }
