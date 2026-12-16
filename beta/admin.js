@@ -8,19 +8,19 @@ const { api, ST, sheet, xbtn, overview, msgTime, linkify, rankTag, degLabel, clo
 Object.assign(I18N.he, {
   adFb: "פניות", adFbOpen: "פתוחות", adFbClosed: "סגורות", adFbAll: "הכול", adFbNone: "אין פניות כאן", adFbPh: "תשובה…", adFbSend: "שליחה",
   adFbClose: "✓ סגירת הפנייה", adFbReopen: "פתיחה מחדש", adFbPushed: "נשלח ✓ והגיעה לו/ה התראה", adFbNoPush: "נשלח ✓ (בלי התראה: יראו את זה כשיפתחו את האפליקציה)",
-  adFbUser: "פונה", adFbYou: "אתה", adFbMsgs: n => n + " הודעות", adFbWaits: "מחכה לתשובה", adFbAns: "ענית", adFbPushOn: "🔔 התראה על כל פנייה והודעה חדשה מגיעה למכשיר הזה",
+  adFbUser: "פונה", adFbYou: "אתה", adFbMsgs: n => n + " הודעות", adFbWaits: "מחכה לתשובה", adFbAns: "ענית", adFbPushOn: "התראה על כל פנייה והודעה חדשה מגיעה למכשיר הזה",
   adFbPushOff: "כדי לקבל התראה על פנייה חדשה, צריך להפעיל תזכורות כהתראות במכשיר הזה", adFbHasPush: "מקבל/ת התראות", adFbClosedNote: "הפנייה סגורה. אם יכתבו בה שוב, היא תיפתח מחדש",
   adCancel: "ביטול",
   adOv: "סקירה",
   adChats: "צ׳אטים",
   adUsers: "משתמשים",
   adLog: "יומן פעולות",
-  adGd: "☁️ דרייב", adGdT: "Google Drive לקבצים גדולים", adGdConf: "חסרים GD_ID ו-GD_SECRET בשרת (Cloudflare → Workers → moodle-task-push → Settings → Variables and Secrets)",
+  adGd: "דרייב", adGdT: "Google Drive לקבצים גדולים", adGdConf: "חסרים GD_ID ו-GD_SECRET בשרת (Cloudflare → Workers → moodle-task-push → Settings → Variables and Secrets)",
   adGdLink: "חיבור Google Drive", adGdLinkHint: "נפתח דף של גוגל: בוחרים את החשבון, מאשרים גישה לקבצים שהאפליקציה יוצרת, וחוזרים לכאן", adGdLinked: e => "מחובר" + (e ? ": " + e : ""),
   adGdRevoked: "גוגל ביטל את ההרשאה – צריך לחבר מחדש", adGdUnlink: "ניתוק", adGdFiles: (n, sz) => n + " קבצים בדרייב · " + sz, adGdQuota: (u, m) => "בחשבון: " + u + " מתוך " + m,
-  adGdServer: (u, m, n) => "אחסון בשרת (קבצים קטנים): " + u + " מתוך " + m + " · " + n + " קבצים", adGdUsers: "מורשים להעלות לדרייב", adGdNone: "עוד אין. מאשרים בלשונית ״משתמשים״ ← ☁️",
-  adGdOn: "☁️ מורשה", adGdOff: "☁️ אישור לדרייב", adGdRm: "הסרה", adGdOkT: n => "☁️ " + n + " יכול/ה עכשיו להעלות לדרייב", adGdNoT: n => n + " כבר לא מעלה לדרייב", adGdOpened: "נפתח דף ההרשאה של גוגל. אחרי האישור חוזרים לכאן", adGdSure: "לנתק? לחצו שוב",
-  adOk: "🛡 מעכשיו את/ה מנהל/ת הקהילה",
+  adGdServer: (u, m, n) => "אחסון בשרת (קבצים קטנים): " + u + " מתוך " + m + " · " + n + " קבצים", adGdUsers: "מורשים להעלות לדרייב", adGdNone: "עוד אין. מאשרים בלשונית ״משתמשים״ ← דרייב",
+  adGdOn: "מורשה", adGdOff: "אישור לדרייב", adGdRm: "הסרה", adGdOkT: n => "" + n + " יכול/ה עכשיו להעלות לדרייב", adGdNoT: n => n + " כבר לא מעלה לדרייב", adGdOpened: "נפתח דף ההרשאה של גוגל. אחרי האישור חוזרים לכאן", adGdSure: "לנתק? לחצו שוב",
+  adOk: "מעכשיו את/ה מנהל/ת הקהילה",
   adBad: "הקוד לא נכון או שכבר השתמשו בו",
   adTries: "יותר מדי ניסיונות היום. נסו מחר",
   adNo: "אין הרשאת ניהול",
@@ -35,7 +35,7 @@ Object.assign(I18N.he, {
   adPost7: "כותבים בשבוע",
   adFiles: "קבצים",
   adTimes: "דיווחי זמן",
-  adStars: "סימוני ⭐",
+  adStars: "סימוני ★",
   adDays: "הודעות ב-14 הימים האחרונים",
   adCourses: "צ׳אטים לפי קורס",
   adCrsLine: (n, w, p) => n + " הודעות · " + w + " השבוע · " + p + " כותבים",
@@ -55,24 +55,24 @@ Object.assign(I18N.he, {
   adNone: "אין כאן כלום",
   adLogGrant: (p, n) => p + " נקודות ל" + n,
   adLogClaim: "הפך/ה למנהל/ת",
-  adPkAsk: "כדי לפתוח את הניהול צריך לאמת שזה אתה: \u2068Face\u00a0ID\u2069, טביעת אצבע או קוד הנעילה של המכשיר. השרת בודק את האימות, ובלעדיו הוא לא מחזיר כלום.", adPkNew: "פעם ראשונה: יוצרים מפתח גישה (Passkey) במכשיר הזה. מעכשיו הניהול נפתח רק אחרי \u2068Face\u00a0ID\u2069 / טביעת אצבע שלך – גם אם מישהו יקבל איכשהו את החשבון שלך בקהילה.", adPkAdd: "מפתח גישה למכשיר נוסף: אחרי זה גם המכשיר הזה יוכל לפתוח את הניהול בלי הטלפון.", adPkBtn: "🔐 אימות", adPkBtnNew: "🔐 יצירת מפתח גישה", adPkCancel: "האימות בוטל או לא הצליח. אפשר לנסות שוב.", adPkNoSup: "המכשיר או הדפדפן הזה לא תומכים במפתחות גישה", adPkBad: "השרת לא קיבל את האימות", adPkEnd: "עברה חצי שעה – צריך לאמת שוב", adPkMore: "＋ מפתח גישה למכשיר נוסף", adPkOk: "מפתח הגישה נשמר ✓", adLogPkAdd: "נוסף מפתח גישה", adLogPkIn: "כניסה לניהול (מפתח גישה)",
+  adPkAsk: "כדי לפתוח את הניהול צריך לאמת שזה אתה: \u2068Face\u00a0ID\u2069, טביעת אצבע או קוד הנעילה של המכשיר. השרת בודק את האימות, ובלעדיו הוא לא מחזיר כלום.", adPkNew: "פעם ראשונה: יוצרים מפתח גישה (Passkey) במכשיר הזה. מעכשיו הניהול נפתח רק אחרי \u2068Face\u00a0ID\u2069 / טביעת אצבע שלך – גם אם מישהו יקבל איכשהו את החשבון שלך בקהילה.", adPkAdd: "מפתח גישה למכשיר נוסף: אחרי זה גם המכשיר הזה יוכל לפתוח את הניהול בלי הטלפון.", adPkBtn: "אימות", adPkBtnNew: "יצירת מפתח גישה", adPkCancel: "האימות בוטל או לא הצליח. אפשר לנסות שוב.", adPkNoSup: "המכשיר או הדפדפן הזה לא תומכים במפתחות גישה", adPkBad: "השרת לא קיבל את האימות", adPkEnd: "עברה חצי שעה – צריך לאמת שוב", adPkMore: "＋ מפתח גישה למכשיר נוסף", adPkOk: "מפתח הגישה נשמר ✓", adLogPkAdd: "נוסף מפתח גישה", adLogPkIn: "כניסה לניהול (מפתח גישה)",
 });
 Object.assign(I18N.en, {
   adFb: "Requests", adFbOpen: "Open", adFbClosed: "Closed", adFbAll: "All", adFbNone: "No requests here", adFbPh: "Reply…", adFbSend: "Send",
   adFbClose: "✓ Close the request", adFbReopen: "Reopen", adFbPushed: "Sent ✓ and they got a notification", adFbNoPush: "Sent ✓ (no notification: they'll see it when they open the app)",
-  adFbUser: "Sender", adFbYou: "You", adFbMsgs: n => n + " messages", adFbWaits: "Waiting for you", adFbAns: "You replied", adFbPushOn: "🔔 Every new request and message is notified on this device",
+  adFbUser: "Sender", adFbYou: "You", adFbMsgs: n => n + " messages", adFbWaits: "Waiting for you", adFbAns: "You replied", adFbPushOn: "Every new request and message is notified on this device",
   adFbPushOff: "To be notified about new requests, turn on reminders as notifications on this device", adFbHasPush: "gets notifications", adFbClosedNote: "Closed. If they write again it reopens",
   adCancel: "Cancel",
   adOv: "Overview",
   adChats: "Chats",
   adUsers: "People",
   adLog: "Action log",
-  adGd: "☁️ Drive", adGdT: "Google Drive for big files", adGdConf: "GD_ID and GD_SECRET are missing on the server (Cloudflare → Workers → moodle-task-push → Settings → Variables and Secrets)",
+  adGd: "Drive", adGdT: "Google Drive for big files", adGdConf: "GD_ID and GD_SECRET are missing on the server (Cloudflare → Workers → moodle-task-push → Settings → Variables and Secrets)",
   adGdLink: "Connect Google Drive", adGdLinkHint: "A Google page opens: pick the account, allow access to the files this app makes, and come back here", adGdLinked: e => "Connected" + (e ? ": " + e : ""),
   adGdRevoked: "Google revoked the access – connect again", adGdUnlink: "Disconnect", adGdFiles: (n, sz) => n + " files in the Drive · " + sz, adGdQuota: (u, m) => "Account: " + u + " of " + m,
-  adGdServer: (u, m, n) => "Server storage (small files): " + u + " of " + m + " · " + n + " files", adGdUsers: "Allowed to upload to the Drive", adGdNone: "None yet. Approve them in “Users” → ☁️",
-  adGdOn: "☁️ Allowed", adGdOff: "☁️ Allow Drive", adGdRm: "Remove", adGdOkT: n => "☁️ " + n + " can now upload to the Drive", adGdNoT: n => n + " no longer uploads to the Drive", adGdOpened: "Google's consent page opened. Come back here after allowing", adGdSure: "Disconnect? Tap again",
-  adOk: "🛡 You are now the community admin",
+  adGdServer: (u, m, n) => "Server storage (small files): " + u + " of " + m + " · " + n + " files", adGdUsers: "Allowed to upload to the Drive", adGdNone: "None yet. Approve them in “Users” → Drive",
+  adGdOn: "Allowed", adGdOff: "Allow Drive", adGdRm: "Remove", adGdOkT: n => "" + n + " can now upload to the Drive", adGdNoT: n => n + " no longer uploads to the Drive", adGdOpened: "Google's consent page opened. Come back here after allowing", adGdSure: "Disconnect? Tap again",
+  adOk: "You are now the community admin",
   adBad: "Wrong or already used code",
   adTries: "Too many tries today. Try tomorrow",
   adNo: "No admin access",
@@ -87,7 +87,7 @@ Object.assign(I18N.en, {
   adPost7: "Writers this week",
   adFiles: "Files",
   adTimes: "Time reports",
-  adStars: "⭐ marks",
+  adStars: "marks",
   adDays: "Messages, last 14 days",
   adCourses: "Chats by course",
   adCrsLine: (n, w, p) => n + " messages · " + w + " this week · " + p + " writers",
@@ -107,7 +107,7 @@ Object.assign(I18N.en, {
   adNone: "Nothing here",
   adLogGrant: (p, n) => p + " points to " + n,
   adLogClaim: "Became admin",
-  adPkAsk: "To open admin, confirm it’s you: Face ID, fingerprint or the device’s lock code. The server checks it and returns nothing without it.", adPkNew: "First time: create a passkey on this device. From now on admin opens only after your Face ID / fingerprint – even if someone somehow got your community account.", adPkAdd: "A passkey for another device: afterwards this device can open admin without the phone.", adPkBtn: "🔐 Verify", adPkBtnNew: "🔐 Create a passkey", adPkCancel: "Verification was cancelled or failed. You can try again.", adPkNoSup: "This device or browser doesn’t support passkeys", adPkBad: "The server didn’t accept the verification", adPkEnd: "Half an hour passed – verify again", adPkMore: "＋ Passkey for another device", adPkOk: "Passkey saved ✓", adLogPkAdd: "Passkey added", adLogPkIn: "Opened admin (passkey)",
+  adPkAsk: "To open admin, confirm it’s you: Face ID, fingerprint or the device’s lock code. The server checks it and returns nothing without it.", adPkNew: "First time: create a passkey on this device. From now on admin opens only after your Face ID / fingerprint – even if someone somehow got your community account.", adPkAdd: "A passkey for another device: afterwards this device can open admin without the phone.", adPkBtn: "Verify", adPkBtnNew: "Create a passkey", adPkCancel: "Verification was cancelled or failed. You can try again.", adPkNoSup: "This device or browser doesn’t support passkeys", adPkBad: "The server didn’t accept the verification", adPkEnd: "Half an hour passed – verify again", adPkMore: "＋ Passkey for another device", adPkOk: "Passkey saved ✓", adLogPkAdd: "Passkey added", adLogPkIn: "Opened admin (passkey)",
 });
 Object.assign(I18N.fr, {
   adCancel: "Annuler",
@@ -115,16 +115,16 @@ Object.assign(I18N.fr, {
   adChats: "Chats",
   adUsers: "Membres",
   adLog: "Journal",
-  adGd: "☁️ Drive", adGdT: "Google Drive pour les gros fichiers", adGdConf: "GD_ID et GD_SECRET manquent sur le serveur (Cloudflare → Workers → moodle-task-push → Settings → Variables and Secrets)",
+  adGd: "Drive", adGdT: "Google Drive pour les gros fichiers", adGdConf: "GD_ID et GD_SECRET manquent sur le serveur (Cloudflare → Workers → moodle-task-push → Settings → Variables and Secrets)",
   adGdLink: "Connecter Google Drive", adGdLinkHint: "Une page Google s’ouvre : choisissez le compte, autorisez l’accès aux fichiers créés par l’app, puis revenez ici", adGdLinked: e => "Connecté" + (e ? " : " + e : ""),
   adGdRevoked: "Google a retiré l’accès – reconnectez", adGdUnlink: "Déconnecter", adGdFiles: (n, sz) => n + " fichiers sur le Drive · " + sz, adGdQuota: (u, m) => "Compte : " + u + " sur " + m,
-  adGdServer: (u, m, n) => "Stockage du serveur (petits fichiers) : " + u + " sur " + m + " · " + n + " fichiers", adGdUsers: "Autorisés à envoyer vers le Drive", adGdNone: "Personne pour l’instant. À approuver dans « Utilisateurs » → ☁️",
-  adGdOn: "☁️ Autorisé", adGdOff: "☁️ Autoriser le Drive", adGdRm: "Retirer", adGdOkT: n => "☁️ " + n + " peut maintenant envoyer vers le Drive", adGdNoT: n => n + " n’envoie plus vers le Drive", adGdOpened: "La page d’autorisation Google est ouverte. Revenez ici ensuite", adGdSure: "Déconnecter ? Touchez encore",
+  adGdServer: (u, m, n) => "Stockage du serveur (petits fichiers) : " + u + " sur " + m + " · " + n + " fichiers", adGdUsers: "Autorisés à envoyer vers le Drive", adGdNone: "Personne pour l’instant. À approuver dans « Utilisateurs » → Drive",
+  adGdOn: "Autorisé", adGdOff: "Autoriser le Drive", adGdRm: "Retirer", adGdOkT: n => "" + n + " peut maintenant envoyer vers le Drive", adGdNoT: n => n + " n’envoie plus vers le Drive", adGdOpened: "La page d’autorisation Google est ouverte. Revenez ici ensuite", adGdSure: "Déconnecter ? Touchez encore",
   adFb: "Demandes", adFbOpen: "Ouvertes", adFbClosed: "Fermées", adFbAll: "Toutes", adFbNone: "Aucune demande", adFbPh: "Réponse…", adFbSend: "Envoyer",
   adFbClose: "✓ Fermer la demande", adFbReopen: "Rouvrir", adFbPushed: "Envoyé ✓ avec une notification", adFbNoPush: "Envoyé ✓ (sans notification : visible à la prochaine ouverture)",
-  adFbUser: "Expéditeur", adFbYou: "Vous", adFbMsgs: n => n + " messages", adFbWaits: "En attente de vous", adFbAns: "Répondu", adFbPushOn: "🔔 Chaque nouvelle demande est notifiée sur cet appareil",
+  adFbUser: "Expéditeur", adFbYou: "Vous", adFbMsgs: n => n + " messages", adFbWaits: "En attente de vous", adFbAns: "Répondu", adFbPushOn: "Chaque nouvelle demande est notifiée sur cet appareil",
   adFbPushOff: "Pour être notifié, activez les rappels en notifications sur cet appareil", adFbHasPush: "reçoit les notifications", adFbClosedNote: "Fermée. Si on y écrit, elle se rouvre",
-  adOk: "🛡 Vous gérez maintenant la communauté",
+  adOk: "Vous gérez maintenant la communauté",
   adBad: "Code faux ou déjà utilisé",
   adTries: "Trop d’essais aujourd’hui",
   adNo: "Pas d’accès",
@@ -139,7 +139,7 @@ Object.assign(I18N.fr, {
   adPost7: "Auteurs cette semaine",
   adFiles: "Fichiers",
   adTimes: "Durées",
-  adStars: "⭐",
+  adStars: "★",
   adDays: "Messages, 14 derniers jours",
   adCourses: "Chats par cours",
   adCrsLine: (n, w, p) => n + " messages · " + w + " cette semaine · " + p + " auteurs",
@@ -159,7 +159,7 @@ Object.assign(I18N.fr, {
   adNone: "Rien ici",
   adLogGrant: (p, n) => p + " points à " + n,
   adLogClaim: "Devenu admin",
-  adPkAsk: "Pour ouvrir la gestion, confirmez que c’est vous : Face ID, empreinte ou code de l’appareil. Le serveur le vérifie et ne renvoie rien sans lui.", adPkNew: "Première fois : créez une clé d’accès (passkey) sur cet appareil. Ensuite la gestion s’ouvre seulement après votre Face ID / empreinte – même si quelqu’un obtenait votre compte.", adPkAdd: "Une clé d’accès pour un autre appareil : ensuite cet appareil pourra ouvrir la gestion sans le téléphone.", adPkBtn: "🔐 Vérifier", adPkBtnNew: "🔐 Créer une clé d’accès", adPkCancel: "Vérification annulée ou échouée. Vous pouvez réessayer.", adPkNoSup: "Cet appareil ou ce navigateur ne gère pas les clés d’accès", adPkBad: "Le serveur n’a pas accepté la vérification", adPkEnd: "Une demi-heure est passée – vérifiez à nouveau", adPkMore: "＋ Clé d’accès pour un autre appareil", adPkOk: "Clé d’accès enregistrée ✓", adLogPkAdd: "Clé d’accès ajoutée", adLogPkIn: "Gestion ouverte (clé d’accès)",
+  adPkAsk: "Pour ouvrir la gestion, confirmez que c’est vous : Face ID, empreinte ou code de l’appareil. Le serveur le vérifie et ne renvoie rien sans lui.", adPkNew: "Première fois : créez une clé d’accès (passkey) sur cet appareil. Ensuite la gestion s’ouvre seulement après votre Face ID / empreinte – même si quelqu’un obtenait votre compte.", adPkAdd: "Une clé d’accès pour un autre appareil : ensuite cet appareil pourra ouvrir la gestion sans le téléphone.", adPkBtn: "Vérifier", adPkBtnNew: "Créer une clé d’accès", adPkCancel: "Vérification annulée ou échouée. Vous pouvez réessayer.", adPkNoSup: "Cet appareil ou ce navigateur ne gère pas les clés d’accès", adPkBad: "Le serveur n’a pas accepté la vérification", adPkEnd: "Une demi-heure est passée – vérifiez à nouveau", adPkMore: "＋ Clé d’accès pour un autre appareil", adPkOk: "Clé d’accès enregistrée ✓", adLogPkAdd: "Clé d’accès ajoutée", adLogPkIn: "Gestion ouverte (clé d’accès)",
 });
 const css = document.createElement("style");
 css.textContent = `
@@ -243,7 +243,7 @@ function adGo(tab) {
   if (tab === "ov" || tab === "chats") adLoad("admin/ov", {}, "ov"); else if (tab === "users") adLoad("admin/users", { q: AD.q }, "users"); else adLoad("admin/log", {}, "log");
 }
 const adMsg = m => '<div class="adm' + (m.del ? " del" : "") + '"><div class="admh"><b><bdi>' + esc(m.name || "?") + "</bdi></b> · <bdi>" + esc(shortName(m.cn || "")) + "</bdi>" + (m.tn ? " · <bdi>" + esc(m.tn) + "</bdi>" : "") +
-  '<small>' + esc(msgTime(m.at)) + (m.stars ? " · ⭐" + m.stars : "") + '</small></div><div class="admb">' + (m.del ? esc(t("chatDel")) : linkify(esc(m.body || ""))) + '</div><button class="link" data-adth="' + esc(m.cid) + "|" + esc(m.tk) + '">' + esc(t("adOpenTh")) + "</button></div>";
+  '<small>' + esc(msgTime(m.at)) + (m.stars ? " · ★" + m.stars : "") + '</small></div><div class="admb">' + (m.del ? esc(t("chatDel")) : linkify(esc(m.body || ""))) + '</div><button class="link" data-adth="' + esc(m.cid) + "|" + esc(m.tk) + '">' + esc(t("adOpenTh")) + "</button></div>";
 const gb = n => { n = Number(n) || 0; return "\u2066" + (n >= 1099511627776 ? (n / 1099511627776).toFixed(2) + " TB" : n >= 1073741824 ? (n / 1073741824).toFixed(2) + " GB" : (n / 1048576).toFixed(n >= 104857600 ? 0 : 1) + " MB") + "\u2069"; };
 /* Google Drive for big files (Meir 4.12): connected or not, how much is used (the Drive and the server), and who may upload */
 function adGdDraw(el) {
@@ -251,8 +251,8 @@ function adGdDraw(el) {
   const bar = (u, m) => m ? '<span class="adgbar"><i style="width:' + Math.max(1, Math.min(100, u / m * 100)).toFixed(1) + '%"></i></span>' : "";
   el.innerHTML = '<div class="stitle">' + esc(t("adGdT")) + "</div>" +
     (!o.conf ? '<p class="hint">' + esc(t("adGdConf")) + "</p>" :
-      !o.linked || o.err ? (o.err ? '<p class="hint">⚠️ ' + esc(t("adGdRevoked")) + "</p>" : "") + '<button class="primary" data-adgdlink>' + esc(t("adGdLink")) + '</button><p class="hint">' + esc(t("adGdLinkHint")) + "</p>" :
-      '<div class="adrow st"><span class="sw"><b>✅ ' + esc(t("adGdLinked", o.email)) + "</b><small>" + esc(t("adGdFiles", o.files, gb(o.bytes))) + "</small>" +
+      !o.linked || o.err ? (o.err ? '<p class="hint">' + ic("triangle-alert", "lic") + esc(t("adGdRevoked")) + "</p>" : "") + '<button class="primary" data-adgdlink>' + esc(t("adGdLink")) + '</button><p class="hint">' + esc(t("adGdLinkHint")) + "</p>" :
+      '<div class="adrow st"><span class="sw"><b>' + ic("circle-check", "lic") + esc(t("adGdLinked", o.email)) + "</b><small>" + esc(t("adGdFiles", o.files, gb(o.bytes))) + "</small>" +
         (o.quota ? "<small>" + esc(t("adGdQuota", gb(o.quota.used), gb(o.quota.max))) + "</small>" + bar(o.quota.used, o.quota.max) : "") + '</span><button class="btn sm" data-adgdunlink>' + esc(t("adGdUnlink")) + "</button></div>") +
     (o.server ? '<div class="adrow st"><span class="sw"><small>' + esc(t("adGdServer", gb(o.server.used), gb(o.server.max), o.server.files)) + "</small>" + bar(o.server.used, o.server.max) + "</span></div>" : "") +
     '<div class="stitle">' + esc(t("adGdUsers")) + " · " + o.users.length + "</div>" +
@@ -277,7 +277,7 @@ function adDraw() {
   if (AD.th) {                                  // one conversation, read only
     const x = AD.th; if (x.err) { el.innerHTML = '<p class="hint">' + esc(x.err) + "</p>"; return; }
     el.innerHTML = '<button class="link" data-adback>' + esc(t("adBack")) + '</button><div class="stitle"><bdi>' + esc(shortName(x.name || "")) + "</bdi>" + (x.tn ? " · <bdi>" + esc(x.tn) + "</bdi>" : " · " + esc(t("chatCourse"))) + "</div>" +
-      (x.msgs.length ? x.msgs.map(m => '<div class="adm' + (m.del ? " del" : "") + '"><div class="admh"><b><bdi>' + esc(m.name || "?") + '</bdi></b><small>' + esc(msgTime(m.at)) + (m.stars ? " · ⭐" + m.stars : "") + '</small></div><div class="admb">' + (m.del ? esc(t("chatDel")) : linkify(esc(m.body || ""))) + "</div></div>").join("") : '<p class="hint">' + esc(t("chatEmpty")) + "</p>");
+      (x.msgs.length ? x.msgs.map(m => '<div class="adm' + (m.del ? " del" : "") + '"><div class="admh"><b><bdi>' + esc(m.name || "?") + '</bdi></b><small>' + esc(msgTime(m.at)) + (m.stars ? " · ★" + m.stars : "") + '</small></div><div class="admb">' + (m.del ? esc(t("chatDel")) : linkify(esc(m.body || ""))) + "</div></div>").join("") : '<p class="hint">' + esc(t("chatEmpty")) + "</p>");
     return;
   }
   if (AD.crs) {
@@ -300,7 +300,7 @@ function adDraw() {
   if (AD.tab === "users") {
     const o = AD.users;
     el.innerHTML = '<input type="search" id="adQ" placeholder="' + esc(t("adSearch")) + '" value="' + esc(AD.q) + '">' + (!o ? '<div class="hint">' + esc(t("socLoading")) + "</div>" : o.err ? '<p class="hint">' + esc(o.err) + "</p>" :
-      o.users.map(u => '<div class="aduser"><div class="adrow st"><span class="sw"><b><bdi>' + esc(u.name) + "</bdi>" + (u.admin ? " 🛡" : "") + "</b><small>" + esc([t("socPts", u.pts), u.deg ? degLabel(u.deg) : "", u.yr ? yrTxt(u.yr) : "", t("adNMsgs", u.msgs), u.seen ? t("adSeen", msgTime(u.seen)) : ""].filter(Boolean).join(" · ")) + "</small></span>" +
+      o.users.map(u => '<div class="aduser"><div class="adrow st"><span class="sw"><b><bdi>' + esc(u.name) + "</bdi>" + (u.admin ? " " + ic("shield") : "") + "</b><small>" + esc([t("socPts", u.pts), u.deg ? degLabel(u.deg) : "", u.yr ? yrTxt(u.yr) : "", t("adNMsgs", u.msgs), u.seen ? t("adSeen", msgTime(u.seen)) : ""].filter(Boolean).join(" · ")) + "</small></span>" +
         rankTag(u.pts, femOf(u.uid, u.camp)) + '<button class="btn sm' + (u.gd ? " on" : "") + '" data-adgd="' + esc(u.uid) + "|" + (u.gd ? "0" : "1") + '" data-n="' + esc(u.name || "") + '" aria-pressed="' + !!u.gd + '">' + esc(t(u.gd ? "adGdOn" : "adGdOff")) + "</button>" +
         '<button class="btn sm" data-adgive="' + esc(u.uid) + '">' + esc(t("adGive")) + "</button></div>" + (AD.grantTo === u.uid ? adGrantForm(u) : "") + "</div>").join("") || '<p class="hint">' + esc(t("adNone")) + "</p>");
     const q = $("#adQ"); if (q) { q.oninput = () => { AD.q = q.value; clearTimeout(AD.qt); AD.qt = setTimeout(() => adLoad("admin/users", { q: AD.q }, "users"), 350); }; if (document.activeElement !== q && AD.qFocus) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }
@@ -311,7 +311,7 @@ function adDraw() {
     return '<div class="adrow st"><span class="sw"><b>' + esc(l.act === "grant" ? t("adLogGrant", d.pts > 0 ? "+" + d.pts : String(d.pts), d.name || "?") : l.act === "claim" ? t("adLogClaim") : l.act === "pkadd" ? t("adLogPkAdd") : l.act === "pkin" ? t("adLogPkIn") : l.act) + "</b><small><bdi>" + esc((d.why ? d.why + " · " : "") + (l.name || "") + " · " + msgTime(l.at)) + "</bdi></small></span></div>"; }).join("") : '<p class="hint">' + esc(t("adNone")) + "</p>");
 }
 /* ---------- feedback requests: every feedback is a conversation; the sender sees the answer in the app (and a notification when they have push on) ---------- */
-const FBK = { bug: "🐞", idea: "💡", question: "❓", praise: "❤️" };
+const FBK = { bug: ic("bug"), idea: ic("lightbulb"), question: ic("circle-help"), praise: ic("heart") };
 const fbTime = ms => { const d = new Date(ms); return d.toLocaleDateString(t("locale"), { day: "numeric", month: "numeric" }) + " " + d.toLocaleTimeString(t("locale"), { hour: "2-digit", minute: "2-digit" }); };
 async function adFbList() {
   try { AD.fb = await adApi("admin/fb/list", { f: AD.fbf }); const n = $("#adFbN"); if (n) { n.hidden = !AD.fb.unread; n.textContent = AD.fb.unread || ""; }
@@ -336,8 +336,8 @@ function adFbDraw(el) {
     if (x.err) { el.innerHTML = '<button class="link" data-adfbback>' + esc(t("adBack")) + '</button><p class="hint">' + esc(x.err) + "</p>"; return; }
     if (!tt) { el.innerHTML = '<button class="link" data-adfbback>' + esc(t("adBack")) + '</button><div class="hint">' + esc(t("socLoading")) + "</div>"; return; }
     const keep = $("#adFbMsg") ? $("#adFbMsg").value : (LS.get("adFbDraft_" + x.id, "") || "");
-    el.innerHTML = '<button class="link" data-adfbback>' + esc(t("adBack")) + '</button><div class="stitle">' + (FBK[tt.kind] || "💬") + " <bdi>" + esc(tt.name || "?") + "</bdi></div>" +
-      '<p class="hint" style="margin-top:-4px"><bdi>' + esc([tt.v, tt.os, tt.lang, fbTime(tt.at), tt.push ? "🔔 " + t("adFbHasPush") : ""].filter(Boolean).join(" · ")) + "</bdi></p>" +
+    el.innerHTML = '<button class="link" data-adfbback>' + esc(t("adBack")) + '</button><div class="stitle">' + (FBK[tt.kind] || ic("message-circle")) + " <bdi>" + esc(tt.name || "?") + "</bdi></div>" +
+      '<p class="hint" style="margin-top:-4px"><bdi>' + esc([tt.v, tt.os, tt.lang, fbTime(tt.at), tt.push ? t("adFbHasPush") : ""].filter(Boolean).join(" · ")) + "</bdi></p>" +
       '<div class="adfbl">' + x.msgs.map(m => '<div class="adfbm' + (m.w === "a" ? " me" : "") + '"><div class="admh"><b>' + esc(m.w === "a" ? t("adFbYou") : tt.name || t("adFbUser")) + "</b><small>" + esc(fbTime(m.at)) + '</small></div><div class="admb">' + linkify(esc(m.body)) + "</div></div>").join("") + "</div>" +
       (tt.st === "closed" ? '<p class="hint" style="text-align:center">' + esc(t("adFbClosedNote")) + "</p>" : "") +
       '<div class="adchips" style="margin:4px 0 8px"><button class="btn sm" data-adfbst="' + (tt.st === "closed" ? "open" : "closed") + '">' + esc(t(tt.st === "closed" ? "adFbReopen" : "adFbClose")) + "</button></div>" +
@@ -350,8 +350,8 @@ function adFbDraw(el) {
     '<p class="hint">' + esc(t(AD.fbPush ? "adFbPushOn" : "adFbPushOff")) + "</p>";
   if (!o) h += '<div class="hint">' + esc(t("socLoading")) + "</div>";
   else if (o.err) h += '<p class="hint">' + esc(o.err) + "</p>";
-  else h += o.ts.length ? o.ts.map(r => '<button class="adrow adfbr' + (r.n ? " un" : "") + '" data-adfb="' + esc(r.id) + '"><span class="fk">' + (FBK[r.kind] || "💬") + '</span><span class="sw"><b><bdi>' + esc(r.name || "?") + "</bdi> · <bdi>" + esc(r.first) + "</bdi></b>" +
-      "<small>" + esc([fbTime(r.last), r.v, t("adFbMsgs", r.cnt), r.st === "closed" ? t("adFbClosed") : r.lastw === "u" ? t("adFbWaits") : t("adFbAns"), r.push ? "🔔" : ""].filter(Boolean).join(" · ")) + "</small>" +
+  else h += o.ts.length ? o.ts.map(r => '<button class="adrow adfbr' + (r.n ? " un" : "") + '" data-adfb="' + esc(r.id) + '"><span class="fk">' + (FBK[r.kind] || ic("message-circle")) + '</span><span class="sw"><b><bdi>' + esc(r.name || "?") + "</bdi> · <bdi>" + esc(r.first) + "</bdi></b>" +
+      "<small>" + esc([fbTime(r.last), r.v, t("adFbMsgs", r.cnt), r.st === "closed" ? t("adFbClosed") : r.lastw === "u" ? t("adFbWaits") : t("adFbAns"), r.push ? "push" : ""].filter(Boolean).join(" · ")) + "</small>" +
       (r.cnt > 1 ? '<span class="lb"><small><bdi>' + esc((r.lastw === "a" ? t("adFbYou") : r.name || "") + ": " + r.lb) + "</bdi></small></span>" : "") + "</span>" + (r.n ? '<i class="nb">' + r.n + "</i>" : "") + ic("chevron-left") + "</button>").join("")
     : '<p class="hint">' + esc(t("adFbNone")) + "</p>";
   el.innerHTML = h;

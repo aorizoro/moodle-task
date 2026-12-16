@@ -6,7 +6,7 @@
 "use strict";
 const SOC_V = "1.11.0-beta.6";
 const MIN_N = 1;                                                   // reports needed before an average is shown
-const HOURS = [[0.5, "⚡", "h1"], [2, "⏱️", "h2"], [4.5, "📚", "h3"], [8, "🔥", "h4"], [12, "💀", "h5"]];
+const HOURS = [[0.5, "zap", "h1"], [2, "timer", "h2"], [4.5, "book-open", "h3"], [8, "flame", "h4"], [12, "skull", "h5"]];   // [hours, icon, label]
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
 const RANKS = [[0, "🌱", "rk0"], [30, "📝", "rk1"], [80, "🧠", "rk2"], [150, "⚡", "rk3"], [350, "🎓", "rk4"], [800, "🔥", "rk5"], [2000, "👑", "rk6"]];
 const DEGS = { b: ["opt", "ee", "se", "ie", "cs", "bio", "nur", "nur2", "acc", "ba", "pha"], m: ["m_cs", "m_phy", "m_nur"] };
@@ -15,18 +15,18 @@ const YEARS = ["1", "2", "3", "4"];
 Object.assign(I18N.he, {
   tkEst: (h, n) => n === 1 ? "דיווח אחד עד עכשיו: בערך " + h + " שעות" : "לאחרים לקח בממוצע בערך " + h + " שעות (" + n + " דיווחים)", tkEstNone: "עוד אף אחד לא דיווח כמה זמן זה לקח", tkEstMine: "עד עכשיו רק את/ה דיווחת כמה זמן זה לקח",
   socTimeLate: "זמן ההגשה עבר, אז כבר אי אפשר לדווח כמה זמן זה לקח (הדיווח עוזר לאחרים רק לפני ההגשה)", tkRepAsk: "לחיצה כדי לדווח כמה זמן לקח לך", tkRepChange: "מה שדיווחת. אפשר לשנות", tkAfter: "אחרי שמגישים נשאל כמה זמן לקח, וזה עוזר לאחרים לתכנן", tkChat: "דיון על המטלה", tkChatNone: "עוד אין הודעות. אפשר לשאול כאן שאלה",
-  noteT: () => "⭐ ההודעה שלך עזרה למישהו!", noteT2: n => "⭐ " + n + " הודעות שלך סומנו כמועילות!", noteStar: (f, w) => f + " סימן/ה את ההודעה שלך כתשובה מועילה" + (w ? " ב\u2068״" + w + "״\u2069" : ""), noteGo: "לצ'אט ←", notePts: n => "קיבלת \u2066+" + n + "\u2069 נקודות. ממשיכים לעזור 💪", noteOk: "יופי, תודה",
-  tkWho: n => "מי דיווח וכמה זמן (" + n + ")", tkWhoSub: "כל הדיווחים: שם, תואר, כמה זמן ומתי", tmT: "⏳ כמה זמן זה לקח לכל אחד", tmWho: n => n === 1 ? "דיווח אחד" : n + " דיווחים", chatStarBy: s => "סימנו כמועיל: " + s, chmeSem: n => n + " בסמסטר הזה",
+  noteT: () => "ההודעה שלך עזרה למישהו!", noteT2: n => "" + n + " הודעות שלך סומנו כמועילות!", noteStar: (f, w) => f + " סימן/ה את ההודעה שלך כתשובה מועילה" + (w ? " ב\u2068״" + w + "״\u2069" : ""), noteGo: "לצ'אט ←", notePts: n => "קיבלת \u2066+" + n + "\u2069 נקודות. ממשיכים לעזור", noteOk: "יופי, תודה",
+  tkWho: n => "מי דיווח וכמה זמן (" + n + ")", tkWhoSub: "כל הדיווחים: שם, תואר, כמה זמן ומתי", tmT: "כמה זמן זה לקח לכל אחד", tmWho: n => n === 1 ? "דיווח אחד" : n + " דיווחים", chatStarBy: s => "סימנו כמועיל: " + s, chmeSem: n => n + " בסמסטר הזה",
   socMergedT: "הנקודות מהמכשיר השני שלך אוחדו לחשבון הזה ✓", socJoinWait: "רגע, בודקים אם כבר הצטרפת ממכשיר אחר (כדי לא לפתוח חשבון שני בלי הנקודות שלך). נסו שוב בעוד כמה שניות.",
   socTimeAsk: "כמה זמן לקח?", socTimeT2: "כמה זמן לקח? (אפשר לשנות)",
   crsBoard: "טבלת הקורס", crsChatN: (n, tn) => n + " הודעות בצ'אט הקורס" + (tn ? " · " + tn + " דיונים על מטלות" : ""), crsChatNone: "עוד אין הודעות בצ'אט של הקורס. אפשר לכתוב ראשונים.",
   chvTagCourse: "צ'אט הקורס", chvTagTask: "דיון במטלה", chvFAct: "פעילות", chvFCourse: "קורסים", chvFTask: "מטלות", chvNoAct: "עוד אין שיחות. אפשר לפתוח את הצ'אט של אחד הקורסים ולכתוב ראשונים.", chvStart: "לצ'אטים של הקורסים", chvNoMatch: "לא נמצא צ'אט שמתאים לחיפוש",
-  socIntroT: "חדש: קהילת MoodlePro 🎉", socIntroP: "סטודנטים עוזרים לסטודנטים. הכל אופציונלי, ואפשר לכבות בכל רגע בהגדרות.",
-  socB1: "⏳ כמה זמן לוקחת כל מטלה – לפי מה שסטודנטים אחרים דיווחו", socB2: "📢 בחנים ומשימות שמישהו מהקורס הוסיף – בלחיצה אחת אצלך",
-  socB3: "💬 הקבוצת וואטסאפ של כל קורס במקום אחד", socB4: "🏆 נקודות, דרגות וטבלאות דירוג – כללית ולכל קורס",
+  socIntroT: "חדש: קהילת MoodlePro", socIntroP: "סטודנטים עוזרים לסטודנטים. הכל אופציונלי, ואפשר לכבות בכל רגע בהגדרות.",
+  socB1: "כמה זמן לוקחת כל מטלה – לפי מה שסטודנטים אחרים דיווחו", socB2: "בחנים ומשימות שמישהו מהקורס הוסיף – בלחיצה אחת אצלך",
+  socB3: "הקבוצת וואטסאפ של כל קורס במקום אחד", socB4: "נקודות, דרגות וטבלאות דירוג – כללית ולכל קורס",
   socYourDeg: "מה התואר שלך?", socYourYr: "שנה", socPickDeg: "בחר תואר", socPickYr: "שנה", socOtherDeg: "איזה תואר?",
   socPriv: "השם שלך מ-Moodle יופיע ליד מה שתשתף ובטבלאות. הטוקן של Moodle נשאר רק במכשיר.",
-  socJoin: "יאללה, להצטרף", socLater: "לא עכשיו", socWelcome: "ברוך הבא לקהילה! 🎉",
+  socJoin: "יאללה, להצטרף", socLater: "לא עכשיו", socWelcome: "ברוך הבא לקהילה!",
   socGrpB: "תואר ראשון", socGrpM: "תואר שני", socOther: "אחר…",
   dg_opt: "פיזיקה יישומית / הנדסת אלקטרו-אופטיקה", dg_ee: "הנדסת חשמל ואלקטרוניקה", dg_se: "הנדסת תוכנה", dg_ie: "הנדסת תעשייה וניהול", dg_cs: "מדעי המחשב",
   dg_bio: "ביואינפורמטיקה", dg_nur: "סיעוד", dg_nur2: "הסבת אקדמאים לסיעוד", dg_acc: "חשבונאות ומערכות מידע", dg_ba: "מנהל עסקים", dg_pha: "מדעי הרוקחות",
@@ -42,22 +42,22 @@ Object.assign(I18N.he, {
   socAdd: "＋ הוסף לשלי", socIgnore: "התעלם", socAdded: "נוסף ✓", socShareOn: "שותף עם הקורס ✓", socShareOff: "השיתוף הוסר",
   waOpen: "קבוצת הוואטסאפ של הקורס", waAdd: "＋ הוסף קישור לקבוצת הוואטסאפ", waEdit: "עריכה", waT: "קבוצת הוואטסאפ של הקורס", waHint: "הדבק את קישור ההזמנה לקבוצה (מתחיל ב-https://chat.whatsapp.com/). כל הסטודנטים בקורס יראו אותו.",
   waBad: "זה לא נראה כמו קישור הזמנה של וואטסאפ", waSaved: "הקישור נשמר ✓", waRemove: "הקישור לא עובד? הסר אותו", waRemoved: "הקישור הוסר", waBy: n => "נוסף על ידי " + n, waNone: "אין עדיין קישור",
-  socPts: n => n + " נק׳", socPos: n => "מקום " + n, socToNext: (n, r) => "עוד " + n + " נק׳ ל" + r, socTop: "הדרגה הגבוהה ביותר 🏆",
-  socBoards: "טבלאות דירוג", socMyPts: "הנקודות שלי", socBoardT: "🏆 טבלת הדירוג", socAll: "כללית", socSem: "הסמסטר", socEver: "כל הזמנים", socAnyDeg: "כל התארים",
+  socPts: n => n + " נק׳", socPos: n => "מקום " + n, socToNext: (n, r) => "עוד " + n + " נק׳ ל" + r, socTop: "הדרגה הגבוהה ביותר",
+  socBoards: "טבלאות דירוג", socMyPts: "הנקודות שלי", socBoardT: "טבלת הדירוג", socAll: "כללית", socSem: "הסמסטר", socEver: "כל הזמנים", socAnyDeg: "כל התארים",
   socYou: "את/ה", socEmpty: "עדיין אין כאן נקודות. הראשון שתורם – בראש הטבלה!", socYourPos: (p, n) => "המקום שלך: " + p + " · " + n + " נק׳", socNoPos: "עוד אין לך נקודות כאן",
   socLogT: "יומן הנקודות", socLogEmpty: "עוד אין נקודות", socByCourse: "נקודות לפי קורס",
   lgAdd: (f, r) => f + " הוסיף אצלו את ״" + r + "״", lgTime: r => "דיווח זמן על ״" + r + "״", lgWa: "קישור לקבוצת הוואטסאפ", lgSomeone: "מישהו",
-  socMute: "השתק משתמש זה 🔇", socUnmute: "בטל השתקה", socMuted: n => n + " הושתק. לא תראה יותר את מה שהוא משתף.", socUnmuted: "ההשתקה בוטלה",
+  socMute: "השתק משתמש זה", socUnmute: "בטל השתקה", socMuted: n => n + " הושתק. לא תראה יותר את מה שהוא משתף.", socUnmuted: "ההשתקה בוטלה",
   socOnLbl: "הקהילה פעילה", socOnHint: "כשכבוי – אין שום חיבור לשרת הקהילה ושום דבר מזה לא מוצג.", socProfT: "הפרופיל שלי", socWaT: "קבוצות וואטסאפ לפי קורס",
-  socMuteT: "משתמשים מושתקים", svGone: "הוסר מהשמורים", socMuteNone: "אין", socPtsU: "נק׳", socHere: "את/ה כאן", adT: "ניהול הקהילה", lgAdmin: r => "🎁 בונוס מהצוות" + (r ? ": " + r : ""), svT: "השמורים שלי", svBtn: "שמירה לאחר כך", svDone: "נשמר 🔖 בצ׳אטים ← השמורים שלי", svOff: "הוסר מהשמורים", svNone: "עוד אין כאן כלום. 🔖 ליד הודעה בצ׳אט שומר אותה כאן, ואפשר גם לכתוב פתק לעצמך.", svNotePh: "פתק לעצמי…", svNoteAdd: "שמירה", svNoteT: "פתק שלי", svTo: "לצ׳אט ←", svDel: "הסרה", socHowT: "איך צוברים נקודות", socHow: ["\u2066+3\u2069 – מישהו הוסיף לשלו בוחן או משימה ששיתפת", "\u2066+1\u2069 – דיווח כמה זמן לקחה לך מטלה", "\u2066+1\u2069 – הוספת קישור לקבוצת הוואטסאפ של קורס", "\u2066+2\u2069 – מישהו סימן תשובה שלך בדיון כמועילה ⭐"],
+  socMuteT: "משתמשים מושתקים", svGone: "הוסר מהשמורים", socMuteNone: "אין", socPtsU: "נק׳", socHere: "את/ה כאן", adT: "ניהול הקהילה", lgAdmin: r => "בונוס מהצוות" + (r ? ": " + r : ""), svT: "השמורים שלי", svBtn: "שמירה לאחר כך", svDone: "נשמר. בצ׳אטים ← השמורים שלי", svOff: "הוסר מהשמורים", svNone: "עוד אין כאן כלום. סימן השמירה ליד הודעה בצ׳אט שומר אותה כאן, ואפשר גם לכתוב פתק לעצמך.", svNotePh: "פתק לעצמי…", svNoteAdd: "שמירה", svNoteT: "פתק שלי", svTo: "לצ׳אט ←", svDel: "הסרה", socHowT: "איך צוברים נקודות", socHow: ["\u2066+3\u2069 – מישהו הוסיף לשלו בוחן או משימה ששיתפת", "\u2066+1\u2069 – דיווח כמה זמן לקחה לך מטלה", "\u2066+1\u2069 – הוספת קישור לקבוצת הוואטסאפ של קורס", "\u2066+2\u2069 – מישהו סימן תשובה שלך בדיון כמועילה ★"],
   shT: "נוסף ללוח שלך ✓", shBig: "שתף עם כל הסטודנטים בקורס", shAudT: "למי?", shAud_all: "כל הקורס", shAud_camp: "הקמפוס שלי", shAud_cdy: "הקמפוס, התואר והשנה שלי", shAudNo: "כדי לשתף רק לקמפוס או לשנה שלך, צריך למלא קמפוס, תואר ושנה בפרופיל הקהילה", shBigSub: "כולם יוכלו להוסיף לעצמם בלחיצה אחת · \u2066+3\u2069 נק׳ על כל מי שמוסיף", shAuto: "לשתף אוטומטית כל בוחן ומשימה שאוסיף לקורס",
   shAutoOn: "שיתוף אוטומטי פעיל ✓", shLater: "לא עכשיו", shBtn: "שתף", shShared: "משותף", shUnshare: "הסר שיתוף", shNoCourse: "אפשר לשתף רק פריט ששייך לקורס",
   shTaskT: "המשימה נשמרה ✓", shMineArea: "שיתוף עם הקורס", shAutoT: "שיתוף אוטומטי",
-  chatBtn: "דיון", chatCourse: "הצ'אט של הקורס", chatT: "💬 דיון", chatTC: "💬 הצ'אט של הקורס", chatPh: "כתוב הודעה…", chatEmpty: "עוד אין כאן הודעות. שאלה, טיפ או תשובה – תהיה הראשון!",
-  chatDel: "ההודעה נמחקה", mmCopy: "העתקה", mmCopied: "ההודעה הועתקה", mmShare: "שיתוף", mmHint: "טיפ: לחיצה ארוכה על הודעה פותחת תפריט – תגובה, העתקה, שמירה ועוד", mmMenu: "פעולות על ההודעה", chatReply: "הגב", chatReplyTo: n => "תגובה ל" + n, chatStar: "מועיל", chatStarT: "סמן כתשובה מועילה (\u2066+2\u2069 לכותב)", chatStarred: "סימנת כמועיל ⭐", chatDelQ: "למחוק את ההודעה?",
-  chatReact: "הוסף תגובה", chatsT: "💬 צ'אטים ודיונים", chatsBtn: "צ'אטים", chatsNone: "עוד אין דיונים בקורסים שלך", chatMsgs: n => n + " הודעות", chatYou: "את/ה",
+  chatBtn: "דיון", chatCourse: "הצ'אט של הקורס", chatT: "דיון", chatTC: "הצ'אט של הקורס", chatPh: "כתוב הודעה…", chatEmpty: "עוד אין כאן הודעות. שאלה, טיפ או תשובה – תהיה הראשון!",
+  chatDel: "ההודעה נמחקה", mmCopy: "העתקה", mmCopied: "ההודעה הועתקה", mmShare: "שיתוף", mmHint: "טיפ: לחיצה ארוכה על הודעה פותחת תפריט – תגובה, העתקה, שמירה ועוד", mmMenu: "פעולות על ההודעה", chatReply: "הגב", chatReplyTo: n => "תגובה ל" + n, chatStar: "מועיל", chatStarT: "סמן כתשובה מועילה (\u2066+2\u2069 לכותב)", chatStarred: "סימנת כמועיל ★", chatDelQ: "למחוק את ההודעה?",
+  chatReact: "הוסף תגובה", chatsT: "צ'אטים ודיונים", chatsBtn: "צ'אטים", chatsNone: "עוד אין דיונים בקורסים שלך", chatMsgs: n => n + " הודעות", chatYou: "את/ה",
   lgStar: (f, r) => f + " סימן את התשובה שלך כמועילה" + (r ? " ב״" + r + "״" : ""),
-  chvT: "💬 צ'אטים", chvHint: "לכל קורס יש צ'אט כללי, ולכל מטלה בקורס יש דיון משלה.", chvSearch: "חיפוש קורס או מטלה", chvGeneral: "הצ'אט הכללי של הקורס", chvGeneralSub: "שאלות, עדכונים ותיאומים לכל הקורס",
+  chvT: "צ'אטים", chvHint: "לכל קורס יש צ'אט כללי, ולכל מטלה בקורס יש דיון משלה.", chvSearch: "חיפוש קורס או מטלה", chvGeneral: "הצ'אט הכללי של הקורס", chvGeneralSub: "שאלות, עדכונים ותיאומים לכל הקורס",
   chvTasks: n => "דיונים במטלות" + (n ? " (" + n + ")" : ""), chvMore: n => "עוד " + n + " מטלות", chvLess: "פחות", chvNoMsg: "אין הודעות עדיין · אפשר לפתוח", chvDue: d => "הגשה " + d, chvNone: "לא נמצאו קורסים או מטלות",
   chvUnread: n => n + " חדשות", chvFUn: "לא נקראו", chvReadAll: "✓ סימון הכל כנקרא", chBread: "הצ'אט הכללי", chDisc: "דיון במטלה",
   socNet: "אין חיבור לשרת הקהילה כרגע", socLoading: "טוען…", socRanksT: "הדרגות", socJoinBtn: "הצטרפות לקהילה",
@@ -65,18 +65,18 @@ Object.assign(I18N.he, {
 Object.assign(I18N.en, {
   tkEst: (h, n) => n === 1 ? "One student reported about " + h + " hours" : "It took others about " + h + " hours on average (" + n + " reports)", tkEstNone: "No one has reported how long it took yet", tkEstMine: "So far only you reported how long it took",
   socTimeLate: "The deadline has passed, so reporting how long it took is closed (a report only helps others before the deadline)", tkRepAsk: "Tap to report how long it took you", tkRepChange: "What you reported. You can change it", tkAfter: "Once you submit, we'll ask how long it took – it helps others plan", tkChat: "Discussion about this task", tkChatNone: "No messages yet. Ask a question here",
-  noteT: () => "⭐ Your message helped someone!", noteT2: n => "⭐ " + n + " of your messages were marked helpful!", noteStar: (f, w) => f + " marked your message as a helpful answer" + (w ? " in “" + w + "”" : ""), noteGo: "Go to the chat →", notePts: n => "You got +" + n + " points. Keep helping 💪", noteOk: "Nice, thanks",
-  tkWho: n => "Who reported and how long (" + n + ")", tkWhoSub: "Every report: name, degree, how long and when", tmT: "⏳ How long it took each person", tmWho: n => n === 1 ? "1 report" : n + " reports", chatStarBy: s => "Marked helpful by: " + s, chmeSem: n => n + " this semester",
+  noteT: () => "Your message helped someone!", noteT2: n => "" + n + " of your messages were marked helpful!", noteStar: (f, w) => f + " marked your message as a helpful answer" + (w ? " in “" + w + "”" : ""), noteGo: "Go to the chat →", notePts: n => "You got +" + n + " points. Keep helping", noteOk: "Nice, thanks",
+  tkWho: n => "Who reported and how long (" + n + ")", tkWhoSub: "Every report: name, degree, how long and when", tmT: "How long it took each person", tmWho: n => n === 1 ? "1 report" : n + " reports", chatStarBy: s => "Marked helpful by: " + s, chmeSem: n => n + " this semester",
   socMergedT: "The points from your other device were joined into this account ✓", socJoinWait: "One moment – checking whether you already joined on another device (so you don't get a second account without your points). Try again in a few seconds.",
   socTimeAsk: "How long did it take?", socTimeT2: "How long did it take? (you can change it)",
   crsBoard: "Course leaderboard", crsChatN: (n, tn) => n + " messages in the course chat" + (tn ? " · " + tn + " task discussions" : ""), crsChatNone: "No messages in the course chat yet. Be the first to write.",
   chvTagCourse: "Course chat", chvTagTask: "Task discussion", chvFAct: "Active", chvFCourse: "Courses", chvFTask: "Tasks", chvNoAct: "No conversations yet. Open one of your course chats and be the first to write.", chvStart: "Go to course chats", chvNoMatch: "No chat matches the search",
-  socIntroT: "New: the MoodlePro community 🎉", socIntroP: "Students helping students. All optional, and you can switch it off any time in settings.",
-  socB1: "⏳ How long each task takes – from what other students reported", socB2: "📢 Quizzes and tasks someone in the course added – yours in one tap",
-  socB3: "💬 Every course’s WhatsApp group in one place", socB4: "🏆 Points, ranks and leaderboards – overall and per course",
+  socIntroT: "New: the MoodlePro community", socIntroP: "Students helping students. All optional, and you can switch it off any time in settings.",
+  socB1: "How long each task takes – from what other students reported", socB2: "Quizzes and tasks someone in the course added – yours in one tap",
+  socB3: "Every course’s WhatsApp group in one place", socB4: "Points, ranks and leaderboards – overall and per course",
   socYourDeg: "What’s your degree?", socYourYr: "Year", socPickDeg: "Choose a degree", socPickYr: "Year", socOtherDeg: "Which degree?",
   socPriv: "Your Moodle name appears next to what you share and on the leaderboards. Your Moodle token stays on this device.",
-  socJoin: "Join", socLater: "Not now", socWelcome: "Welcome to the community! 🎉",
+  socJoin: "Join", socLater: "Not now", socWelcome: "Welcome to the community!",
   socGrpB: "Bachelor’s", socGrpM: "Master’s", socOther: "Other…",
   dg_opt: "Applied Physics / Electro-Optics Eng.", dg_ee: "Electrical & Electronics Eng.", dg_se: "Software Eng.", dg_ie: "Industrial Eng. & Management", dg_cs: "Computer Science",
   dg_bio: "Bioinformatics", dg_nur: "Nursing", dg_nur2: "Nursing for graduates", dg_acc: "Accounting & Information Systems", dg_ba: "Business Administration", dg_pha: "Pharmaceutical Sciences",
@@ -91,22 +91,22 @@ Object.assign(I18N.en, {
   socAdd: "＋ Add to mine", socIgnore: "Ignore", socAdded: "Added ✓", socShareOn: "Shared with the course ✓", socShareOff: "No longer shared",
   waOpen: "The course’s WhatsApp group", waAdd: "＋ Add the WhatsApp group link", waEdit: "Edit", waT: "The course’s WhatsApp group", waHint: "Paste the group’s invite link (starts with https://chat.whatsapp.com/). Everyone in the course will see it.",
   waBad: "That doesn’t look like a WhatsApp invite link", waSaved: "Link saved ✓", waRemove: "Link not working? Remove it", waRemoved: "Link removed", waBy: n => "Added by " + n, waNone: "No link yet",
-  socPts: n => n + " pts", socPos: n => "#" + n, socToNext: (n, r) => n + " pts to " + r, socTop: "Top rank 🏆",
-  socBoards: "Leaderboards", socMyPts: "My points", socBoardT: "🏆 Leaderboard", socAll: "Overall", socSem: "This semester", socEver: "All time", socAnyDeg: "All degrees",
+  socPts: n => n + " pts", socPos: n => "#" + n, socToNext: (n, r) => n + " pts to " + r, socTop: "Top rank",
+  socBoards: "Leaderboards", socMyPts: "My points", socBoardT: "Leaderboard", socAll: "Overall", socSem: "This semester", socEver: "All time", socAnyDeg: "All degrees",
   socYou: "you", socEmpty: "No points here yet. The first to help tops the board!", socYourPos: (p, n) => "Your place: " + p + " · " + n + " pts", socNoPos: "No points here yet",
   socLogT: "Points log", socLogEmpty: "No points yet", socByCourse: "Points by course",
   lgAdd: (f, r) => f + " added “" + r + "” to theirs", lgTime: r => "Time report on “" + r + "”", lgWa: "WhatsApp group link", lgSomeone: "Someone",
-  socMute: "Mute this user 🔇", socUnmute: "Unmute", socMuted: n => n + " is muted. You won’t see what they share.", socUnmuted: "Unmuted",
+  socMute: "Mute this user", socUnmute: "Unmute", socMuted: n => n + " is muted. You won’t see what they share.", socUnmuted: "Unmuted",
   socOnLbl: "Community on", socOnHint: "When off, nothing connects to the community server and none of this is shown.", socProfT: "My profile", socWaT: "WhatsApp groups by course",
-  socMuteT: "Muted users", svGone: "Removed from saved", socMuteNone: "None", socPtsU: "pts", socHere: "You’re here", adT: "Community admin", lgAdmin: r => "🎁 Bonus from the team" + (r ? ": " + r : ""), svT: "My saved", svBtn: "Save for later", svDone: "Saved 🔖 Chats → My saved", svOff: "Removed from saved", svNone: "Nothing here yet. 🔖 next to a chat message saves it here, and you can write yourself a note.", svNotePh: "A note to myself…", svNoteAdd: "Save", svNoteT: "My note", svTo: "To the chat →", svDel: "Remove", socHowT: "How to earn points", socHow: ["+3 – someone added a quiz or task you shared", "+1 – reporting how long a task took you", "+1 – adding a course’s WhatsApp group link", "+2 – someone marked your answer in a discussion helpful ⭐"],
+  socMuteT: "Muted users", svGone: "Removed from saved", socMuteNone: "None", socPtsU: "pts", socHere: "You’re here", adT: "Community admin", lgAdmin: r => "Bonus from the team" + (r ? ": " + r : ""), svT: "My saved", svBtn: "Save for later", svDone: "Saved. Chats → My saved", svOff: "Removed from saved", svNone: "Nothing here yet. The bookmark next to a chat message saves it here, and you can write yourself a note.", svNotePh: "A note to myself…", svNoteAdd: "Save", svNoteT: "My note", svTo: "To the chat →", svDel: "Remove", socHowT: "How to earn points", socHow: ["+3 – someone added a quiz or task you shared", "+1 – reporting how long a task took you", "+1 – adding a course’s WhatsApp group link", "+2 – someone marked your answer in a discussion helpful ★"],
   shT: "Added to your board ✓", shBig: "Share with everyone in the course", shAudT: "For whom?", shAud_all: "The whole course", shAud_camp: "My campus", shAud_cdy: "My campus, degree and year", shAudNo: "To share only with your campus or year, fill in campus, degree and year in your community profile", shBigSub: "They can add it in one tap · +3 pts for each one who does", shAuto: "Share every quiz and task I add to a course automatically",
   shAutoOn: "Auto-share is on ✓", shLater: "Not now", shBtn: "Share", shShared: "Shared", shUnshare: "Stop sharing", shNoCourse: "Only items that belong to a course can be shared",
   shTaskT: "Task saved ✓", shMineArea: "Share with the course", shAutoT: "Auto-share",
-  chatBtn: "Discuss", chatCourse: "Course chat", chatT: "💬 Discussion", chatTC: "💬 Course chat", chatPh: "Write a message…", chatEmpty: "No messages yet. A question, a tip or an answer – be the first!",
-  chatDel: "Message deleted", mmCopy: "Copy", mmCopied: "Message copied", mmShare: "Share", mmHint: "Tip: press and hold a message for a menu – reply, copy, save and more", mmMenu: "Message actions", chatReply: "Reply", chatReplyTo: n => "Replying to " + n, chatStar: "Helpful", chatStarT: "Mark as a helpful answer (+2 to the writer)", chatStarred: "Marked helpful ⭐", chatDelQ: "Delete this message?",
-  chatReact: "React", chatsT: "💬 Chats & discussions", chatsBtn: "Chats", chatsNone: "No discussions in your courses yet", chatMsgs: n => n + " messages", chatYou: "you",
+  chatBtn: "Discuss", chatCourse: "Course chat", chatT: "Discussion", chatTC: "Course chat", chatPh: "Write a message…", chatEmpty: "No messages yet. A question, a tip or an answer – be the first!",
+  chatDel: "Message deleted", mmCopy: "Copy", mmCopied: "Message copied", mmShare: "Share", mmHint: "Tip: press and hold a message for a menu – reply, copy, save and more", mmMenu: "Message actions", chatReply: "Reply", chatReplyTo: n => "Replying to " + n, chatStar: "Helpful", chatStarT: "Mark as a helpful answer (+2 to the writer)", chatStarred: "Marked helpful ★", chatDelQ: "Delete this message?",
+  chatReact: "React", chatsT: "Chats & discussions", chatsBtn: "Chats", chatsNone: "No discussions in your courses yet", chatMsgs: n => n + " messages", chatYou: "you",
   lgStar: (f, r) => f + " marked your answer helpful" + (r ? " in “" + r + "”" : ""),
-  chvT: "💬 Chats", chvHint: "Every course has a general chat, and every task in it has its own discussion.", chvSearch: "Search a course or task", chvGeneral: "The course’s general chat", chvGeneralSub: "Questions, updates and plans for the whole course",
+  chvT: "Chats", chvHint: "Every course has a general chat, and every task in it has its own discussion.", chvSearch: "Search a course or task", chvGeneral: "The course’s general chat", chvGeneralSub: "Questions, updates and plans for the whole course",
   chvTasks: n => "Task discussions" + (n ? " (" + n + ")" : ""), chvMore: n => n + " more tasks", chvLess: "Less", chvNoMsg: "No messages yet · open it", chvDue: d => "Due " + d, chvNone: "No course or task found",
   chvUnread: n => n + " new", chvFUn: "Unread", chvReadAll: "✓ Mark all as read", chBread: "General chat", chDisc: "Task discussion",
   socNet: "Can’t reach the community server right now", socLoading: "Loading…", socRanksT: "Ranks", socJoinBtn: "Join the community",
@@ -114,18 +114,18 @@ Object.assign(I18N.en, {
 Object.assign(I18N.fr, {
   tkEst: (h, n) => n === 1 ? "Un étudiant a indiqué environ " + h + " h" : "Les autres ont mis environ " + h + " h en moyenne (" + n + " avis)", tkEstNone: "Personne n’a encore indiqué le temps passé", tkEstMine: "Pour l’instant, vous seul(e) l’avez indiqué",
   socTimeLate: "L’échéance est passée : on ne peut plus indiquer le temps (ça n’aide les autres qu’avant l’échéance)", tkRepAsk: "Touchez pour indiquer votre temps", tkRepChange: "Votre réponse, modifiable", tkAfter: "Après le rendu, on vous demandera le temps passé – ça aide les autres", tkChat: "Discussion sur ce devoir", tkChatNone: "Pas encore de messages. Posez une question ici",
-  noteT: () => "⭐ Votre message a aidé quelqu’un !", noteT2: n => "⭐ " + n + " de vos messages ont été jugés utiles !", noteStar: (f, w) => f + " a marqué votre message comme réponse utile" + (w ? " dans « " + w + " »" : ""), noteGo: "Aller au chat →", notePts: n => "Vous avez gagné +" + n + " points. Continuez 💪", noteOk: "Super, merci",
-  tkWho: n => "Qui a répondu et combien de temps (" + n + ")", tkWhoSub: "Toutes les réponses : nom, diplôme, durée et date", tmT: "⏳ Le temps pris par chacun", tmWho: n => n === 1 ? "1 réponse" : n + " réponses", chatStarBy: s => "Jugé utile par : " + s, chmeSem: n => n + " ce semestre",
+  noteT: () => "Votre message a aidé quelqu’un !", noteT2: n => "" + n + " de vos messages ont été jugés utiles !", noteStar: (f, w) => f + " a marqué votre message comme réponse utile" + (w ? " dans « " + w + " »" : ""), noteGo: "Aller au chat →", notePts: n => "Vous avez gagné +" + n + " points. Continuez", noteOk: "Super, merci",
+  tkWho: n => "Qui a répondu et combien de temps (" + n + ")", tkWhoSub: "Toutes les réponses : nom, diplôme, durée et date", tmT: "Le temps pris par chacun", tmWho: n => n === 1 ? "1 réponse" : n + " réponses", chatStarBy: s => "Jugé utile par : " + s, chmeSem: n => n + " ce semestre",
   socMergedT: "Les points de votre autre appareil ont été réunis dans ce compte ✓", socJoinWait: "Un instant – on vérifie si vous avez déjà rejoint sur un autre appareil (pour ne pas créer un second compte sans vos points). Réessayez dans quelques secondes.",
   socTimeAsk: "Combien de temps ?", socTimeT2: "Combien de temps ? (modifiable)",
   crsBoard: "Classement du cours", crsChatN: (n, tn) => n + " messages dans le chat du cours" + (tn ? " · " + tn + " discussions de devoirs" : ""), crsChatNone: "Pas encore de message dans le chat du cours. Écrivez en premier.",
   chvTagCourse: "Chat du cours", chvTagTask: "Discussion du devoir", chvFAct: "Actives", chvFCourse: "Cours", chvFTask: "Devoirs", chvNoAct: "Pas encore de conversation. Ouvrez le chat d’un cours et écrivez en premier.", chvStart: "Aux chats des cours", chvNoMatch: "Aucun chat ne correspond",
-  socIntroT: "Nouveau : la communauté MoodlePro 🎉", socIntroP: "Des étudiants qui s’entraident. Tout est facultatif, et désactivable à tout moment dans les réglages.",
-  socB1: "⏳ Le temps que prend chaque devoir – d’après les autres étudiants", socB2: "📢 Les quiz et devoirs ajoutés par quelqu’un du cours – chez vous en un geste",
-  socB3: "💬 Le groupe WhatsApp de chaque cours au même endroit", socB4: "🏆 Points, rangs et classements – général et par cours",
+  socIntroT: "Nouveau : la communauté MoodlePro", socIntroP: "Des étudiants qui s’entraident. Tout est facultatif, et désactivable à tout moment dans les réglages.",
+  socB1: "Le temps que prend chaque devoir – d’après les autres étudiants", socB2: "Les quiz et devoirs ajoutés par quelqu’un du cours – chez vous en un geste",
+  socB3: "Le groupe WhatsApp de chaque cours au même endroit", socB4: "Points, rangs et classements – général et par cours",
   socYourDeg: "Quel est votre diplôme ?", socYourYr: "Année", socPickDeg: "Choisir un diplôme", socPickYr: "Année", socOtherDeg: "Quel diplôme ?",
   socPriv: "Votre nom Moodle apparaît à côté de ce que vous partagez et dans les classements. Votre jeton Moodle reste sur cet appareil.",
-  socJoin: "Rejoindre", socLater: "Pas maintenant", socWelcome: "Bienvenue dans la communauté ! 🎉",
+  socJoin: "Rejoindre", socLater: "Pas maintenant", socWelcome: "Bienvenue dans la communauté !",
   socGrpB: "Licence", socGrpM: "Master", socOther: "Autre…",
   dg_opt: "Physique appliquée / électro-optique", dg_ee: "Génie électrique et électronique", dg_se: "Génie logiciel", dg_ie: "Génie industriel et management", dg_cs: "Informatique",
   dg_bio: "Bio-informatique", dg_nur: "Soins infirmiers", dg_nur2: "Reconversion en soins infirmiers", dg_acc: "Comptabilité et systèmes d’information", dg_ba: "Administration des affaires", dg_pha: "Sciences pharmaceutiques",
@@ -141,22 +141,22 @@ Object.assign(I18N.fr, {
   socAdd: "＋ Ajouter chez moi", socIgnore: "Ignorer", socAdded: "Ajouté ✓", socShareOn: "Partagé avec le cours ✓", socShareOff: "Partage retiré",
   waOpen: "Le groupe WhatsApp du cours", waAdd: "＋ Ajouter le lien du groupe WhatsApp", waEdit: "Modifier", waT: "Le groupe WhatsApp du cours", waHint: "Collez le lien d’invitation (commence par https://chat.whatsapp.com/). Tous les étudiants du cours le verront.",
   waBad: "Ce n’est pas un lien d’invitation WhatsApp", waSaved: "Lien enregistré ✓", waRemove: "Le lien ne marche pas ? Le retirer", waRemoved: "Lien retiré", waBy: n => "Ajouté par " + n, waNone: "Pas encore de lien",
-  socPts: n => n + " pts", socPos: n => n + "ᵉ", socToNext: (n, r) => "encore " + n + " pts pour " + r, socTop: "Rang le plus haut 🏆",
-  socBoards: "Classements", socMyPts: "Mes points", socBoardT: "🏆 Classement", socAll: "Général", socSem: "Ce semestre", socEver: "Depuis toujours", socAnyDeg: "Tous les diplômes",
+  socPts: n => n + " pts", socPos: n => n + "ᵉ", socToNext: (n, r) => "encore " + n + " pts pour " + r, socTop: "Rang le plus haut",
+  socBoards: "Classements", socMyPts: "Mes points", socBoardT: "Classement", socAll: "Général", socSem: "Ce semestre", socEver: "Depuis toujours", socAnyDeg: "Tous les diplômes",
   socYou: "vous", socEmpty: "Pas encore de points ici. Le premier à aider prend la tête !", socYourPos: (p, n) => "Votre place : " + p + " · " + n + " pts", socNoPos: "Pas encore de points ici",
   socLogT: "Journal des points", socLogEmpty: "Pas encore de points", socByCourse: "Points par cours",
   lgAdd: (f, r) => f + " a ajouté « " + r + " » chez lui", lgTime: r => "Durée indiquée pour « " + r + " »", lgWa: "Lien du groupe WhatsApp", lgSomeone: "Quelqu’un",
-  socMute: "Masquer cet utilisateur 🔇", socUnmute: "Ne plus masquer", socMuted: n => n + " est masqué. Vous ne verrez plus ses partages.", socUnmuted: "Plus masqué",
+  socMute: "Masquer cet utilisateur", socUnmute: "Ne plus masquer", socMuted: n => n + " est masqué. Vous ne verrez plus ses partages.", socUnmuted: "Plus masqué",
   socOnLbl: "Communauté activée", socOnHint: "Désactivée : aucune connexion au serveur de la communauté, et rien de tout cela n’est affiché.", socProfT: "Mon profil", socWaT: "Groupes WhatsApp par cours",
-  socMuteT: "Utilisateurs masqués", svGone: "Retiré des enregistrés", socMuteNone: "Aucun", socPtsU: "pts", socHere: "Vous êtes ici", adT: "Gestion de la communauté", lgAdmin: r => "🎁 Bonus de l’équipe" + (r ? " : " + r : ""), svT: "Mes enregistrés", svBtn: "Garder pour plus tard", svDone: "Enregistré 🔖 Chats → Mes enregistrés", svOff: "Retiré", svNone: "Rien pour l’instant. 🔖 à côté d’un message l’enregistre ici, et vous pouvez écrire une note pour vous.", svNotePh: "Une note pour moi…", svNoteAdd: "Enregistrer", svNoteT: "Ma note", svTo: "Vers le chat →", svDel: "Retirer", socHowT: "Comment gagner des points", socHow: ["+3 – quelqu’un a ajouté un quiz ou devoir que vous avez partagé", "+1 – indiquer combien de temps un devoir vous a pris", "+1 – ajouter le lien du groupe WhatsApp d’un cours", "+2 – quelqu’un a marqué votre réponse utile ⭐"],
+  socMuteT: "Utilisateurs masqués", svGone: "Retiré des enregistrés", socMuteNone: "Aucun", socPtsU: "pts", socHere: "Vous êtes ici", adT: "Gestion de la communauté", lgAdmin: r => "Bonus de l’équipe" + (r ? " : " + r : ""), svT: "Mes enregistrés", svBtn: "Garder pour plus tard", svDone: "Enregistré. Chats → Mes enregistrés", svOff: "Retiré", svNone: "Rien pour l’instant. Le signet à côté d’un message l’enregistre ici, et vous pouvez écrire une note pour vous.", svNotePh: "Une note pour moi…", svNoteAdd: "Enregistrer", svNoteT: "Ma note", svTo: "Vers le chat →", svDel: "Retirer", socHowT: "Comment gagner des points", socHow: ["+3 – quelqu’un a ajouté un quiz ou devoir que vous avez partagé", "+1 – indiquer combien de temps un devoir vous a pris", "+1 – ajouter le lien du groupe WhatsApp d’un cours", "+2 – quelqu’un a marqué votre réponse utile ★"],
   shT: "Ajouté à votre tableau ✓", shBig: "Partager avec tout le cours", shAudT: "Pour qui ?", shAud_all: "Tout le cours", shAud_camp: "Mon campus", shAud_cdy: "Mon campus, ma filière et mon année", shAudNo: "Pour partager seulement avec votre campus ou votre année, indiquez campus, filière et année dans votre profil", shBigSub: "Chacun peut l’ajouter en un geste · +3 pts par ajout", shAuto: "Partager automatiquement chaque quiz et devoir que j’ajoute à un cours",
   shAutoOn: "Partage automatique activé ✓", shLater: "Pas maintenant", shBtn: "Partager", shShared: "Partagé", shUnshare: "Ne plus partager", shNoCourse: "Seuls les éléments liés à un cours peuvent être partagés",
   shTaskT: "Devoir enregistré ✓", shMineArea: "Partager avec le cours", shAutoT: "Partage automatique",
-  chatBtn: "Discuter", chatCourse: "Chat du cours", chatT: "💬 Discussion", chatTC: "💬 Chat du cours", chatPh: "Écrire un message…", chatEmpty: "Pas encore de messages. Une question, une astuce, une réponse – lancez-vous !",
-  chatDel: "Message supprimé", mmCopy: "Copier", mmCopied: "Message copié", mmShare: "Partager", mmHint: "Astuce : un appui long sur un message ouvre un menu – répondre, copier, enregistrer…", mmMenu: "Actions sur le message", chatReply: "Répondre", chatReplyTo: n => "En réponse à " + n, chatStar: "Utile", chatStarT: "Marquer comme réponse utile (+2 pour l’auteur)", chatStarred: "Marqué utile ⭐", chatDelQ: "Supprimer ce message ?",
-  chatReact: "Réagir", chatsT: "💬 Chats et discussions", chatsBtn: "Chats", chatsNone: "Pas encore de discussions dans vos cours", chatMsgs: n => n + " messages", chatYou: "vous",
+  chatBtn: "Discuter", chatCourse: "Chat du cours", chatT: "Discussion", chatTC: "Chat du cours", chatPh: "Écrire un message…", chatEmpty: "Pas encore de messages. Une question, une astuce, une réponse – lancez-vous !",
+  chatDel: "Message supprimé", mmCopy: "Copier", mmCopied: "Message copié", mmShare: "Partager", mmHint: "Astuce : un appui long sur un message ouvre un menu – répondre, copier, enregistrer…", mmMenu: "Actions sur le message", chatReply: "Répondre", chatReplyTo: n => "En réponse à " + n, chatStar: "Utile", chatStarT: "Marquer comme réponse utile (+2 pour l’auteur)", chatStarred: "Marqué utile ★", chatDelQ: "Supprimer ce message ?",
+  chatReact: "Réagir", chatsT: "Chats et discussions", chatsBtn: "Chats", chatsNone: "Pas encore de discussions dans vos cours", chatMsgs: n => n + " messages", chatYou: "vous",
   lgStar: (f, r) => f + " a marqué votre réponse comme utile" + (r ? " dans « " + r + " »" : ""),
-  chvT: "💬 Chats", chvHint: "Chaque cours a un chat général, et chaque devoir du cours a sa propre discussion.", chvSearch: "Chercher un cours ou un devoir", chvGeneral: "Le chat général du cours", chvGeneralSub: "Questions, nouvelles et organisation pour tout le cours",
+  chvT: "Chats", chvHint: "Chaque cours a un chat général, et chaque devoir du cours a sa propre discussion.", chvSearch: "Chercher un cours ou un devoir", chvGeneral: "Le chat général du cours", chvGeneralSub: "Questions, nouvelles et organisation pour tout le cours",
   chvTasks: n => "Discussions des devoirs" + (n ? " (" + n + ")" : ""), chvMore: n => n + " devoirs de plus", chvLess: "Moins", chvNoMsg: "Pas encore de messages · ouvrir", chvDue: d => "À rendre " + d, chvNone: "Aucun cours ni devoir trouvé",
   chvUnread: n => n + " nouveaux", chvFUn: "Non lus", chvReadAll: "✓ Tout marquer comme lu", chBread: "Chat général", chDisc: "Discussion du devoir",
   socNet: "Serveur de la communauté injoignable pour l’instant", socLoading: "Chargement…", socRanksT: "Rangs", socJoinBtn: "Rejoindre la communauté",
@@ -167,36 +167,36 @@ Object.assign(I18N.he, {
   fTooBig: mb => "הקובץ גדול מדי. אפשר עד " + mb + " MB (סריקה? אפשר לשמור אותה כ-PDF באיכות נמוכה יותר)", fBadType: "אפשר לצרף PDF, תמונה, Word, PowerPoint או Excel",
   fErr_day: n => "הגעת ל-" + n + " קבצים היום. אפשר להמשיך מחר", fErr_user: "נגמר המקום שלך לקבצים (150 MB). מחיקה של הודעה עם קובץ ישן מפנה מקום",
   fErr_full: "האחסון של הקהילה מלא כרגע. אורי מאיר כבר יודע ומטפל בזה", fErr_course: "האחסון של הקורס הזה מלא כרגע", fErr_net: "הקובץ לא עלה. כדאי לבדוק את החיבור ולנסות שוב",
-  fList: "סיכומים ופתרונות", fListT: c => "📚 סיכומים ופתרונות · " + c, fListNone: "עוד אין כאן סיכומים או פתרונות. יש לך סיכום טוב? אפשר לצרף אותו בצ'אט עם 📎, וכולם ירוויחו",
-  fListAll: "הכל", fSortNew: "החדשים", fSortTop: "הכי מועילים", fStarT: "מועיל ⭐ – מדרג את הסיכום (ונותן נקודות למי ששיתף)", fStarOwn: "אי אפשר לדרג סיכום שלך", fInChat: "בצ'אט הקורס", fInTask: r => "בדיון: " + r, fToChat: "להודעה ←", fMine: (u, m) => "השתמשת ב-" + u + " מתוך " + m + " MB", fHint: "📎 עד 10 MB לקובץ: PDF, תמונה, Word, PowerPoint, Excel",
+  fList: "סיכומים ופתרונות", fListT: c => "סיכומים ופתרונות · " + c, fListNone: "עוד אין כאן סיכומים או פתרונות. יש לך סיכום טוב? אפשר לצרף אותו בצ'אט עם כפתור הצירוף, וכולם ירוויחו",
+  fListAll: "הכל", fSortNew: "החדשים", fSortTop: "הכי מועילים", fStarT: "מועיל ★ – מדרג את הסיכום (ונותן נקודות למי ששיתף)", fStarOwn: "אי אפשר לדרג סיכום שלך", fInChat: "בצ'אט הקורס", fInTask: r => "בדיון: " + r, fToChat: "להודעה ←", fMine: (u, m) => "השתמשת ב-" + u + " מתוך " + m + " MB", fHint: "עד 10 MB לקובץ: PDF, תמונה, Word, PowerPoint, Excel",
   fNote: "משתפים חומר שכתבת בעצמך, או שמותר לשתף. לא מבחנים שלא פורסמו",
-  gdNote: "☁️ יישמר בדרייב של MoodlePro, בתיקיית הקורס" , gdNoteT: "☁️ יישמר בדרייב של MoodlePro, בתיקיית הקורס והמטלה", gdDesc: "כמה מילים על הקובץ (מה יש בו, לאיזה פרקים)…",
+  gdNote: "יישמר בדרייב של MoodlePro, בתיקיית הקורס" , gdNoteT: "יישמר בדרייב של MoodlePro, בתיקיית הקורס והמטלה", gdDesc: "כמה מילים על הקובץ (מה יש בו, לאיזה פרקים)…",
   gdUp: p => "מעלה לדרייב… " + p + "%", gdFin: "מסיים…", gdBadge: "קובץ גדול · מאושר", gdFrom: "Google Drive", gdOpen: "פתיחה בדרייב", gdErr: "ההעלאה לדרייב לא הצליחה. נסו שוב",
-  gdErr_off: "הדרייב לא מחובר כרגע. קבצים עד 10 MB עדיין אפשר לצרף", gdErr_day: n => "אפשר להעלות לדרייב עד " + n + " קבצים ביום", gdBig: "☁️ קבצים גדולים",
+  gdErr_off: "הדרייב לא מחובר כרגע. קבצים עד 10 MB עדיין אפשר לצרף", gdErr_day: n => "אפשר להעלות לדרייב עד " + n + " קבצים ביום", gdBig: "קבצים גדולים",
 });
 Object.assign(I18N.en, {
   fAttach: "Attach a summary or a solution", fKind_sum: "Summary", fKind_sol: "Solution", fKind_other: "File", fKindQ: "What is it?", fUp: "Uploading…",
   fTooBig: mb => "That file is too big. Up to " + mb + " MB (a scan? try saving it as a lower-quality PDF)", fBadType: "You can attach a PDF, a picture, Word, PowerPoint or Excel",
   fErr_day: n => "You’ve shared " + n + " files today. You can go on tomorrow", fErr_user: "Your file space is full (150 MB). Deleting a message with an old file frees it",
   fErr_full: "The community storage is full right now. Ori Meir knows and is on it", fErr_course: "This course’s storage is full right now", fErr_net: "The file didn’t upload. Check the connection and try again",
-  fList: "Summaries & solutions", fListT: c => "📚 Summaries & solutions · " + c, fListNone: "No summaries or solutions here yet. Got a good summary? Attach it in the chat with 📎 and everyone benefits",
-  fListAll: "All", fSortNew: "Newest", fSortTop: "Most helpful", fStarT: "Helpful ⭐ – rates the summary (and gives points to whoever shared it)", fStarOwn: "You can’t rate your own summary", fInChat: "In the course chat", fInTask: r => "In: " + r, fToChat: "To the message →", fMine: (u, m) => "You’ve used " + u + " of " + m + " MB", fHint: "📎 Up to 10 MB per file: PDF, picture, Word, PowerPoint, Excel",
+  fList: "Summaries & solutions", fListT: c => "Summaries & solutions · " + c, fListNone: "No summaries or solutions here yet. Got a good summary? Attach it in the chat with the attach button and everyone benefits",
+  fListAll: "All", fSortNew: "Newest", fSortTop: "Most helpful", fStarT: "Helpful ★ – rates the summary (and gives points to whoever shared it)", fStarOwn: "You can’t rate your own summary", fInChat: "In the course chat", fInTask: r => "In: " + r, fToChat: "To the message →", fMine: (u, m) => "You’ve used " + u + " of " + m + " MB", fHint: "Up to 10 MB per file: PDF, picture, Word, PowerPoint, Excel",
   fNote: "Share material you wrote yourself, or may share. No unpublished exams",
-  gdNote: "☁️ Saved to MoodlePro's Drive, in the course folder", gdNoteT: "☁️ Saved to MoodlePro's Drive, in the course and task folder", gdDesc: "A few words about the file (what's in it, which chapters)…",
+  gdNote: "Saved to MoodlePro's Drive, in the course folder", gdNoteT: "Saved to MoodlePro's Drive, in the course and task folder", gdDesc: "A few words about the file (what's in it, which chapters)…",
   gdUp: p => "Uploading to Drive… " + p + "%", gdFin: "Finishing…", gdBadge: "Big file · approved", gdFrom: "Google Drive", gdOpen: "Open in Drive", gdErr: "The upload to Drive didn't work. Try again",
-  gdErr_off: "The Drive isn't connected right now. Files up to 10 MB can still be attached", gdErr_day: n => "Up to " + n + " Drive uploads a day", gdBig: "☁️ Big files",
+  gdErr_off: "The Drive isn't connected right now. Files up to 10 MB can still be attached", gdErr_day: n => "Up to " + n + " Drive uploads a day", gdBig: "Big files",
 });
 Object.assign(I18N.fr, {
   fAttach: "Joindre un résumé ou une solution", fKind_sum: "Résumé", fKind_sol: "Solution", fKind_other: "Fichier", fKindQ: "C’est quoi ?", fUp: "Envoi…",
   fTooBig: mb => "Fichier trop gros. Jusqu’à " + mb + " Mo (un scan ? essayez un PDF de qualité plus basse)", fBadType: "Vous pouvez joindre un PDF, une image, Word, PowerPoint ou Excel",
   fErr_day: n => "Vous avez partagé " + n + " fichiers aujourd’hui. Vous pourrez continuer demain", fErr_user: "Votre espace fichiers est plein (150 Mo). Supprimer un message avec un ancien fichier libère de la place",
   fErr_full: "Le stockage de la communauté est plein pour l’instant. Ori Meir est au courant", fErr_course: "Le stockage de ce cours est plein pour l’instant", fErr_net: "Le fichier n’a pas été envoyé. Vérifiez la connexion et réessayez",
-  fList: "Résumés et solutions", fListT: c => "📚 Résumés et solutions · " + c, fListNone: "Pas encore de résumés ni de solutions. Vous avez un bon résumé ? Joignez-le dans le chat avec 📎",
-  fListAll: "Tout", fSortNew: "Récents", fSortTop: "Les plus utiles", fStarT: "Utile ⭐ – note le résumé (et donne des points à qui l’a partagé)", fStarOwn: "Impossible de noter votre propre résumé", fInChat: "Dans le chat du cours", fInTask: r => "Dans : " + r, fToChat: "Vers le message →", fMine: (u, m) => "Utilisé : " + u + " sur " + m + " Mo", fHint: "📎 Jusqu’à 10 Mo par fichier : PDF, image, Word, PowerPoint, Excel",
+  fList: "Résumés et solutions", fListT: c => "Résumés et solutions · " + c, fListNone: "Pas encore de résumés ni de solutions. Vous avez un bon résumé ? Joignez-le dans le chat avec le trombone",
+  fListAll: "Tout", fSortNew: "Récents", fSortTop: "Les plus utiles", fStarT: "Utile ★ – note le résumé (et donne des points à qui l’a partagé)", fStarOwn: "Impossible de noter votre propre résumé", fInChat: "Dans le chat du cours", fInTask: r => "Dans : " + r, fToChat: "Vers le message →", fMine: (u, m) => "Utilisé : " + u + " sur " + m + " Mo", fHint: "Jusqu’à 10 Mo par fichier : PDF, image, Word, PowerPoint, Excel",
   fNote: "Partagez ce que vous avez écrit, ou avez le droit de partager. Pas d’examens non publiés",
-  gdNote: "☁️ Enregistré sur le Drive de MoodlePro, dans le dossier du cours", gdNoteT: "☁️ Enregistré sur le Drive de MoodlePro, dans le dossier du cours et du devoir", gdDesc: "Quelques mots sur le fichier (contenu, chapitres)…",
+  gdNote: "Enregistré sur le Drive de MoodlePro, dans le dossier du cours", gdNoteT: "Enregistré sur le Drive de MoodlePro, dans le dossier du cours et du devoir", gdDesc: "Quelques mots sur le fichier (contenu, chapitres)…",
   gdUp: p => "Envoi vers le Drive… " + p + " %", gdFin: "Finalisation…", gdBadge: "Gros fichier · approuvé", gdFrom: "Google Drive", gdOpen: "Ouvrir dans le Drive", gdErr: "L’envoi vers le Drive a échoué. Réessayez",
-  gdErr_off: "Le Drive n’est pas connecté pour le moment. Les fichiers jusqu’à 10 Mo restent possibles", gdErr_day: n => "Jusqu’à " + n + " envois vers le Drive par jour", gdBig: "☁️ Gros fichiers",
+  gdErr_off: "Le Drive n’est pas connecté pour le moment. Les fichiers jusqu’à 10 Mo restent possibles", gdErr_day: n => "Jusqu’à " + n + " envois vers le Drive par jour", gdBig: "Gros fichiers",
 });
 
 /* ---------- state and the server ---------- */
@@ -286,7 +286,7 @@ const asked = k => (P.soc_asked || []).includes(k);
 function markAsked(k) { if (!asked(k)) { P.soc_asked = (P.soc_asked || []).concat(k).slice(-400); savePrefs(); } }
 /* what I reported for each task (synced): the "how long did it take" button shows it, and it can be changed any time */
 const myRep = k => (P.soc_rep || {})[k];
-const repLbl = h => { const r = HOURS.find(x => x[0] === h); return r ? r[1] + " " + t(r[2]) : ""; };
+const repLbl = h => { const r = HOURS.find(x => x[0] === h); return r ? t(r[2]) : ""; };
 /* how: "auto" (Moodle now shows it submitted: asked once), "done" (marked done by hand: asked unless already reported), "me" (the button: always) */
 /* reporting closes 12 hours after the deadline: a report after that helps nobody plan (and shouldn't earn points). The 12 hours = submitted at the last minute, asked at the next refresh */
 const TIME_GRACE = 12 * 3600;
@@ -298,7 +298,7 @@ function askTime(key, how) {
   if (how !== "me" && (myRep(key) !== undefined || (how !== "done" && asked(key)))) return false;
   const cur = myRep(key);
   sheet("socTime", '<h3><span>' + esc(t(cur !== undefined ? "socTimeT2" : "socTimeT")) + "</span>" + xbtn() + '</h3><div class="hint"><bdi>' + esc(x.name) + "</bdi> · <bdi>" + esc(shortName(x.course)) + "</bdi></div>" +
-    '<div class="stime">' + HOURS.map(h => '<button data-soch="' + h[0] + '"' + (cur === h[0] ? ' class="on" aria-pressed="true"' : "") + '><span class="e">' + h[1] + "</span><span>" + esc(t(h[2])) + "</span></button>").join("") + "</div>" +
+    '<div class="stime">' + HOURS.map(h => '<button data-soch="' + h[0] + '"' + (cur === h[0] ? ' class="on" aria-pressed="true"' : "") + '><span class="e">' + ic(h[1]) + "</span><span>" + esc(t(h[2])) + "</span></button>").join("") + "</div>" +
     '<div class="hint" style="text-align:center">' + esc(t("socTimeHint")) + '</div><button class="link" data-socx style="width:100%;margin-top:4px">' + esc(t("socSkip")) + "</button>" +
     (x.gone ? '<button class="link" data-socnotsub style="width:100%;margin-top:2px;color:var(--muted)">' + esc(t("notSubBtn")) + "</button>" : ""));   // a guess (it left Moodle's list): "I didn't submit" undoes it
   ST.timeKey = key; markAsked(key); return true;
@@ -384,7 +384,7 @@ function offerHTML(s) {
   const what = s.kind === "xq" ? t("xq_" + (XQ_KINDS.includes(s.d.k) ? s.d.k : "quiz")) + (s.d.note ? " (" + s.d.note + ")" : "") : s.d.n + (s.d.note ? " (" + s.d.note.slice(0, 60) + ")" : "");
   const line = t(s.kind === "xq" ? "socShared" : "socSharedTask", "\u0000", what, s.cname, s.kind === "xq" && !s.d.allDay ? when(s.at) : shortDate(s.at));
   const [a, b] = esc(line).split("\u0000");
-  return '<div class="soffer" style="--c:' + colorOf(s.cid) + '"><span class="se">📢</span><div class="sb"><div>' + a + who + b + "</div>" + (pl ? '<small class="sprof">' + esc(pl) + "</small>" : "") + '<div class="sa"><button class="primary" data-socadd="' + s.id + '">' + esc(t("socAdd")) + '</button><button class="link" data-socign="' + s.id + '">' + esc(t("socIgnore")) + "</button></div></div></div>";
+  return '<div class="soffer" style="--c:' + colorOf(s.cid) + '"><span class="se">' + ic("megaphone") + '</span><div class="sb"><div>' + a + who + b + "</div>" + (pl ? '<small class="sprof">' + esc(pl) + "</small>" : "") + '<div class="sa"><button class="primary" data-socadd="' + s.id + '">' + esc(t("socAdd")) + '</button><button class="link" data-socign="' + s.id + '">' + esc(t("socIgnore")) + "</button></div></div></div>";
 }
 function examOffers(now) { const L = offers("xq", now); return L.length ? '<div class="soffers">' + L.map(offerHTML).join("") + "</div>" : ""; }
 function addShared(id) {
@@ -528,12 +528,12 @@ function taskSoc(x) {
 async function openTimes(key) {
   const x = V.data && V.data.tasks.find(y => y.key === key); if (!x) return;
   useHit("socTimes");
-  const head = "<h3><span>" + esc(t("tmT")) + "</span>" + xbtn() + '</h3><div class="hint"><bdi>' + esc(x.name) + "</bdi> · <bdi>" + esc(shortName(x.course)) + "</bdi></div>";
+  const head = "<h3><span>" + icT("tmT", t("tmT")) + "</span>" + xbtn() + '</h3><div class="hint"><bdi>' + esc(x.name) + "</bdi> · <bdi>" + esc(shortName(x.course)) + "</bdi></div>";
   sheet("socTimes", head + '<div class="hint">' + esc(t("socLoading")) + "</div>");
   let r; try { r = await api("times", { cid: x.cid, aid: x.key }); } catch (e) { sheet("socTimes", head + '<p class="err">' + esc(t("socNet")) + "</p>"); return; }
   const rows = (r.rows || []).filter(z => !muted(z.uid)), n = rows.length;
   const bars = HOURS.map(hh => { const c = rows.filter(z => z.h === hh[0]).length;
-    return '<div class="tmb"><span class="l">' + hh[1] + " " + esc(t(hh[2])) + '</span><span class="b"><i style="width:' + (n ? Math.round(c / n * 100) : 0) + '%"></i></span><span class="n">' + c + "</span></div>"; }).join("");
+    return '<div class="tmb"><span class="l">' + ic(hh[1], "lic") + esc(t(hh[2])) + '</span><span class="b"><i style="width:' + (n ? Math.round(c / n * 100) : 0) + '%"></i></span><span class="n">' + c + "</span></div>"; }).join("");
   const list = rows.map(z => '<div class="tmr"><div class="sw">' + (isMe(z.uid) ? "<b>" + esc(t("chatYou")) + "</b>" : nameBtn(z.uid, z.name)) + (profLine(z.deg, z.yr) ? '<small class="sprof">' + esc(profLine(z.deg, z.yr)) + "</small>" : "") + "</div>" +
     '<span class="tma">' + esc(repLbl(z.h)) + "</span><small>" + esc(shortDate(Math.floor(z.at / 1000))) + "</small></div>").join("");
   sheet("socTimes", head + (n ? '<div class="tmbars">' + bars + "</div>" + '<div class="stitle">' + esc(t("tmWho", n)) + "</div>" + list : '<p class="hint">' + esc(t("tkEstNone")) + "</p>"));
@@ -567,8 +567,8 @@ function openChat(cid, tk) {
   if (ST.chat && ST.chat.timer) clearInterval(ST.chat.timer);
   ST.chat = { cid, tk, title, ver: null, msgs: [], reply: 0, file: null };
   const x = tk !== "c" && V.data ? V.data.tasks.find(y => y.key === tk) : null;
-  const el = sheet("socChat", "<h3><span>" + esc(tk === "c" ? t("chatTC") : "💬 " + title) + "</span>" + xbtn() + '</h3><div class="schsub" style="--c:' + colorOf(cid) + '"><i></i>' + (c ? '<button class="bc" data-crs="' + cid + '"><bdi>' + esc(shortName(c.name)) + "</bdi></button>" : '<bdi class="bc"></bdi>') +
-    '<span class="sep">›</span>' + (tk === "c" ? "<span>" + esc(t("chBread")) + "</span>" : "<span>" + esc(x ? typeLabel(x) : t("chDisc")) + "</span>" + chSubChip(x) + (x && x.due ? '<span class="sep">·</span><span>' + esc(t("chvDue", shortDate(x.due))) + "</span>" : "") + (x ? '<button class="link schtk" data-tkgo="' + esc(x.key) + '">' + esc(t("tkPageBtn")) + "</button>" : "")) + '<button class="link schfl" data-socfiles="' + cid + '">' + esc("📚 " + t("fList")) + "</button>" +
+  const el = sheet("socChat", "<h3><span>" + (tk === "c" ? icT("chatTC", t("chatTC")) : ic("message-circle", "lic") + esc(title)) + "</span>" + xbtn() + '</h3><div class="schsub" style="--c:' + colorOf(cid) + '"><i></i>' + (c ? '<button class="bc" data-crs="' + cid + '"><bdi>' + esc(shortName(c.name)) + "</bdi></button>" : '<bdi class="bc"></bdi>') +
+    '<span class="sep">›</span>' + (tk === "c" ? "<span>" + esc(t("chBread")) + "</span>" : "<span>" + esc(x ? typeLabel(x) : t("chDisc")) + "</span>" + chSubChip(x) + (x && x.due ? '<span class="sep">·</span><span>' + esc(t("chvDue", shortDate(x.due))) + "</span>" : "") + (x ? '<button class="link schtk" data-tkgo="' + esc(x.key) + '">' + esc(t("tkPageBtn")) + "</button>" : "")) + '<button class="link schfl" data-socfiles="' + cid + '">' + ic("library", "lic") + esc(t("fList")) + "</button>" +
     '</div><div class="schl" id="socChL"><div class="hint">' + esc(t("socLoading")) + "</div></div>" +
     '<div class="schc"><div class="schrep" id="socRep" hidden></div><div class="satt-pend" id="socAtt" hidden></div><div class="schin"><button class="sic sattb" data-socfile aria-label="' + esc(t("fAttach")) + '" title="' + esc(t("fAttach")) + '">' + ic("file-up") + '</button><input type="file" id="socFile" hidden accept="' + F_ACCEPT + '"><textarea id="socTx" rows="1" maxlength="2000" placeholder="' + esc(t("chatPh")) + '"></textarea>' +
     '<button class="primary" data-socsend aria-label="' + esc(t("fbSend")) + '" title="' + esc(t("fbSend")) + '">' + ic("send") + "</button></div></div>");
@@ -603,7 +603,7 @@ function drawChat() {
   el.innerHTML = L.length ? L.map(m => {
     const mine = isMe(m.uid), rp = m.reply && byId[m.reply];
     return '<div class="sm' + (mine ? " me" : "") + '" id="sm' + m.id + '"><div class="smh">' + (mine ? "<b>" + esc(t("chatYou")) + "</b>" : nameBtn(m.uid, m.name)) + rankTag(m.total, femOf(m.uid, m.camp)) + '<small>' + esc(msgTime(m.at)) + "</small></div>" +
-      (rp ? '<div class="sq"><b><bdi>' + esc(rp.name) + "</bdi></b> " + esc(rp.del ? t("chatDel") : (rp.body || (rp.att ? "📎 " + rp.att.n : "")).slice(0, 90)) + "</div>" : "") +
+      (rp ? '<div class="sq"><b><bdi>' + esc(rp.name) + "</bdi></b> " + esc(rp.del ? t("chatDel") : (rp.body || (rp.att ? rp.att.n : "")).slice(0, 90)) + "</div>" : "") +
       (m.att && !m.del ? attHTML(m.att) : "") + (m.body || m.del ? '<div class="smb' + (m.del ? " del" : "") + '">' + (m.del ? esc(t("chatDel")) : linkify(esc(m.body))) + "</div>" : "") +
       (m.del ? "" : '<div class="smf">' + m.re.map(r => '<button class="sre' + (r[2] ? " on" : "") + '" data-socemo="' + m.id + "|" + r[0] + '">' + r[0] + " " + r[1] + "</button>").join("") +
         (mine || isMeName(m.name) ? (m.stars ? '<span class="sstar on">' + ic("star") + m.stars + "</span>" : "") : '<button class="sstar' + (m.starred ? " on" : "") + '" data-socstar="' + m.id + '" title="' + esc(t("chatStarT")) + '">' + ic("star") + "<span>" + esc(t("chatStar")) + "</span>" + (m.stars ? " " + m.stars : "") + "</button>") +
@@ -618,7 +618,7 @@ function drawChat() {
 function setReply(id) {
   const ch = ST.chat, m = ch && ch.msgs.find(x => x.id === id), el = $("#socRep"); if (!el) return;
   ch.reply = m ? id : 0; el.hidden = !m;
-  el.innerHTML = m ? "<span>" + esc(t("chatReplyTo", m.name || t("lgSomeone"))) + ": <i>" + esc((m.body || (m.att ? "📎 " + m.att.n : "")).slice(0, 60)) + '</i></span><button class="sic" data-socrepx aria-label="' + esc(t("close")) + '">' + ic("x") + "</button>" : "";
+  el.innerHTML = m ? "<span>" + esc(t("chatReplyTo", m.name || t("lgSomeone"))) + ": <i>" + esc((m.body || (m.att ? m.att.n : "")).slice(0, 60)) + '</i></span><button class="sic" data-socrepx aria-label="' + esc(t("close")) + '">' + ic("x") + "</button>" : "";
   if (m) $("#socTx").focus();
 }
 async function sendMsg() {
@@ -747,7 +747,7 @@ function attHTML(a) {
 async function openFiles(cid) {
   const c = courseOf(cid);
   ST.fl = { cid, k: "", L: null, mine: null, top: LS.get("sfTop", false) === true };
-  sheet("socFiles", "<h3><span>" + esc(t("fListT", c ? shortName(c.name) : "")) + "</span>" + xbtn() + '</h3><div id="socFL"><div class="hint">' + esc(t("socLoading")) + "</div></div>");
+  sheet("socFiles", "<h3><span>" + icT("fListT", t("fListT", c ? shortName(c.name) : "")) + "</span>" + xbtn() + '</h3><div id="socFL"><div class="hint">' + esc(t("socLoading")) + "</div></div>");
   useHit("socFiles");
   try { const r = await api("files", { cid }); if (!ST.fl || ST.fl.cid !== cid) return; ST.fl.L = r.files || []; ST.fl.mine = r.mine; }
   catch (e) { const el = $("#socFL"); if (el) el.innerHTML = '<div class="hint">' + esc(t("socNet")) + "</div>"; return; }
@@ -766,7 +766,7 @@ function drawFiles() {
     (L.length ? L.map(f => '<div class="sfr">' + attHTML({ id: f.id, n: f.n, s: f.s, t: f.t, k: f.k }) + '<div class="sfm"><span>' + (isMe(f.uid) ? esc(t("chatYou")) : nameBtn(f.uid, f.who)) + " · " + esc(msgTime(f.at)) +
       " · " + esc(f.tk === "c" ? t("fInChat") : t("fInTask", f.ref || t("chDisc"))) + '</span>' + star(f) + '<button class="link" data-socchat="' + F.cid + "|" + esc(f.tk) + '">' + esc(t("fToChat")) + "</button></div></div>").join("")
       : '<div class="hint">' + esc(t("fListNone")) + "</div>") +
-    '<div class="hint sfh">' + esc(t("fHint")) + (F.mine && F.mine.used ? "<br>" + esc(t("fMine", Math.round(F.mine.used / 1048576 * 10) / 10, Math.round(F.mine.max / 1048576))) : "") + "</div>";
+    '<div class="hint sfh">' + icT("fHint", t("fHint")) + (F.mine && F.mine.used ? "<br>" + esc(t("fMine", Math.round(F.mine.used / 1048576 * 10) / 10, Math.round(F.mine.max / 1048576))) : "") + "</div>";
 }
 /* a personal note from a task / course page, shared into that discussion (it earns points only if someone marks it ⭐, like any helpful answer) */
 async function postNote(cid, tk, txt) {
@@ -858,7 +858,7 @@ function chatView() {
   };
   const chip = (k, lbl) => '<button class="chf' + (f === k ? " on" : "") + '" data-chf="' + k + '" aria-pressed="' + (f === k) + '">' + esc(lbl) + ' <span class="n">' + cnt(k) + "</span></button>";
   const empty = q ? t("chvNoMatch") : f === "act" ? t("chvNoAct") : t("chvNone");
-  el.innerHTML = '<div class="chvh"><h2>' + esc(t("chvT")) + (un ? ' <button class="scnt new chun" data-chf="un">' + esc(t("chvUnread", un)) + "</button>" : "") + "</h2>" + meBar() + savedBtn() +
+  el.innerHTML = '<div class="chvh"><h2>' + icT("chvT", t("chvT")) + (un ? ' <button class="scnt new chun" data-chf="un">' + esc(t("chvUnread", un)) + "</button>" : "") + "</h2>" + meBar() + savedBtn() +
     '<input type="search" id="chq" placeholder="' + esc(t("chvSearch")) + '" value="' + esc(ST.chq || "") + '">' +
     (q ? "" : '<div class="chfs">' + (un ? chip("un", t("chvFUn")) : "") + chip("act", t("chvFAct")) + chip("course", t("chvFCourse")) + chip("task", t("chvFTask")) + "</div>") +
     (f === "un" && !q ? '<button class="link chreadall" data-chreadall>' + esc(t("chvReadAll")) + "</button>" : "") + "</div>" +
@@ -875,7 +875,7 @@ function openChats() {
     rows.push('<div class="schg" style="--c:' + colorOf(c.id) + '"><div class="schgh"><i></i><bdi>' + esc(shortName(c.name)) + "</bdi></div>" +
       chatRow(c.id, "c", t("chatCourse")) + ts.map(k => chatRow(c.id, k, chatTitle(c.id, k))).join("") + "</div>");
   }
-  sheet("socChats", "<h3><span>" + esc(t("chatsT")) + "</span>" + xbtn() + "</h3>" + (rows.join("") || '<div class="hint">' + esc(t("chatsNone")) + "</div>"));
+  sheet("socChats", "<h3><span>" + icT("chatsT", t("chatsT")) + "</span>" + xbtn() + "</h3>" + (rows.join("") || '<div class="hint">' + esc(t("chatsNone")) + "</div>"));
 }
 function chatRow(cid, tk, title) {
   const i = thInfo(cid, tk), u = unread(cid, tk);
@@ -933,7 +933,7 @@ function openBoard(cid) {
   useHit("socBoard");
   if (cid !== undefined) ST.board.cid = String(cid || "");
   const cs = myCourses(), b = ST.board;
-  sheet("socBoard", "<h3><span>" + esc(t("socBoardT")) + "</span>" + xbtn() + "</h3>" +
+  sheet("socBoard", "<h3><span>" + icT("socBoardT", t("socBoardT")) + "</span>" + xbtn() + "</h3>" +
     '<select id="socBc" aria-label="' + esc(t("ttCourse")) + '"><option value="">' + esc(t("socAll")) + "</option>" + cs.map(c => '<option value="' + c.id + '">' + esc(shortName(c.name)) + "</option>").join("") + "</select>" +
     '<div class="seg" id="socBp" style="display:flex;margin:8px 0"><button data-per="sem">' + esc(t("socSem")) + '</button><button data-per="all">' + esc(t("socEver")) + "</button></div>" +
     '<select id="socBd" aria-label="' + esc(t("socPickDeg")) + '">' + degOptions(b.deg, true) + "</select>" + '<div id="socBl" class="sboard"><div class="hint">' + esc(t("socLoading")) + "</div></div>");
