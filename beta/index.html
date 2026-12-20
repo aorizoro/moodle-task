@@ -1793,6 +1793,23 @@ html.kb .sheet > .box{max-height:var(--vvh,100%)!important}
 html.kb .sheet.chat > .box{height:var(--vvh,100%)!important}
 html.kb .schc{padding-bottom:8px}
 
+/* the last hour before a deadline (a student, 20.12.2026: opened the app with an hour left, didn't see it was urgent, submitted late):
+   red, at the very top of every tab, with the minutes in words so it never rests on the colour alone */
+.urg{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.urg .ur{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--err);background:color-mix(in srgb,var(--err) 11%,var(--card));color:var(--text);cursor:pointer;text-align:start;width:100%;font:inherit;box-shadow:0 4px 14px -6px color-mix(in srgb,var(--err) 45%,transparent)}
+.urg .uri{flex:none;display:grid;place-items:center;width:calc(38px*var(--tz));height:calc(38px*var(--tz));border-radius:50%;background:var(--err);color:var(--card);font-size:calc(19px*var(--tz))}
+.urg .urt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.urg .urt b{color:var(--err);font-size:calc(16px*var(--tz));font-weight:700;font-variant-numeric:tabular-nums}
+.urg .urt span{font-size:calc(14px*var(--tz));font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urg .urt small{font-size:calc(12.5px*var(--tz));color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urg .urt small em{font-style:normal;font-weight:700;color:var(--text)}
+.urg .urb{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;background:var(--err);color:var(--card);font-weight:700;font-size:calc(14px*var(--tz));text-decoration:none;border:0}
+.urg .urb .i{width:1em;height:1em}
+.urg .urmore{font-size:calc(13px*var(--tz));color:var(--err);font-weight:600;padding:0 6px}
+@media (max-width:380px){ .urg .urb span{display:none} .urg .urb{padding:0 11px} }
+@media (prefers-reduced-motion:no-preference){ html:not(.calm) .urg .uri{animation:urgPulse 2s ease-in-out infinite} }
+@keyframes urgPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--err) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+.remlast{margin-top:6px}
 /* ---------- polish (Meir, 17.12.2026: "professional, like the leading apps"): one quiet layer over everything above ----------
    Apple / Linear / Stripe: crisp type, numbers that don't jump, bold (not black) titles, surfaces lifted by a soft shadow instead of
    a hard line, one focus ring, and empty states with a calm icon medallion instead of a big emoji. Colours stay the theme's (DESIGN 6). */
@@ -1906,7 +1923,8 @@ input[type=text]:focus,input[type=search]:focus,input[type=password]:focus,input
 </section>
 
 <div id="app" hidden>
-  <div id="banner" class="banner" hidden></div>   <!-- above every tab: "couldn't update" was only visible in Tasks, so the overview kept saying "updated just now" -->
+  <div id="banner" class="banner" hidden></div>
+  <div id="urg" class="urg" hidden role="region" data-i18n-aria="urgAria"></div>   <!-- the last hour before a deadline: above every tab, before anything else (a student, 20.12.2026) -->   <!-- above every tab: "couldn't update" was only visible in Tasks, so the overview kept saying "updated just now" -->
   <div id="exView" class="exslot"></div>
   <div class="dtop"><div class="dsrch"><svg class="i"><use href="#i-search"/></svg><input type="search" id="dQ" autocomplete="off" enterkeyhint="search" data-i18n-ph="dqPh"><div id="dQRes" class="dqres" hidden></div></div><button id="bDashEdit" class="dedit sm" data-i18n-aria="daEditBtn" aria-label="עריכת הסקירה"><svg class="i"><use href="#i-square-pen"/></svg><span data-i18n="deShort"></span></button></div>
   <div id="dykTip" class="dyk" hidden></div>
@@ -2302,7 +2320,7 @@ input[type=text]:focus,input[type=search]:focus,input[type=password]:focus,input
   <div class="box form">
     <h3><span id="remTitle"></span> <button class="xbtn" id="remClose" data-i18n-aria="close" aria-label="סגירה"><svg class="i"><use href="#i-x"/></svg></button></h3>
     <p class="hint" id="remIntro"></p>
-    <div class="rgrp"><b data-i18n="remTasks"></b><div class="rchips" id="rem_task"></div></div>
+    <div class="rgrp"><b data-i18n="remTasks"></b><div class="rchips" id="rem_task"></div><div class="hint remlast" data-i18n="remLastHint"></div></div>
     <div class="rgrp"><b data-i18n="remExams"></b><div class="rchips" id="rem_exam"></div></div>
     <div class="rgrp"><b data-i18n="remClasses"></b>
       <div class="rchips" id="remCls"><button class="rchip" data-cls="zoom" data-i18n="remClsZoom"></button><button class="rchip" data-cls="all" data-i18n="remClsAll"></button><button class="rchip" data-cls="none" data-i18n="remClsNone"></button></div>
@@ -3682,6 +3700,7 @@ const cdSpan = (ts, now, extra) => '<span class="cd' + (ts < now ? " late" : ts 
 function tick() {
   if (document.hidden) return;
   const now = nowS(); let flipped = false;
+  urgTick(now);
   for (const el of document.querySelectorAll(".cd[data-due]")) {
     const ts = Number(el.dataset.due);
     if ((ts < now) !== el.classList.contains("late")) flipped = true;
@@ -3689,6 +3708,74 @@ function tick() {
   }
   if (flipped) render();     // a deadline just passed: the task moves to "overdue"
 }
+/* ---------- the last hour before a deadline (a student, 20.12.2026: she opened the app with about an hour left, didn't see it was urgent,
+   and submitted late). Every open task due within the hour shows at the very top of every tab, nearest first, in red AND in words
+   ("42 minutes left to submit"). tick() keeps the minutes current and brings a task in the moment its last hour starts, while the app is open;
+   a refresh that changes the date or confirms the submission redraws it through render(). A status Moodle didn't give is said as unknown,
+   never as "not submitted". ---------- */
+Object.assign(I18N.he, {
+  urgLeft: m => m < 1 ? "נותרה פחות מדקה להגשה" : m === 1 ? "נותרה דקה אחת להגשה" : "נותרו " + m + " דקות להגשה",
+  urgBy: w => "עד " + w, urgNotSub: "עוד לא הוגש", urgDraft: "טיוטה, עוד לא נשלחה", urgUnknown: "לא ידוע אם הוגש", urgGo: "להגשה", urgDetails: "פרטים",
+  urgMore: n => n === 1 ? "ועוד מטלה אחת בשעה הקרובה" : "ועוד " + n + " מטלות בשעה הקרובה", urgAria: "מטלות להגשה בשעה הקרובה",
+  remLastHint: "כשיש תזכורות למטלות, נשלחת גם תזכורת אחרונה שעה לפני ההגשה, אלא אם כבר בחרת זמן קרוב לזה.",
+});
+Object.assign(I18N.en, {
+  urgLeft: m => m < 1 ? "Less than a minute left to submit" : m === 1 ? "1 minute left to submit" : m + " minutes left to submit",
+  urgBy: w => "by " + w, urgNotSub: "Not submitted yet", urgDraft: "Draft, not sent yet", urgUnknown: "Submission status unknown", urgGo: "Submit", urgDetails: "Details",
+  urgMore: n => n === 1 ? "1 more task due within the hour" : n + " more tasks due within the hour", urgAria: "Tasks due within the hour",
+  remLastHint: "With task reminders on, a last one also comes an hour before the deadline, unless you already picked a time close to that.",
+});
+Object.assign(I18N.fr, {
+  urgLeft: m => m < 1 ? "Moins d’une minute pour rendre" : m === 1 ? "Plus qu’une minute pour rendre" : "Plus que " + m + " minutes pour rendre",
+  urgBy: w => "avant " + w, urgNotSub: "Pas encore rendu", urgDraft: "Brouillon, pas encore envoyé", urgUnknown: "Statut de remise inconnu", urgGo: "Rendre", urgDetails: "Détails",
+  urgMore: n => n === 1 ? "Et 1 autre devoir dans l’heure" : "Et " + n + " autres devoirs dans l’heure", urgAria: "Devoirs à rendre dans l’heure",
+  remLastHint: "Avec les rappels de devoirs, un dernier arrive aussi une heure avant l’échéance, sauf si vous avez déjà choisi un moment proche.",
+});
+const URG = { sig: "" };
+const URG_S = 3600;
+function urgList(now) {
+  const d = V.data; if (!d) return [];
+  return d.tasks.filter(x => x.due && x.due > now && x.due - now <= URG_S && x.type !== "zoom" && counted(x) && !isDone(x))
+    .sort((a, b) => a.due - b.due || String(a.name).localeCompare(String(b.name)));
+}
+/* what we can honestly say about the submission: Moodle told us (not submitted / a draft), it didn't (unknown), or there's nothing to submit there (an event, my own task) */
+function urgSt(x) {
+  if (x.status === "unknown") return '<em>' + esc(t("urgUnknown")) + "</em>";
+  if (x.status === "draft") return '<em>' + esc(t("urgDraft")) + "</em>";
+  if (x.status === "none" && /^(assign|quiz)$/.test(x.type)) return '<em>' + esc(t("urgNotSub")) + "</em>";
+  return "";
+}
+const urgMin = (due, now) => Math.floor((due - now) / 60);
+const urgHM = ts => { try { return new Date(ts * 1000).toLocaleTimeString(t("locale"), { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };     // within the hour the date says nothing: the time alone
+function urgRender(now) {
+  const el = $("#urg"); if (!el) return;
+  const all = urgList(now), shown = all.slice(0, 3);
+  URG.sig = all.map(x => x.key + "@" + x.due + "@" + x.status).join("|");
+  el.hidden = !all.length; if (!all.length) { el.innerHTML = ""; return; }
+  el.innerHTML = shown.map(x => {
+    const st = urgSt(x), go = x.url && /^https:\/\//.test(x.url);
+    return '<div class="ur" data-urk="' + esc(x.key) + '"><span class="uri" aria-hidden="true">' + ic("alarm-clock") + "</span>" +
+      '<span class="urt"><b data-urd="' + x.due + '">' + esc(t("urgLeft", urgMin(x.due, now))) + "</b><span>" + esc(x.name) + "</span>" +
+      "<small>" + (st ? st + " · " : "") + esc(t("urgBy", urgHM(x.due))) + " · " + esc(shortName(x.course)) + "</small></span>" +
+      (go ? '<a class="urb" href="' + esc(x.url) + '" target="_blank" rel="noopener" aria-label="' + esc(t("urgGo") + ": " + x.name) + '">' + ic("external-link") + "<span>" + esc(t("urgGo")) + "</span></a>"
+          : '<button class="urb" type="button" data-urgo="' + esc(x.key) + '">' + "<span>" + esc(t("urgDetails")) + "</span></button>") + "</div>";
+  }).join("") + (all.length > shown.length ? '<div class="urmore">' + esc(t("urgMore", all.length - shown.length)) + "</div>" : "");
+}
+/* every second while on screen: a new task entering its last hour, or one whose time ran out, redraws the strip; otherwise only the minutes change */
+function urgTick(now) {
+  const all = urgList(now), sig = all.map(x => x.key + "@" + x.due + "@" + x.status).join("|");
+  if (sig !== URG.sig) return urgRender(now);
+  for (const b of document.querySelectorAll("#urg [data-urd]")) { const tx = t("urgLeft", urgMin(Number(b.dataset.urd), now)); if (b.textContent !== tx) b.textContent = tx; }
+}
+$("#urg").addEventListener("click", e => {
+  if (e.target.closest("a.urb")) { useHit("urgGo"); return; }      // the link opens Moodle in a new tab by itself
+  const r = e.target.closest("[data-urk]"); if (!r) return;
+  useHit("urgOpen"); openTask(r.dataset.urk);
+});
+/* reminders before a deadline: the times the student chose, plus a last call an hour before – unless a chosen time is already within
+   40–90 minutes of the deadline (no near-duplicate), and only if they get task reminders at all (no times chosen = none). Used by the
+   notifications from the server, the phone calendar's alarms and the background check alike, so all three agree. */
+const taskOffs = c => { const l = (c.task || []).filter(o => OFF_S[o]); return l.length && !c.noLast && !l.some(o => OFF_S[o] >= 2400 && OFF_S[o] <= 5400) ? l.concat("1h") : l; };
 function ago(ts) { const m = Math.floor((Date.now() / 1000 - ts) / 60); return m < 1 ? t("now") : m < 60 ? t("agoM", m) : m < 1440 ? t("agoH", Math.floor(m / 60)) : t("agoD", Math.floor(m / 1440)); }
 /* "not yet" (Avraham): a task put off until a date sits in "later" and comes back by itself – at the latest a day before it's due, so a snooze never hides a deadline */
 const snzUntil = (x, now) => { const u = (P.snz || {})[x.key]; if (!u || isDone(x)) return 0; const end = x.due ? Math.min(u, x.due - 86400) : u; return now < end ? end : 0; };
@@ -4895,7 +4982,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.15";
+const APP_VERSION = "1.11.0-beta.16";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -6012,6 +6099,7 @@ function renderNow() {
   const bn = $("#banner");
   if (V.err) { bn.hidden = false; bn.className = "banner err"; bn.textContent = V.err + (d ? t("lastData") : ""); }
   else bn.hidden = true;
+  urgRender(nowS());
   themeSync();
   { const now = nowS(); renderTT(now); renderAcad(now); renderToday(now); renderSem(d, now); renderExams(now); renderRemCard(); renderDyk(); $("#bFb2").hidden = !fbReady(); }
   if (!d) { $("#list").innerHTML = V.loading ? '<div class="empty">' + esc(t("loadingTasks")) + "</div>" : ""; $("#sum").textContent = ""; $("#chips").innerHTML = ""; return; }
@@ -6504,6 +6592,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.16", at: "2026-12-21 00:30", th: [],
+    he: ["⏰ השעה האחרונה להגשה: מטלה פתוחה שנשארה לה פחות משעה מופיעה באדום בראש כל מסך, עם \"נותרו 42 דקות להגשה\" וכפתור להגשה", "🔔 תזכורת אחרונה שעה לפני ההגשה, בנוסף לזמנים שבחרת (בלי כפילות אם כבר בחרת זמן קרוב)"],
+    en: ["⏰ The last hour before a deadline: an open task with under an hour left shows in red at the top of every screen, with \"42 minutes left to submit\" and a button to submit", "🔔 A last reminder an hour before the deadline, on top of the times you chose (no duplicate if you already picked one close to it)"],
+    fr: ["⏰ La dernière heure avant l’échéance : un devoir ouvert à moins d’une heure apparaît en rouge en haut de chaque écran, avec « Plus que 42 minutes pour rendre » et un bouton pour rendre", "🔔 Un dernier rappel une heure avant l’échéance, en plus des moments choisis (sans doublon si vous avez déjà choisi un moment proche)"] },
   { v: "1.11.0-beta.15", at: "2026-12-17 14:00", th: [],
     he: ["👥 ״הקבוצות שלי״ בהגדרות ← סינון מטלות: כל הקורסים שיש בהם כמה קבוצות, ובחירה של הקבוצה שלך בכל אחד", "🏁 ״מה אפשר לשפר״ בולט יותר: שורה בכרטיס הציונים בסקירה, והחלק נפתח לבד בפעם הראשונה"],
     en: ["👥 “My groups” in Settings → Task filters: every course with several groups, and your group in each", "🏁 “What you can improve” is easier to find: a line on the grades card, and it opens by itself the first time"],
@@ -6764,7 +6856,7 @@ function remItems(fresh, cf) {
     if (!counted(x) || isDone(x) || !x.due || x.due < now || (fresh && done.tasks.includes(x.key))) continue;
     const zoom = x.type === "zoom";
     out.tasks.push({ uid: x.key.replace(":", "-"), key: x.key, cid: x.cid, ts: x.due, dur: zoom ? 0 : 1800, title: calDot(x.cid) + (zoom ? "📹 " : "") + shortName(x.course) + ": " + x.name,
-      desc: t("calDue") + ": " + when(x.due) + "\n" + (x.url || ""), url: x.url, alarms: zoom ? ["-PT" + c.clsMin + "M"] : c.task.map(k => REM_OFF[k]) });
+      desc: t("calDue") + ": " + when(x.due) + "\n" + (x.url || ""), url: x.url, alarms: zoom ? ["-PT" + c.clsMin + "M"] : taskOffs(c).map(k => REM_OFF[k]) });
   }
   if (c.exam.length) for (const x of examList()) {
     const key = x.cid + ":" + exMk(x) + ":" + x.ts;
@@ -6829,7 +6921,7 @@ const feedOn = () => !!(P.feed && P.feed.on && P.feed.key && pushUrl());
 const feedHttps = () => P.feed && P.feed.key ? pushUrl() + "/feed/" + P.feed.key + ".ics" : "";
 function feedIcs() {
   const c = remCfg(), alarms = remHow() === "cal";            // alarms only when the calendar is the way to be reminded
-  const r = calPick(remItems(false, Object.assign({}, c, { task: c.task.length ? c.task : ["1d"], exam: c.exam.length ? c.exam : ["1d"], cls: "all" })));
+  const r = calPick(remItems(false, Object.assign({}, c, { task: c.task.length ? c.task : ["1d"], noLast: !c.task.length, exam: c.exam.length ? c.exam : ["1d"], cls: "all" })));     // noLast: no task times chosen = no last call either
   let ics = icsBuild(r.tasks.concat(r.exams, r.classes)).replace("CALSCALE:GREGORIAN", "CALSCALE:GREGORIAN\r\nREFRESH-INTERVAL;VALUE=DURATION:PT1H\r\nX-PUBLISHED-TTL:PT1H");
   if (!alarms) ics = ics.replace(/BEGIN:VALARM[\s\S]*?END:VALARM\r\n/g, "");
   return ics;
@@ -8388,7 +8480,7 @@ function pushItems() {
   if (d) for (const x of d.tasks) {
     if (!counted(x) || isDone(x) || !x.due || x.due < now) continue;
     if (x.type === "zoom") { if (c.cls !== "none") add(x.due - c.clsMin * 60, "📹 " + shortName(x.course) + ": " + x.name, t("pushClass", c.clsMin), "z:" + x.key); continue; }
-    for (const k of c.task) add(nightSafe(x.due - OFF_S[k], k), "⏰ " + shortName(x.course) + ": " + x.name, t("pushDue", offTxt(k), clockTxt(x.due)), "t:" + x.key + ":" + k);
+    for (const k of taskOffs(c)) add(nightSafe(x.due - OFF_S[k], k), "⏰ " + shortName(x.course) + ": " + x.name, t("pushDue", offTxt(k), clockTxt(x.due)), "t:" + x.key + ":" + k);
   }
   for (const x of examList()) for (const k of c.exam) {
     const at = x.allDay ? dayStart(x.ts) - OFF_S[k] + 9 * 3600 : x.ts - OFF_S[k];      // an all-day exam: at 09:00 that many days before
@@ -8471,7 +8563,7 @@ function swSave(items) {
   const it = items || prev.it || null;
   const v = M.token && M.url ? { u: M.url, t: M.token, p: pushUrl(), l: LANG, k, v: 2, at: Date.now(),
     all, ign, off: P.off.slice(), cn, it, bg: pushOn() && usePush() && c.bg !== false, loc: t("locale"),
-    offs: c.task.filter(o => OFF_S[o]).map(o => ({ k: o, s: OFF_S[o], x: offTxt(o) })),
+    offs: taskOffs(c).map(o => ({ k: o, s: OFF_S[o], x: offTxt(o) })),
     tx: { due: t("pushDue", "{o}", "{c}"), nw: t("bgNew", "{c}"), nn: t("bgNewN", "{n}"), mv: t("bgMoved", "{c}"), mvn: t("bgMovedN", "{n}") } } : null;
   swSave.last = v || {}; swPut(v);
 }
