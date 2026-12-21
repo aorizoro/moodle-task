@@ -295,7 +295,7 @@ summary{cursor:pointer;padding:4px 0;font-weight:600}
 /* ---------- tablet & computer: the extra tabs and their pages ---------- */
 @media (min-width:600px){
   .tabbar .xtab:not([hidden]){display:flex!important}
-  .tabbar .home{order:1}.tabbar [data-v=tasks]{order:2}.tabbar [data-v=tt]{order:3}.tabbar [data-v=exams]{order:4}.tabbar [data-v=grades]{order:5}.tabbar [data-v=courses]{order:6}.tabbar [data-v=news]{order:7}.tabbar [data-v=chat]{order:8}.tabbar [data-v=more]{order:9}.tabbar .sbset{order:10}
+  .tabbar .home{order:1}.tabbar [data-v=tasks]{order:2}.tabbar [data-v=tt]{order:3}.tabbar [data-v=exams]{order:4}.tabbar [data-v=grades]{order:5}.tabbar [data-v=courses]{order:6}.tabbar [data-v=files]{order:6}.tabbar [data-v=news]{order:7}.tabbar [data-v=chat]{order:8}.tabbar [data-v=more]{order:9}.tabbar .sbset{order:10}
 }
 @media (min-width:600px) and (max-width:999px){
   .tabbar{width:min(880px,calc(100% - 24px));gap:2px;padding:5px}
@@ -1679,7 +1679,7 @@ body[data-density=clean] .task .due b{color:var(--text);font-weight:600}
   .tabbar .home.on{color:var(--accent-t)}
   .tabbar .home:not(.on) .ti{background:color-mix(in srgb,var(--accent) 82%,var(--card))!important}
 }
-@media (min-width:1000px){ body.app .tabbar .sbrand{order:0} body.app .tabbar .home{order:1} body.app .tabbar [data-v=tasks]{order:2} body.app .tabbar [data-v=tt]{order:3} body.app .tabbar [data-v=exams]{order:4} body.app .tabbar [data-v=grades]{order:5} body.app .tabbar [data-v=courses]{order:6} body.app .tabbar [data-v=news]{order:7} body.app .tabbar [data-v=chat]{order:8} body.app .tabbar [data-v=more]{order:9} body.app .tabbar .sbset{order:10} }
+@media (min-width:1000px){ body.app .tabbar .sbrand{order:0} body.app .tabbar .home{order:1} body.app .tabbar [data-v=tasks]{order:2} body.app .tabbar [data-v=tt]{order:3} body.app .tabbar [data-v=exams]{order:4} body.app .tabbar [data-v=grades]{order:5} body.app .tabbar [data-v=courses]{order:6} body.app .tabbar [data-v=files]{order:6} body.app .tabbar [data-v=news]{order:7} body.app .tabbar [data-v=chat]{order:8} body.app .tabbar [data-v=more]{order:9} body.app .tabbar .sbset{order:10} }
 @media (max-width:999px){ .tabbar .sbset.has-dot::after{top:4px;inset-inline-end:calc(50% - 22px)} }
 @media (min-width:600px) and (max-width:999px){ .tabbar button{font-size:calc(13.5px*var(--tz));padding:8px 4px} }
 /* X instead of "סגירה" */
@@ -5005,7 +5005,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.19";
+const APP_VERSION = "1.11.0-beta.20";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -6708,6 +6708,8 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.20", at: "2026-12-21 18:45", quiet: true, th: [],
+    he: ["📁 לשונית הקבצים במקום שלה: אחרי \"קורסים\""], en: ["📁 The Files tab in its place: after “Courses”"], fr: ["📁 L’onglet Fichiers à sa place : après « Cours »"] },
   { v: "1.11.0-beta.19", at: "2026-12-21 18:00", th: [],
     he: ["📁 לשונית קבצים חדשה: כל הקבצים וחומרי הלימוד מהמודל של כל הקורסים במקום אחד, לפי קורס ולפי הנושאים שלו, עם חיפוש בכל הקורסים יחד. בטלפון היא ב\"עוד\""],
     en: ["📁 A new Files tab: every file and study material from Moodle for all your courses in one place, by course and by its topics, with one search across all of them. On a phone it’s in “More”"],
