@@ -837,7 +837,8 @@ function chatView() {
     }
     for (const tk in th) if (tk !== "c" && !seen.has(tk)) rows.push({ kind: "t", c, cname, tk, x: null, title: th[tk][2] || tk, i: thInfo(c.id, tk), u: unread(c.id, tk) });
   }
-  const match = r => !q || (r.title + " " + r.cname).toLowerCase().includes(q);
+  const hitS = q && typeof SR !== "undefined" ? SR.find(q, rows, r => [[r.title, 3], [r.cname, 1.5]]) : null, hitSet = hitS && new Set(hitS.list);      // the forgiving search (21.12.2026)
+  const match = r => !q || (hitSet ? hitSet.has(r) : (r.title + " " + r.cname).toLowerCase().includes(q));
   /* Pnina, 19.11: "it says 2 new messages, but no chat shows a new one" – the new ones sat in a chat the chosen filter hid (a task's discussion under
      "courses", or the other way round). "N new" now opens an "unread" filter with exactly those chats, and "mark all as read" */
   if (f === "un" && !rows.some(r => r.u > 0)) f = "act";
