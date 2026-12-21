@@ -2712,7 +2712,7 @@ const I18N = {
     loadTitle: "עומס לפי קורס", loadLate: n => n + " באיחור", noLoad: "אין מטלות פתוחות",
     icsAll: "הוסף את כל המטלות ליומן", icsHint: "קובץ יומן עם תזכורת יום לפני ושעתיים לפני כל הגשה. נפתח ביומן של הטלפון או המחשב.", icsNone: "אין מטלות עם מועד להוספה", icsDone: n => n + " מטלות נוספו לקובץ היומן",
     toCal: "ליומן", markDone: "✓ סמן כבוצע", unmarkDone: "↩ בטל סימון", related: n => "חומרים מאותו נושא (" + n + ")",
-    focusDay: x => "מסונן: " + x, focusCourse: x => "מסונן: " + x, focusGroup: x => "מסונן: " + x, clearFocus: "✕ נקה", dayEmpty: "אין משימות ביום הזה", calDue: "מועד הגשה",
+    focusDay: x => "מסונן: " + x, focusCourse: x => "מסונן: " + x, focusGroup: x => "מסונן: " + x, weekSubs: "המטלות של השבוע (הוגשו ולא הוגשו)", clearFocus: "✕ נקה", dayEmpty: "אין משימות ביום הזה", calDue: "מועד הגשה",
     viewTT: "לו״ז", ttTitle: "מערכת שעות שבועית", ttAdd: "+ הוסף", ttShare: "שיתוף", ttOpen: "למערכת ←", edit: "עריכה",
     ttEmpty: "עדיין אין מערכת שעות. הכי פשוט: מורידים את קובץ המערכת מהלב נט הישן ומייבאים אותו כאן (הכפתור למטה מסביר איך). אפשר גם להוסיף שיעורים ידנית (״+ הוסף״).",
     ttNewTitle: "שיעור חדש", ttEditTitle: "עריכת שיעור", ttCourse: "קורס", ttOtherCourse: "אחר (לא מ-Moodle)", ttName: "שם להצגה", ttKind: "סוג", ttDay: "יום",
@@ -2970,7 +2970,7 @@ const I18N = {
     loadTitle: "Load by course", loadLate: n => n + " overdue", noLoad: "Nothing open",
     icsAll: "Add all tasks to my calendar", icsHint: "A calendar file with reminders 1 day and 2 hours before each deadline. Opens in your phone or PC calendar.", icsNone: "No dated tasks to add", icsDone: n => n + " tasks added to the calendar file",
     toCal: "Calendar", markDone: "✓ Mark done", unmarkDone: "↩ Unmark", related: n => "Materials from the same topic (" + n + ")",
-    focusDay: x => "Filtered: " + x, focusCourse: x => "Filtered: " + x, focusGroup: x => "Filtered: " + x, clearFocus: "✕ Clear", dayEmpty: "No tasks on this day", calDue: "Due",
+    focusDay: x => "Filtered: " + x, focusCourse: x => "Filtered: " + x, focusGroup: x => "Filtered: " + x, weekSubs: "this week’s tasks (submitted or not)", clearFocus: "✕ Clear", dayEmpty: "No tasks on this day", calDue: "Due",
     viewTT: "Schedule", ttTitle: "Weekly timetable", ttAdd: "+ Add", ttShare: "Share", ttOpen: "Timetable →", edit: "Edit",
     ttEmpty: "No timetable yet. Easiest: download your timetable file from the old Levnet and import it here (the button below shows how). You can also add classes manually (“+ Add”).",
     ttNewTitle: "New class", ttEditTitle: "Edit class", ttCourse: "Course", ttOtherCourse: "Other (not on Moodle)", ttName: "Display name", ttKind: "Type", ttDay: "Day",
@@ -3228,7 +3228,7 @@ const I18N = {
     loadTitle: "Charge par cours", loadLate: n => n + " en retard", noLoad: "Rien à rendre",
     icsAll: "Ajouter tous les devoirs à mon calendrier", icsHint: "Un fichier calendrier avec rappels 1 jour et 2 heures avant chaque échéance. S’ouvre dans le calendrier du téléphone ou du PC.", icsNone: "Aucun devoir daté à ajouter", icsDone: n => n + " devoirs ajoutés au fichier calendrier",
     toCal: "Calendrier", markDone: "✓ Marquer fait", unmarkDone: "↩ Annuler", related: n => "Supports du même thème (" + n + ")",
-    focusDay: x => "Filtré : " + x, focusCourse: x => "Filtré : " + x, focusGroup: x => "Filtré : " + x, clearFocus: "✕ Effacer", dayEmpty: "Aucun devoir ce jour-là", calDue: "Échéance",
+    focusDay: x => "Filtré : " + x, focusCourse: x => "Filtré : " + x, focusGroup: x => "Filtré : " + x, weekSubs: "les devoirs de la semaine (rendus ou non)", clearFocus: "✕ Effacer", dayEmpty: "Aucun devoir ce jour-là", calDue: "Échéance",
     viewTT: "Agenda", ttTitle: "Emploi du temps hebdomadaire", ttAdd: "+ Ajouter", ttShare: "Partager", ttOpen: "Emploi du temps →", edit: "Modifier",
     ttEmpty: "Pas encore d’emploi du temps. Le plus simple : téléchargez le fichier depuis l’ancien Levnet et importez-le ici (le bouton ci-dessous explique comment). Vous pouvez aussi ajouter des cours à la main (« + Ajouter »).",
     ttNewTitle: "Nouveau cours", ttEditTitle: "Modifier le cours", ttCourse: "Matière", ttOtherCourse: "Autre (hors Moodle)", ttName: "Nom affiché", ttKind: "Type", ttDay: "Jour",
@@ -3885,6 +3885,7 @@ function inFocus(x, now) {
   const f = V.focus; if (!f) return true;
   if (f.kind === "day") return !!x.due && dueDay(x) === f.d;
   if (f.kind === "course") return x.cid === f.cid;
+  if (f.kind === "group" && f.g === "thisweek") { const ws = weekStartDate(now).getTime() / 1000; return !!x.due && x.due >= ws && x.due < ws + 7 * 86400; }   // the "submitted this week" ring: done and not done (Yosef, 21.12.2026)
   if (f.kind === "group") return f.g === "next7" ? (!isDone(x) && !!x.due && x.due >= now && x.due < now + 7 * 86400) : groupOf(x, now) === f.g;
   return true;
 }
@@ -4091,7 +4092,7 @@ function renderDash(d, now) {
     '<button class="tile late" data-fg="late"><span class="n">' + late.length + '</span><span class="l">' + esc(t("tLate")) + "</span></button>" +
     '<button class="tile today" data-fg="today"><span class="n">' + today.length + '</span><span class="l">' + esc(t("tToday")) + "</span></button>" +
     '<button class="tile" data-fg="next7"><span class="n">' + next7.length + '</span><span class="l">' + esc(t("tWeek")) + "</span></button>" +
-    '<div class="tile ring">' + ring(wDone, thisWeek.length) + '<span class="rt"><b>' + esc(thisWeek.length ? t("progressOf", wDone, thisWeek.length) : t("noWeekTasks")) + '</b><span class="l">' + esc(t("tProgress")) + "</span></span></div>";
+    '<button class="tile ring" data-fg="thisweek">' + ring(wDone, thisWeek.length) + '<span class="rt"><b>' + esc(thisWeek.length ? t("progressOf", wDone, thisWeek.length) : t("noWeekTasks")) + '</b><span class="l">' + esc(t("tProgress")) + "</span></span></button>";
   // next 7 days
   const base = new Date(now * 1000); base.setHours(0, 0, 0, 0); let wk = "";
   const exByDay = {}; for (const x of examList()) (exByDay[dayKey(new Date(x.ts * 1000))] = exByDay[dayKey(new Date(x.ts * 1000))] || []).push(x);
@@ -4982,7 +4983,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.16";
+const APP_VERSION = "1.11.0-beta.17";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -6111,7 +6112,7 @@ function renderNow() {
     let txt = "";
     if (f.kind === "day") { const [y, m, dd] = f.d.split("-").map(Number); txt = t("focusDay", dayLabel(new Date(y, m - 1, dd))); }
     else if (f.kind === "course") txt = t("focusCourse", shortName((d.courses.find(x => x.id === f.cid) || {}).name));
-    else txt = t("focusGroup", f.g === "next7" ? t("weekTitle") : t(f.g === "late" ? "gLate" : f.g === "nodue" ? "gNodue" : "gToday"));
+    else txt = t("focusGroup", f.g === "next7" ? t("weekTitle") : f.g === "thisweek" ? t("weekSubs") : t(f.g === "late" ? "gLate" : f.g === "nodue" ? "gNodue" : "gToday"));
     fb.hidden = false; $("#focusTxt").textContent = txt; $("#bFocusCrs").hidden = f.kind !== "course";
   } else fb.hidden = true;
   // course chips: courses that have tasks, in enrolment order
@@ -6592,6 +6593,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.17", at: "2026-12-21 13:30", th: ["יוסף"],
+    he: ["✅ לחיצה על \"הוגשו השבוע\" בסקירה פותחת את כל המטלות של השבוע, אלה שהוגשו ואלה שעוד לא"],
+    en: ["✅ Tapping \"submitted this week\" on the overview opens all of this week’s tasks, submitted and not yet"],
+    fr: ["✅ Toucher « rendus cette semaine » dans l’aperçu ouvre tous les devoirs de la semaine, rendus ou non"] },
   { v: "1.11.0-beta.16", at: "2026-12-21 00:30", th: [],
     he: ["⏰ השעה האחרונה להגשה: מטלה פתוחה שנשארה לה פחות משעה מופיעה באדום בראש כל מסך, עם \"נותרו 42 דקות להגשה\" וכפתור להגשה", "🔔 תזכורת אחרונה שעה לפני ההגשה, בנוסף לזמנים שבחרת (בלי כפילות אם כבר בחרת זמן קרוב)"],
     en: ["⏰ The last hour before a deadline: an open task with under an hour left shows in red at the top of every screen, with \"42 minutes left to submit\" and a button to submit", "🔔 A last reminder an hour before the deadline, on top of the times you chose (no duplicate if you already picked one close to it)"],
@@ -7467,7 +7472,7 @@ function widgetOf(id, w, h, d, now) {
       const td = open.filter(x => groupOf(x, now) === "today"), n7 = open.filter(x => x.due >= now && x.due < now + 7 * DAY);
       const ws = weekStartDate(now).getTime() / 1000, tw = rl.filter(x => x.due >= ws && x.due < ws + 7 * DAY), wd = tw.filter(isDone).length;
       const T = (n, l, fg, cls) => '<button class="wnum' + (cls ? " " + cls : "") + '" data-fg="' + fg + '">' + wFit(String(n), "wbig", 30, 16) + wFit(l, "wl1", 12, 9) + "</button>";
-      const ring = '<div class="wnum wringc">' + wRing(tw.length ? Math.round(100 * wd / tw.length) : 0, tw.length ? Math.round(100 * wd / tw.length) + "%" : "—", "100%") + "</div>";
+      const ring = '<button class="wnum wringc" data-fg="thisweek" aria-label="' + esc(t("tProgress") + (tw.length ? ": " + t("progressOf", wd, tw.length) : "")) + '">' + wRing(tw.length ? Math.round(100 * wd / tw.length) : 0, tw.length ? Math.round(100 * wd / tw.length) + "%" : "—", "100%") + "</button>";
       if (K === "2x1") return { a: "", cls: "wgrid2", h: T(late.length, t("tLate"), "late", late.length ? "werr" : "") + T(td.length, t("tToday"), "today") };
       if (K === "4x1") return { a: "", cls: "wgrid4", h: T(late.length, t("tLate"), "late", late.length ? "werr" : "") + T(td.length, t("tToday"), "today") + T(n7.length, t("wIn7"), "next7") + ring };
       return { a: "", cls: "wgrid22", h: T(late.length, t("tLate"), "late", late.length ? "werr" : "") + T(td.length, t("tToday"), "today") + T(n7.length, t("wIn7"), "next7") + ring };
