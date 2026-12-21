@@ -1817,6 +1817,20 @@ html.kb .schc{padding-bottom:8px}
 @media (prefers-reduced-motion:no-preference){ html:not(.calm) .urg .uri{animation:urgPulse 2s ease-in-out infinite} }
 @keyframes urgPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--err) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
 .remlast{margin-top:6px}
+/* the files page: a card per course (its colour on the edge), topics inside, the same file rows as the course page */
+.fpq{margin:0 0 10px}
+.fpbody{display:flex;flex-direction:column;gap:10px}
+.fpc{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-inline-start:4px solid var(--c);border-radius:16px;padding:4px 14px;box-shadow:var(--sh1)}
+.fpc > summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;list-style:none;font-size:calc(15.5px*var(--tz))}
+.fpc > summary::-webkit-details-marker{display:none}
+.fpc > summary b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fpc > summary .cd0{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.fpc > summary .cnt{color:var(--muted);font-size:calc(13px*var(--tz));font-weight:600;white-space:nowrap}
+.fpc > summary .fpcrs{font-size:calc(13px*var(--tz));min-height:40px;padding:0 4px;white-space:nowrap}
+.fpc[open] > summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+.fpc .fps{margin:0 0 6px}
+.fpc .fpload{animation:fpPulse 1.4s ease-in-out infinite}
+@keyframes fpPulse{50%{opacity:.45}}
 /* ---------- polish (Meir, 17.12.2026: "professional, like the leading apps"): one quiet layer over everything above ----------
    Apple / Linear / Stripe: crisp type, numbers that don't jump, bold (not black) titles, surfaces lifted by a soft shadow instead of
    a hard line, one focus ring, and empty states with a calm icon medallion instead of a big emoji. Colours stay the theme's (DESIGN 6). */
@@ -2033,6 +2047,7 @@ input[type=text]:focus,input[type=search]:focus,input[type=password]:focus,input
   <button data-v="exams" class="b xtab"><span class="ti"><svg class="i"><use href="#i-graduation-cap"/></svg><i class="badge" id="xbExams" hidden></i></span><b data-i18n="tabExams"></b></button>
   <button data-v="grades" class="b xtab"><span class="ti"><svg class="i"><use href="#i-award"/></svg><i class="badge" id="xbGrades" hidden></i></span><b data-i18n="tabGrades"></b></button>
   <button data-v="courses" class="b xtab"><span class="ti"><svg class="i"><use href="#i-book-open"/></svg></span><b data-i18n="tabCourses"></b></button>
+  <button data-v="files" class="b xtab"><span class="ti"><svg class="i"><use href="#i-folder"/></svg></span><b data-i18n="tabFiles"></b></button>
   <button data-v="news" class="b xtab"><span class="ti"><svg class="i"><use href="#i-megaphone"/></svg><i class="badge" id="xbNews" hidden></i></span><b data-i18n="tabNews"></b></button>
   <button data-v="more" class="b xtab"><span class="ti"><svg class="i"><use href="#i-layout-grid"/></svg><i class="badge" id="xbMore" hidden></i></span><b data-i18n="tabMore"></b></button>
   <button class="b sbset" id="bNavSet"><span class="ti"><svg class="i"><use href="#i-settings"/></svg></span><b data-i18n="settings"></b></button>
@@ -4990,7 +5005,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.18";
+const APP_VERSION = "1.11.0-beta.19";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5887,7 +5902,7 @@ function setView(v, fromHistory) {
   if (XTABS.includes(V.view) && V.view !== prev) { PG.enter = 1; if (V.view === "grades" && V.data && grOn() && Date.now() - (grAll().at || 0) > 5 * 60e3) gradeScan(V.data, true); }
 }
 /* ---------- tablet & computer: more tabs. There's room for them, so grades, courses, announcements and exams – which on a phone are windows – get a page each ---------- */
-const XTABS = ["exams", "grades", "courses", "news", "more"], XT_T = { exams: "tabExams", grades: "tabGrades", courses: "tabCourses", news: "tabNews", more: "tabMore" };
+const XTABS = ["exams", "grades", "courses", "files", "news", "more"], XT_T = { exams: "tabExams", grades: "tabGrades", courses: "tabCourses", files: "tabFiles", news: "tabNews", more: "tabMore" };
 const xtabsOn = () => document.body.classList.contains("app") && matchMedia("(min-width:600px)").matches;
 const PG = { nc: 0, nk: "", nAll: false, old: false, enter: 0 };
 function goGrades(cid) {
@@ -5910,7 +5925,7 @@ function renderPage() {
   if (V.view !== "grades" && $("#grSheet").hidden) GRNEW.clear();
   const el = $("#pgv"), d = V.data; if (!el || !d || !XTABS.includes(V.view)) return;
   const now = nowS(), v = V.view;
-  const h = v === "grades" ? pgGrades() : v === "courses" ? pgCourses(d, now) : v === "news" ? pgNews(d) : v === "more" ? pgMore() : pgExams(now);
+  const h = v === "grades" ? pgGrades() : v === "courses" ? pgCourses(d, now) : v === "files" ? pgFiles(d, now) : v === "news" ? pgNews(d) : v === "more" ? pgMore() : pgExams(now);
   el.innerHTML = h; el.dataset.v = v; PG.enter = 0;
 }
 function pgGrades() {
@@ -5976,10 +5991,92 @@ function pgNews(d) {
     (L.length > N ? '<button class="link" data-pgnmore>' + esc(t("newsMore", L.length - N)) + "</button>" : "") + "</div>";
   return h;
 }
+/* ---------- the files page (Meir, 21.12.2026: "a tab for files: all the files and study material from Moodle of every course, tidy, so it isn't
+   only on the course page"). Every current course, its files by the course's own topics (folders stay folders), with one search across all of
+   them and a course filter. It reads the same course contents the course page loads (crsLoad, kept per course), fetching what is missing or
+   older than six hours, three courses at a time. ---------- */
+Object.assign(I18N.he, {
+  tabFiles: "קבצים", mr_files: "קבצים", mrd_files: "כל הקבצים וחומרי הלימוד, לפי קורס", fpSub: "כל הקבצים וחומרי הלימוד מהמודל, לפי קורס ולפי הנושאים שלו",
+  fpQ: "חיפוש קובץ בכל הקורסים…", fpN: n => n === 1 ? "קובץ אחד" : n + " קבצים", fpLoading: "טוען את הקבצים…", fpErr: "לא הצלחתי לטעון את הקבצים של הקורס",
+  fpRetry: "לנסות שוב", fpEmpty: "אין קבצים בקורס הזה", fpNone: "לא מצאתי קובץ בשם הזה", fpCrs: "לדף הקורס", fpNoCrs: "אין קורסים פעילים",
+  fpAt: w => "עודכן " + w, fpRe: "רענון",
+});
+Object.assign(I18N.en, {
+  tabFiles: "Files", mr_files: "Files", mrd_files: "All files and study material, by course", fpSub: "All files and study material from Moodle, by course and by its topics",
+  fpQ: "Search a file in all courses…", fpN: n => n === 1 ? "1 file" : n + " files", fpLoading: "Loading the files…", fpErr: "Couldn’t load this course’s files",
+  fpRetry: "Try again", fpEmpty: "No files in this course", fpNone: "No file by that name", fpCrs: "Course page", fpNoCrs: "No active courses",
+  fpAt: w => "Updated " + w, fpRe: "Refresh",
+});
+Object.assign(I18N.fr, {
+  tabFiles: "Fichiers", mr_files: "Fichiers", mrd_files: "Tous les fichiers et supports de cours, par cours", fpSub: "Tous les fichiers et supports de Moodle, par cours et par thème",
+  fpQ: "Chercher un fichier dans tous les cours…", fpN: n => n === 1 ? "1 fichier" : n + " fichiers", fpLoading: "Chargement des fichiers…", fpErr: "Impossible de charger les fichiers de ce cours",
+  fpRetry: "Réessayer", fpEmpty: "Aucun fichier dans ce cours", fpNone: "Aucun fichier à ce nom", fpCrs: "Page du cours", fpNoCrs: "Aucun cours actif",
+  fpAt: w => "Mis à jour " + w, fpRe: "Actualiser",
+});
+const FP = { q: "", c: 0, open: {}, run: false };
+const FP_OLD = 6 * 3600e3;
+const fpCourses = (d, now) => d.courses.filter(c => !isOff(c.id) && courseCurrent(c, now));
+/* load what's missing (or stale, or asked for), three at a time; each course shows up as soon as it arrives */
+async function fpLoad(cids, force) {
+  const want = cids.filter(cid => !CRS.busy[cid] && (force || !CRS.c[cid] || CRS.c[cid].err || Date.now() - (CRS.c[cid].at || 0) > FP_OLD));
+  if (!want.length || FP.run) return; FP.run = true;
+  try { await pool(want, 3, async cid => { await crsLoad(cid); if (V.view === "files") fpBody(); }); } finally { FP.run = false; if (V.view === "files") fpBody(); }
+}
+/* the files of one course, by topic: files, folders and links (activities and labels stay on the course page) */
+function fpSecs(cid) {
+  const cc = CRS.c[cid]; if (!cc || !cc.secs || (cc.err && !cc.secs.length)) return null;
+  return cc.secs.map(sec => ({ n: sec.n, items: sec.items.filter(it => it.k === "file" || it.k === "folder" || it.k === "link") })).filter(r => r.items.length);
+}
+const fpCount = items => items.reduce((n, it) => n + (it.k === "folder" ? it.files.length : 1), 0);
+function pgFiles(d, now) {
+  const cs = fpCourses(d, now);
+  if (FP.c && !cs.some(c => c.id === FP.c)) FP.c = 0;
+  setTimeout(() => fpLoad(cs.map(c => c.id)), 0);
+  const ats = cs.map(c => CRS.c[c.id] && CRS.c[c.id].at).filter(Boolean), at = ats.length ? Math.min(...ats) : 0;
+  let h = pgHead("folder", t("tabFiles"), esc(t("fpSub")) + (at ? " · " + esc(t("fpAt", ago(Math.floor(at / 1000)))) : ""), cs.length ? '<button class="btn" data-fpre>' + ic("refresh-cw") + " " + esc(t("fpRe")) + "</button>" : "");
+  if (!cs.length) return h + '<p class="hint">' + esc(t("fpNoCrs")) + "</p>";
+  h += '<input type="search" class="crsq fpq" id="fpQ" placeholder="' + esc(t("fpQ")) + '" value="' + esc(FP.q) + '" aria-label="' + esc(t("fpQ")) + '">';
+  if (cs.length > 1) h += '<div class="pgchips"><button class="chip' + (!FP.c ? " on" : "") + '" data-fpc="0">' + esc(t("pgAll")) + "</button>" +
+    cs.map(c => { const r = fpSecs(c.id), n = r ? r.reduce((a, x) => a + fpCount(x.items), 0) : 0;
+      return '<button class="chip' + (FP.c === c.id ? " on" : "") + '" data-fpc="' + c.id + '" style="--c:' + colorOf(c.id) + '"><i class="cd0"></i><bdi>' + esc(shortName(c.name)) + "</bdi>" + (n ? '<span class="nkc">' + n + "</span>" : "") + "</button>"; }).join("") + "</div>";
+  return h + '<div id="fpBody" class="fpbody">' + fpBodyHTML(d, now) + "</div>";
+}
+function fpBodyHTML(d, now) {
+  const cs = fpCourses(d, now).filter(c => !FP.c || c.id === FP.c), qq = FP.q.trim().toLowerCase(), one = cs.length === 1;
+  const hit = it => (it.n + " " + (it.f || "") + (it.files ? " " + it.files.map(f => f.p + "/" + f.f).join(" ") : "")).toLowerCase().includes(qq);
+  let out = "", found = 0;
+  for (const c of cs) {
+    const cid = c.id, cc = CRS.c[cid], r0 = fpSecs(cid);
+    let inner;
+    if (!r0) inner = cc && cc.err ? '<p class="hint err">' + esc(t("fpErr")) + ' <button class="link" data-fpretry="' + cid + '">' + esc(t("fpRetry")) + "</button></p>" : '<p class="hint fpload">' + esc(t("fpLoading")) + "</p>";
+    else {
+      const r = qq ? r0.map(x => ({ n: x.n, items: x.items.filter(hit) })).filter(x => x.items.length) : r0;
+      if (qq && !r.length) continue;
+      found++;
+      inner = r.length ? r.map((x, i) => '<details class="crsm fps"' + (qq || one || FP.open[cid + ":" + i] || (FP.open[cid + ":" + i] === undefined && i === 0) ? " open" : "") + ' data-fps="' + cid + ":" + i + '"><summary><bdi>' + esc(x.n) + '</bdi> <span class="cnt">' + fpCount(x.items) + "</span></summary>" +
+        '<div class="files">' + x.items.map(it => crsItem(it, cid, qq)).join("") + "</div></details>").join("") : '<p class="hint">' + esc(t("fpEmpty")) + "</p>";
+    }
+    const n = r0 ? r0.reduce((a, x) => a + fpCount(x.items), 0) : 0, open = qq || one || (FP.open[cid] !== undefined ? FP.open[cid] : cs.length <= 2);      // all courses: folded like folders, a tap opens one
+    out += '<details class="fpc" data-fpcid="' + cid + '" style="--c:' + colorOf(cid) + '"' + (open ? " open" : "") + "><summary><i class=\"cd0\"></i><b><bdi>" + esc(shortName(c.name)) + "</bdi></b>" +
+      (r0 ? '<span class="cnt">' + esc(t("fpN", n)) + "</span>" : "") + '<button class="link fpcrs" data-crs="' + cid + '">' + esc(t("fpCrs")) + "</button></summary>" + inner + "</details>";
+  }
+  return out || '<p class="hint">' + esc(qq ? t("fpNone") : t("fpNoCrs")) + "</p>";
+}
+/* only the list redraws while typing, so the search box keeps its place and the keyboard stays up */
+function fpBody() {
+  const el = $("#fpBody"); if (!el || !V.data) { if (V.view === "files") renderPage(); return; }
+  el.innerHTML = fpBodyHTML(V.data, nowS());
+}
+$("#pgv").addEventListener("input", e => { if (e.target.id !== "fpQ") return; FP.q = e.target.value; fpBody(); });
+$("#pgv").addEventListener("toggle", e => {          // remember which courses and topics were left open or closed
+  const el = e.target; if (!(el instanceof HTMLDetailsElement)) return;
+  if (el.dataset.fpcid && !FP.q && !FP.c) FP.open[el.dataset.fpcid] = el.open;
+  else if (el.dataset.fps && !FP.q) FP.open[el.dataset.fps] = el.open;
+}, true);
 /* "More": the useful pages people rarely find (they were only in Settings or behind a card), as clear shortcuts in groups */
 const phoneW = () => !matchMedia("(min-width:600px)").matches;
 const MORE = [
-  ["pages", ["exams", "grades", "courses", "news"].map(v => ({ id: v, ic: { exams: "graduation-cap", grades: "award", courses: "book-open", news: "megaphone" }[v], c: { exams: "#ff3b30", grades: "#34c759", courses: "#007aff", news: "#ff9500" }[v],
+  ["pages", ["exams", "grades", "courses", "files", "news"].map(v => ({ id: v, ic: { exams: "graduation-cap", grades: "award", courses: "book-open", files: "folder", news: "megaphone" }[v], c: { exams: "#ff3b30", grades: "#34c759", courses: "#007aff", files: "#5ac8fa", news: "#ff9500" }[v],
     go: () => { setView(v); render(); window.scrollTo(0, 0); }, on: phoneW })).concat({ id: "set", ic: "settings", c: "#8e8e93", go: () => $("#bSet").click(), on: phoneW })],      // phone (Peri): the pages the tablet has as tabs, and settings ("More" took the settings button's place)
   ["study", [
     { id: "mine", ic: "plus", c: "#34c759", go: () => openMine() },
@@ -6041,6 +6138,10 @@ $("#pgv").addEventListener("click", e => {
   { const b = g("[data-pgv]"); if (b) { setView(b.dataset.pgv); render(); return window.scrollTo(0, 0); } }
   { const b = g("[data-pgchat]"); if (b) { const cid = Number(b.dataset.pgchat); useHit("pgChat"); return socEnsure(() => SOC.openChat(cid, "c")); } }
   if (g("[data-pgold]")) { PG.old = !PG.old; return renderPage(); }
+  { const b = g("[data-fpc]"); if (b) { FP.c = Number(b.dataset.fpc); useHit("fpCrs"); renderPage(); const on = $('#pgv [data-fpc="' + FP.c + '"]'); if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" }); return; } }
+  if (g("[data-fpre]")) { useHit("fpRefresh"); fpLoad(fpCourses(V.data, nowS()).map(c => c.id), true); return renderPage(); }
+  { const b = g("[data-fpretry]"); if (b) { e.preventDefault(); fpLoad([Number(b.dataset.fpretry)], true); return fpBody(); } }
+  { const b = g(".fpcrs[data-crs]"); if (b) { e.preventDefault(); e.stopPropagation(); return openCourse(Number(b.dataset.crs)); } }
   { const b = g("[data-pgset]"); if (b) return openSetPage(b.dataset.pgset); }
   { const b = g("[data-pgnc]"); if (b) { PG.nc = Number(b.dataset.pgnc); PG.nAll = false; useHit("pgNewsCrs"); renderPage(); const on = $('#pgv [data-pgnc="' + PG.nc + '"]'); if (on) on.scrollIntoView({ block: "nearest", inline: "nearest" }); return; } }      // the picked course stays in sight in the sliding row
   { const b = g("[data-pgnk]"); if (b) { PG.nk = b.dataset.pgnk; PG.nAll = false; useHit("pgNewsKind"); return renderPage(); } }
@@ -6607,6 +6708,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.19", at: "2026-12-21 18:00", th: [],
+    he: ["📁 לשונית קבצים חדשה: כל הקבצים וחומרי הלימוד מהמודל של כל הקורסים במקום אחד, לפי קורס ולפי הנושאים שלו, עם חיפוש בכל הקורסים יחד. בטלפון היא ב\"עוד\""],
+    en: ["📁 A new Files tab: every file and study material from Moodle for all your courses in one place, by course and by its topics, with one search across all of them. On a phone it’s in “More”"],
+    fr: ["📁 Un nouvel onglet Fichiers : tous les fichiers et supports de Moodle de tous vos cours au même endroit, par cours et par thème, avec une recherche dans tous les cours. Sur téléphone, il est dans « Plus »"] },
   { v: "1.11.0-beta.18", at: "2026-12-21 17:00", th: [],
     he: ["📢 עמוד ההודעות נקי יותר: סוג העדכון (הודעות, קבצים, קישורים...) נבחר מתפריט ליד \"סמן הכל כנקרא\" במקום שורה של תגיות", "✓ \"סמן כנקרא\" מסמן רק את מה שמוצג: אם בחרת קורס או סוג, רק אותם"],
     en: ["📢 A cleaner announcements page: the kind of update (announcements, files, links...) is picked from a menu beside \"Mark all read\" instead of a row of tags", "✓ \"Mark read\" marks only what’s showing: a course or a kind picked, only those"],
