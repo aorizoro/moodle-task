@@ -304,15 +304,18 @@ summary{cursor:pointer;padding:4px 0;font-weight:600}
   .tabbar .home{order:1}.tabbar [data-v=tasks]{order:2}.tabbar [data-v=tt]{order:3}.tabbar [data-v=exams]{order:4}.tabbar [data-v=grades]{order:5}.tabbar [data-v=courses]{order:6}.tabbar [data-v=files]{order:6}.tabbar [data-v=news]{order:7}.tabbar [data-v=chat]{order:8}.tabbar [data-v=more]{order:9}.tabbar .sbset{order:10}
 }
 @media (min-width:600px) and (max-width:999px){
-  .tabbar{width:min(880px,calc(100% - 24px));gap:2px;padding:5px}
+  /* vote of 23.12 (topic 1 ג) + Meir: "and add a grades button" – tasks · chats · overview · timetable · grades · more, like the phone plus grades.
+     Exams, courses, files, news and settings open from "More" as a small panel (#morePop); the full More page is one tap further */
+  .tabbar .xtab[data-v=exams],.tabbar .xtab[data-v=courses],.tabbar .xtab[data-v=files],.tabbar .xtab[data-v=news],.tabbar .sbset{display:none!important}
+  .tabbar [data-v=tasks]{order:1}.tabbar [data-v=chat]{order:2}.tabbar .home{order:3}.tabbar [data-v=tt]{order:4}.tabbar [data-v=grades]{order:5}.tabbar [data-v=more]{order:6}
+  .tabbar{width:min(620px,calc(100% - 24px));gap:2px;padding:5px}
   .tabbar button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;font-size:calc(11.5px*var(--tz));padding:6px 2px 5px;border-radius:16px}
   .tabbar button b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tabbar .ti{position:relative}
   .tabbar .badge{inset-block-start:-6px;inset-inline-end:-12px}
   body.app main{padding-bottom:110px}
 }
-@media (min-width:1000px){ body.app .tabbar [data-v=exams]{margin-top:12px;position:relative}
-  body.app .tabbar [data-v=exams]::before{content:"";position:absolute;top:-7px;inset-inline:10px;border-top:1px solid var(--line)} }
+
 #pgv{max-width:1180px;margin:0 auto;padding-bottom:24px}
 .pghd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:4px 2px 14px}
 .pghd h2{font-size:calc(22px*var(--tzb));font-weight:700;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
@@ -1331,6 +1334,40 @@ html[dir=rtl] .fbm{border-radius:16px 16px 4px 16px}html[dir=rtl] .fbm.me{border
 .fbtin textarea{flex:1;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--row);color:inherit;resize:none;min-height:42px;max-height:140px}
 .fbtin .primary{flex:none;min-width:76px}
 .pgmi .nb,.pgmi .rdot{margin-inline-start:auto;flex:none}
+.pgtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (min-width:600px){ .pgtiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))} }
+.pgti{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:12px 6px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:center;cursor:pointer;box-shadow:var(--sh1,none);transition:transform .15s,background .15s}
+.pgti b{font-size:calc(13.5px*var(--tz));font-weight:600;line-height:1.25}
+.pgti .mi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--mc);color:#fff}.pgti .mi .i{width:21px;height:21px}
+.pgti .nb,.pgti .rdot{position:absolute;top:8px;inset-inline-end:8px}
+.pgti.wide{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:12px;min-height:60px;padding:10px 14px;text-align:start}
+.pgti.wide b{font-size:calc(15px*var(--tz))}.pgti.wide small{color:var(--muted);font-size:calc(12.5px*var(--tz));margin-inline-start:auto;max-width:55%}
+.pgti.wide .nb,.pgti.wide .rdot{position:static}
+.pgti:active{transform:scale(.97)}
+@media (hover:hover){ .pgti:hover{background:color-mix(in srgb,var(--mc) 7%,var(--card))} }
+@media (min-width:600px) and (max-width:999px){ .tabbar [data-v=more].xdot:not(.has-dot) .ti::after{content:"";position:absolute;top:-2px;inset-inline-end:-6px;width:9px;height:9px;border-radius:50%;background:var(--bdg);box-shadow:0 0 0 2px var(--card)} }
+.wsc{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:6px;flex:1;align-content:center}
+.wsci{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:4px 2px;border:0;border-radius:12px;background:var(--row);color:var(--text);font:inherit;cursor:pointer}
+.wsci .mi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--mc);color:#fff}.wsci .mi .i{width:17px;height:17px}
+.wscn{font-size:calc(11.5px*var(--tz));font-weight:600;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
+.wscedit{margin-inline-start:auto;background:none;border:0;color:var(--muted);padding:2px;min-width:32px;min-height:32px;cursor:pointer}.wscedit .i{width:16px;height:16px}
+.wscw.one{position:relative}.wscw.one .wscedit{position:absolute;top:2px;inset-inline-end:2px;min-width:28px;min-height:28px;z-index:1}
+.wsc.one{height:100%}.wsc.one .wsci{min-height:0;padding:4px 2px;gap:3px}.wsc.one .wsci .mi{width:28px;height:28px}.wsc.one .wscn{-webkit-line-clamp:1}
+.scpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.scp{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer}.scp input{flex:none;width:20px;height:20px;accent-color:var(--accent)}
+.scp .mi{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--mc);color:#fff}.scp .mi .i{width:17px;height:17px}.scp b{font-size:calc(14px*var(--tz));font-weight:600}
+.morepop{position:fixed;z-index:60;bottom:96px;inset-inline-end:max(12px,calc((100vw - 620px)/2));width:min(360px,calc(100vw - 24px));padding:12px;border-radius:22px;border:1px solid var(--line);background:var(--card);box-shadow:0 18px 50px rgba(0,0,0,.28);animation:mpIn .18s ease-out}
+@keyframes mpIn{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@media (prefers-reduced-motion:reduce){ .morepop{animation:none} }
+.morepop .mpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.morepop [data-mp]{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:76px;padding:10px 4px;border:0;border-radius:14px;background:var(--row);color:var(--text);font:inherit;cursor:pointer}
+.morepop [data-mp] b{font-size:calc(13px*var(--tz));font-weight:600}
+.morepop .mi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--mc);color:#fff}.morepop .mi .i{width:19px;height:19px}
+.morepop .nb,.morepop .rdot{position:absolute;top:8px;inset-inline-end:8px}
+.morepop .mpall{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin-top:10px;padding:8px 12px;flex-direction:row;background:none;border:1px solid var(--line)}
+.morepop .mpall span{flex:1;text-align:start;font-weight:600}.morepop .mpall .chev{color:var(--muted)}[dir=ltr] .morepop .mpall .chev{transform:scaleX(-1)}
+.pgmoved{display:flex;gap:8px;align-items:flex-start;margin:18px 4px 6px;color:var(--muted);font-size:calc(13px*var(--tz));line-height:1.5}.pgmoved .i{flex:none;width:16px;height:16px;margin-top:2px}.pgmoved .link{font-size:inherit;padding:0;min-height:0}
+.wh .wgo{display:inline-flex;align-items:center;gap:3px;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;min-height:24px}.wh .wgo .wgoc{font-size:1.15em;line-height:1;color:var(--accent-t);margin-inline-start:2px}.wh .wgo:hover{color:var(--accent-t)}
 .fbshot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 2px}.fbshot .btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .fbprevs{display:flex;flex-wrap:wrap;gap:12px}.fbprev{position:relative;display:inline-block}.fbprev img{max-height:72px;max-width:120px;border-radius:10px;border:1px solid var(--line);display:block}
 .fbprev .xbtn{position:absolute;inset-block-start:-10px;inset-inline-end:-10px;width:26px;height:26px;padding:0;border-radius:50%;background:var(--card);border:1px solid var(--line)}
@@ -1695,7 +1732,9 @@ body[data-density=clean] .task .due b{color:var(--text);font-weight:600}
   .tabbar .home.on{color:var(--accent-t)}
   .tabbar .home:not(.on) .ti{background:color-mix(in srgb,var(--accent) 82%,var(--card))!important}
 }
-@media (min-width:1000px){ body.app .tabbar .sbrand{order:0} body.app .tabbar .home{order:1} body.app .tabbar [data-v=tasks]{order:2} body.app .tabbar [data-v=tt]{order:3} body.app .tabbar [data-v=exams]{order:4} body.app .tabbar [data-v=grades]{order:5} body.app .tabbar [data-v=courses]{order:6} body.app .tabbar [data-v=files]{order:6} body.app .tabbar [data-v=news]{order:7} body.app .tabbar [data-v=chat]{order:8} body.app .tabbar [data-v=more]{order:9} body.app .tabbar .sbset{order:10} }
+/* computer (vote of 23.12, topic 5 א): the daily group on top (chats moved up), then "Studies" and "Tools" with a title each */
+@media (min-width:1000px){ body.app .tabbar .sbrand{order:0} body.app .tabbar .home{order:1} body.app .tabbar [data-v=tasks]{order:2} body.app .tabbar [data-v=tt]{order:3} body.app .tabbar [data-v=chat]{order:4} body.app .tabbar [data-v=exams]{order:5} body.app .tabbar [data-v=grades]{order:6} body.app .tabbar [data-v=courses]{order:7} body.app .tabbar [data-v=files]{order:8} body.app .tabbar [data-v=news]{order:9} body.app .tabbar [data-v=more]{order:10} body.app .tabbar .sbset{order:11}
+  body.app .tabbar [data-h]{margin-top:28px;position:relative} body.app .tabbar [data-h]::before{content:attr(data-h);position:absolute;top:-21px;inset-inline-start:12px;font-size:calc(11.5px*var(--tz));font-weight:600;color:var(--muted);letter-spacing:.02em;pointer-events:none} }
 @media (max-width:999px){ .tabbar .sbset.has-dot::after{top:4px;inset-inline-end:calc(50% - 22px)} }
 @media (min-width:600px) and (max-width:999px){ .tabbar button{font-size:calc(13.5px*var(--tz));padding:8px 4px} }
 /* X instead of "סגירה" */
@@ -1787,6 +1826,10 @@ body[data-bdg=gray]{--bdg:#5f6673;--bdg-t:#fff}
 .frow .primary{flex:1;max-width:220px}
 /* suggestions + red dots */
 .sugw .stitle{margin:0 2px 6px}
+.sprofrow{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;margin:2px 0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);font:inherit;text-align:start;cursor:pointer;box-shadow:var(--sh1,none)}
+.sprofrow .sav{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:calc(20px*var(--tz));font-weight:700;color:#fff;background:linear-gradient(135deg,#5856d6,#af52de)}.sprofrow .sw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.sprofrow b{font-size:calc(17px*var(--tz))}.sprofrow .sprk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.sprofrow .chev{color:var(--muted);flex:none}[dir=ltr] .sprofrow .chev{transform:scaleX(-1)}
+#sMenu > .stitle{margin:18px 6px 6px;font-size:calc(13px*var(--tz));color:var(--muted);font-weight:600}
+.sugsum{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:1px dashed var(--line);border-radius:14px;background:transparent;color:var(--text);font:inherit;font-weight:600;text-align:start;cursor:pointer}.sugsum .i{color:var(--accent-t)}.sugsum .rdot{margin-inline-start:auto}.sugsum[aria-expanded=true]{border-style:solid;margin-bottom:8px}.sugsum[aria-expanded=true] > .i:last-child{transform:rotate(180deg)}
 .sugr{display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .sugr:last-child{border-bottom:0}
 .sugr .mrow{border-bottom:0;flex:1;min-width:0}
@@ -2011,6 +2054,7 @@ input[type=text]:focus,input[type=search]:focus,input[type=password]:focus,input
       <div id="load"></div>
     </div>
     <div id="zmCard" class="dcard"><div class="ch"><span data-i18n="zmTitle" data-ic="sunrise"></span></div><div id="zmCardBody"></div></div>
+    <div id="scCard" class="dcard"><div class="ch"><span data-i18n="scTitle" data-ic="zap"></span><button class="link" data-scedit data-i18n="edit"></button></div><div id="scCardBody"></div></div>
     <div id="icsCard" class="dcard dact">
       <div class="ch"><span data-i18n="remTitle" data-ic="bell"></span></div>
       <div id="remCardBody" class="remcard"></div>
@@ -2079,23 +2123,36 @@ input[type=text]:focus,input[type=search]:focus,input[type=password]:focus,input
     <div id="sMenu">
       <div class="ssearch"><svg class="i"><use href="#i-search"/></svg><input type="search" id="sQ" autocomplete="off" data-i18n-ph="fsPh"></div>
       <div id="sRes" hidden></div>
+      <!-- the vote of 23.12 (topic 3, ב): the profile on top like a phone's settings, then only settings, in groups with a title.
+           Grades live in "Grades", "Send to AI" in "More", and the leaderboard / my points / chats in Chats (the old rows stay hidden: code still finds them) -->
       <div id="socCard"></div>
-      <div class="sugw" id="sugW" hidden><div class="stitle" data-i18n="sugTitle"></div><div class="mgroup" id="sugList"></div></div>
-      <div class="mgroup">
-        <button class="mrow" data-grall><span class="mi" style="--mc:#34a853"><svg class="i"><use href="#i-award"/></svg></span><span class="mt"><b data-i18n="grPageT"></b><small data-i18n="grMenuSub"></small></span></button>
-        <button class="mrow" data-go="soc"><span class="mi" style="--mc:#5856d6"><svg class="i"><use href="#i-users"/></svg></span><span class="mt"><b data-i18n="sSoc"></b><small id="sumSoc"></small></span></button>
+      <div class="sugw" id="sugW" hidden><button class="sugsum" id="sugSum" aria-expanded="false"></button><div class="mgroup" id="sugList" hidden></div></div>
+      <div class="mgroup" hidden>
+        <button class="mrow" data-grall hidden><span class="mi" style="--mc:#34a853"><svg class="i"><use href="#i-award"/></svg></span><span class="mt"><b data-i18n="grPageT"></b><small data-i18n="grMenuSub"></small></span></button>
+        <button class="mrow" data-go="soc" hidden><span class="mi" style="--mc:#5856d6"><svg class="i"><use href="#i-users"/></svg></span><span class="mt"><b data-i18n="sSoc"></b><small id="sumSoc"></small></span></button>
+        <button class="mrow" id="mAi" hidden><span class="mi" style="--mc:#10a37f"><svg class="i"><use href="#i-bot"/></svg></span><span class="mt"><b data-i18n="aiTitle"></b><small data-i18n="aiSub"></small></span></button>
       </div>
+      <div class="stitle" data-i18n="sgAcct"></div>
+      <div class="mgroup">
+        <button class="mrow" data-go="acct"><span class="mi" style="--mc:#32ade6"><svg class="i"><use href="#i-cloud"/></svg></span><span class="mt"><b data-i18n="sAcct"></b><small id="sumAcct"></small></span></button>
+        <button class="mrow" data-go="priv"><span class="mi" style="--mc:#30a46c"><svg class="i"><use href="#i-shield"/></svg></span><span class="mt"><b data-i18n="sPriv"></b><small data-i18n="sumPriv"></small></span></button>
+      </div>
+      <div class="stitle" data-i18n="sgNotif"></div>
       <div class="mgroup">
         <button class="mrow" data-go="notif"><span class="mi" style="--mc:#ff9500"><svg class="i"><use href="#i-bell"/></svg></span><span class="mt"><b data-i18n="sNotif"></b><small id="sumNotif"></small></span></button>
-        <button class="mrow" id="mAi"><span class="mi" style="--mc:#10a37f"><svg class="i"><use href="#i-bot"/></svg></span><span class="mt"><b data-i18n="aiTitle"></b><small data-i18n="aiSub"></small></span></button>
+      </div>
+      <div class="stitle" data-i18n="sgLook"></div>
+      <div class="mgroup">
         <button class="mrow" data-go="look"><span class="mi" style="--mc:#af52de"><svg class="i"><use href="#i-palette"/></svg></span><span class="mt"><b data-i18n="sLook"></b><small id="sumLook"></small></span></button>
+      </div>
+      <div class="stitle" data-i18n="sgStudy"></div>
+      <div class="mgroup">
         <button class="mrow" data-go="filter"><span class="mi" style="--mc:#007aff"><svg class="i"><use href="#i-sliders-horizontal"/></svg></span><span class="mt"><b data-i18n="sFilter"></b><small id="sumFilter"></small></span></button>
         <button class="mrow" data-go="courses"><span class="mi" style="--mc:#34c759"><svg class="i"><use href="#i-book-open"/></svg></span><span class="mt"><b data-i18n="sCourses"></b><small id="sumCourses"></small></span></button>
         <button class="mrow" data-go="sem"><span class="mi" style="--mc:#ff2d55"><svg class="i"><use href="#i-calendar-range"/></svg></span><span class="mt"><b data-i18n="sSem"></b><small id="sumSem"></small></span></button>
       </div>
+      <div class="stitle" data-i18n="sgHelp"></div>
       <div class="mgroup">
-        <button class="mrow" data-go="acct"><span class="mi" style="--mc:#32ade6"><svg class="i"><use href="#i-cloud"/></svg></span><span class="mt"><b data-i18n="sAcct"></b><small id="sumAcct"></small></span></button>
-        <button class="mrow" data-go="priv"><span class="mi" style="--mc:#30a46c"><svg class="i"><use href="#i-shield"/></svg></span><span class="mt"><b data-i18n="sPriv"></b><small data-i18n="sumPriv"></small></span></button>
         <button class="mrow" data-go="help"><span class="mi" style="--mc:#8e8e93"><svg class="i"><use href="#i-life-buoy"/></svg></span><span class="mt"><b data-i18n="sHelp"></b><small id="sumHelp"></small></span></button>
       </div>
       <div class="byset hint by" data-i18n="byHii"></div>
@@ -2563,7 +2620,7 @@ const I18N = {
     badgeNow: (n, l, d) => "המספר האדום " + n + " (על האייקון ובטאב משימות) = " + l + " באיחור + " + d + " להיום", badgeOff: "כיבוי", badgeOffT: "כבוי. אפשר להחזיר בהגדרות ← התראות", wnThanks: s => "תודה ל" + s + " ששלחו פידבק – בזכותכם האפליקציה משתפרת",
     fbMore: "כמה שתפרטו יותר (מה עשיתם, מה קרה ומה ציפיתם שיקרה, ואפשר גם צילום מסך) – ככה אוכל לתקן ולשפר טוב יותר, גם באגים וגם הצעות.", fbCredit: "אפשר להודות לי בשם הפרטי ב״מה חדש״", fbAskT: "יש לך דקה? מה היית משפר/ה, מה חסר או מה לא עובד? כל הודעה נקראת.", fbLater: "לא עכשיו",
     grFail: "לא הצלחנו לטעון את הציונים של הקורס הזה. ננסה שוב ברענון הבא.", grFailShort: "לא נטען, ננסה שוב", daForPhone: "(הסידור הזה הוא לטלפון. בטאבלט ובמחשב יש סידור נפרד.)", daForBig: "(הסידור הזה הוא למסך רחב. בטלפון יש סידור נפרד.)",
-    grPageT: "הציונים שלי", grNewN: n => n === 1 ? "ציון חדש" : n + " ציונים חדשים", grNewB: "חדש", grMenuSub: "כל הציונים מכל הקורסים, במקום אחד", grAllLink: "כל הציונים ←", grAllBtn: "כל הציונים שלי", grAllCourse: "כל הציונים בקורס ←", grRecent: "ציונים חדשים (שבועיים אחרונים)", fixT: n => "מה אפשר לשפר (" + n + ")", fixHint: "מטלות שהוגשו באיחור, וציונים מתחת ל-100. ״טיפלתי״ מוריד מהרשימה.", fixLate: d => "הוגש באיחור של " + d, fixDone: "טיפלתי", fixBack: n => n + " שסימנת כטופלו · להחזיר", fixNone: "אין כרגע מטלות באיחור או ציונים מתחת ל-100", grByCourse: "לפי קורס",
+    grPageT: "ציונים", grNewN: n => n === 1 ? "ציון חדש" : n + " ציונים חדשים", grNewB: "חדש", grMenuSub: "כל הציונים מכל הקורסים, במקום אחד", grAllLink: "כל הציונים ←", grAllBtn: "כל הציונים שלי", grAllCourse: "כל הציונים בקורס ←", grRecent: "ציונים חדשים (שבועיים אחרונים)", fixT: n => "מה אפשר לשפר (" + n + ")", fixHint: "מטלות שהוגשו באיחור, וציונים מתחת ל-100. ״טיפלתי״ מוריד מהרשימה.", fixLate: d => "הוגש באיחור של " + d, fixDone: "טיפלתי", fixBack: n => n + " שסימנת כטופלו · להחזיר", fixNone: "אין כרגע מטלות באיחור או ציונים מתחת ל-100", grByCourse: "לפי קורס",
     grCnt: (a, b) => a + " מתוך " + b + " פריטים קיבלו ציון", grTasksH: n => "מטלות ובחנים (" + n + ")", grAttH: "נוכחות", grQuiz: "בוחן", grAssign: "מטלה", grManual: "ציון ידני", grNoYet: "עדיין אין", grNoYetLong: "עדיין אין ציון",
     grWhen: x => "נבדק " + x, grFb: "הערות הבודק:", grWorth: w => "המטלה הזאת שווה " + w + "% מהציון בקורס", grCounted: w => "לפי " + w + "% מהקורס שכבר נבדקו",
     grTitle: "ציונים", dcGrades: "ציונים", grTitleC: "ציונים", grItem: "פריט ציון", grLoading: "טוען ציונים מהמודל…", grNone: "עוד לא נטענו ציונים. הם נטענים ברענון הבא.", grNoneYet: "עוד אין ציונים", grHidden: "המרצה לא מאפשר לראות ציונים בקורס הזה במודל.", grHiddenShort: "הציונים מוסתרים במודל",
@@ -2689,7 +2746,7 @@ const I18N = {
     pushDue: (o, w) => "ההגשה בעוד " + o + " · " + w, pushExam: (o, w) => "המבחן בעוד " + o + " · " + w, pushClass: m => "מתחיל בעוד " + m + " דקות",
     wnTitle: "מה חדש", wnOk: "מעולה", version: v => "גרסה " + v, tZoom: "זום", zoomBadge: "זום",
     viewChat: "צ'אטים", chatInvT: "צ'אטים לכל קורס ולכל מטלה", chatInvP: "צ'אט כללי לכל קורס ודיון נפרד לכל מטלה – שאלות, תשובות וטיפים מהסטודנטים בקורס. זה חלק מקהילת MoodlePro.",
-    sSoc: "קהילה ושיתוף", socOnSum: "פעילה · דירוג, זמני מטלות, וואטסאפ", socOffSum: "כבויה · הצטרפות", sEst: "זמן משוער (מהקצרה לארוכה)", socShareChk: "שתף עם הסטודנטים בקורס",
+    sSoc: "קהילה ושיתוף", sgAcct: "חשבון ופרופיל", sgNotif: "התראות", sgLook: "מראה ותצוגה", sgStudy: "לימודים", sgHelp: "עזרה", sProfOff: "הקהילה כבויה · לחצו להצטרפות ולפרופיל", sugSumN: n => n === 1 ? "הצעה אחת להתחלה" : n + " הצעות להתחלה", socOnSum: "פעילה · דירוג, זמני מטלות, וואטסאפ", socOffSum: "כבויה · הצטרפות", sEst: "זמן משוער (מהקצרה לארוכה)", socShareChk: "שתף עם הסטודנטים בקורס",
     sugSoc: "חדש: קהילת MoodlePro", sugSocD: "זמני מטלות, בחנים משותפים, קבוצות וואטסאפ ודירוג",
     tourSkip: "דלג", tourBack: "חזרה", tourNext: "הבא", tourDone: "יאללה, מתחילים", tourOpen: "מדריך קצר לאפליקציה",
     tmTask: "תרגיל 3", tmCourse: "חשבון אינפי׳ 1", tmWhen: "יום ג׳, 23:59", tmC1: "אינפי", tmC2: "מבוא", tmC3: "פיזיקה", tmC4: "בדידה",
@@ -2770,7 +2827,7 @@ const I18N = {
     pctSem: n => n + "% מהסמסטר", examsLbl: "מבחנים",
     semDates: "תאריכי הסמסטר", semHint: "לפי לוח השנה האקדמי של המוסד. מה שתזין כאן גובר על ברירת המחדל.", semStart: "תחילת הסמסטר", semEnd: "יום הלימודים האחרון",
     exStart: "תחילת המבחנים", exEnd: "סוף המבחנים", semAuto: "↺ מחק את מה שהזנתי",
-    tabMore: "עוד", tabMoreT: "עוד דברים", mrSub: "קיצורי דרך לדפים שימושיים שלא צריך כל יום", mrOn: "פועל", mrOff: "כבוי", mrg_study: "לימודים", mrg_alerts: "תזכורות ויומן", mrg_soc: "קהילה", mrg_app: "האפליקציה", mrg_pages: "דפים", mr_set: "הגדרות", mrd_set: "כל ההגדרות של האפליקציה", mr_exams: "מבחנים", mrd_exams: "הבחנים והמבחנים הקרובים", mr_grades: "ציונים", mrd_grades: "כל הציונים לפי קורס", mr_courses: "קורסים", mrd_courses: "חומרים, קבצים ופעילויות", mr_news: "הודעות", mrd_news: "הודעות המרצים וחדש בקורסים", mr_mine: "משימה אישית", mrd_mine: "להוסיף משימה משלך, עם תאריך, לצד המטלות מהמודל", mr_ai: "שליחה ל-AI", mrd_ai: "כל המטלות, המבחנים והמערכת כטקסט ל-ChatGPT, Gemini, Claude", mr_levnet: "המערכת מהלב נט", mrd_levnet: "ייבוא מערכת השעות מהלב נט, פעם בסמסטר", mr_sem: "תאריכי הסמסטר", mrd_sem: "מתי הסמסטר מתחיל ונגמר ומתי המבחנים", mr_filter: "מה מוצג ברשימה", mrd_filter: "סוגי מטלות, ישנות, מוסתרות ומיון", mr_rem: "תזכורות", mrd_rem: "התראה לפני הגשה, מבחן או שיעור", mr_cal: "סנכרון ליומן", mrd_cal: "המטלות והמבחנים ביומן של גוגל או אפל, מתעדכן לבד", mr_join: "הצטרפות לקהילה", mrd_join: "צ׳אט לכל קורס ומטלה, סיכומים, נקודות ודירוג", mr_board: "טבלת הדירוג", mrd_board: "מי עזר הכי הרבה, כללית ולכל קורס", mr_mypts: "הנקודות והדרגה שלי", mrd_mypts: "יומן הנקודות, הדרגה ומה חסר לבאה", mr_wa: "קבוצות וואטסאפ וקהילה", mrd_wa: "הקבוצות של הקורסים, משתמשים מושתקים והגדרות", mr_dash: "עריכת הסקירה", mrd_dash: "אילו כרטיסים מופיעים, בכמה גודל ובאיזה סדר", mr_look: "מראה וצבעים", mrd_look: "ערכת נושא, צבעים משלך ולוגו", mr_inst: "התקנה כאפליקציה", mrd_inst: "אייקון במסך הבית או בשולחן העבודה", mr_acct: "חשבון וסנכרון", mrd_acct: "סנכרון בין המכשירים, גיבוי והתנתקות", mr_wn: "מה חדש", mrd_wn: "מה השתנה בגרסאות האחרונות", mr_tour: "סיור באפליקציה", mrd_tour: "הסבר קצר מההתחלה", mr_fb: "רעיון או באג", mrd_fb: "לשלוח לאורי מאיר הצעה, בעיה או מחמאה", mr_admin: "ניהול הקהילה", mrd_admin: "נקודות ידניות, כל הצ׳אטים והפעילות", adJoinFirst: "צריך קודם להצטרף לקהילה, ואז לפתוח שוב את הקישור", mr_help: "עזרה", mrd_help: "שאלות נפוצות ופתרון בעיות",
+    tabMore: "עוד", tabMoreT: "עוד דברים", mrSub: "קיצורי דרך לדפים שימושיים שלא צריך כל יום", mrOn: "פועל", mrOff: "כבוי", mrg_study: "כלים", mrg_alerts: "תזכורות ויומן", mrg_soc: "קהילה", mrg_app: "האפליקציה", mrg_pages: "דפים", mrg_info: "עזרה ומידע", sbStudy: "לימודים", scTitle: "קיצורים", scEdit: "בחירת קיצורים", scHint: "סמנו את הדפים והכלים שתרצו במרחק נגיעה מהסקירה (עד 8).", sbTools: "כלים", mpAll: "כל הכלים והקיצורים", mrMoved: "תזכורות, יומן, מראה, סמסטר וחשבון נמצאים עכשיו ב", mrMovedSoc: "הדירוג והנקודות ב", mr_set: "הגדרות", mrd_set: "כל ההגדרות של האפליקציה", mr_exams: "מבחנים", mrd_exams: "הבחנים והמבחנים הקרובים", mr_grades: "ציונים", mrd_grades: "כל הציונים לפי קורס", mr_courses: "קורסים", mrd_courses: "חומרים, קבצים ופעילויות", mr_news: "הודעות", mrd_news: "הודעות המרצים וחדש בקורסים", mr_mine: "משימה אישית", mrd_mine: "להוסיף משימה משלך, עם תאריך, לצד המטלות מהמודל", mr_ai: "שליחה ל-AI", mrd_ai: "כל המטלות, המבחנים והמערכת כטקסט ל-ChatGPT, Gemini, Claude", mr_levnet: "המערכת מהלב נט", mrd_levnet: "ייבוא מערכת השעות מהלב נט, פעם בסמסטר", mr_sem: "תאריכי הסמסטר", mrd_sem: "מתי הסמסטר מתחיל ונגמר ומתי המבחנים", mr_filter: "מה מוצג ברשימה", mrd_filter: "סוגי מטלות, ישנות, מוסתרות ומיון", mr_rem: "תזכורות", mrd_rem: "התראה לפני הגשה, מבחן או שיעור", mr_cal: "סנכרון ליומן", mrd_cal: "המטלות והמבחנים ביומן של גוגל או אפל, מתעדכן לבד", mr_join: "הצטרפות לקהילה", mrd_join: "צ׳אט לכל קורס ומטלה, סיכומים, נקודות ודירוג", mr_board: "טבלת הדירוג", mrd_board: "מי עזר הכי הרבה, כללית ולכל קורס", mr_mypts: "הנקודות והדרגה שלי", mrd_mypts: "יומן הנקודות, הדרגה ומה חסר לבאה", mr_wa: "קבוצות וואטסאפ וקהילה", mrd_wa: "הקבוצות של הקורסים, משתמשים מושתקים והגדרות", mr_dash: "עריכת הסקירה", mrd_dash: "אילו כרטיסים מופיעים, בכמה גודל ובאיזה סדר", mr_look: "מראה וצבעים", mrd_look: "ערכת נושא, צבעים משלך ולוגו", mr_inst: "התקנה כאפליקציה", mrd_inst: "אייקון במסך הבית או בשולחן העבודה", mr_acct: "חשבון וסנכרון", mrd_acct: "סנכרון בין המכשירים, גיבוי והתנתקות", mr_wn: "מה חדש", mrd_wn: "מה השתנה בגרסאות האחרונות", mr_tour: "סיור באפליקציה", mrd_tour: "הסבר קצר מההתחלה", mr_fb: "רעיון או באג", mrd_fb: "לשלוח לאורי מאיר הצעה, בעיה או מחמאה", mr_admin: "ניהול הקהילה", mrd_admin: "נקודות ידניות, כל הצ׳אטים והפעילות", adJoinFirst: "צריך קודם להצטרף לקהילה, ואז לפתוח שוב את הקישור", mr_help: "עזרה", mrd_help: "שאלות נפוצות ופתרון בעיות",
     tabExams: "מבחנים", tabGrades: "ציונים", tabCourses: "קורסים", tabNews: "הודעות", pgGrOn: "להפעיל את הציונים", pgNew: n => n + " חדש", pgChat: "צ׳אט", pgCrsN: n => n + " קורסים פעילים", pgCrsOld: n => "קורסים קודמים (" + n + ")", pgCrsHid: n => n === 1 ? "קורס אחד מוסתר." : n + " קורסים מוסתרים.", pgManage: "ניהול הקורסים", pgAll: "הכל", pgAnn: "הודעות מהמרצים", pgFresh: "חדש בקורסים (שבוע אחרון)", nkSub: "מהחדש לישן, עד חודשיים אחורה", nkAll: "כל הסוגים", nkPick: "סוג עדכון", markShownRead: n => "סמן " + n + " כנקראו", nkAnn: "הודעות", nkFile: "קבצים", nkLink: "קישורים", nkTask: "מטלות ובחנים", nkGrade: "ציונים", nkDue: "מועדים שזזו", nkNone: "אין כאן פריטים מהסוג הזה", ngToday: "היום", ngWeek: "השבוע האחרון", ngMonth: "החודש האחרון", ngOld: "קודם", pgFreshNone: "אין משהו חדש בשבוע האחרון", pgExAdd: "בוחן או מבחן", pgExEdit: "מועדי המבחנים",
     newsTitle: "הודעות מהקורסים", newsNone: "אין הודעות ב-45 הימים האחרונים", newsOff: "לא הצלחתי לטעון הודעות", markAllRead: "סמן הכל כנקרא", newsOpen: "פתח בפורום ↗",
     newsMore: n => "עוד " + n + " הודעות", newsLess: "הצג פחות", newsLoading: "טוען הודעות…",
@@ -2823,7 +2880,7 @@ const I18N = {
     badgeNow: (n, l, d) => "The red " + n + " (on the icon and the Tasks tab) = " + l + " overdue + " + d + " due today", badgeOff: "Turn off", badgeOffT: "Off. You can turn it back on in Settings → Notifications", wnThanks: s => "Thanks to " + s + " for the feedback – you make the app better",
     fbMore: "The more detail (what you did, what happened, what you expected – a screenshot helps too), the better I can fix and improve, for bugs and ideas alike.", fbCredit: "You may thank me by first name in “What's new”", fbAskT: "Have a minute? What would you improve, what's missing or not working? Every message is read.", fbLater: "Not now",
     grFail: "Couldn't load this course's grades. We'll try again on the next refresh.", grFailShort: "Didn't load, will retry", daForPhone: "(This layout is for the phone. Tablets and computers have their own.)", daForBig: "(This layout is for big screens. The phone has its own.)",
-    grPageT: "My grades", grNewN: n => n === 1 ? "New grade" : n + " new grades", grNewB: "New", grMenuSub: "All grades from every course, in one place", grAllLink: "All grades →", grAllBtn: "All my grades", grAllCourse: "All grades in this course →", grRecent: "New grades (last two weeks)", fixT: n => "What you can improve (" + n + ")", fixHint: "Tasks submitted late and grades under 100. “Handled” takes one off the list.", fixLate: d => "Submitted " + d + " late", fixDone: "Handled", fixBack: n => n + " marked as handled · show again", fixNone: "No late submissions or grades under 100 right now", grByCourse: "By course",
+    grPageT: "Grades", grNewN: n => n === 1 ? "New grade" : n + " new grades", grNewB: "New", grMenuSub: "All grades from every course, in one place", grAllLink: "All grades →", grAllBtn: "All my grades", grAllCourse: "All grades in this course →", grRecent: "New grades (last two weeks)", fixT: n => "What you can improve (" + n + ")", fixHint: "Tasks submitted late and grades under 100. “Handled” takes one off the list.", fixLate: d => "Submitted " + d + " late", fixDone: "Handled", fixBack: n => n + " marked as handled · show again", fixNone: "No late submissions or grades under 100 right now", grByCourse: "By course",
     grCnt: (a, b) => a + " of " + b + " items graded", grTasksH: n => "Assignments and quizzes (" + n + ")", grAttH: "Attendance", grQuiz: "Quiz", grAssign: "Assignment", grManual: "Manual grade", grNoYet: "Not yet", grNoYetLong: "No grade yet",
     grWhen: x => "graded " + x, grFb: "Grader's note:", grWorth: w => "This task is worth " + w + "% of the course grade", grCounted: w => "from the " + w + "% of the course graded so far",
     grTitle: "Grades", dcGrades: "Grades", grTitleC: "Grades", grItem: "Grade item", grLoading: "Loading grades from Moodle…", grNone: "Grades haven't loaded yet. They load on the next refresh.", grNoneYet: "No grades yet", grHidden: "The lecturer doesn't let students see grades in this course in Moodle.", grHiddenShort: "Grades hidden in Moodle",
@@ -2949,7 +3006,7 @@ const I18N = {
     pushDue: (o, w) => "Due in " + o + " · " + w, pushExam: (o, w) => "Exam in " + o + " · " + w, pushClass: m => "Starts in " + m + " minutes",
     wnTitle: "What’s new", wnOk: "Great", version: v => "Version " + v, tZoom: "Zoom", zoomBadge: "Zoom",
     viewChat: "Chats", chatInvT: "A chat for every course and task", chatInvP: "A general chat for every course and a discussion for every task – questions, answers and tips from the students in the course. Part of the MoodlePro community.",
-    sSoc: "Community & sharing", socOnSum: "On · leaderboard, task times, WhatsApp", socOffSum: "Off · join", sEst: "Estimated time (shortest first)", socShareChk: "Share with the students in this course",
+    sSoc: "Community & sharing", sgAcct: "Account & profile", sgNotif: "Notifications", sgLook: "Look & display", sgStudy: "Studies", sgHelp: "Help", sProfOff: "Community is off · tap to join and set your profile", sugSumN: n => n === 1 ? "1 suggestion to get started" : n + " suggestions to get started", socOnSum: "On · leaderboard, task times, WhatsApp", socOffSum: "Off · join", sEst: "Estimated time (shortest first)", socShareChk: "Share with the students in this course",
     sugSoc: "New: the MoodlePro community", sugSocD: "Task times, shared quizzes, WhatsApp groups and a leaderboard",
     tourSkip: "Skip", tourBack: "Back", tourNext: "Next", tourDone: "Let’s go", tourOpen: "Quick guide to the app",
     tmTask: "Exercise 3", tmCourse: "Calculus 1", tmWhen: "Tue, 23:59", tmC1: "Calculus", tmC2: "Intro", tmC3: "Physics", tmC4: "Discrete",
@@ -3030,7 +3087,7 @@ const I18N = {
     pctSem: n => n + "% of the semester", examsLbl: "Exams",
     semDates: "Semester dates", semHint: "From your institution’s academic calendar. What you enter here overrides the default.", semStart: "Semester start", semEnd: "Last day of classes",
     exStart: "Exams start", exEnd: "Exams end", semAuto: "↺ Clear what I entered",
-    tabMore: "More", tabMoreT: "More", mrSub: "Shortcuts to useful pages you don’t need every day", mrOn: "On", mrOff: "Off", mrg_study: "Studies", mrg_alerts: "Reminders & calendar", mrg_soc: "Community", mrg_app: "The app", mrg_pages: "Pages", mr_set: "Settings", mrd_set: "All the app’s settings", mr_exams: "Exams", mrd_exams: "Upcoming quizzes and exams", mr_grades: "Grades", mrd_grades: "All grades by course", mr_courses: "Courses", mrd_courses: "Materials, files and activities", mr_news: "Announcements", mrd_news: "Lecturers’ posts and what’s new", mr_mine: "My own task", mrd_mine: "Add a task of your own, with a date, next to Moodle’s", mr_ai: "Send to AI", mrd_ai: "All tasks, exams and timetable as text for ChatGPT, Gemini, Claude", mr_levnet: "Timetable from LevNet", mrd_levnet: "Import your class timetable from LevNet, once a semester", mr_sem: "Semester dates", mrd_sem: "When the semester starts and ends, and the exams", mr_filter: "What the list shows", mrd_filter: "Task types, old and hidden items, sorting", mr_rem: "Reminders", mrd_rem: "A heads-up before a deadline, exam or class", mr_cal: "Calendar sync", mrd_cal: "Tasks and exams in Google or Apple Calendar, kept up to date", mr_join: "Join the community", mrd_join: "A chat for every course and task, summaries, points and boards", mr_board: "Leaderboard", mrd_board: "Who helped most, overall and per course", mr_mypts: "My points & rank", mrd_mypts: "Your points log, rank and what’s left to the next", mr_wa: "WhatsApp groups & community", mrd_wa: "Course groups, muted users and settings", mr_dash: "Edit the overview", mrd_dash: "Which cards show, their size and order", mr_look: "Look & colours", mrd_look: "Theme, your own colours and logo", mr_inst: "Install the app", mrd_inst: "An icon on your home screen or desktop", mr_acct: "Account & sync", mrd_acct: "Sync between devices, backup and sign out", mr_wn: "What’s new", mrd_wn: "What changed in recent versions", mr_tour: "App tour", mrd_tour: "A short walk-through from the start", mr_fb: "Idea or bug", mrd_fb: "Send Ori Meir a suggestion, a problem or a compliment", mr_admin: "Community admin", mrd_admin: "Manual points, all chats and activity", adJoinFirst: "Join the community first, then open the link again", mr_help: "Help", mrd_help: "Common questions and fixes",
+    tabMore: "More", tabMoreT: "More", mrSub: "Shortcuts to useful pages you don’t need every day", mrOn: "On", mrOff: "Off", mrg_study: "Tools", mrg_alerts: "Reminders & calendar", mrg_soc: "Community", mrg_app: "The app", mrg_pages: "Pages", mrg_info: "Help & info", sbStudy: "Studies", scTitle: "Shortcuts", scEdit: "Choose shortcuts", scHint: "Pick the pages and tools you want one tap away on the overview (up to 8).", sbTools: "Tools", mpAll: "All tools and shortcuts", mrMoved: "Reminders, calendar, look, semester and account are now in", mrMovedSoc: "the leaderboard and points are in", mr_set: "Settings", mrd_set: "All the app’s settings", mr_exams: "Exams", mrd_exams: "Upcoming quizzes and exams", mr_grades: "Grades", mrd_grades: "All grades by course", mr_courses: "Courses", mrd_courses: "Materials, files and activities", mr_news: "Announcements", mrd_news: "Lecturers’ posts and what’s new", mr_mine: "My own task", mrd_mine: "Add a task of your own, with a date, next to Moodle’s", mr_ai: "Send to AI", mrd_ai: "All tasks, exams and timetable as text for ChatGPT, Gemini, Claude", mr_levnet: "Timetable from LevNet", mrd_levnet: "Import your class timetable from LevNet, once a semester", mr_sem: "Semester dates", mrd_sem: "When the semester starts and ends, and the exams", mr_filter: "What the list shows", mrd_filter: "Task types, old and hidden items, sorting", mr_rem: "Reminders", mrd_rem: "A heads-up before a deadline, exam or class", mr_cal: "Calendar sync", mrd_cal: "Tasks and exams in Google or Apple Calendar, kept up to date", mr_join: "Join the community", mrd_join: "A chat for every course and task, summaries, points and boards", mr_board: "Leaderboard", mrd_board: "Who helped most, overall and per course", mr_mypts: "My points & rank", mrd_mypts: "Your points log, rank and what’s left to the next", mr_wa: "WhatsApp groups & community", mrd_wa: "Course groups, muted users and settings", mr_dash: "Edit the overview", mrd_dash: "Which cards show, their size and order", mr_look: "Look & colours", mrd_look: "Theme, your own colours and logo", mr_inst: "Install the app", mrd_inst: "An icon on your home screen or desktop", mr_acct: "Account & sync", mrd_acct: "Sync between devices, backup and sign out", mr_wn: "What’s new", mrd_wn: "What changed in recent versions", mr_tour: "App tour", mrd_tour: "A short walk-through from the start", mr_fb: "Idea or bug", mrd_fb: "Send Ori Meir a suggestion, a problem or a compliment", mr_admin: "Community admin", mrd_admin: "Manual points, all chats and activity", adJoinFirst: "Join the community first, then open the link again", mr_help: "Help", mrd_help: "Common questions and fixes",
     tabExams: "Exams", tabGrades: "Grades", tabCourses: "Courses", tabNews: "News", pgGrOn: "Turn grades on", pgNew: n => n + " new", pgChat: "Chat", pgCrsN: n => n + " active courses", pgCrsOld: n => "Earlier courses (" + n + ")", pgCrsHid: n => n === 1 ? "1 course is hidden." : n + " courses are hidden.", pgManage: "Manage courses", pgAll: "All", pgAnn: "From the lecturers", pgFresh: "New in your courses (last week)", nkSub: "Newest first, going back two months", nkAll: "All kinds", nkPick: "Kind of update", markShownRead: n => "Mark these " + n + " read", nkAnn: "Announcements", nkFile: "Files", nkLink: "Links", nkTask: "Tasks & quizzes", nkGrade: "Grades", nkDue: "Moved deadlines", nkNone: "Nothing of this kind here", ngToday: "Today", ngWeek: "Last 7 days", ngMonth: "Last 30 days", ngOld: "Earlier", pgFreshNone: "Nothing new in the last week", pgExAdd: "Quiz or exam", pgExEdit: "Exam dates",
     newsTitle: "Course announcements", newsNone: "No announcements in the last 45 days", newsOff: "Couldn’t load announcements", markAllRead: "Mark all read", newsOpen: "Open in forum ↗",
     newsMore: n => n + " more", newsLess: "Show less", newsLoading: "Loading announcements…",
@@ -3083,7 +3140,7 @@ const I18N = {
     badgeNow: (n, l, d) => "Le " + n + " rouge (sur l’icône et l’onglet Devoirs) = " + l + " en retard + " + d + " pour aujourd’hui", badgeOff: "Désactiver", badgeOffT: "Désactivé. Réactivable dans Réglages → Notifications", wnThanks: s => "Merci à " + s + " pour vos retours – grâce à vous l’appli s’améliore",
     fbMore: "Plus vous détaillez (ce que vous avez fait, ce qui s’est passé, ce que vous attendiez – une capture aide aussi), mieux je peux corriger et améliorer.", fbCredit: "Vous pouvez me remercier par mon prénom dans « Nouveautés »", fbAskT: "Une minute ? Que changeriez-vous, que manque-t-il, qu’est-ce qui ne marche pas ? Chaque message est lu.", fbLater: "Pas maintenant",
     grFail: "Impossible de charger les notes de ce cours. Nouvel essai à la prochaine actualisation.", grFailShort: "Non chargé, nouvel essai", daForPhone: "(Cette disposition est pour le téléphone. Tablettes et ordinateurs ont la leur.)", daForBig: "(Cette disposition est pour les grands écrans. Le téléphone a la sienne.)",
-    grPageT: "Mes notes", grNewN: n => n === 1 ? "Nouvelle note" : n + " nouvelles notes", grNewB: "Nouveau", grMenuSub: "Toutes les notes de tous les cours, au même endroit", grAllLink: "Toutes les notes →", grAllBtn: "Toutes mes notes", grAllCourse: "Toutes les notes du cours →", grRecent: "Nouvelles notes (deux dernières semaines)", fixT: n => "Ce que vous pouvez améliorer (" + n + ")", fixHint: "Les devoirs rendus en retard et les notes sous 100. « Traité » en retire un de la liste.", fixLate: d => "Rendu avec " + d + " de retard", fixDone: "Traité", fixBack: n => n + " marqués comme traités · réafficher", fixNone: "Aucun rendu en retard ni note sous 100 pour l’instant", grByCourse: "Par cours",
+    grPageT: "Notes", grNewN: n => n === 1 ? "Nouvelle note" : n + " nouvelles notes", grNewB: "Nouveau", grMenuSub: "Toutes les notes de tous les cours, au même endroit", grAllLink: "Toutes les notes →", grAllBtn: "Toutes mes notes", grAllCourse: "Toutes les notes du cours →", grRecent: "Nouvelles notes (deux dernières semaines)", fixT: n => "Ce que vous pouvez améliorer (" + n + ")", fixHint: "Les devoirs rendus en retard et les notes sous 100. « Traité » en retire un de la liste.", fixLate: d => "Rendu avec " + d + " de retard", fixDone: "Traité", fixBack: n => n + " marqués comme traités · réafficher", fixNone: "Aucun rendu en retard ni note sous 100 pour l’instant", grByCourse: "Par cours",
     grCnt: (a, b) => a + " sur " + b + " éléments notés", grTasksH: n => "Devoirs et tests (" + n + ")", grAttH: "Présence", grQuiz: "Test", grAssign: "Devoir", grManual: "Note manuelle", grNoYet: "Pas encore", grNoYetLong: "Pas encore de note",
     grWhen: x => "noté " + x, grFb: "Remarque du correcteur :", grWorth: w => "Ce devoir vaut " + w + " % de la note du cours", grCounted: w => "sur les " + w + " % du cours déjà notés",
     grTitle: "Notes", dcGrades: "Notes", grTitleC: "Notes", grItem: "Élément noté", grLoading: "Chargement des notes depuis Moodle…", grNone: "Les notes ne sont pas encore chargées. Elles le seront à la prochaine actualisation.", grNoneYet: "Pas encore de notes", grHidden: "L’enseignant ne permet pas de voir les notes de ce cours dans Moodle.", grHiddenShort: "Notes masquées dans Moodle",
@@ -3209,7 +3266,7 @@ const I18N = {
     pushDue: (o, w) => "À rendre dans " + o + " · " + w, pushExam: (o, w) => "Examen dans " + o + " · " + w, pushClass: m => "Commence dans " + m + " minutes",
     wnTitle: "Nouveautés", wnOk: "Super", version: v => "Version " + v, tZoom: "Zoom", zoomBadge: "Zoom",
     viewChat: "Chats", chatInvT: "Un chat par cours et par devoir", chatInvP: "Un chat général par cours et une discussion par devoir – questions, réponses et astuces des étudiants du cours. Fait partie de la communauté MoodlePro.",
-    sSoc: "Communauté et partage", socOnSum: "Active · classement, durées, WhatsApp", socOffSum: "Désactivée · rejoindre", sEst: "Durée estimée (la plus courte d’abord)", socShareChk: "Partager avec les étudiants du cours",
+    sSoc: "Communauté et partage", sgAcct: "Compte et profil", sgNotif: "Notifications", sgLook: "Apparence", sgStudy: "Études", sgHelp: "Aide", sProfOff: "Communauté désactivée · touchez pour rejoindre", sugSumN: n => n === 1 ? "1 suggestion pour commencer" : n + " suggestions pour commencer", socOnSum: "Active · classement, durées, WhatsApp", socOffSum: "Désactivée · rejoindre", sEst: "Durée estimée (la plus courte d’abord)", socShareChk: "Partager avec les étudiants du cours",
     sugSoc: "Nouveau : la communauté MoodlePro", sugSocD: "Durées des devoirs, quiz partagés, groupes WhatsApp et classement",
     tourSkip: "Passer", tourBack: "Retour", tourNext: "Suivant", tourDone: "C’est parti", tourOpen: "Guide rapide de l’application",
     tmTask: "Exercice 3", tmCourse: "Analyse 1", tmWhen: "mar., 23:59", tmC1: "Analyse", tmC2: "Intro", tmC3: "Physique", tmC4: "Discrètes",
@@ -3290,7 +3347,7 @@ const I18N = {
     pctSem: n => n + " % du semestre", examsLbl: "Examens",
     semDates: "Dates du semestre", semHint: "Selon le calendrier académique de l’établissement. Ce que vous saisissez ici remplace la valeur par défaut.", semStart: "Début du semestre", semEnd: "Dernier jour de cours",
     exStart: "Début des examens", exEnd: "Fin des examens", semAuto: "↺ Effacer mes dates",
-    tabMore: "Plus", tabMoreT: "Plus", mrSub: "Des raccourcis vers des pages utiles dont on n’a pas besoin chaque jour", mrOn: "Activé", mrOff: "Désactivé", mrg_study: "Études", mrg_alerts: "Rappels et agenda", mrg_soc: "Communauté", mrg_app: "L’application", mrg_pages: "Pages", mr_set: "Réglages", mrd_set: "Tous les réglages de l’application", mr_exams: "Examens", mrd_exams: "Contrôles et examens à venir", mr_grades: "Notes", mrd_grades: "Toutes les notes par cours", mr_courses: "Cours", mrd_courses: "Supports, fichiers et activités", mr_news: "Annonces", mrd_news: "Messages des enseignants et nouveautés", mr_mine: "Tâche perso", mrd_mine: "Ajouter votre propre tâche, avec une date, à côté de Moodle", mr_ai: "Envoyer à l’IA", mrd_ai: "Devoirs, examens et emploi du temps en texte pour ChatGPT, Gemini, Claude", mr_levnet: "Emploi du temps de LevNet", mrd_levnet: "Importer votre emploi du temps depuis LevNet, une fois par semestre", mr_sem: "Dates du semestre", mrd_sem: "Début et fin du semestre, et les examens", mr_filter: "Ce que montre la liste", mrd_filter: "Types de devoirs, anciens et masqués, tri", mr_rem: "Rappels", mrd_rem: "Une alerte avant une échéance, un examen ou un cours", mr_cal: "Synchro agenda", mrd_cal: "Devoirs et examens dans Google ou Apple Agenda, à jour", mr_join: "Rejoindre la communauté", mrd_join: "Un chat par cours et devoir, résumés, points et classements", mr_board: "Classement", mrd_board: "Qui a le plus aidé, général et par cours", mr_mypts: "Mes points et rang", mrd_mypts: "Journal des points, rang et ce qui manque", mr_wa: "Groupes WhatsApp et communauté", mrd_wa: "Groupes des cours, utilisateurs masqués, réglages", mr_dash: "Modifier l’aperçu", mrd_dash: "Quelles cartes, leur taille et leur ordre", mr_look: "Apparence et couleurs", mrd_look: "Thème, vos couleurs et logo", mr_inst: "Installer l’app", mrd_inst: "Une icône sur l’écran d’accueil ou le bureau", mr_acct: "Compte et synchro", mrd_acct: "Synchro entre appareils, sauvegarde et déconnexion", mr_wn: "Nouveautés", mrd_wn: "Ce qui a changé récemment", mr_tour: "Visite de l’app", mrd_tour: "Une courte présentation depuis le début", mr_fb: "Idée ou bug", mrd_fb: "Envoyer à Ori Meir une idée, un problème ou un compliment", mr_admin: "Gestion de la communauté", mrd_admin: "Points manuels, tous les chats, l’activité", adJoinFirst: "Rejoignez d’abord la communauté, puis rouvrez le lien", mr_help: "Aide", mrd_help: "Questions fréquentes et solutions",
+    tabMore: "Plus", tabMoreT: "Plus", mrSub: "Des raccourcis vers des pages utiles dont on n’a pas besoin chaque jour", mrOn: "Activé", mrOff: "Désactivé", mrg_study: "Outils", mrg_alerts: "Rappels et agenda", mrg_soc: "Communauté", mrg_app: "L’application", mrg_pages: "Pages", mrg_info: "Aide et infos", sbStudy: "Études", scTitle: "Raccourcis", scEdit: "Choisir les raccourcis", scHint: "Choisissez les pages et outils à garder à portée sur l’aperçu (jusqu’à 8).", sbTools: "Outils", mpAll: "Tous les outils et raccourcis", mrMoved: "Rappels, agenda, apparence, semestre et compte sont maintenant dans", mrMovedSoc: "le classement et les points sont dans", mr_set: "Réglages", mrd_set: "Tous les réglages de l’application", mr_exams: "Examens", mrd_exams: "Contrôles et examens à venir", mr_grades: "Notes", mrd_grades: "Toutes les notes par cours", mr_courses: "Cours", mrd_courses: "Supports, fichiers et activités", mr_news: "Annonces", mrd_news: "Messages des enseignants et nouveautés", mr_mine: "Tâche perso", mrd_mine: "Ajouter votre propre tâche, avec une date, à côté de Moodle", mr_ai: "Envoyer à l’IA", mrd_ai: "Devoirs, examens et emploi du temps en texte pour ChatGPT, Gemini, Claude", mr_levnet: "Emploi du temps de LevNet", mrd_levnet: "Importer votre emploi du temps depuis LevNet, une fois par semestre", mr_sem: "Dates du semestre", mrd_sem: "Début et fin du semestre, et les examens", mr_filter: "Ce que montre la liste", mrd_filter: "Types de devoirs, anciens et masqués, tri", mr_rem: "Rappels", mrd_rem: "Une alerte avant une échéance, un examen ou un cours", mr_cal: "Synchro agenda", mrd_cal: "Devoirs et examens dans Google ou Apple Agenda, à jour", mr_join: "Rejoindre la communauté", mrd_join: "Un chat par cours et devoir, résumés, points et classements", mr_board: "Classement", mrd_board: "Qui a le plus aidé, général et par cours", mr_mypts: "Mes points et rang", mrd_mypts: "Journal des points, rang et ce qui manque", mr_wa: "Groupes WhatsApp et communauté", mrd_wa: "Groupes des cours, utilisateurs masqués, réglages", mr_dash: "Modifier l’aperçu", mrd_dash: "Quelles cartes, leur taille et leur ordre", mr_look: "Apparence et couleurs", mrd_look: "Thème, vos couleurs et logo", mr_inst: "Installer l’app", mrd_inst: "Une icône sur l’écran d’accueil ou le bureau", mr_acct: "Compte et synchro", mrd_acct: "Synchro entre appareils, sauvegarde et déconnexion", mr_wn: "Nouveautés", mrd_wn: "Ce qui a changé récemment", mr_tour: "Visite de l’app", mrd_tour: "Une courte présentation depuis le début", mr_fb: "Idée ou bug", mrd_fb: "Envoyer à Ori Meir une idée, un problème ou un compliment", mr_admin: "Gestion de la communauté", mrd_admin: "Points manuels, tous les chats, l’activité", adJoinFirst: "Rejoignez d’abord la communauté, puis rouvrez le lien", mr_help: "Aide", mrd_help: "Questions fréquentes et solutions",
     tabExams: "Examens", tabGrades: "Notes", tabCourses: "Cours", tabNews: "Annonces", pgGrOn: "Activer les notes", pgNew: n => n + " nouv.", pgChat: "Chat", pgCrsN: n => n + " cours actifs", pgCrsOld: n => "Cours précédents (" + n + ")", pgCrsHid: n => n === 1 ? "1 cours masqué." : n + " cours masqués.", pgManage: "Gérer les cours", pgAll: "Tout", pgAnn: "Des enseignants", pgFresh: "Nouveau dans vos cours (7 jours)", nkSub: "Du plus récent au plus ancien, jusqu’à deux mois", nkAll: "Tous les types", nkPick: "Type de mise à jour", markShownRead: n => "Marquer ces " + n + " comme lus", nkAnn: "Annonces", nkFile: "Fichiers", nkLink: "Liens", nkTask: "Devoirs et quiz", nkGrade: "Notes", nkDue: "Échéances déplacées", nkNone: "Rien de ce type ici", ngToday: "Aujourd’hui", ngWeek: "7 derniers jours", ngMonth: "30 derniers jours", ngOld: "Plus ancien", pgFreshNone: "Rien de nouveau cette semaine", pgExAdd: "Contrôle ou examen", pgExEdit: "Dates d’examen",
     newsTitle: "Annonces des cours", newsNone: "Aucune annonce depuis 45 jours", newsOff: "Impossible de charger les annonces", markAllRead: "Tout marquer comme lu", newsOpen: "Ouvrir dans le forum ↗",
     newsMore: n => n + " de plus", newsLess: "Afficher moins", newsLoading: "Chargement des annonces…",
@@ -3342,6 +3399,7 @@ const noEmo = s => String(s).replace(/^[\p{Extended_Pictographic}\p{So}\u2190-\u
    [data-i18n] elements get it by themselves (data-noic opts out), and a template puts it with icT(key, text). Emoji stay only in content: messages, "what's new", ranks and reactions. */
 const I18N_IC = { acTitle: "calendar", adFbPushOn: "bell", adGd: "cloud", adGdOff: "cloud", adGdOkT: "cloud", adGdOn: "cloud", adOk: "shield", adPkBtn: "lock-keyhole", adPkBtnNew: "lock-keyhole", adStars: "star", attBadge: "hand", bgTitle: "refresh-cw", calBtn: "calendar", calCopy: "link", calGCopy: "link", calGSend: "upload", calStop: "trash-2", calTitle: "calendar", catFile: "file-text", catOnline: "pen-line", chatT: "message-circle", chatTC: "message-circle", chatsT: "message-circle", chvT: "message-circle", crsOpen: "book", crsTitle: "book", daTitle: "pencil", deAuto: "wand-sparkles", dykT: "lightbulb", exAddBtn: "notebook-pen", exLevRow: "clipboard-list", exLevRowF: "clipboard-list", exScan: "search", examsLbl: "notebook-pen", examsLblA: "notebook-pen", fHint: "paperclip", fListT: "library", fbAuto: "paperclip", fbBug: "bug", fbDoneQ: "send", fbDone_bug: "bug", fbDone_idea: "lightbulb", fbDone_praise: "heart", fbDone_question: "circle-help", fbIdea: "lightbulb", fbMeter1: "pen-line", fbMeter2: "thumbs-up", fbMeter3: "flame", fbMore: "lightbulb", fbOpen: "message-circle", fbPhAskT: "phone", fbPhone: "phone", fbPraise: "heart", fbQuestion: "circle-help", fbShotHint: "lightbulb", fbTitle: "message-circle", fbtMine: "message-circle", fbtReplied: "message-circle", frNotifT: "sparkles", frTitle: "sparkles", gdBig: "cloud", gdNote: "cloud", gdNoteT: "cloud", grNotifT: "graduation-cap", hidShow: "eye", icsAll: "calendar", instBtn: "smartphone", instTitle: "smartphone", lgAdmin: "gift", lkCrsColors: "palette", lvPick: "file-text", lvTitle: "file-text", lzAcad: "calendar", lzTT: "clock", mfT: "circle-alert", mineAdd: "plus", mineDelete: "trash-2", mineEdit: "pencil", mineEditTitle: "pencil", mineNewTitle: "plus", morCls: "graduation-cap", morDue: "alarm-clock", morExam: "notebook-pen", morHead: "sun", morTitle: "sun", ndLine: "pin", notePh: "pencil", noteSharedPre: "notebook-pen", noteT: "star", noteT2: "star", pasteConnect: "clipboard-paste", pushEnableBtn: "bell", pushOnCard: "bell", pushReady: "bell", pushTestBtn: "flask-conical", pushTestT: "bell", pushTestT2: "flask-conical", pv1T: "key-round", pv2T: "smartphone", pv3T: "refresh-cw", pv4T: "users", pv5T: "bell", pv6T: "chart-column", pv7T: "bot", related: "library", remAskTitle: "bell", remDelBtn: "trash-2", remGo: "calendar", remGoBoth: "bell", remGoPush: "bell", remHowCal: "calendar", remHowPush: "bell", remSetBtn: "bell", remTitle: "bell", remUpdateBtn: "calendar", snzDone: "moon", snzOn: "moon", socB1: "hourglass", socB2: "megaphone", socB3: "message-circle", socB4: "trophy", socBoardT: "trophy", subOk: "party-popper", subOkN: "party-popper", syncOnLbl: "refresh-cw", tgEst: "hourglass", thCustom: "pencil", thTitle: "palette", tmT: "hourglass", toCal: "calendar", tourOpen: "book-open", ttAtt: "hand", ttImport: "file-text", ttImportLong: "file-text", ttNoneBtn: "file-text", ttNoneManual: "pencil", ttPriv: "lock", ttSetup: "calendar-days", updCheck: "refresh-cw", updReady: "sparkles", updReadyL: "sparkles", updSyncErr: "triangle-alert", updSynced: "cloud", vidTitle: "clapperboard", wnAllBtn: "scroll-text", wnAllTitle: "scroll-text", wnRemBtn: "bell", wnRemBtn2: "bell", wnRemT: "bell", wnThT: "palette", wnTitle: "sparkles", xqAdd: "plus", xqSaveEdit: "save", xqTitle: "notebook-pen", zoomBadge: "video" };
 const icT = (k, s) => (I18N_IC[k] ? ic(I18N_IC[k], "lic") : "") + esc(s);
+function sbHeads() { const ex = $('#tabbar [data-v="exams"]'), mo = $('#tabbar [data-v="more"]'); if (ex) ex.dataset.h = t("sbStudy"); if (mo) mo.dataset.h = t("sbTools"); }
 function applyLang(l) {
   if (l) { LANG = I18N[l] ? l : "he"; LS.set("lang", LANG); }
   document.documentElement.lang = LANG; document.documentElement.dir = t("dir"); document.title = t("docTitle");
@@ -3353,7 +3411,7 @@ function applyLang(l) {
   $$("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));      // constant strings from I18N only
   $$("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
   $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
-  $$(".langSel").forEach(s => s.value = LANG);
+  $$(".langSel").forEach(s => s.value = LANG); sbHeads();
   $("#old").innerHTML = [7, 14, 30, 60, 90].map(n => '<option value="' + n + '">' + esc(t("days", n)) + "</option>").join("") + '<option value="0">' + esc(t("never")) + "</option>";
   $("#old").value = String(P.old_days);
   if (!$("#app").hidden) render();
@@ -5146,7 +5204,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.26";
+const APP_VERSION = "1.11.0-beta.27";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5821,7 +5879,7 @@ function grSection(cid) {
 /* the grades page: what's new, then every course with all its grades */
 const GP = { open: {} };
 function openGrades(cid) {
-  if (xtabsOn()) return goGrades(cid);            // tablet & computer: grades have their own tab
+  if (document.body.classList.contains("app")) return goGrades(cid);      // one screen and one name everywhere (vote of 23.12, topic 7): always the "Grades" page, on a phone too (it was a window from Settings and the overview)
   useHit("gradesPage"); $$(".sheet:not([hidden])").forEach(sh => { if (sh.id !== "grSheet") sh.hidden = true; });
   if (cid) GP.open[cid] = true;
   renderGrades(); $("#grSheet").hidden = false; $("#grBox").scrollTop = 0;
@@ -6085,6 +6143,7 @@ function xtBadges() {
   // Pnina, 1.12: "there's a place in Settings to turn the red circle off, but it doesn't work" – it only covered the Tasks tab; now it's every tab
   const set = (id, n) => { const b = $(id); if (!b) return; if (P.appBadge === false) n = 0; b.hidden = !n; b.textContent = n > 99 ? "99+" : n; };
   set("#xbNews", nNews); set("#xbGrades", nGr); set("#xbExams", ex);
+  { const mt = $('#tabbar [data-v="more"]'); if (mt) mt.classList.toggle("xdot", P.appBadge !== false && nNews + ex > 0); }          // tablet: news and exams sit behind "More"
 }
 const pgHead = (icn, title, sub, act) => '<div class="pghd"><h2>' + ic(icn) + esc(title) + "</h2>" + (sub ? '<span class="hint">' + sub + "</span>" : '<span class="hint"></span>') + (act ? '<span class="pgact">' + act + "</span>" : "") + "</div>";
 function renderPage() {
@@ -6258,44 +6317,56 @@ $("#pgv").addEventListener("toggle", e => {          // remember which courses a
 }, true);
 /* "More": the useful pages people rarely find (they were only in Settings or behind a card), as clear shortcuts in groups */
 const phoneW = () => !matchMedia("(min-width:600px)").matches;
+/* "More" (vote of 23.12, topic 2 ב): tiles, one home for everything – pages and tools only. What is a setting lives in Settings, the
+   leaderboard and points in Chats; a line at the bottom says where they went. On a phone and a tablet the pages are here too (the bar has room for few) */
+const wideW = () => matchMedia("(min-width:1000px)").matches;
 const MORE = [
-  ["pages", ["exams", "grades", "courses", "files", "news"].map(v => ({ id: v, ic: { exams: "graduation-cap", grades: "award", courses: "book-open", files: "folder", news: "megaphone" }[v], c: { exams: "#ff3b30", grades: "#34c759", courses: "#007aff", files: "#5ac8fa", news: "#ff9500" }[v],
-    go: () => { setView(v); render(); window.scrollTo(0, 0); }, on: phoneW })).concat({ id: "set", ic: "settings", c: "#8e8e93", go: () => { SETFROM = "more"; $("#bSet").click(); }, on: phoneW, dot: () => sugUnread() })],      // phone (Peri): the pages the tablet has as tabs, and settings ("More" took the settings button's place)
+  ["pages", ["exams", "grades", "courses", "files", "news"].map(v => ({ id: v, ic: { exams: "graduation-cap", grades: "award", courses: "book-open", files: "folder", news: "megaphone" }[v], c: { exams: "#ff3b30", grades: "#34a853", courses: "#007aff", files: "#ff9500", news: "#ff9f0a" }[v],
+    go: () => { setView(v); render(); window.scrollTo(0, 0); }, on: () => !wideW(), bd: () => moreBadge(v) })).concat({ id: "set", ic: "settings", c: "#8e8e93", wide: true, go: () => { SETFROM = "more"; $("#bSet").click(); }, on: () => !wideW(), dot: () => sugUnread() })],
   ["study", [
     { id: "mine", ic: "plus", c: "#34c759", go: () => openMine() },
     { id: "ai", ic: "bot", c: "#5856d6", go: () => openAi() },
     { id: "levnet", ic: "calendar-days", c: "#af52de", go: () => openLevnet() },          // it opens the timetable import (it said "exam dates" until 23.12)
     { id: "zm", ic: "sunrise", c: "#ff9f0a", go: () => openZm() },
-    { id: "sem", ic: "calendar-range", c: "#ff9500", go: () => openSetPage("sem") },
-    { id: "filter", ic: "sliders-horizontal", c: "#8e8e93", go: () => openSetPage("filter") } ]],
-  ["alerts", [
-    { id: "rem", ic: "bell", c: "#ff3b30", go: () => openRem(false), st: () => !!(P.rem && P.rem.on) },
-    { id: "cal", ic: "calendar-plus", c: "#007aff", go: () => openCal(), st: () => feedOn() } ]],
-  ["soc", [
     { id: "join", ic: "users", c: "#5856d6", go: () => socEnsure(() => SOC.intro(true)), on: () => !socOn() },
-    { id: "board", ic: "trophy", c: "#ff9f0a", go: () => socEnsure(() => SOC.openBoard()), on: () => socOn() },
-    { id: "mypts", ic: "award", c: "#34c759", go: () => socEnsure(() => SOC.openUser(P.soc_id.uid)), on: () => socOn() && !!(P.soc_id && P.soc_id.uid) },
-    { id: "wa", ic: "message-circle", c: "#25a35a", go: () => openSetPage("soc"), on: () => socOn() },
-    { id: "admin", ic: "shield", c: "#1c7ed6", go: () => socEnsure(() => SOC.openAdmin(window.SOC && SOC.fbu && SOC.fbu() ? "fb" : undefined)), on: () => socOn() && !!(window.SOC && SOC.isAdmin && SOC.isAdmin()), bd: () => (window.SOC && SOC.fbu && SOC.fbu()) || 0 } ]],
-  ["app", [
-    { id: "dash", ic: "layout-dashboard", c: "#007aff", go: () => { setView("dash"); render(); setTimeout(() => openDashArr(), 50); } },
-    { id: "look", ic: "palette", c: "#af52de", go: () => openThemes() },
-    { id: "inst", ic: "download", c: "#007aff", go: () => openInstall(), on: () => !isStandalone() },
-    { id: "acct", ic: "cloud", c: "#5ac8fa", go: () => openSetPage("acct") },
+    { id: "admin", ic: "shield", c: "#1c7ed6", go: () => socEnsure(() => SOC.openAdmin(window.SOC && SOC.fbu && SOC.fbu() ? "fb" : undefined)), on: () => socOn() && !!(window.SOC && SOC.isAdmin && SOC.isAdmin()), bd: () => (window.SOC && SOC.fbu && SOC.fbu()) || 0 }  ]],
+  ["info", [
     { id: "wn", ic: "sparkles", c: "#ff9500", go: () => whatsNew(true) },
     { id: "tour", ic: "compass", c: "#34c759", go: () => openTour() },
-    { id: "fb", ic: "lightbulb", c: "#ffcc00", go: () => fbtList().length ? openFbt() : openFb(), bd: () => fbtUnread() },
-    { id: "help", ic: "life-buoy", c: "#ff3b30", go: () => openSetPage("help") } ]]];
+    { id: "fb", ic: "lightbulb", c: "#ffcc00", go: () => fbtList().length ? openFbt() : openFb(), bd: () => fbtUnread() } ]]];
+/* the overview's shortcuts card: any page or tool of "More", in the student's order (kept on this device) */
+const SC_DEF = ["mine", "ai", "levnet", "zm"];
+const scAll = () => MORE.flatMap(g => g[1]).filter(x => x.id !== "set" && x.id !== "admin" && x.id !== "join");
+const scList = () => { const all = scAll(), ids = LS.get("sc", null) || SC_DEF; return ids.map(id => all.find(x => x.id === id)).filter(Boolean); };
+function scEdit() {
+  const ids = LS.get("sc", null) || SC_DEF;
+  const box = sheetBox("scSheet", "<h3><span>" + icT("scTitle", t("scTitle")) + '</span><button class="xbtn" data-scx aria-label="' + esc(t("close")) + '">' + ic("x") + "</button></h3><p class=\"hint\">" + esc(t("scHint")) + '</p><div class="scpick">' +
+    scAll().map(x => '<label class="scp" style="--mc:' + x.c + '"><input type="checkbox" value="' + x.id + '"' + (ids.includes(x.id) ? " checked" : "") + '><span class="mi">' + ic(x.ic) + "</span><b>" + esc(t("mr_" + x.id)) + "</b></label>").join("") + "</div>");
+  box.onchange = () => { const cur = LS.get("sc", null) || SC_DEF, on = [...box.querySelectorAll("input:checked")].map(i => i.value); LS.set("sc", cur.filter(id => on.includes(id)).concat(on.filter(id => !cur.includes(id))).slice(0, 8)); useHit("scEdit"); applyDash(); render(); };
+}
+function sheetBox(id, html) { let el = document.getElementById(id); if (!el) { el = document.createElement("div"); el.className = "sheet"; el.id = id; el.innerHTML = '<div class="box"></div>'; document.body.appendChild(el); } const b = el.querySelector(".box"); b.innerHTML = html; el.hidden = false; return b; }
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-scgo]");
+  if (g) { e.preventDefault(); e.stopPropagation(); const x = scAll().find(y => y.id === g.dataset.scgo); useHit("sc_" + g.dataset.scgo); if (x) x.go(); return; }
+  if (e.target.closest("[data-scedit]")) { e.preventDefault(); e.stopPropagation(); scEdit(); return; }
+  if (e.target.closest("[data-scx]")) { const s = $("#scSheet"); if (s) s.hidden = true; }
+}, true);
+/* the numbers a hidden tab would carry (tablet "More", the pages tiles) */
+function moreBadge(v) {
+  if (P.appBadge === false || !V.data) return 0;
+  const el = $(v === "news" ? "#xbNews" : v === "exams" ? "#xbExams" : v === "grades" ? "#xbGrades" : "#none"); return el && !el.hidden ? Number(el.textContent) || el.textContent : 0;
+}
 function pgMore() {
-  let h = pgHead("layout-grid", t("tabMoreT"), esc(t("mrSub")), "");
+  let h = pgHead("layout-grid", t("tabMoreT"), "", "");
   for (const [g, L] of MORE) {
     const items = L.filter(x => !x.on || x.on()); if (!items.length) continue;
-    h += '<div class="pgsec">' + esc(t("mrg_" + g)) + '</div><div class="pgmg">' + items.map(x => {
-      const st = x.st ? x.st() : null;
-      return '<button class="pgmi" data-pgmore="' + x.id + '" style="--mc:' + x.c + '"><span class="mi">' + ic(x.ic) + '</span><span class="mt"><b>' + esc(t("mr_" + x.id)) + "</b><small>" + esc(t("mrd_" + x.id)) + "</small></span>" +
-        (st === null ? "" : '<span class="pgst' + (st ? " on" : "") + '">' + esc(t(st ? "mrOn" : "mrOff")) + "</span>") + (x.bd && x.bd() ? '<i class="nb">' + x.bd() + "</i>" : "") + (x.dot && x.dot() ? '<i class="rdot" aria-label="' + esc(t("sugNew")) + '"></i>' : "") + "</button>";
+    h += '<div class="pgsec">' + esc(t("mrg_" + g)) + '</div><div class="pgtiles">' + items.map(x => {
+      const bd = x.bd ? x.bd() : 0, dot = x.dot && x.dot();
+      return '<button class="pgti' + (x.wide ? " wide" : "") + '" data-pgmore="' + x.id + '" style="--mc:' + x.c + '"><span class="mi">' + ic(x.ic) + "</span><b>" + esc(t("mr_" + x.id)) + "</b>" +
+        (x.wide ? "<small>" + esc(t("mrd_" + x.id)) + "</small>" : "") + (bd ? '<i class="nb">' + bd + "</i>" : dot ? '<i class="rdot" aria-label="' + esc(t("sugNew")) + '"></i>' : "") + "</button>";
     }).join("") + "</div>";
   }
+  h += '<p class="pgmoved">' + ic("info") + "<span>" + esc(t("mrMoved")) + ' <button class="link" data-pgmore="set">' + esc(t("settings")) + "</button>" + (socOn() ? " · " + esc(t("mrMovedSoc")) + ' <button class="link" data-pgmore="chats">' + esc(t("viewChat")) + "</button>" : "") + "</span></p>";
   return h;
 }
 function pgExams(now) {
@@ -6333,7 +6404,9 @@ $("#pgv").addEventListener("click", e => {
   if (g("[data-pgread]")) { const L = PG.nL || []; useHit(PG.nc || PG.nk ? "pgReadShown" : "pgReadAll"); markRead(L.filter(it => it.n).map(it => it.n.id)); freshSeen(L.filter(it => it.x).map(it => it.x.id)); return render(); }
   if (g("[data-pgexadd]")) return openExams(true);
   { const b = g("[data-exdone]"); if (b) return exDoneTap(b); }
-  { const b = g("[data-pgmore]"); if (b) { const x = MORE.flatMap(m => m[1]).find(y => y.id === b.dataset.pgmore); useHit("more_" + b.dataset.pgmore); if (x) x.go(); return; } }
+  { const b = g("[data-pgmore]"); if (b) { const id = b.dataset.pgmore, x = MORE.flatMap(m => m[1]).find(y => y.id === id); useHit("more_" + id);
+    if (id === "chats") { setView("chat"); render(); window.scrollTo(0, 0); return; }
+    if (x) x.go(); else if (id === "set") { SETFROM = "more"; $("#bSet").click(); } return; } }
   if (g("[data-exedit]")) return openExams();
   { const xe = g("[data-xqedit]"); if (xe) { openExams(); xqFill((P.xq || []).find(q => q.id === xe.dataset.xqedit)); return; } }
   { const it = g("[data-frid]"); if (it) { freshSeen([it.dataset.frid]); useHit("freshOpen");
@@ -6519,7 +6592,8 @@ function renderSheet() {
   $("#who").innerHTML = d ? (d.user ? "<bdi>" + esc(d.user) + "</bdi> · " : "") + "<bdi>" + esc(M.url.replace(/^https?:\/\//, "")) + "</bdi>" : esc(M.url);
   renderSyncStatus();
   $("#sumSoc").textContent = t(socOn() ? "socOnSum" : "socOffSum");
-  if (socOn()) socEnsure(() => SOC.card()); else $("#socCard").innerHTML = "";
+  if (socOn()) socEnsure(() => SOC.card());
+  else { const n = (V.data && V.data.user) || ""; $("#socCard").innerHTML = '<button class="sprofrow" data-go="soc"><span class="sav">' + esc((n || "?").trim().charAt(0)) + '</span><span class="sw"><b><bdi>' + esc(n) + '</bdi></b><small class="hint">' + esc(t("sProfOff")) + "</small></span>" + ic("chevron-left", "chev") + "</button>"; }
   $("#fbSet").hidden = !fbReady(); $("#verLine").textContent = t("version", "\u2066" + APP_VERSION + "\u2069") + (CHANNEL === "beta" ? " · beta" : "");     // the number is kept left-to-right inside Hebrew text
   const D = semDates(nowS()), sv = D ? { s: D.s, e: addD(D.e, -1), xs: D.xs, xe: D.xe && addD(D.xe, -1) } : {};
   $$("[data-sem]").forEach(i => i.value = sv[i.dataset.sem] ? ymd(sv[i.dataset.sem]) : "");
@@ -6893,6 +6967,13 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.27", at: "2026-12-23 05:00", th: ["אבינועם", "אלחנן", "דוד", "פנינה"],
+    he: ["🧭 ניווט פשוט יותר, לפי ההצבעה שלכם: לכל דבר בית אחד ושם אחד", "📱 טאבלט: 6 כפתורים במקום 11, ו״עוד״ פותח חלונית עם מבחנים, קורסים, קבצים, הודעות והגדרות", "🔲 ״עוד״ בטלפון: אריחים, רק דפים וכלים (מה שהוא הגדרה – בהגדרות)",
+      "⚙️ ההגדרות: הפרופיל שלכם למעלה, ואחריו רק הגדרות בקבוצות עם כותרת", "💬 צ׳אטים: פס דרגה דק במקום כרטיס גדול – השיחות עולות למעלה", "🖥 מחשב: צ׳אטים עלו לקבוצה היומית, ו״לימודים״ ו״כלים״ עם כותרת", "🎓 ציונים: תמיד אותו דף, מכל מקום", "🔗 בסקירה: הכותרת של כרטיס היא הקישור לדף שלו (״מבחנים ‹״)", "⚡ כרטיס ״קיצורים״ חדש לסקירה – בוחרים בעצמכם מה בו (עריכת הסקירה ← הוספה)"],
+    en: ["🧭 Simpler navigation, by your vote: one home and one name for everything", "📱 Tablet: 6 buttons instead of 11; \"More\" opens a panel with exams, courses, files, news and settings", "🔲 \"More\" on a phone: tiles, pages and tools only (settings live in Settings)",
+      "⚙️ Settings: your profile on top, then only settings, in titled groups", "💬 Chats: a thin rank bar instead of a big card – conversations move up", "🖥 Computer: Chats joined the daily group; \"Studies\" and \"Tools\" have titles", "🎓 Grades: always the same page, from anywhere", "🔗 Overview: a card's title is the link to its page (\"Exams ›\")", "⚡ A new \"Shortcuts\" card for the overview – you choose what's in it (Edit the overview → add)"],
+    fr: ["🧭 Navigation plus simple, selon votre vote : une place et un nom pour chaque chose", "📱 Tablette : 6 boutons au lieu de 11 ; « Plus » ouvre un panneau avec examens, cours, fichiers, annonces et réglages", "🔲 « Plus » sur téléphone : des tuiles, pages et outils seulement",
+      "⚙️ Réglages : votre profil en haut, puis seulement des réglages, en groupes titrés", "💬 Chats : une fine barre de rang au lieu d’une grande carte", "🖥 Ordinateur : les chats dans le groupe du quotidien ; « Études » et « Outils » titrés", "🎓 Notes : toujours la même page", "🔗 Aperçu : le titre d’une carte mène à sa page", "⚡ Nouvelle carte « Raccourcis » – vous choisissez son contenu"] },
   { v: "1.11.0-beta.26", at: "2026-12-23 03:00", th: [],
     he: ["📅 מועד ב׳ פעם אחת: מי שהוסיף אותו משיתוף בקהילה ראה אותו פעמיים, עכשיו שורה אחת", "🕐 ״חדש בקורסים״ אחרי הפסקה: כל דבר עם הזמן האמיתי שלו, ולא הכל ״לפני 19 דק׳״", "🔴 הנקודה האדומה נעלמת: על ״עוד״ ועל ההגדרות, אחרי שראיתם את ההצעות",
       "💬 ״להודעה ←״ מגיע להודעה עצמה ומדגיש אותה (בסיכומים ובשמורים)", "🔎 חיפוש: מילה שלא נמצאה כבר לא מציפה את כל הקורס", "📚 ״המבחן הבא״ בדף הקורסים לא מראה בוחן שכבר עבר", "🔒 בכרטיס של סטודנט אחר לא רואים מי סימן לו כוכב", "🧹 שיתוף שכבר יש לכם (אותו קורס ואותו יום) לא מוצע שוב", "🏷 ״עוד ← המערכת מהלב נט״ – השם תואם למה שנפתח"],
@@ -7381,8 +7462,9 @@ function renderSug() {
     renderSug.t = setTimeout(() => { if ($("#sheet").hidden || $("#sMenu").hidden) return; LS.set("sugSeen", [...new Set(LS.get("sugSeen", []).concat(L.map(x => x.id)))]);
       $("#bSet").classList.remove("has-dot"); $("#bNavSet").classList.remove("has-dot"); const m = $('#tabbar [data-v="more"]'); if (m) m.classList.remove("has-dot"); }, 1200);
   }
-  $("#bSet").classList.toggle("has-dot", unread); $("#bNavSet").classList.toggle("has-dot", unread); const mt = $('#tabbar [data-v="more"]'); if (mt) mt.classList.toggle("has-dot", unread);
+  $("#bSet").classList.toggle("has-dot", unread); $("#bNavSet").classList.toggle("has-dot", unread); const mt = $('#tabbar [data-v="more"]'); if (mt) mt.classList.toggle("has-dot", unread && !wideW());      // on a computer Settings has its own button
   $("#sugW").hidden = !L.length;
+  { const sm = $("#sugSum"), open = !!V.sugOpen; if (sm) { sm.setAttribute("aria-expanded", open); sm.innerHTML = ic("sparkles") + "<span>" + esc(t("sugSumN", L.length)) + "</span>" + (unread ? '<i class="rdot" aria-label="' + esc(t("sugNew")) + '"></i>' : "") + ic("chevron-down"); } $("#sugList").hidden = !open; }
   $("#sugList").innerHTML = L.map(x => '<div class="sugr"><button class="mrow" data-sug="' + x.id + '"><span class="mi" style="--mc:' + x.c + '">' + ic(x.ic) + '</span><span class="mt"><b>' + esc(t(x.k)) + "</b><small>" + esc(t(x.d)) + "</small></span>" +
     (seen.includes(x.id) ? "" : '<i class="rdot" aria-label="' + esc(t("sugNew")) + '"></i>') + '</button><button class="sugx" data-sugx="' + x.id + '" aria-label="' + esc(t("sugHide")) + '" title="' + esc(t("sugHide")) + '">' + ic("x") + "</button></div>").join("");
 }
@@ -7830,7 +7912,7 @@ function fGo(id) {
 // settings: search
 $("#sQ").addEventListener("input", e => {
   const q = e.target.value.trim(), res = q ? fMatch(q, 6, true) : [];
-  $("#sRes").hidden = !q; $$("#sMenu > .mgroup, #sMenu > .sugw, #sMenu > #socCard").forEach(el => el.style.display = q ? "none" : "");
+  $("#sRes").hidden = !q; $$("#sMenu > .mgroup, #sMenu > .sugw, #sMenu > #socCard, #sMenu > .stitle").forEach(el => el.style.display = q ? "none" : "");
   $("#sRes").innerHTML = res.length ? res.map(f => fRow(f, "data-fgo")).join("") : '<div class="hint">' + esc(t("fsNone")) + "</div>";
 });
 /* overview search: tasks, courses, files from course pages already opened on this device, and settings */
@@ -7934,13 +8016,15 @@ function miniOf(id, d, now) {
       return top ? D("layers", t("loadTitle"), String(by[top]), shortName(courseName(Number(top))), ' data-fc="' + top + '"', "", false) : D("layers", t("loadTitle"), "0", t("noLoad")); }
     case "zmCard": { const z = zmNext(); zmLoad();
       return z.next ? D("sunrise", t("zmTitle"), z.next.t, zmPName(z.next.p) + (zmPlace(z.next) ? " · " + zmPlace(z.next) : ""), " data-zmgo", "", true) : D("sunrise", t("zmTitle"), "—", t(z.ok ? "zmNone" : "zmLoading"), " data-zmgo"); }
+    case "scCard": { const L = scList(); return L.length ? D("zap", t("scTitle"), String(L.length), L.map(x => t("mr_" + x.id)).join(" · "), " data-scedit") : D("zap", t("scTitle"), "—", t("scHint"), " data-scedit"); }
     case "icsCard": { const on = !!(P.rem && P.rem.on); return D("bell", t("remTitle"), on ? "✓" : "—", t(on ? "miniRemOn" : "miniRemOff"), " data-mini-rem"); }
   }
   return null;
 }
 /* ---------- widget views: each card drawn for the size it was given (Samsung Health / iOS widgets as the model) ---------- */
 const wEsc = v => esc(String(v == null ? "" : v));
-const wHead = (icn, title, extra) => '<div class="wh">' + ic(icn) + '<span class="ft1">' + wEsc(String(title).replace(/\s*\([^)]*\)\s*$/, "")) + "</span>" + (extra || "") + "</div>";
+/* the card's title is the way to its page, by the page's own name (vote of 23.12, topic 6 א): "מבחנים ›", "ציונים ›", "הודעות ›" */
+const wHead = (icn, title, extra, go) => { const tt = wEsc(String(title).replace(/\s*\([^)]*\)\s*$/, "")); return '<div class="wh">' + ic(icn) + (go && tt ? '<button type="button" class="ft1 wgo" data-wgo="' + go + '">' + tt + '<span class="wgoc" aria-hidden="true">' + (t("dir") === "rtl" ? "‹" : "›") + "</span></button>" : '<span class="ft1">' + tt + "</span>") + (extra || "") + "</div>"; };
 const wFit = (txt, cls, max, min) => '<div class="ft ' + (cls || "") + '" data-max="' + (max || 22) + '" data-min="' + (min || 11) + '"><bdi>' + wEsc(txt) + "</bdi></div>";
 function cdShort(sec) { sec = Math.max(0, sec); const d = Math.floor(sec / DAY), h = Math.floor(sec / 3600), m = Math.ceil(sec / 60), hr = Math.floor((sec % DAY) / 3600);
   return d >= 2 ? t("wDays", d) : d === 1 ? t("wDayH", hr) : h >= 1 ? t("wHours", h) : t("wMins", m); }
@@ -8004,13 +8088,13 @@ function widgetOf(id, w, h, d, now) {
     case "examCard": {
       const L = examList().filter(e => e.ts >= dayStart(now)), dn = e => Math.max(0, daysBetween(dayStart(now), dayStart(e.ts)));
       const badge = e => '<span class="wdays' + (dn(e) <= 3 ? " wwarnb" : "") + '"><b>' + dn(e) + "</b><small>" + wEsc(t(dn(e) === 1 ? "wDay1" : "wDaysS")) + "</small></span>";
-      if (!L.length) return { a: "", h: wHead("graduation-cap", t("examsTitle")) + '<div class="wcen">' + wFit(t("miniNoEx"), "wt", 15, 10) + "</div>" };
+      if (!L.length) return { a: "", h: wHead("graduation-cap", t("tabExams"), "", "exams") + '<div class="wcen">' + wFit(t("miniNoEx"), "wt", 15, 10) + "</div>" };
       const e0 = L[0];
       if (K === "1x1") return { a: "", h: wHead("graduation-cap", "") + wFit(String(dn(e0)), "wbig", 30, 16) + wFit(t(dn(e0) === 1 ? "wDay1" : "wDaysS") + " · " + exName(e0), "wt1", 11, 9) };
-      if (K === "2x1") return { a: "", h: wHead("graduation-cap", t("examsTitle")) + wFit(exName(e0), "wt", 15, 10) + wFit(t("miniInDays", dn(e0)) + " · " + exLbl(e0), "wl1", 12, 9) };
+      if (K === "2x1") return { a: "", h: wHead("graduation-cap", t("tabExams"), "", "exams") + wFit(exName(e0), "wt", 15, 10) + wFit(t("miniInDays", dn(e0)) + " · " + exLbl(e0), "wl1", 12, 9) };
       if (K === "4x1") return { a: "", cls: "wrow", h: '<div class="wcol wgrow">' + wHead("graduation-cap", exLbl(e0)) + wFit(exName(e0), "wt", 17, 11) + "</div>" + badge(e0) };
       const n = wRows(h, w >= 4 ? 44 : 40);
-      return { a: "", h: wHead("graduation-cap", t("examsTitle")) + '<div class="wlist">' + L.slice(0, n).map(e => '<div class="wli" style="--c:' + colorOf(e.cid) + '">' + badge(e) + '<span class="wcol wgrow">' + wFit(exName(e), "wt1", 14, 10) +
+      return { a: "", h: wHead("graduation-cap", t("tabExams"), "", "exams") + '<div class="wlist">' + L.slice(0, n).map(e => '<div class="wli" style="--c:' + colorOf(e.cid) + '">' + badge(e) + '<span class="wcol wgrow">' + wFit(exName(e), "wt1", 14, 10) +
         (w >= 4 ? '<small class="ft1">' + wEsc(exLbl(e) + " · " + dayDate(e.ts)) + "</small>" : "") + "</span></div>").join("") + "</div>" };
     }
     case "semCard": {
@@ -8051,10 +8135,10 @@ function widgetOf(id, w, h, d, now) {
       const nw = (d.news || []).filter(n => !isOff(n.cid)).map(x => ({ t: x.subj, sub: shortName(courseName(x.cid)) + " · " + ago(x.at), cid: x.cid, at: x.at, nw: isNewNews(x) }));
       const L = fr.concat(nw).sort((a, b) => b.at - a.at), f = L.filter(x => x.nw).length, cnt = f ? '<b class="wcnt">' + f + "</b>" : "";
       if (K === "1x1") return { a: "", h: wHead("megaphone", "") + wFit(String(f), "wbig" + (f ? " wacc" : ""), 30, 16) + wFit(t("wNew"), "wl1", 12, 9) };
-      if (!L.length) return { a: "", h: wHead("megaphone", t("newsTitle")) + '<div class="wcen">' + wFit(d.news ? t("newsNone") : t("newsLoading"), "wt", 14, 10) + "</div>" };
-      if (K === "2x1") return { a: "", h: wHead("megaphone", t("newsTitle"), cnt) + wFit(L[0].t, "wt", 14, 10) };
+      if (!L.length) return { a: "", h: wHead("megaphone", t("tabNews"), "", "news") + '<div class="wcen">' + wFit(d.news ? t("newsNone") : t("newsLoading"), "wt", 14, 10) + "</div>" };
+      if (K === "2x1") return { a: "", h: wHead("megaphone", t("tabNews"), cnt, "news") + wFit(L[0].t, "wt", 14, 10) };
       const n = wRows(h, w >= 4 ? 46 : 40);
-      return { a: "", h: wHead("megaphone", t("newsTitle"), cnt) + '<div class="wlist">' + L.slice(0, n).map(x => '<div class="wli' + (x.nw ? " wnew" : "") + '" style="--c:' + colorOf(x.cid) + '">' + (x.ic ? '<span class="fric">' + ic(x.ic) + "</span>" : '<i class="wbarv"></i>') + '<span class="wcol wgrow">' +
+      return { a: "", h: wHead("megaphone", t("tabNews"), cnt, "news") + '<div class="wlist">' + L.slice(0, n).map(x => '<div class="wli' + (x.nw ? " wnew" : "") + '" style="--c:' + colorOf(x.cid) + '">' + (x.ic ? '<span class="fric">' + ic(x.ic) + "</span>" : '<i class="wbarv"></i>') + '<span class="wcol wgrow">' +
         wFit(x.t, "wt1", 14, 10) + '<small class="ft1">' + wEsc(x.sub) + "</small></span></div>").join("") + "</div>" };
     }
     case "aiCard": return { a: " data-mini-ai", cls: "wcen wai", h: '<span class="waiic">' + ic("bot") + "</span>" + (K === "2x1" ? wFit(t("aiTitle"), "wt", 15, 10) : "") };
@@ -8074,7 +8158,7 @@ function widgetOf(id, w, h, d, now) {
       if (K === "1x1") return { a: "", h: wHead("award", "") + wFit(best ? grTxt(best.it) : "—", "wbig", 26, 12) + wFit(best ? shortName(courseName(best.cid)) : t("miniNoGr"), "wt1", 11, 9) };
       if (K === "2x1") return { a: "", h: wHead("award", t("wLastGr")) + (best ? '<div class="wrow wbase">' + wFit(grTxt(best.it), "wbig", 24, 13) + "</div>" + wFit(shortName(courseName(best.cid)) + " · " + best.it.n, "wt1", 12, 9) : wFit(t("miniNoGr"), "wt", 14, 10)) };
       const n = wRows(h, 38);
-      return { a: "", h: wHead("award", t("grTitle")) + '<div class="wlist">' + tot.slice(0, n).map(r => '<button class="wli" data-grall="' + r.c.id + '" style="--c:' + colorOf(r.c.id) + '"><i class="wdot"></i>' + wFit(shortName(r.c.name), "wt1 wgrow", 14, 10) + '<b class="wgr">' + wEsc(r.v) + "</b></button>").join("") + "</div>" };
+      return { a: "", h: wHead("award", t("tabGrades"), "", "grades") + '<div class="wlist">' + tot.slice(0, n).map(r => '<button class="wli" data-grall="' + r.c.id + '" style="--c:' + colorOf(r.c.id) + '"><i class="wdot"></i>' + wFit(shortName(r.c.name), "wt1 wgrow", 14, 10) + '<b class="wgr">' + wEsc(r.v) + "</b></button>").join("") + "</div>" };
     }
     case "loadCard": {
       const by = {}; for (const x of open) if (groupOf(x, now) !== "old") { const l = by[x.cid] = by[x.cid] || { n: 0, l: 0 }; l.n++; if (x.due < now) l.l++; }
@@ -8093,6 +8177,11 @@ function widgetOf(id, w, h, d, now) {
       if (K === "2x1" || K === "4x1") return { a: " data-zmgo", h: wHead("sunrise", t("zmTitle")) + wFit(z.next.t + "  " + lab(z.next), "wt", 15, 10) + (z.after ? wFit(t("zmThen", z.after.t, zmPName(z.after.p)), "wl1", 12, 9) : "") };
       const L = z.up.slice(0, wRows(h, 30));
       return { a: " data-zmgo", h: wHead("sunrise", t("zmTitle")) + '<div class="wlist">' + L.map(m => '<div class="zmw"><b>' + wEsc(m.t) + "</b><span><bdi>" + wEsc(lab(m)) + "</bdi></span></div>").join("") + "</div>" };
+    }
+    case "scCard": {          // shortcuts the student picks (vote of 23.12, topic 6 – Meir: "and make it customizable")
+      const L = scList(), n = K === "2x1" ? 2 : K === "4x1" || K === "2x2" ? 4 : 8;
+      const one = K === "4x1" || K === "2x1", gear = '<button class="wscedit" data-scedit aria-label="' + esc(t("scEdit")) + '">' + ic("settings") + "</button>";
+      return { a: " data-scedit", cls: "wscw" + (one ? " one" : ""), h: (one ? gear : wHead("zap", t("scTitle"), gear)) + '<div class="wsc' + (one ? " one" : "") + '" style="--n:' + Math.min(n, 4) + '">' + L.slice(0, n).map(x => '<button class="wsci" data-scgo="' + x.id + '" style="--mc:' + x.c + '"><span class="mi">' + ic(x.ic) + "</span><span class=\"wscn\">" + wEsc(t("mr_" + x.id)) + "</span></button>").join("") + "</div>" };
     }
     case "icsCard": { const on = !!(P.rem && P.rem.on);
       return { a: " data-mini-rem", h: wHead("bell", K === "1x1" ? "" : t("remTitle")) + '<div class="wcen">' + '<span class="wst' + (on ? " on" : "") + '">' + (on ? "✓" : "—") + "</span>" + (K === "2x1" ? wFit(t(on ? "miniRemOn" : "miniRemOff"), "wt1", 12, 9) : "") + "</div>" }; }
@@ -8155,11 +8244,12 @@ const CARD_SZ = {
   loadCard:    { "2x1": "w", "2x2": "w", "4x2": "w", "4x3": "f" },
   icsCard:     { "1x1": "w", "2x1": "w", "4x2": "f" },
   zmCard:      { "1x1": "w", "2x1": "w", "4x1": "w", "2x2": "w", "4x2": "w" },
+  scCard:      { "2x1": "w", "4x1": "w", "2x2": "w", "4x2": "w" },
 };
 const isFull = (id, w, h) => (CARD_SZ[id] || {})[w + "x" + h] === "f";
 const szAllowed = id => SIZES.filter(sz => sz in (CARD_SZ[id] || { "4x2": "f" }));
 const DASH_COLS = { phone: 4, tab: 8, wide: 8 };
-const DASH_SZ0 = { hero: "4x2", stats: "4x2", todayCard: "4x2", examCard: "4x2", semCard: "4x2", weekCard: "4x2", monthCard: "4x4", newsCard: "4x2", aiCard: "4x1", coursesCard: "4x2", gradesCard: "4x3", loadCard: "4x2", icsCard: "4x2", zmCard: "2x1" };
+const DASH_SZ0 = { hero: "4x2", stats: "4x2", todayCard: "4x2", examCard: "4x2", semCard: "4x2", weekCard: "4x2", monthCard: "4x4", newsCard: "4x2", aiCard: "4x1", coursesCard: "4x2", gradesCard: "4x3", loadCard: "4x2", icsCard: "4x2", zmCard: "2x1", scCard: "4x1" };
 const devKind = () => !bigScreen() ? "phone" : matchMedia("(pointer: coarse)").matches ? "tab" : "wide";
 /* place the cards in order, each in the first free spot it fits (top to bottom, start to end). Every card keeps exactly the size picked:
    a space nothing fits into stays empty until the student fills it (Meir's choice – stretching a neighbour made shrinking look like it did nothing) */
@@ -8386,6 +8476,10 @@ document.addEventListener("keydown", e => {
   const top = NAV.open[NAV.open.length - 1];
   if (NAV.ready && top && document.getElementById(top) && !document.getElementById(top).hidden) history.back();
   else { const z = el => +getComputedStyle(el).zIndex || 0; vis.sort((x, y) => z(x) - z(y)).pop().hidden = true; }
+}, true);
+document.addEventListener("click", e => {
+  const w = e.target.closest("#dash [data-wgo]"); if (!w || document.body.classList.contains("dashed")) return;
+  e.preventDefault(); e.stopPropagation(); navHit(w.dataset.wgo, "dashtitle"); setView(w.dataset.wgo); render(); window.scrollTo(0, 0);
 }, true);
 document.addEventListener("click", e => {
   if (document.body.classList.contains("dashed")) return;
@@ -8785,7 +8879,7 @@ $("#aiShare").onclick = async () => { useHit("aiShare"); try { await navigator.s
 /* ---------- arrange the overview: the order of its cards, and which are shown ---------- */
 const DASH_CARDS = [{ id: "hero", k: "dcHero", ic: "alarm-clock" }, { id: "stats", k: "dcStats", ic: "chart-column" }, { id: "todayCard", k: "dcToday", ic: "clock" }, { id: "examCard", k: "dcExams", ic: "graduation-cap" }, { id: "semCard", k: "dcSem", ic: "flag" },
   { id: "weekCard", k: "dcWeek", ic: "calendar-days" }, { id: "monthCard", k: "dcMonth", ic: "calendar-range" }, { id: "newsCard", k: "dcNews", ic: "megaphone" }, { id: "aiCard", k: "dcAi", ic: "bot" }, { id: "coursesCard", k: "dcCourses", ic: "book-open" },
-  { id: "gradesCard", k: "dcGrades", ic: "award" }, { id: "loadCard", k: "dcLoad", ic: "layers" }, { id: "icsCard", k: "dcRem", ic: "bell" }, { id: "zmCard", k: "zmTitle", ic: "sunrise" }];
+  { id: "gradesCard", k: "dcGrades", ic: "award" }, { id: "loadCard", k: "dcLoad", ic: "layers" }, { id: "icsCard", k: "dcRem", ic: "bell" }, { id: "zmCard", k: "zmTitle", ic: "sunrise" }, { id: "scCard", k: "scTitle", ic: "zap" }];
 /* ready-made choices for the overview (the first time, and any time from "edit the overview") */
 const DASH_PRESETS = { min: ["hero", "stats", "semCard", "weekCard", "newsCard"], rec: ["hero", "stats", "semCard", "todayCard", "examCard", "weekCard", "newsCard", "coursesCard", "gradesCard", "icsCard"], all: null };
 /* everyone is asked once (new people after the tour; people who already use the app after this update, once nothing else is open) */
@@ -8805,7 +8899,7 @@ function tryAskDash() {
   if (!V.data || !$("#tour").hidden || !$("#setup").hidden || $$(".sheet").some(sh => !sh.hidden) || document.hidden || V.view !== "dash") return void setTimeout(tryAskDash, 3000);
   if (!popTake("dash")) return; LS.set("dashAsked", true); openDashArr(true);
 }
-const DASH_LATE = ["zmCard"];        // cards that came later: off until the student adds them ("edit the overview" → + add)
+const DASH_LATE = ["zmCard", "scCard"];        // cards that came later: off until the student adds them ("edit the overview" → + add)
 /* the semester card is on by default, at full size (Savion, 4.12: "what happened to seeing which week of the semester we're in?"; Meir, 15.12: "make it the default, full size").
    Once per layout: a hidden semester card comes back right after the numbers, and a smaller one grows to the full card */
 function semBack(v) {
@@ -8891,7 +8985,7 @@ $("#bDashEdit").onclick = $("#bDashEdit2").onclick = e => { if (!document.body.c
   document.addEventListener("scroll", e => { if (lp) { clearTimeout(lp.t); lp = null; } }, { capture: true, passive: true });   // a scroll anywhere – the page or inside a card – is not a long press
   for (const k of ["visibilitychange", "blur"]) addEventListener(k, () => { if (lp) { clearTimeout(lp.t); lp = null; } });
   $("#dash").addEventListener("contextmenu", e => { if (e.target.closest("#dash > .dcard, #dash > .stats") && !e.target.closest(".dexp") && matchMedia("(pointer: coarse)").matches) e.preventDefault(); }); }   // an opened card: text can be selected and copied
-$("#bDashArr").onclick = () => { navHit("dasharr", "set"); openDashArr(); };
+$("#bDashArr").onclick = () => { navHit("dasharr", "set"); $("#sheet").hidden = true; setView("dash"); render(); window.scrollTo(0, 0); setTimeout(() => deOn(true), 60); };      // "edit the overview" does the same everywhere: editing in place (vote of 23.12, topic 6)
 $("#bCal").onclick = () => { navHit("cal", "set"); openCal(); };
 /* Google takes a calendar link only on its website on a computer (its phone app can't); so on a phone: send the link over */
 const googleSubUrl = () => "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(feedHttps().replace(/^https?:/, "webcal:"));
@@ -9558,6 +9652,7 @@ $("#bSet").onclick = () => { navHit("set", SETFROM || "head"); SETFROM = ""; ren
 $("#sheet").addEventListener("click", e => { const b = e.target.closest(".spage [data-go]"); if (b) { setPage(b.dataset.go); useHit("goFrom_" + V.spage); } });
 $("#sMenu").addEventListener("click", e => {
   const x = e.target.closest("[data-sugx]"); if (x) { LS.set("sugOff", [...new Set(LS.get("sugOff", []).concat(x.dataset.sugx))]); useHit("sugOff_" + x.dataset.sugx); renderSug(); return; }
+  if (e.target.closest("#sugSum")) { V.sugOpen = !V.sugOpen; useHit(V.sugOpen ? "sugSumOpen" : "sugSumClose"); renderSug(); return; }
   const g = e.target.closest("[data-sug]");
   if (g) { const id = g.dataset.sug, s = suggestions().find(y => y.id === id); LS.set("sugSeen", [...new Set(LS.get("sugSeen", []).concat(id))]); useHit("sug_" + id); renderSug(); if (s) { $("#sheet").hidden = true; s.go(); } return; }
   const b = e.target.closest("[data-go]"); if (b) { useHit("set_" + b.dataset.go); setPage(b.dataset.go); V.spMenu = true; } });
@@ -9999,7 +10094,28 @@ $("#bFocusClear").onclick = () => {
 };
 $("#bNavSet").onclick = () => { SETFROM = "bar"; $("#bSet").click(); };
 window.addEventListener("resize", () => { const b = $("#dash"); if (b) for (const el of b.children) masonOne(el); });
-$("#tabbar").addEventListener("click", e => { if (e.target.closest("#bNavSet")) return; const b = e.target.closest("[data-v]"); if (b) { const was = V.view, wasB = $("#tabbar button.on"); navHit(b.dataset.v, "bar"); if (was === "grades" && b.dataset.v !== "grades") GRNEW.clear(); setView(b.dataset.v); if (b.dataset.v === "dash") V.focus = null; render(); window.scrollTo(0, 0); if (V.view !== was) pageIn(wasB); } });
+/* tablet "More": a small panel with the pages that left the bar (vote of 23.12, topic 1 ג) – two taps to anything, the full page one more */
+const tabletW = () => matchMedia("(min-width:600px) and (max-width:999px)").matches;
+function morePop(show) {
+  let el = $("#morePop");
+  if (!show) { if (el) el.hidden = true; return; }
+  if (!el) { el = document.createElement("div"); el.id = "morePop"; el.className = "morepop"; el.setAttribute("role", "menu"); document.body.appendChild(el); }
+  const row = (id, icn, c, label, bd, dot) => '<button role="menuitem" data-mp="' + id + '" style="--mc:' + c + '"><span class="mi">' + ic(icn) + "</span><b>" + esc(label) + "</b>" + (bd ? '<i class="nb">' + bd + "</i>" : dot ? '<i class="rdot"></i>' : "") + "</button>";
+  el.innerHTML = '<div class="mpgrid">' + row("exams", "graduation-cap", "#ff3b30", t("tabExams"), moreBadge("exams")) + row("courses", "book-open", "#007aff", t("tabCourses")) + row("files", "folder", "#ff9500", t("tabFiles")) +
+    row("news", "megaphone", "#ff9f0a", t("tabNews"), moreBadge("news")) + row("set", "settings", "#8e8e93", t("settings"), 0, sugUnread()) + "</div>" +
+    '<button class="mpall" data-mp="more">' + ic("layout-grid") + "<span>" + esc(t("mpAll")) + "</span>" + ic("chevron-left", "chev") + "</button>";
+  el.hidden = false; useHit("morePop");
+}
+document.addEventListener("click", e => {
+  const pop = $("#morePop"); if (!pop || pop.hidden) return;
+  const b = e.target.closest("#morePop [data-mp]");
+  if (b) { const v = b.dataset.mp; pop.hidden = true;
+    if (v === "set") { SETFROM = "morepop"; $("#bSet").click(); } else { navHit(v, "morepop"); setView(v); render(); window.scrollTo(0, 0); } return; }
+  if (!e.target.closest("#morePop") && !e.target.closest('#tabbar [data-v="more"]')) pop.hidden = true;
+}, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape") morePop(false); });
+$("#tabbar").addEventListener("click", e => { if (e.target.closest("#bNavSet")) return; const b0 = e.target.closest('[data-v="more"]'); if (b0 && tabletW()) { const p = $("#morePop"); morePop(!p || p.hidden); return; }
+  const b = e.target.closest("[data-v]"); if (b) { morePop(false); const was = V.view, wasB = $("#tabbar button.on"); navHit(b.dataset.v, "bar"); if (was === "grades" && b.dataset.v !== "grades") GRNEW.clear(); setView(b.dataset.v); if (b.dataset.v === "dash") V.focus = null; render(); window.scrollTo(0, 0); if (V.view !== was) pageIn(wasB); } });
 /* back after a while away (1 hour by default): start again from the overview, like opening the app fresh, and quietly look for a new version */
 let awayAt = 0;
 /* went to Moodle from a task's page (usually to submit): coming back finds that same page, with its status fresh (proposal) */

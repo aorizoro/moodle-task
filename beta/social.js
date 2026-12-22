@@ -4,7 +4,7 @@
    the Moodle token never leaves the device. The server is the same Cloudflare worker as the notifications (/social/…). */
 (() => {
 "use strict";
-const SOC_V = "1.11.0-beta.26";
+const SOC_V = "1.11.0-beta.27";
 const MIN_N = 1;                                                   // reports needed before an average is shown
 const HOURS = [[0.5, "zap", "h1"], [2, "timer", "h2"], [4.5, "book-open", "h3"], [8, "flame", "h4"], [12, "skull", "h5"]];   // [hours, icon, label]
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
@@ -886,9 +886,10 @@ function chatView() {
   };
   const chip = (k, lbl) => '<button class="chf' + (f === k ? " on" : "") + '" data-chf="' + k + '" aria-pressed="' + (f === k) + '">' + esc(lbl) + ' <span class="n">' + cnt(k) + "</span></button>";
   const empty = q ? t("chvNoMatch") : f === "act" ? t("chvNoAct") : t("chvNone");
-  el.innerHTML = '<div class="chvh"><h2>' + icT("chvT", t("chvT")) + (un ? ' <button class="scnt new chun" data-chf="un">' + esc(t("chvUnread", un)) + "</button>" : "") + "</h2>" + meBar() + savedBtn() +
+  el.innerHTML = '<div class="chvh"><h2>' + icT("chvT", t("chvT")) + (un ? ' <button class="scnt new chun" data-chf="un">' + esc(t("chvUnread", un)) + "</button>" : "") + "</h2>" + meBar() +
     '<input type="search" id="chq" placeholder="' + esc(t("chvSearch")) + '" value="' + esc(ST.chq || "") + '">' +
-    (q ? "" : '<div class="chfs">' + (un ? chip("un", t("chvFUn")) : "") + chip("act", t("chvFAct")) + chip("course", t("chvFCourse")) + chip("task", t("chvFTask")) + "</div>") +
+    (q ? "" : '<div class="chfs">' + (un ? chip("un", t("chvFUn")) : "") + chip("act", t("chvFAct")) + chip("course", t("chvFCourse")) + chip("task", t("chvFTask")) +
+      '<button class="chf chsvc" data-socsaved>' + ic("bookmark") + esc(t("svT")) + ((P.soc_saved || []).length ? ' <span class="n">' + P.soc_saved.length + "</span>" : "") + "</button></div>") +
     (f === "un" && !q ? '<button class="link chreadall" data-chreadall>' + esc(t("chvReadAll")) + "</button>" : "") + "</div>" +
     (L.length ? '<div class="chlist">' + L.map(row).join("") + "</div>" : '<div class="chempty"><p>' + esc(empty) + "</p>" + (f === "act" && !q ? '<button class="primary" data-chf="course">' + esc(t("chvStart")) + "</button>" : "") + "</div>");
   const inp = $("#chq");
@@ -928,11 +929,12 @@ async function openUser(uid) {
     (me ? "" : '<button class="link' + (muted(u.uid) ? "" : " danger") + '" data-socmute="' + esc(u.uid) + '" data-n="' + esc(u.name) + '" style="width:100%;margin-top:10px">' + esc(t(muted(u.uid) ? "socUnmute" : "socMute")) + "</button>");
 }
 /* my rank, points and how close the next rank is (the chats tab) */
-function meBar() {
-  const pts = (ST.ov && ST.ov.me && ST.ov.me.all) || LS.get("socPts", 0), sem = (ST.ov && ST.ov.me && ST.ov.me.sem) || 0, n = myName();
-  return '<div class="chme"><div class="chme1"><span class="sav">' + esc((n || "?").charAt(0)) + '</span><div class="sw"><div>' + rankTag(pts) + ' <span class="spts">' + esc(t("socPts", pts)) + "</span>" +
-    (sem && sem !== pts ? ' <small class="hint">' + esc(t("chmeSem", sem)) + "</small>" : "") + "</div>" + progress(pts) + '<details class="ptsh"' + (ST.ptsOpen ? " open" : "") + "><summary>" + esc(t("ft_points")) + "?</summary>" + howPts(pts) + "</details></div></div>" +
-    '<div class="sbtns"><button data-socboard>' + ic("trophy") + "<span>" + esc(t("socBoards")) + '</span></button><button data-socme>' + ic("award") + "<span>" + esc(t("socMyPts")) + "</span></button></div></div>";
+function meBar() {          // one thin line (vote of 23.12, topic 4 ג): rank, points, how much to the next, a thin bar – tap = my points; the cup = leaderboards
+  const pts = (ST.ov && ST.ov.me && ST.ov.me.all) || LS.get("socPts", 0), r = rankOf(pts);
+  const p = r.next ? Math.round((pts - RANKS[r.i][0]) / (r.next[0] - RANKS[r.i][0]) * 100) : 100;
+  const nx = r.next ? t("socToNext", r.next[0] - pts, r.next[1] + " " + rkName(r.i + 1)) : t("socTop");
+  return '<div class="chthin"><button class="chthb" data-socme aria-label="' + esc(t("socMyPts")) + '"><span class="chth1">' + rankTag(pts) + '<b class="spts">' + esc(t("socPts", pts)) + '</b><small class="hint">' + esc(nx) + "</small></span>" +
+    '<span class="rkbar thin"><i style="width:' + p + '%"></i></span></button><button class="sic chtrophy" data-socboard aria-label="' + esc(t("socBoards")) + '" title="' + esc(t("socBoards")) + '">' + ic("trophy") + "</button></div>";
 }
 /* how to earn points + every rank, with "you are here" – the chats page shows it, not only settings */
 /* Shira, 16.12: "I moved up a level and there were no fireworks :(". The highest rank already celebrated is kept in the synced settings (P.soc_rk), so it
@@ -1003,13 +1005,12 @@ async function loadBoard() {
 }
 
 /* ---------- settings: the profile card on top, and the community page ---------- */
-function card() {
+function card() {          // Settings, top row (vote of 23.12, topic 3 ב): who I am, my rank and points – a tap opens the profile and community page
   const el = $("#socCard"); if (!el) return;
   if (!socOn()) { el.innerHTML = ""; return; }
-  const pts = (ST.ov && ST.ov.me && ST.ov.me.all) || LS.get("socPts", 0), n = myName(), pr = prof();
-  el.innerHTML = '<div class="sprofcard spc"><div class="sav">' + esc((n || "?").charAt(0)) + '</div><div class="sw"><b><bdi>' + esc(n) + '</bdi></b><div class="hint">' + esc(profLine(pr.deg, pr.yr)) + "</div>" +
-    rankTag(pts) + ' <span class="spts">' + esc(t("socPts", pts)) + "</span>" + progress(pts) +
-    '<div class="sbtns"><button data-socboard>' + ic("trophy") + "<span>" + esc(t("socBoards")) + '</span></button><button data-socme>' + ic("award") + "<span>" + esc(t("socMyPts")) + '</span></button><button data-socchats>' + ic("message-square") + "<span>" + esc(t("chatsBtn")) + "</span>" + (totalUnread() ? '<span class="scnt new">' + totalUnread() + "</span>" : "") + "</button></div></div></div>";
+  const pts = (ST.ov && ST.ov.me && ST.ov.me.all) || LS.get("socPts", 0), n = myName(), pr = prof(), camp = pr.camp && CAMPL[pr.camp] ? t(CAMPL[pr.camp]) : "";
+  el.innerHTML = '<button class="sprofrow" data-go="soc"><span class="sav">' + esc((n || "?").charAt(0)) + '</span><span class="sw"><b><bdi>' + esc(n) + '</bdi></b><small class="hint"><bdi>' + esc([profLine(pr.deg, pr.yr), camp].filter(Boolean).join(" · ")) + "</bdi></small>" +
+    '<span class="sprk">' + rankTag(pts) + ' <span class="spts">' + esc(t("socPts", pts)) + "</span></span></span>" + ic("chevron-left", "chev") + "</button>";
 }
 function degOptions(cur, any) {
   const o = (v, l) => '<option value="' + esc(v) + '"' + (v === cur ? " selected" : "") + ">" + esc(l) + "</option>";
@@ -1238,7 +1239,13 @@ css.textContent = `
 .tmbars{display:grid;gap:6px;margin:10px 0 14px}.tmb{display:grid;grid-template-columns:minmax(110px,auto) 1fr 24px;align-items:center;gap:8px;font-size:calc(13px*var(--tz))}
 .tmb .b{height:10px;border-radius:99px;background:var(--track);overflow:hidden}.tmb .b i{display:block;height:100%;background:var(--accent);border-radius:99px}.tmb .n{text-align:end;font-weight:700}
 .tmr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.tmr .sw{flex:1;min-width:0;display:flex;flex-direction:column}.tmr .tma{font-weight:700;font-size:calc(13.5px*var(--tz));white-space:nowrap}.tmr small{color:var(--muted);font-size:calc(12px*var(--tz))}
-.chme{margin:10px 0 4px;padding:12px;border-radius:16px;background:var(--row)}.chme1{display:flex;gap:12px;align-items:flex-start}.chme1 .sw{flex:1;min-width:0}.chme .sbtns{margin-top:8px}
+.chme{margin:10px 0 4px;padding:12px;border-radius:16px;background:var(--row)}
+.chthin{display:flex;align-items:center;gap:8px;margin:8px 0 6px}
+.chthb{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:9px 12px;border:0;border-radius:14px;background:var(--row);color:var(--text);font:inherit;text-align:start;cursor:pointer;min-height:48px}
+.chth1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}.chth1 .spts{font-size:calc(14px*var(--tz))}.chth1 .hint{font-size:calc(12px*var(--tz));margin-inline-start:auto}
+.rkbar.thin{height:4px;display:block}
+.chtrophy{flex:none;width:48px;height:48px;border-radius:14px;background:var(--row)}
+.chsvc{display:inline-flex;align-items:center;gap:5px}.chsvc .i{width:15px;height:15px}.chme1{display:flex;gap:12px;align-items:flex-start}.chme1 .sw{flex:1;min-width:0}.chme .sbtns{margin-top:8px}
 .snote{padding:10px 0;border-bottom:1px solid var(--line);font-size:calc(14.5px*var(--tz));line-height:1.5}.snote:last-of-type{border-bottom:0}.snote .link{padding:0;margin-top:4px}
 .stbtn.locked{opacity:.75;cursor:default}
 .tksest{display:flex;align-items:center;gap:8px;font-size:calc(14px*var(--tz));padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--card));margin-bottom:8px}.tksest .i{width:18px;height:18px;color:var(--accent-t);flex:none}
