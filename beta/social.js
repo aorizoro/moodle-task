@@ -42,6 +42,7 @@ Object.assign(I18N.he, {
   socAdd: "＋ הוסף לשלי", socIgnore: "התעלם", socAdded: "נוסף ✓", socShareOn: "שותף עם הקורס ✓", socShareOff: "השיתוף הוסר",
   waOpen: "קבוצת הוואטסאפ של הקורס", waAdd: "＋ הוסף קישור לקבוצת הוואטסאפ", waEdit: "עריכה", waT: "קבוצת הוואטסאפ של הקורס", waHint: "הדבק את קישור ההזמנה לקבוצה (מתחיל ב-https://chat.whatsapp.com/). כל הסטודנטים בקורס יראו אותו.",
   waBad: "זה לא נראה כמו קישור הזמנה של וואטסאפ", waSaved: "הקישור נשמר ✓", waRemove: "הקישור לא עובד? הסר אותו", waRemoved: "הקישור הוסר", waBy: n => "נוסף על ידי " + n, waNone: "אין עדיין קישור",
+  lvUpT: "עלית דרגה!", lvUpSub: "הדרגה החדשה שלך בקהילה", lvUpOk: "יופי!",
   socPts: n => n + " נק׳", socPos: n => "מקום " + n, socToNext: (n, r) => "עוד " + n + " נק׳ ל" + r, socTop: "הדרגה הגבוהה ביותר",
   socBoards: "טבלאות דירוג", socMyPts: "הנקודות שלי", socBoardT: "טבלת הדירוג", socAll: "כללית", socSem: "הסמסטר", socEver: "כל הזמנים", socAnyDeg: "כל התארים",
   socYou: "את/ה", socEmpty: "עדיין אין כאן נקודות. הראשון שתורם – בראש הטבלה!", socYourPos: (p, n) => "המקום שלך: " + p + " · " + n + " נק׳", socNoPos: "עוד אין לך נקודות כאן",
@@ -91,6 +92,7 @@ Object.assign(I18N.en, {
   socAdd: "＋ Add to mine", socIgnore: "Ignore", socAdded: "Added ✓", socShareOn: "Shared with the course ✓", socShareOff: "No longer shared",
   waOpen: "The course’s WhatsApp group", waAdd: "＋ Add the WhatsApp group link", waEdit: "Edit", waT: "The course’s WhatsApp group", waHint: "Paste the group’s invite link (starts with https://chat.whatsapp.com/). Everyone in the course will see it.",
   waBad: "That doesn’t look like a WhatsApp invite link", waSaved: "Link saved ✓", waRemove: "Link not working? Remove it", waRemoved: "Link removed", waBy: n => "Added by " + n, waNone: "No link yet",
+  lvUpT: "You moved up a rank!", lvUpSub: "Your new rank in the community", lvUpOk: "Nice!",
   socPts: n => n + " pts", socPos: n => "#" + n, socToNext: (n, r) => n + " pts to " + r, socTop: "Top rank",
   socBoards: "Leaderboards", socMyPts: "My points", socBoardT: "Leaderboard", socAll: "Overall", socSem: "This semester", socEver: "All time", socAnyDeg: "All degrees",
   socYou: "you", socEmpty: "No points here yet. The first to help tops the board!", socYourPos: (p, n) => "Your place: " + p + " · " + n + " pts", socNoPos: "No points here yet",
@@ -141,6 +143,7 @@ Object.assign(I18N.fr, {
   socAdd: "＋ Ajouter chez moi", socIgnore: "Ignorer", socAdded: "Ajouté ✓", socShareOn: "Partagé avec le cours ✓", socShareOff: "Partage retiré",
   waOpen: "Le groupe WhatsApp du cours", waAdd: "＋ Ajouter le lien du groupe WhatsApp", waEdit: "Modifier", waT: "Le groupe WhatsApp du cours", waHint: "Collez le lien d’invitation (commence par https://chat.whatsapp.com/). Tous les étudiants du cours le verront.",
   waBad: "Ce n’est pas un lien d’invitation WhatsApp", waSaved: "Lien enregistré ✓", waRemove: "Le lien ne marche pas ? Le retirer", waRemoved: "Lien retiré", waBy: n => "Ajouté par " + n, waNone: "Pas encore de lien",
+  lvUpT: "Nouveau rang !", lvUpSub: "Votre nouveau rang dans la communauté", lvUpOk: "Super !",
   socPts: n => n + " pts", socPos: n => n + "ᵉ", socToNext: (n, r) => "encore " + n + " pts pour " + r, socTop: "Rang le plus haut",
   socBoards: "Classements", socMyPts: "Mes points", socBoardT: "Classement", socAll: "Général", socSem: "Ce semestre", socEver: "Depuis toujours", socAnyDeg: "Tous les diplômes",
   socYou: "vous", socEmpty: "Pas encore de points ici. Le premier à aider prend la tête !", socYourPos: (p, n) => "Votre place : " + p + " · " + n + " pts", socNoPos: "Pas encore de points ici",
@@ -243,7 +246,7 @@ async function overview(force) {
         P.soc_old = (P.soc_old || []).filter(x => !o.merged.includes(x.uid)); savePrefs(); useHit("socMerged");
         if (o.me && o.me.all) toast(t("socMergedT"));
       }
-      ST.ov = o; ST.err = false; LS.set("socOv", o); LS.set("socPts", (o.me && o.me.all) || 0); render(); if (!$("#sheet").hidden) SOC.card(); notesCheck(o.notes); setTimeout(campAsk, 1500); return o; })
+      noteFirst(o); ST.ov = o; ST.err = false; LS.set("socOv", o); LS.set("socPts", (o.me && o.me.all) || 0); render(); if (o.me) lvlCheck(o.me.all || 0); if (!$("#sheet").hidden) SOC.card(); notesCheck(o.notes); setTimeout(campAsk, 1500); return o; })
     .catch(e => { ST.err = true; return null; }).finally(() => { ST.busy = null; });
   return ST.busy;
 }
@@ -492,7 +495,21 @@ const thInfo = (cid, tk) => { const c = cdata(cid), v = c && c.th && c.th[tk]; r
 { const old = LS.get("socSeen", null); if (old && typeof old === "object") { const m = Object.assign({}, P.soc_seen || {}); for (const [k, n] of Object.entries(old)) if (Number.isInteger(n)) m[k] = Math.max(n, m[k] || 0); P.soc_seen = m; LS.del("socSeen"); savePrefs(); }
   const ns = LS.get("socNs", 0); if (ns > (P.soc_ns || 0)) { P.soc_ns = ns; savePrefs(); } }
 const seenNs = () => P.soc_ns || 0;
-function unread(cid, tk) { const seen = P.soc_seen || {}, k = seenK(cid, tk), n = thInfo(cid, tk).n; return k in seen ? Math.max(0, n - seen[k]) : tk === "c" ? n : 0; }
+/* Roni, 21.12: "two new messages in two different chats, and only one of them had the number 1". A task's chat that was never opened counted 0, so a new message there
+   showed nowhere. Now this device notes how many messages each never-opened chat had when it first saw it (socFirst): what came after that is new.
+   The first time a course's chats are seen, everything already there counts as read (no wave of old numbers); a chat that appears later is new from its first message. */
+function noteFirst(o) {
+  const F = Object.assign({}, LS.get("socFirst", {}) || {}), B = LS.get("socFirstC", {}) || {}, seen = P.soc_seen || {}; let ch = false;
+  for (const [cid, cd] of Object.entries((o && o.c) || {})) {
+    if (!cd || !cd.th) continue; const fresh = !B[cid];
+    for (const [tk, v] of Object.entries(cd.th)) { const k = seenK(cid, tk); if (tk === "c" || k in seen || k in F) continue; F[k] = fresh ? (v[0] || 0) : 0; ch = true; }
+    if (fresh) { B[cid] = 1; ch = true; }
+  }
+  if (!ch) return; const ks = Object.keys(F); if (ks.length > 3000) for (const k of ks.slice(0, ks.length - 3000)) if (k in seen) delete F[k];
+  LS.set("socFirst", F); LS.set("socFirstC", B); ST.first = F;
+}
+function unread(cid, tk) { const seen = P.soc_seen || {}, k = seenK(cid, tk), n = thInfo(cid, tk).n; if (k in seen) return Math.max(0, n - seen[k]); if (tk === "c") return n;
+  const f = (ST.first || (ST.first = LS.get("socFirst", {}) || {}))[k]; return f === undefined ? 0 : Math.max(0, n - f); }
 function markSeen(cid, tk, n) { const seen = Object.assign({}, P.soc_seen || {}), k = seenK(cid, tk); if (seen[k] === n) return; seen[k] = n; const ks = Object.keys(seen); if (ks.length > 600) delete seen[ks[0]]; P.soc_seen = seen; savePrefs(); }
 const chattable = x => x && x.cid > 0 && !x.mine;
 function taskAct(x) {
@@ -907,6 +924,24 @@ function meBar() {
     '<div class="sbtns"><button data-socboard>' + ic("trophy") + "<span>" + esc(t("socBoards")) + '</span></button><button data-socme>' + ic("award") + "<span>" + esc(t("socMyPts")) + "</span></button></div></div>";
 }
 /* how to earn points + every rank, with "you are here" – the chats page shows it, not only settings */
+/* Shira, 16.12: "I moved up a level and there were no fireworks :(". The highest rank already celebrated is kept in the synced settings (P.soc_rk), so it
+   happens once, on one device. Someone who already had a rank before this version just has it noted, without a celebration */
+function lvlCheck(pts) {
+  const i = rankOf(pts).i;
+  if (!Number.isInteger(P.soc_rk)) { P.soc_rk = i; savePrefs(); return; }
+  if (i <= P.soc_rk) return;
+  P.soc_rk = i; savePrefs(); useHit("rkUp");
+  setTimeout(() => lvlShow(pts), 900);
+}
+function lvlShow(pts) {
+  const r = rankOf(pts), fem = selfFem();
+  const el = sheet("socLvl", '<div class="lvup"><div class="lvemo" aria-hidden="true">' + r.emo + "</div><h3>" + esc(t("lvUpT")) + '</h3><div class="hint">' + esc(t("lvUpSub")) + "</div>" +
+    '<span class="srk r' + r.i + '">' + r.emo + " " + esc(r.name) + "</span>" +
+    '<p class="hint">' + esc(r.next ? t("socToNext", r.next[0] - pts, r.next[1] + " " + rkName(r.i + 1, fem)) : t("socTop")) + "</p>" +
+    '<button class="btn primary" data-lvok>' + esc(t("lvUpOk")) + "</button></div>");
+  el.querySelector("[data-lvok]").onclick = () => close("socLvl");
+  if (typeof confetti === "function") confetti(); try { navigator.vibrate && navigator.vibrate([12, 60, 12]); } catch (e) {}
+}
 function rankLadder(pts) {
   const r = rankOf(pts || 0);
   if (!ST.rkN && !ST.rkAsk) { ST.rkAsk = true; api("ranks", {}).then(j => { if (j && Array.isArray(j.n)) { ST.rkN = j.n; $$(".rklad").forEach(el => { const p = el.parentElement; if (p) el.outerHTML = rankLadder(pts); }); } }).catch(() => {}).finally(() => { setTimeout(() => { ST.rkAsk = false; }, 60000); }); }
@@ -1226,7 +1261,11 @@ css.textContent = `
 .srk.r0{background:#eceef2;color:#5b6270;border:1px solid #d5d9e0}.srk.r1{background:#e2f6e7;color:#1f7a37;border:1px solid #9fdcb0}.srk.r2{background:#e2eefd;color:#1757b8;border:1px solid #9cc2f5}
 .srk.r3{background:#efe4ff;color:#6d28d9;border:1px solid #c5a6f7}.srk.r4{background:#fff0dc;color:#b35000;border:1px solid #f7b36b}.srk.r5{background:#ffe3e3;color:#b4161e;border:1px solid #f39a9a}
 .srk.r6{background:linear-gradient(100deg,#fff1b0 0%,#ffcf3f 30%,#fff6cc 50%,#ffc21a 70%,#ffe68a 100%);background-size:220% 100%;color:#6b4300;border:1px solid #e0a800;box-shadow:0 0 0 1px #fff3 inset,0 0 10px #ffc21a88;animation:rk6 3.2s linear infinite}
-@keyframes rk6{to{background-position:-220% 0}}body.calm .srk.r6{animation:none}@media (prefers-reduced-motion:reduce){.srk.r6{animation:none}}
+@keyframes rk6{to{background-position:-220% 0}}
+.lvup{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:10px 4px 4px}.lvup h3{margin:0;font-size:calc(22px*var(--tz))}.lvup .srk{font-size:calc(16px*var(--tz));padding:5px 14px}
+.lvup .lvemo{font-size:56px;line-height:1.1;animation:lvpop .7s var(--e-soft,ease-out) both}.lvup .btn{margin-top:6px;min-width:140px}
+@keyframes lvpop{0%{transform:scale(.3) rotate(-20deg);opacity:0}60%{transform:scale(1.18) rotate(6deg);opacity:1}100%{transform:none}}
+body.calm .lvup .lvemo{animation:none}@media (prefers-reduced-motion:reduce){.lvup .lvemo{animation:none}}body.calm .srk.r6{animation:none}@media (prefers-reduced-motion:reduce){.srk.r6{animation:none}}
 .sprofcard{display:flex;gap:12px;align-items:flex-start;padding:4px 0 8px}
 .sprofcard.spc{padding:12px;border-radius:16px;background:var(--row);margin-bottom:12px}
 .sprofcard .sw{flex:1;min-width:0}

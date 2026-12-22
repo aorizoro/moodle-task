@@ -45,13 +45,18 @@ const THEMES = [
 ];
 const TH_FIELDS = ["bg", "card", "text", "muted", "line", "accent", "ok", "warn", "err"];
 const TH_STATUS = { light: { ok: "#2b8a3e", warn: "#e8590c", err: "#c92a2a" }, dark: { ok: "#69db7c", warn: "#ffa94d", err: "#ff8787" } };
-const TH_VARS = ["--bg", "--card", "--text", "--muted", "--line", "--accent", "--accent-t", "--accent-d", "--accent-soft", "--on-accent", "--ok", "--warn", "--err", "--new", "--newbg", "--updbg", "--okbg", "--row", "--track", "--mixk", "--mixp"];
+const TH_VARS = ["--bg", "--card", "--text", "--muted", "--line", "--accent", "--accent-t", "--accent-d", "--accent-soft", "--on-accent", "--ok", "--warn", "--err", "--new", "--newbg", "--updbg", "--okbg", "--row", "--track", "--mixk", "--mixp", "--hol", "--elul"];
 const thRGB = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) || 0); };
 const thHex = a => "#" + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
 const thMix = (a, b, t) => { const x = thRGB(a), y = thRGB(b); return thHex(x.map((v, i) => v + (y[i] - v) * t)); };     // t = share of b
 const thLum = h => { const [r, g, b] = thRGB(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const thContrast = (a, b) => { const x = thLum(a), y = thLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const thIsDark = c => thLum(c.bg) < 0.2;
+const thHue = h => { const [r, g, b] = thRGB(h).map(v => v / 255), mx = Math.max(r, g, b), d = mx - Math.min(r, g, b); if (!d) return -1;
+  const x = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return (x * 60 + 360) % 360; };
+/* Pnina, 17.12: "the semester break is the same colour as the exam period". Exams in the academic calendar take the theme's main colour, and a break
+   was always pink – so on a pink theme the two looked alike. A break (and the Elul semester, violet) now takes the first colour that is far enough from the main one */
+const thAway = (accent, list, min) => { const a = thHue(accent); return list.find(c => a < 0 || Math.min(Math.abs(thHue(c) - a), 360 - Math.abs(thHue(c) - a)) >= min) || list[0]; };
 /* the few colours a theme sets -> every colour the page uses (soft backgrounds, readable text on the main colour, …) */
 function themeVars(c0) {
   const dark = thIsDark(c0), c = Object.assign({}, TH_STATUS[dark ? "dark" : "light"], c0);
@@ -60,7 +65,8 @@ function themeVars(c0) {
     "--accent-d": thMix(c.accent, dark ? "#ffffff" : "#000000", 0.15), "--accent-soft": thMix(c.card, c.accent, dark ? 0.22 : 0.14),
     "--on-accent": thContrast("#ffffff", c.accent) >= 2.5 ? "#ffffff" : "#111111", "--ok": c.ok, "--warn": c.warn, "--err": c.err,
     "--new": at, "--newbg": thMix(c.card, c.accent, dark ? 0.2 : 0.1), "--updbg": thMix(c.card, c.warn, dark ? 0.2 : 0.12), "--okbg": thMix(c.card, c.ok, dark ? 0.2 : 0.12),
-    "--row": thMix(c.card, c.text, dark ? 0.05 : 0.025), "--track": thMix(c.bg, c.text, dark ? 0.09 : 0.07), "--mixk": dark ? "#fff" : "#000", "--mixp": dark ? "88%" : "68%" } };
+    "--row": thMix(c.card, c.text, dark ? 0.05 : 0.025), "--track": thMix(c.bg, c.text, dark ? 0.09 : 0.07), "--mixk": dark ? "#fff" : "#000", "--mixp": dark ? "88%" : "68%",
+    "--hol": thAway(c.accent, ["#ec4899", "#0ea5e9", "#f59e0b"], 45), "--elul": thAway(c.accent, ["#8b5cf6", "#0ea5e9", "#f59e0b"], 25) } };
 }
 /* the colours a theme setting stands for (null = the original, which follows the phone's light/dark setting) */
 function themeColors(th) {
@@ -1255,6 +1261,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 #fbPhL.need input{border-color:var(--warn,#f59e0b);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn,#f59e0b) 30%,transparent)}
 .fbcredit{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:calc(13px*var(--tz));margin:6px 0 10px}.fbcredit input{width:auto}.fbask{font-size:calc(14.5px*var(--tz));font-weight:700;color:var(--text)}.fbmore{color:var(--accent-t);font-weight:600}
 .tkgone{font-size:calc(13px*var(--tz));color:var(--muted);margin:-4px 0 10px;padding:8px 12px;border-radius:12px;background:var(--row)}
+.tkgone>.i{width:15px;height:15px;vertical-align:-3px;margin-inline-end:6px;color:var(--accent-t)}.tkgone.tkrdy{background:var(--okbg)}.tkgone.tkrdy>.i{color:var(--ok)}
 .tkacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.tkacts>*{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 10px;border-radius:12px;font-weight:650;font-size:calc(14px*var(--tz));text-decoration:none}
 .tkacts>*{margin:0}.tkacts>a.btn:not(.primary){border:1px solid var(--line);background:var(--card);color:inherit}.tkacts>.wide{grid-column:1/-1}.tkacts .i{width:17px;height:17px}
 .tkintro{white-space:pre-wrap;word-break:break-word;font-size:calc(14px*var(--tz));line-height:1.65;margin:0 0 8px}
@@ -1411,6 +1418,7 @@ body[data-density=compact] .task .ck{inset-block-start:6px;width:24px;height:24p
 .st.draft{color:color-mix(in srgb,var(--warn) 62%,var(--text))}.st.none{color:color-mix(in srgb,var(--new) 62%,var(--text))}.st.late{color:color-mix(in srgb,var(--err) 62%,var(--text))}
 .st.na,.st.unknown{background:var(--track);color:var(--muted)}
 .st.grade{background:var(--accent-soft);color:var(--accent-t)}
+.st.ready{background:var(--okbg);color:color-mix(in srgb,var(--ok) 70%,var(--text));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 45%,transparent)}
 .empty{padding:34px 10px;text-align:center;color:var(--muted)}
 .diag{margin-top:18px;font-size:calc(13px*var(--tz));color:var(--muted)}
 .diag div{direction:ltr;text-align:left;color:var(--err);word-break:break-word}
@@ -1435,9 +1443,9 @@ button,a,label,summary,select,[role=button],[data-tk],[data-key]{touch-action:ma
 body.app:not([data-lz=acad]) #acadCard{display:none}
 body.app[data-lz=acad] #ttCard{display:none}
 .acad{--ac-s:color-mix(in srgb,var(--accent) 9%,var(--card));--ac-x:color-mix(in srgb,var(--accent) 34%,var(--card));--ac-b:color-mix(in srgb,var(--ok) 32%,var(--card));
-  --ac-h:color-mix(in srgb,#ec4899 28%,var(--card));--ac-l:color-mix(in srgb,var(--muted) 30%,var(--card));--ac-e:color-mix(in srgb,#8b5cf6 26%,var(--card));
+  --ac-h:color-mix(in srgb,var(--hol,#ec4899) 28%,var(--card));--ac-l:color-mix(in srgb,var(--muted) 30%,var(--card));--ac-e:color-mix(in srgb,var(--elul,#8b5cf6) 26%,var(--card));
   --ac-n:var(--card);--ac-w:color-mix(in srgb,var(--warn) 13%,var(--card));--ac-m:var(--accent);
-  --acs-s:color-mix(in srgb,var(--accent) 30%,var(--card));--acs-x:var(--accent);--acs-b:var(--ok);--acs-h:#ec4899;--acs-l:var(--muted);--acs-e:#8b5cf6;--acs-n:var(--line);--acs-w:var(--warn);--acs-m:var(--accent)}
+  --acs-s:color-mix(in srgb,var(--accent) 30%,var(--card));--acs-x:var(--accent);--acs-b:var(--ok);--acs-h:var(--hol,#ec4899);--acs-l:var(--muted);--acs-e:var(--elul,#8b5cf6);--acs-n:var(--line);--acs-w:var(--warn);--acs-m:var(--accent)}
 .acad .acmode{flex:0 0 auto}
 .acad .acmode button{padding:5px 12px;font-size:calc(13px*var(--tz))}
 .c-s{background:var(--ac-s)}.c-x{background:var(--ac-x)}.c-b{background:var(--ac-b)}.c-h{background:var(--ac-h)}.c-l{background:var(--ac-l)}.c-e{background:var(--ac-e)}
@@ -2138,7 +2146,6 @@ input[type=text]:focus,input[type=search]:focus,input[type=password]:focus,input
       <div class="hint" data-i18n="filterHint"></div>
       <div class="stitle" data-i18n="oldTitle"></div>
       <div class="srow"><span data-i18n="oldLabel"></span><select id="old"></select></div>
-      <div class="srow"><span data-i18n="oldHideLbl"></span><input type="checkbox" id="oldHide"></div>
       <div class="stitle" data-i18n="zlTitle"></div>
       <div class="hint" data-i18n="zlHint"></div>
       <div class="srow"><select id="zl" style="width:100%"></select></div>
@@ -2569,7 +2576,7 @@ const I18N = {
     dcAi: "שליחה ל-AI",
     cdxLbl: "ספירה לאחור מדויקת (דקות ושניות)", cdxHint: "כבוי: הזמן שנשאר להגשה מוצג בימים ובשעות בלבד.",
     filterHint: "בחר אילו מטלות יוצגו. הכללים חלים על הרשימה, על המסך הראשי, על התזכורות ועל היומן.",
-    oldTitle: "מטלות ישנות", oldHideLbl: "הסתר לגמרי מטלות ישנות שלא הוגשו",
+    oldTitle: "מטלות ישנות",
     zlTitle: "קישורי זום שמופיעים כמטלה", zlHint: "חלק מהמרצים מעלים קישור לשיעור כמטלה במודל, ואז זה נראה כמו משהו להגיש.",
     zlZoom: "הצג כשיעור זום (לא כמטלה)", zlShow: "הצג כמטלה רגילה", zlHide: "הסתר לגמרי",
     campusTitle: "המכון שלי", grpSetT: "הקבוצות שלי", grpSetH: "בקורס שיש בו כמה קבוצות או מסלול פרונטלי/היברידי, בוחרים כאן את הקבוצה שלך, ומטלות וזום של קבוצות אחרות לא יופיעו (גם לא בהתראות). זה לא קשור לבחירת המכון. אפשר לבחור גם בדף של כל קורס.", grpSetNone: "לא מצאנו כרגע קורס שיש בו כמה קבוצות. כשיהיה כזה, הוא יופיע כאן.", grpSetNot: "עוד לא נבחרה", ft_grp: "הקבוצה שלי בקורס", ft_fix: "מה אפשר לשפר", fd_fix: "בציונים: מטלות שהוגשו באיחור וציונים מתחת ל-100, במקום אחד, עם ״טיפלתי״.", fixCta: n => n === 1 ? "דבר אחד שאפשר לשפר" : n + " דברים שאפשר לשפר", fixCtaS: "הוגש באיחור או ציון מתחת ל-100", fd_grp: "הגדרות ← סינון מטלות ← הקבוצות שלי: בקורס עם כמה קבוצות רואים רק את מה ששייך לקבוצה שלך.", campusHint: "מסתיר מטלות של המכון השני לפי שם הקורס. שימושי אם מופיעים כאן קורסים של מכון אחר.",
@@ -2649,7 +2656,7 @@ const I18N = {
     instAnd1: "לוחצים על <b>⋮</b> בפינה של הדפדפן", instAnd2: "בוחרים <b>״הוספה למסך הבית״</b> או <b>״התקנת אפליקציה״</b>", instAnd3: "מאשרים, ומעכשיו פותחים מהאייקון החדש",
     remGoBoth: "הפעל התראות והוסף ליומן", remHowBothTxt: "בנוסף, התזכורות נכנסות גם ליומן של הטלפון.",
     ttFileOld: "הקובץ נשמר מחדש באקסל בפורמט הישן, ואותו אי אפשר לקרוא כאן. צריך את הקובץ המקורי מהלב נט, או לשמור אותו באקסל כ-xlsx או csv.",
-    catAll: "הכל", catFile: "הגשת קובץ", catOnline: "מענה במודל", catOther: "אחר", zoomOffAll: c => "להסתיר את כל שיעורי הזום של " + c, zoomOffDone: c => "שיעורי הזום של " + c + " לא יוצגו יותר", hidDone: "הוסתר", doneToast: "סומן כבוצע ✓", undo: "↩ בטל",
+    catAll: "הכל", catFile: "הגשת קובץ", catOnline: "מענה במודל", catOther: "אחר", zoomOffAll: c => "להסתיר את כל שיעורי הזום של " + c, zoomOffDone: c => "שיעורי הזום של " + c + " לא יוצגו יותר", vplNd: "תרגיל של הבודק האוטומטי שאין לו מועד במודל, ולכן הוא לא מופיע ביומן של מודל. המודל לא מספר לאפליקציה אם הגשת: כדאי לבדוק במודל, ולסמן ✓ כשסיימת.", zSrc: c => "השיעור הזה מגיע מפעילות זום שהמרצה פתח במודל של " + c + ". לפעמים היא של קבוצה אחרת. לא קשור אליך?", hidDone: "הוסתר", doneToast: "סומן כבוצע ✓ · נמצא עכשיו ב״הוגשו״", rdyNot: "עוד לא הגשתי", rdyOn: "סיימת? נשאר רק להגיש ✓ · נשאר ברשימה, ב״מוכנות להגשה״", stReady: "מוכן · נשאר להגיש", gReady: "מוכנות להגשה", rdyBtn: "סיימתי, נשאר רק להגיש", rdyQ: "סיימת לעבוד על זה ונשאר רק להעלות למודל?", rdyIs: "מסומן: סיימת, נשאר להגיש. כשתגיש במודל זה יעבור לבד ל״הוגשו״.", rdyOff: "ביטול הסימון", undo: "↩ בטל",
     hidShow: n => "" + n + (n === 1 ? " פריט מוסתר" : " פריטים מוסתרים") + " · הצג", hidHide: n => "הסתר שוב את " + n + " המוסתרים",
     remDelBtn: "להסיר מהיומן את מה שהאפליקציה הוסיפה", remDelHint: "יורד קובץ שמבטל את האירועים. ביומן של אייפון ושל Outlook הוא מסיר אותם. ב-Google Calendar ייבוא לא מוחק, ולכן הכי פשוט להוסיף מלכתחילה ליומן נפרד (למשל MoodlePro) ולמחוק אותו כשרוצים.",
     remDelDone: "ירד קובץ הסרה. פתח אותו כדי להסיר את האירועים מהיומן.",
@@ -2770,7 +2777,7 @@ const I18N = {
     ttPriv: "פרטי (לא נכלל כשמשתפים את המערכת)", ttClear: "מחיקת המערכת", ttView: "תצוגה וסדר", ttZ: "גודל", ttOwn: "שיעורים שהוספתי בעצמי", ttOwnOn: "מוצגים", ttOwnOff: "מוסתרים", ttOwnHid: n => n === 1 ? "שיעור אחד שהוספת בעצמך מוסתר" : n + " שיעורים שהוספת בעצמך מוסתרים", ttOwnShow: "להציג", ttZ1: "רגיל", ttZ2: "גדול", ttZ3: "גדול מאוד", ttOrd: "סדר השורות בקוביה (מה שלמעלה נשאר גלוי גם בשיעור קצר)", ttL_nm: "שם השיעור", ttL_tm: "שעות", ttL_tk: "שיעור / תרגול", ttL_pl: "מקום", ttOrdReset: "סדר ברירת המחדל", ttTipPriv: "פרטי", ttTipEdit: "לחיצה לעריכה", moveUp: "למעלה", moveDown: "למטה", ttClearConfirm: n => "למחוק את כל " + n + " השיעורים מהמכשיר הזה?",
     importAsk: parts => "הקישור הזה רוצה להוסיף למכשיר שלך:\n" + parts.join("\n") + "\n\nלהוסיף?", importTT: (n, ex) => "• מערכת שעות: " + n + " שיעורים (" + ex + ")" , importTTRep: n => "  (תחליף את המערכת הנוכחית, " + n + " שיעורים)", importCC: n => "• צבעים ל-" + n + " קורסים", importDone: "נוסף ✓",
     ttImport: "מהלבנט", ttImportLong: "ייבוא המערכת מקובץ הלבנט", ttScanLong: "⤓ חיפוש ביומן של Moodle", ttWho: "מרצה",
-    ttFileBad: "לא הצלחתי לקרוא את הקובץ. צריך את הקובץ מהלב נט הישן: מערכת ← לו״ז ← תצוגה כרשימה ← הורד בפורמט Excel, כמו שהוא, בלי לפתוח ולשמור באקסל.",
+    ttFileCols: h => "קראתי את הקובץ, אבל לא מצאתי בו את העמודות של שם הקורס ושל המפגשים.\n\nהעמודות בקובץ: " + h + "\n\nלשלוח לאורי מאיר רק את שמות העמודות, כדי שהייבוא ילמד לקרוא את הקובץ הזה? (תראה את ההודעה לפני שהיא נשלחת)", ttFileColsFb: h => "ייבוא המערכת מהלב נט לא הצליח לקרוא את הקובץ שלי. שמות העמודות בקובץ: " + h, ttFileBad: "לא הצלחתי לקרוא את הקובץ. צריך את הקובץ מהלב נט הישן: מערכת ← לו״ז ← תצוגה כרשימה ← הורד בפורמט Excel, כמו שהוא, בלי לפתוח ולשמור באקסל.",
     ttFileAsk: (n, c, old) => "נמצאו בקובץ " + n + " שיעורים ב-" + c + " קורסים." + (old ? "\nהם יחליפו את " + old + " השיעורים שיש עכשיו במערכת (שיעורים שסימנת כפרטיים יישארו)." : "") + "\n\nלייבא?",
     ttFileDone: n => "המערכת יובאה: " + n + " שיעורים ✓",
     exLev: "לבנט · טרם סופי", exLevFinal: "לבנט", exTomorrow: "מחר", exLevNote: d => "תאריכי מועד א׳ כפי שפורסמו בלבנט (טיוטה מ-" + d + "). הם עדיין לא סופיים ועלולים להשתנות.",
@@ -2827,7 +2834,7 @@ const I18N = {
     dcAi: "Send to AI",
     cdxLbl: "Exact countdown (minutes and seconds)", cdxHint: "Off: the time left is shown in days and hours only.",
     filterHint: "Choose which tasks to show. The rules apply to the list, the home screen, reminders and the calendar.",
-    oldTitle: "Old tasks", oldHideLbl: "Hide old unsubmitted tasks completely",
+    oldTitle: "Old tasks",
     zlTitle: "Zoom links posted as tasks", zlHint: "Some lecturers post a class link as an assignment in Moodle, so it looks like something to submit.",
     zlZoom: "Show as a Zoom class (not a task)", zlShow: "Show as a normal task", zlHide: "Hide completely",
     campusTitle: "My campus", grpSetT: "My groups", grpSetH: "In a course with several groups or a frontal/hybrid track, pick your group here, and other groups’ tasks and Zoom won’t show (in reminders either). This has nothing to do with the campus choice. You can also pick it on each course’s page.", grpSetNone: "No course with several groups found right now. When there is one, it will show here.", grpSetNot: "Not picked yet", ft_grp: "My group in a course", ft_fix: "What you can improve", fd_fix: "In grades: tasks submitted late and grades under 100, in one place, with “Handled”.", fixCta: n => n === 1 ? "1 thing you can improve" : n + " things you can improve", fixCtaS: "Submitted late or graded under 100", fd_grp: "Settings → Task filters → My groups: in a course with several groups, see only what belongs to yours.", campusHint: "Hides the other campus’s tasks by course name. Handy if you see courses from another campus.",
@@ -2907,7 +2914,7 @@ const I18N = {
     instAnd1: "Tap <b>⋮</b> in the browser’s corner", instAnd2: "Choose <b>“Add to Home screen”</b> or <b>“Install app”</b>", instAnd3: "Confirm, and from now on open it from the new icon",
     remGoBoth: "Turn on notifications and add to calendar", remHowBothTxt: "The reminders also go into your phone’s calendar.",
     ttFileOld: "This file was re-saved in Excel’s old format, which can’t be read here. Use the original file from Levnet, or save it in Excel as xlsx or csv.",
-    catAll: "All", catFile: "File upload", catOnline: "Answer in Moodle", catOther: "Other", zoomOffAll: c => "Hide all Zoom classes of " + c, zoomOffDone: c => "Zoom classes of " + c + " won’t show any more", hidDone: "Hidden", doneToast: "Marked done ✓", undo: "↩ Undo",
+    catAll: "All", catFile: "File upload", catOnline: "Answer in Moodle", catOther: "Other", zoomOffAll: c => "Hide all Zoom classes of " + c, zoomOffDone: c => "Zoom classes of " + c + " won’t show any more", vplNd: "An automatic-checker exercise with no date in Moodle, so it isn’t in Moodle’s calendar. Moodle doesn’t tell the app whether you submitted it: check in Moodle, and tick ✓ when you’re done.", zSrc: c => "This class comes from a Zoom activity the lecturer opened in Moodle for " + c + ". Sometimes it belongs to another group. Not yours?", hidDone: "Hidden", doneToast: "Marked done ✓ · now under “Submitted”", rdyNot: "Not submitted yet", rdyOn: "Finished, only submitting left ✓ · it stays in the list, under “Ready to submit”", stReady: "Ready · submit it", gReady: "Ready to submit", rdyBtn: "Finished – only submitting left", rdyQ: "Done working on it and only need to upload it to Moodle?", rdyIs: "Marked: finished, still to submit. Once you submit in Moodle it moves to “Submitted” by itself.", rdyOff: "Unmark", undo: "↩ Undo",
     hidShow: n => "" + n + (n === 1 ? " hidden item" : " hidden items") + " · show", hidHide: n => "Hide the " + n + " hidden items again",
     remDelBtn: "Remove from my calendar what the app added", remDelHint: "Downloads a file that cancels the events. iPhone and Outlook calendars remove them. Google Calendar imports don’t delete, so it’s easiest to add to a separate calendar (e.g. MoodlePro) and delete that when you want.",
     remDelDone: "A removal file was downloaded. Open it to take the events out of your calendar.",
@@ -3028,7 +3035,7 @@ const I18N = {
     ttPriv: "Private (left out when sharing the timetable)", ttClear: "Delete all", ttView: "Display", ttZ: "Size", ttOwn: "Classes I added myself", ttOwnOn: "Shown", ttOwnOff: "Hidden", ttOwnHid: n => n === 1 ? "1 class you added yourself is hidden" : n + " classes you added yourself are hidden", ttOwnShow: "Show", ttZ1: "Normal", ttZ2: "Large", ttZ3: "Extra large", ttOrd: "Order of the lines in a block (the top ones stay visible even in a short class)", ttL_nm: "Class name", ttL_tm: "Times", ttL_tk: "Lecture / exercise", ttL_pl: "Place", ttOrdReset: "Default order", ttTipPriv: "Private", ttTipEdit: "Click to edit", moveUp: "Move up", moveDown: "Move down", ttClearConfirm: n => "Delete all " + n + " classes from this device?",
     importAsk: parts => "This link wants to add to your device:\n" + parts.join("\n") + "\n\nAdd it?", importTT: (n, ex) => "• Timetable: " + n + " classes (" + ex + ")", importTTRep: n => "  (replaces your current timetable, " + n + " classes)", importCC: n => "• Colours for " + n + " courses", importDone: "Added ✓",
     ttImport: "Levnet file", ttImportLong: "Import from the Levnet file", ttScanLong: "⤓ Search the Moodle calendar", ttWho: "Lecturer",
-    ttFileBad: "Couldn’t read that file. Use the file from the old Levnet: מערכת → לו״ז → list view → download as Excel, as is, without re-saving it in Excel.",
+    ttFileCols: h => "I read the file, but couldn’t find the course name and meeting columns.\n\nColumns in the file: " + h + "\n\nSend only the column names to Ori Meir, so the import learns this file? (you’ll see the message before it’s sent)", ttFileColsFb: h => "The Levnet timetable import couldn’t read my file. Column names in the file: " + h, ttFileBad: "Couldn’t read that file. Use the file from the old Levnet: מערכת → לו״ז → list view → download as Excel, as is, without re-saving it in Excel.",
     ttFileAsk: (n, c, old) => "Found " + n + " classes in " + c + " courses." + (old ? "\nThey replace the " + old + " classes you have now (classes marked private stay)." : "") + "\n\nImport?",
     ttFileDone: n => "Timetable imported: " + n + " classes ✓",
     exLev: "Levnet · not final", exLevFinal: "Levnet", exTomorrow: "Tomorrow", exLevNote: d => "1st-sitting dates as published on Levnet (draft of " + d + "). They are not final yet and may change.",
@@ -3085,7 +3092,7 @@ const I18N = {
     dcAi: "Envoyer à l’IA",
     cdxLbl: "Compte à rebours précis (minutes et secondes)", cdxHint: "Désactivé : le temps restant s’affiche en jours et en heures seulement.",
     filterHint: "Choisissez les devoirs à afficher. Les règles s’appliquent à la liste, à l’accueil, aux rappels et à l’agenda.",
-    oldTitle: "Anciens devoirs", oldHideLbl: "Masquer complètement les anciens devoirs non rendus",
+    oldTitle: "Anciens devoirs",
     zlTitle: "Liens Zoom publiés comme devoirs", zlHint: "Certains enseignants publient un lien de cours comme devoir dans Moodle, ce qui ressemble à quelque chose à rendre.",
     zlZoom: "Afficher comme cours Zoom (pas un devoir)", zlShow: "Afficher comme un devoir normal", zlHide: "Masquer complètement",
     campusTitle: "Mon campus", grpSetT: "Mes groupes", grpSetH: "Dans un cours à plusieurs groupes ou à cursus présentiel/hybride, choisissez ici votre groupe : les devoirs et Zoom des autres groupes ne s’afficheront plus (ni dans les rappels). Sans rapport avec le choix du campus. Aussi possible sur la page de chaque cours.", grpSetNone: "Aucun cours à plusieurs groupes pour l’instant. S’il y en a un, il apparaîtra ici.", grpSetNot: "Pas encore choisi", ft_grp: "Mon groupe dans un cours", ft_fix: "Ce que vous pouvez améliorer", fd_fix: "Dans les notes : devoirs rendus en retard et notes sous 100, au même endroit, avec « Traité ».", fixCta: n => n === 1 ? "1 point à améliorer" : n + " points à améliorer", fixCtaS: "Rendu en retard ou note sous 100", fd_grp: "Réglages → Filtres → Mes groupes : dans un cours à plusieurs groupes, ne voir que ce qui concerne le vôtre.", campusHint: "Masque les devoirs de l’autre campus d’après le nom du cours. Utile si vous voyez des cours d’un autre campus.",
@@ -3165,7 +3172,7 @@ const I18N = {
     instAnd1: "Touchez <b>⋮</b> dans le coin du navigateur", instAnd2: "Choisissez <b>« Ajouter à l’écran d’accueil »</b> ou <b>« Installer l’application »</b>", instAnd3: "Confirmez, puis ouvrez-la depuis la nouvelle icône",
     remGoBoth: "Activer les notifications et ajouter au calendrier", remHowBothTxt: "Les rappels vont aussi dans le calendrier du téléphone.",
     ttFileOld: "Ce fichier a été réenregistré dans l’ancien format Excel, illisible ici. Utilisez le fichier d’origine de Levnet, ou enregistrez-le en xlsx ou csv.",
-    catAll: "Tout", catFile: "Dépôt de fichier", catOnline: "Réponse sur Moodle", catOther: "Autre", zoomOffAll: c => "Masquer tous les cours Zoom de " + c, zoomOffDone: c => "Les cours Zoom de " + c + " ne s’afficheront plus", hidDone: "Masqué", doneToast: "Marqué comme fait ✓", undo: "↩ Annuler",
+    catAll: "Tout", catFile: "Dépôt de fichier", catOnline: "Réponse sur Moodle", catOther: "Autre", zoomOffAll: c => "Masquer tous les cours Zoom de " + c, zoomOffDone: c => "Les cours Zoom de " + c + " ne s’afficheront plus", vplNd: "Un exercice du correcteur automatique sans date sur Moodle, donc absent du calendrier Moodle. Moodle n’indique pas à l’app si vous l’avez rendu : vérifiez sur Moodle, et cochez ✓ une fois fini.", zSrc: c => "Ce cours vient d’une activité Zoom ouverte sur Moodle pour " + c + ". Parfois elle concerne un autre groupe. Pas le vôtre ?", hidDone: "Masqué", doneToast: "Marqué comme fait ✓ · maintenant dans « Rendus »", rdyNot: "Pas encore rendu", rdyOn: "Fini, il reste à rendre ✓ · reste dans la liste, sous « Prêts à rendre »", stReady: "Prêt · à rendre", gReady: "Prêts à rendre", rdyBtn: "Fini – il ne reste qu’à rendre", rdyQ: "Travail fini, il ne reste qu’à le déposer sur Moodle ?", rdyIs: "Marqué : fini, reste à rendre. Une fois rendu sur Moodle, il passe tout seul dans « Rendus ».", rdyOff: "Annuler", undo: "↩ Annuler",
     hidShow: n => "" + n + (n === 1 ? " élément masqué" : " éléments masqués") + " · afficher", hidHide: n => "Masquer à nouveau les " + n + " éléments",
     remDelBtn: "Retirer du calendrier ce que l’app a ajouté", remDelHint: "Télécharge un fichier qui annule les événements. Les calendriers iPhone et Outlook les retirent. Google Agenda ne supprime pas à l’import : le plus simple est d’ajouter dans un agenda séparé (ex. MoodlePro) et de le supprimer au besoin.",
     remDelDone: "Un fichier de retrait a été téléchargé. Ouvrez-le pour retirer les événements du calendrier.",
@@ -3286,7 +3293,7 @@ const I18N = {
     ttPriv: "Privé (exclu du partage de l’emploi du temps)", ttClear: "Tout supprimer", ttView: "Affichage", ttZ: "Taille", ttOwn: "Cours ajoutés par moi", ttOwnOn: "Affichés", ttOwnOff: "Masqués", ttOwnHid: n => n === 1 ? "1 cours ajouté par vous est masqué" : n + " cours ajoutés par vous sont masqués", ttOwnShow: "Afficher", ttZ1: "Normale", ttZ2: "Grande", ttZ3: "Très grande", ttOrd: "Ordre des lignes dans un bloc (celles du haut restent visibles même pour un cours court)", ttL_nm: "Nom du cours", ttL_tm: "Horaires", ttL_tk: "Cours / TD", ttL_pl: "Lieu", ttOrdReset: "Ordre par défaut", ttTipPriv: "Privé", ttTipEdit: "Cliquer pour modifier", moveUp: "Monter", moveDown: "Descendre", ttClearConfirm: n => "Supprimer les " + n + " cours de cet appareil ?",
     importAsk: parts => "Ce lien veut ajouter à votre appareil :\n" + parts.join("\n") + "\n\nAjouter ?", importTT: (n, ex) => "• Emploi du temps : " + n + " cours (" + ex + ")", importTTRep: n => "  (remplace votre emploi du temps actuel, " + n + " cours)", importCC: n => "• Couleurs pour " + n + " cours", importDone: "Ajouté ✓",
     ttImport: "Fichier Levnet", ttImportLong: "Importer le fichier Levnet", ttScanLong: "⤓ Chercher dans le calendrier Moodle", ttWho: "Enseignant",
-    ttFileBad: "Impossible de lire ce fichier. Utilisez le fichier de l’ancien Levnet : מערכת → לו״ז → liste → télécharger en Excel, tel quel, sans le réenregistrer dans Excel.",
+    ttFileCols: h => "J’ai lu le fichier, mais sans trouver les colonnes du nom du cours et des séances.\n\nColonnes du fichier : " + h + "\n\nEnvoyer seulement les noms des colonnes à Ori Meir, pour que l’import apprenne ce fichier ? (vous verrez le message avant l’envoi)", ttFileColsFb: h => "L’import de l’emploi du temps Levnet n’a pas pu lire mon fichier. Noms des colonnes : " + h, ttFileBad: "Impossible de lire ce fichier. Utilisez le fichier de l’ancien Levnet : מערכת → לו״ז → liste → télécharger en Excel, tel quel, sans le réenregistrer dans Excel.",
     ttFileAsk: (n, c, old) => n + " cours trouvés dans " + c + " matières." + (old ? "\nIls remplacent les " + old + " cours actuels (les cours privés restent)." : "") + "\n\nImporter ?",
     ttFileDone: n => "Emploi du temps importé : " + n + " cours ✓",
     exLev: "Levnet · provisoire", exLevFinal: "Levnet", exTomorrow: "Demain", exLevNote: d => "Dates de 1re session publiées sur Levnet (brouillon du " + d + "). Elles ne sont pas encore définitives et peuvent changer.",
@@ -3442,6 +3449,22 @@ function ownerSwitched(uid) {
   LS.frozen = true;                                          // until the reload, nothing in memory from the one before is written back
   return true;
 }
+/* Hanna, 29.11: "I don't see the Intro to CS tasks here". An automatic-checker (VPL) exercise with no date at all never reaches Moodle's calendar, so the
+   app never knew of it. The course contents (already read every 20 minutes for "new in your courses") list them: each VPL with no date becomes a task
+   "with no due date". Moodle doesn't tell the app whether it was submitted, so: done if Moodle's completion says so or it has a grade, otherwise "status unknown" */
+function addVpl(tasks, names) {
+  const V0 = LS.get("vplMods", {}) || {}, have = new Set(tasks.filter(x => x.cmid).map(x => x.cid + ":" + x.cmid));
+  for (const [cid0, list] of Object.entries(V0)) {
+    const cid = Number(cid0); if (!cid || !names[cid] || !Array.isArray(list)) continue;
+    const gi = grItems(cid);
+    for (const m of list.slice(0, 20)) {
+      if (!m || !(m.id > 0) || have.has(cid + ":" + m.id)) continue;
+      const graded = gi.some(i => i.cmid === m.id && i.raw != null);
+      tasks.push({ key: "vpl:" + m.id, type: "event", via: "online", mod: "vpl", cid, cmid: m.id, course: names[cid], name: tName(m.n || ""), due: 0, extended: false, from: 0, cutoff: 0,
+        status: m.done || graded ? "submitted" : "unknown", grade: "", intro: "", links: [], files: [], url: M.url + "/mod/vpl/view.php?id=" + m.id, nodate: 1 });
+    }
+  }
+}
 async function fetchAll() {
   const diag = new Set();
   const safe = async (fn, p) => {
@@ -3504,7 +3527,9 @@ async function fetchAll() {
   for (const e of cal.events || []) {
     if (e.modulename === "assign" || e.modulename === "quiz") continue;
     const k = e.modulename && Number(e.instance) > 0 ? e.modulename + ":" + e.instance : "e:" + e.id, o = byAct.get(k);
-    if (!o || evRank(e) > evRank(o) || (evRank(e) === evRank(o) && (e.timestart || 0) > (o.timestart || 0))) byAct.set(k, e);
+    /* a weekly Zoom meeting has an event for every week: show the next one, not the furthest (Avigail) */
+    const zz = e.modulename === "zoom", soon = x => (x.timestart || 0) >= now - 3 * 3600;
+    if (!o || evRank(e) > evRank(o) || (evRank(e) === evRank(o) && (zz ? (soon(e) && (!soon(o) || e.timestart < o.timestart)) || (!soon(e) && !soon(o) && e.timestart > o.timestart) : (e.timestart || 0) > (o.timestart || 0)))) byAct.set(k, e);
   }
   for (const e of byAct.values()) {
     const c = e.course || {}, act = e.action || {};
@@ -3512,6 +3537,7 @@ async function fetchAll() {
     const cm = Number((/[?&]id=(\d+)/.exec(e.url || act.url || "") || [])[1]) || 0;      // a Moodle activity's page says which activity it is (for its course page row, materials and grade)
     tasks.push({ key: "event:" + e.id, type: zm ? "zoom" : "event", via: zm || !e.modulename ? "other" : "online", mod: zm ? "" : e.modulename || "", cid: Number(c.id) || 0, cmid: e.modulename ? cm : 0, course: names[c.id] || stripHtml(c.fullname || ""),
       name: tName((e.modulename && e.activityname) || e.name),          // the activity's own name, not Moodle's "… submission" event title
+      ...(zm ? { zact: "zact:" + (e.modulename && Number(e.instance) > 0 ? e.modulename + ":" + e.instance : (Number(c.id) || 0) + ":" + String(e.name || "").slice(0, 60)) } : {}),
       due: e.timestart || 0, extended: false, from: 0, cutoff: 0, status: act.actionable === false ? "unknown" : "none", grade: "", ev: String(e.eventtype || "").slice(0, 20),
       intro: stripHtml(e.description), links: introLinks(e.description), files: [], url: e.url || act.url || "" });
   }
@@ -3551,8 +3577,13 @@ async function fetchAll() {
   for (const x of tasks) if (x.type === "event" && x.via === "online" && x.status !== "submitted" && x.cmid && grItems(x.cid).some(i => i.cmid === x.cmid && i.raw > 0)) x.status = "submitted";   // it has a grade = it was submitted
   const ns = new Set(P.notSub || []);
   for (const x of tasks) if (x.gone && ns.has(x.key)) { x.status = "none"; delete x.gone; }       // "I didn't submit": open again, until Moodle itself says otherwise
+  /* Avigail, 24.11: "it shows a Zoom class for linear algebra every time – we only study in class". Every week's meeting is a new Moodle event, so hiding one
+     didn't hide the next. Hiding a Zoom class now notes its series (zact:…), and every later meeting of it is hidden too */
+  { const hz = new Set(P.hidden.filter(k => k.startsWith("zact:"))), add = hz.size ? tasks.filter(x => x.zact && hz.has(x.zact) && !P.hidden.includes(x.key)).map(x => x.key) : [];
+    if (add.length) { P.hidden = P.hidden.concat(add).slice(-3000); savePrefs(); } }
   const rd = new Set(P.redo || []);
   for (const x of tasks) if (rd.has(x.key) && x.status === "submitted") { x.status = "none"; x.redo = 1; }   // "still needs work" (Avraham, 3.12: a partial submission, then an extension – it sat in "submitted")
+  addVpl(tasks, names);
   LS.set("uid", info.userid); applyZl(tasks, now);
   return { tasks, diag: [...diag], courses, user: info.fullname || "", userid: info.userid, at: now, contents: (V.data && V.data.contents) || {}, news: (V.data && V.data.news) || null };
 }
@@ -3626,7 +3657,7 @@ P.ccode = cleanColors(P.ccode, /^\d{5,7}$/); P.colors = cleanColors(P.colors, /^
 function cleanColors(o, keyRe) { const out = {}; for (const [k, v] of Object.entries(o || {})) if (keyRe.test(k) && /^#[0-9a-f]{6}$/i.test(v)) out[k] = v; return out; }
 const V = { tgOpen: new Set(), tgJust: null, data: LS.get("cache", null), q: "", cat: ({ assign: "file", quiz: "online" })[LS.get("cat", "all")] || LS.get("cat", "all"), showHid: false, openG: {}, loading: false, err: null, view: LS.get("view", "dash"), focus: null, monthOff: 0, hl: null, newsAll: false, newsOpen: new Set(), exAll: false, exSug: [], scan: [] };
 /* every synced setting carries the time it last changed on this device; sync keeps the newer one per setting */
-const SYNC_KEYS = ["tt", "ttv", "exams", "exDone", "bdgC", "sem", "manual", "hidden", "off", "colors", "ccode", "old_days", "sort", "rem", "theme", "mine", "dash", "feed", "kw", "campus", "zl", "old_hide", "xq", "snz", "zoomOff", "soc_on", "soc_id", "soc_prof", "soc_mute", "soc_ign", "soc_asked", "soc_rep", "soc_auto", "logo", "calm", "away", "appBadge", "newAl", "calf", "grades", "soc_old", "dash_w", "dash_t", "soc_saved", "rkg", "lang_keep", "grp", "prog", "notes", "soc_seen", "soc_ns", "rd", "notSub", "fbt", "redo", "fixd"];
+const SYNC_KEYS = ["tt", "ttv", "exams", "exDone", "bdgC", "sem", "manual", "hidden", "off", "colors", "ccode", "old_days", "sort", "rem", "theme", "mine", "dash", "feed", "kw", "campus", "zl", "old_hide", "xq", "snz", "zoomOff", "soc_on", "soc_id", "soc_prof", "soc_mute", "soc_ign", "soc_asked", "soc_rep", "soc_auto", "logo", "calm", "away", "appBadge", "newAl", "calf", "grades", "soc_old", "dash_w", "dash_t", "soc_saved", "rkg", "lang_keep", "grp", "prog", "notes", "soc_seen", "soc_ns", "rd", "notSub", "fbt", "redo", "ready", "soc_rk", "fixd"];
 if (!P._ts || typeof P._ts !== "object" || Array.isArray(P._ts)) P._ts = {};
 let syncSnap = null;
 const snapAll = () => { syncSnap = Object.fromEntries(SYNC_KEYS.map(k => [k, JSON.stringify(P[k])])); };
@@ -3686,6 +3717,11 @@ function applySeen(courses) {
 const isAct = x => !!x && x.cid > 0 && (x.type === "assign" || x.type === "quiz" || (x.type === "event" && x.via === "online"));
 const isManual = x => P.manual.includes(x.key) && x.status !== "submitted";
 const isDone = x => x.status === "submitted" || x.status === "na" || P.manual.includes(x.key);
+/* Savion, 15.12: "tasks I finished but didn't submit – pressing ✓ deletes them". A Moodle task that still needs uploading can be marked "ready": it stays open,
+   in its own group at the top, until Moodle sees the submission (then it is simply submitted) */
+const readyAble = x => !!x && (x.type === "assign" || (x.type === "event" && x.via === "online")) && x.status !== "submitted" && x.status !== "na";
+const hidN = () => P.hidden.filter(k => !k.startsWith("zact:")).length;      // a Zoom series' note is not a task of its own
+const isReady = x => readyAble(x) && !P.manual.includes(x.key) && (P.ready || []).includes(x.key);
 const nowS = () => Math.floor(Date.now() / 1000);
 function when(ts) {
   const d = new Date(ts * 1000), o = { weekday: "long", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" };
@@ -3817,8 +3853,8 @@ function groupOf(x, now) {
   const nEnd = new Date(wEnd); nEnd.setDate(nEnd.getDate() + 7);
   return x.due <= wEnd.getTime() / 1000 ? "week" : x.due <= nEnd.getTime() / 1000 ? "next" : "later";
 }
-const GROUPS = [["late", "gLate"], ["today", "gToday"], ["week", "gWeek"], ["next", "gNext"], ["later", "gLater"], ["nodue", "gNodue"], ["old", "gOld"], ["done", "gDone"]];
-const G_OPEN = { late: true, today: true, week: true, next: true, later: true, nodue: true, old: false, done: false };
+const GROUPS = [["late", "gLate"], ["ready", "gReady"], ["today", "gToday"], ["week", "gWeek"], ["next", "gNext"], ["later", "gLater"], ["nodue", "gNodue"], ["old", "gOld"], ["done", "gDone"]];
+const G_OPEN = { late: true, ready: true, today: true, week: true, next: true, later: true, nodue: true, old: false, done: false };
 /* tasks with no due date (Pnina, 4.12: "they fall between the chairs – you can really forget them"): their group is open unless the student closed it,
    and that choice is kept (P.ndOpen); a filter shows only them, and the overview says how many there are */
 const gDef = k => k === "nodue" ? P.ndOpen !== false : G_OPEN[k];
@@ -3890,7 +3926,6 @@ function ruleHidden(x, now) {
   if (grpHidden(x)) return true;
   if (P.zl === "hide" && zlIs(x)) return true;
   if (x.type === "zoom" && Array.isArray(P.zoomOff) && P.zoomOff.includes(x.cid)) return true;      // "this course has no Zoom classes" (Avigail)
-  if (P.old_hide && groupOf(x, now) === "old") return true;
   const w = ruleWords(); if (!w.length) return false;
   const hay = (x.name || "") + " " + (x.course || "");
   return w.some(k => hasWord(hay, k));
@@ -3955,7 +3990,7 @@ function gcalHref(x) {
 }
 function stChip(x, g) {
   const st = x.status, man = isManual(x);
-  let chip = x.redo && st === "none" ? '<span class="st draft">' + esc(t("stRedo")) + "</span>" : st === "submitted" ? '<span class="st submitted">' + esc(t("stSubmitted")) + "</span>" : man ? '<span class="st manual">' + esc(t("stManual")) + "</span>"
+  let chip = isReady(x) ? '<span class="st ready">' + esc(t("stReady")) + "</span>" + (x.due && x.due < nowS() ? '<span class="st late">' + esc(t("stLate")) + "</span>" : "") : x.redo && st === "none" ? '<span class="st draft">' + esc(t("stRedo")) + "</span>" : st === "submitted" ? '<span class="st submitted">' + esc(t("stSubmitted")) + "</span>" : man ? '<span class="st manual">' + esc(t("stManual")) + "</span>"
     : st === "draft" ? '<span class="st draft">' + esc(t("stDraft")) + "</span>"
     : st === "na" ? '<span class="st na">' + esc(t("stNa")) + "</span>" : st === "unknown" ? '<span class="st unknown">' + esc(t("stUnknown")) + "</span>"
     : (g === "late" || g === "old") ? '<span class="st late">' + esc(t("stLate")) + "</span>" : '<span class="st none">' + esc(t("stNone")) + "</span>";
@@ -4524,20 +4559,34 @@ function parseCSV(text, sep) {
   return rows.filter(r => r.some(c => c.trim()));
 }
 const HEB_DAYS = "אבגדהוש";
+/* Moshe, 18.11: "the schedule import won't accept the file from Levnet" – he uses Levnet in English. The headers and the meeting times are read in
+   Hebrew or English now, the header row may come after a title row, and day / start / end may also be columns of their own.
+   A file it still can't read says which columns it found, and can send just those column names to Ori Meir (the student sees and sends it) */
+const LV_EN_DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 function levnetTT(rows) {
-  const h = rows[0].map(x => x.trim()), col = re => h.findIndex(x => re.test(x));
-  const cN = col(/שם\s*(ה)?קורס/), cK = col(/^סוג/), cW = col(/מרצ/), cD = col(/תאריך/), cM = col(/מפגש/), cG = col(/קבוצה/);
-  if (cM < 0 || cN < 0) return null;
+  const hi = Math.max(0, rows.slice(0, 6).findIndex(r => r.some(x => /שם\s*(ה)?קורס|course\s*name|^course$/i.test(String(x || "").trim()))));
+  const h = (rows[hi] || []).map(x => String(x || "").trim()), col = re => h.findIndex(x => re.test(x));
+  const cN = col(/שם\s*(ה)?קורס|course\s*name|^course$/i), cK = col(/^סוג|^type|^activity\s*type/i), cW = col(/מרצ|lecturer|instructor|teacher/i), cD = col(/תאריך|^dates?\b/i),
+    cM = col(/מפגש|meeting|session|schedule/i), cG = col(/קבוצה|^group/i), cDay = col(/^יום$|^day$/i), cS = col(/^(שעת\s*)?התחלה|^start|^from/i), cE = col(/^(שעת\s*)?סיום|^end|^to$/i), cP = col(/^(מקום|חדר|כיתה)$|^(room|place|location)$/i);
+  const sep = cDay >= 0 && cS >= 0 && cE >= 0;
+  if (cN < 0 || (cM < 0 && !sep)) return { bad: 1, head: (rows[0] || []).map(x => String(x || "").trim()).filter(Boolean).slice(0, 15).map(x => x.slice(0, 40)) };
+  const dayOf = d => { d = String(d || "").trim(); const he = /^(?:יום\s*)?([א-ש])['׳]?$/.exec(d); if (he) return HEB_DAYS.indexOf(he[1]); return LV_EN_DAYS.indexOf(d.slice(0, 3).toLowerCase()); };
+  const hm = v => { const m = /(\d{1,2}):(\d{2})/.exec(String(v || "")); return m ? m[1].padStart(2, "0") + ":" + m[2] : ""; };
   const out = [], seen = new Set();
-  for (const r of rows.slice(1)) {
-    const re = /יום\s*([א-ש])['׳]?\s*:?\s*(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})\s*,?\s*([^;\n]*)/g; let m;
-    while ((m = re.exec(r[cM] || ""))) {
-      const day = HEB_DAYS.indexOf(m[1]); if (day < 0) continue;
-      let place = m[4].trim().replace(/[,;]\s*$/, ""); if (/זום|zoom/i.test(place)) place = "זום";
+  for (const r of rows.slice(hi + 1)) {
+    const slots = [];
+    if (cM >= 0) {
+      const re = /(?:יום\s*([א-ש])['׳]?|\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?)\s*:?\s*(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})\s*,?\s*([^;\n]*)/gi; let m;
+      while ((m = re.exec(r[cM] || ""))) slots.push({ day: m[1] ? HEB_DAYS.indexOf(m[1]) : LV_EN_DAYS.indexOf(m[2].toLowerCase()), s: m[3], e: m[4], place: m[5] });
+    }
+    if (!slots.length && sep) { const st = hm(r[cS]), en = hm(r[cE]); if (st && en) slots.push({ day: dayOf(r[cDay]), s: st, e: en, place: cP >= 0 ? r[cP] || "" : "" }); }
+    for (const sl of slots) {
+      const day = sl.day; if (day < 0) continue;
+      let place = String(sl.place || "").trim().replace(/[,;]\s*$/, ""); if (/זום|zoom/i.test(place)) place = "זום";
       const typ = (r[cK] || "").trim(), dates = (r[cD] || "").trim();
-      const kind = /^שי?עור|הרצא/.test(typ) ? "lec" : /תרגי?ל|תרגול/.test(typ) ? "ex" : /מעבד/.test(typ) ? "lab" : "other";
+      const kind = /^שי?עור|הרצא|^lecture|^lesson/i.test(typ) ? "lec" : /תרגי?ל|תרגול|exercise|tutorial|recitation|practice/i.test(typ) ? "ex" : /מעבד|^lab/i.test(typ) ? "lab" : "other";
       const x = { code: ((r[cG] || "").match(/^\s*(\d{5,7})/) || [])[1] || "", title: (r[cN] || "").trim(), kind, kname: kind === "other" ? typ.replace(/''/g, "״") : "",
-        day, s: m[2].padStart(5, "0"), e: m[3].padStart(5, "0"), place: place + (dates && !/כל השבועות/.test(dates) ? " (" + dates + ")" : ""), who: (r[cW] || "").trim() };
+        day, s: sl.s.padStart(5, "0"), e: sl.e.padStart(5, "0"), place: place + (dates && !/כל השבועות|all\s*weeks|every\s*week/i.test(dates) ? " (" + dates + ")" : ""), who: (r[cW] || "").trim() };
       const k = [x.code || x.title, x.day, x.s, x.e, x.kind].join("|"); if (seen.has(k)) continue; seen.add(k); out.push(x);
     }
   }
@@ -4595,6 +4644,11 @@ async function readTimetableFile(buf) {
 async function importLevnet(buf) {
   const L = await readTimetableFile(buf);
   if (L === "oldxls") { toast(t("ttFileOld"), 10000); return openLevnet(); }
+  if (L && L.bad) {          // read, but the columns aren't the ones we know: say what's there, and offer to send only the column names
+    useHit("ttImportCols");
+    if (confirm(t("ttFileCols", L.head.join(" · ") || "—"))) { openFb(); $("#fbMsg").value = t("ttFileColsFb", L.head.join(" | ")); fbAutoKind(); fbMeter(true); }
+    return;
+  }
   if (!L || !L.length) { toast(t("ttFileBad"), 9000); return openLevnet(); }
   const old = P.tt.filter(x => !x.priv).length, courses = new Set(L.map(x => x.code || x.title)).size;
   if (!confirm(t("ttFileAsk", L.length, courses, old))) return;
@@ -4816,6 +4870,7 @@ function cleanKey(k, v) {
         b: str(x.b, 500), sv: num(x.sv), ...(obj(x.att) && /^[\w-]{4,64}$/.test(x.att.id || "") ? { att: { id: x.att.id, n: str(x.att.n, 120), s: num(x.att.s), t: str(x.att.t, 80), k: str(x.att.k, 10) } } : {}) })).slice(0, 80) : []; }
     case "notSub": return Array.isArray(v) ? v.filter(x => typeof x === "string" && /^event:\d+$/.test(x)).slice(-100) : [];
     case "fixd": return Array.isArray(v) ? v.filter(x => typeof x === "string" && x.length < 60).slice(-300) : [];
+    case "ready": return Array.isArray(v) ? v.filter(x => typeof x === "string" && /^(assign|event|vpl):\d+$/.test(x)).slice(-100) : [];
     case "redo": return Array.isArray(v) ? v.filter(x => typeof x === "string" && /^(assign|quiz|event):\d+$/.test(x)).slice(-100) : [];
     case "ttv": return ttvOk(v);
     case "colors": return cleanColors(v, /^\d+$/);
@@ -4858,6 +4913,7 @@ function cleanKey(k, v) {
     case "old_days": return Number.isFinite(v) ? Math.max(0, Math.min(365, Math.round(v))) : 14;
     case "sort": return ["urgency", "course", "date", "est"].includes(v) ? v : "urgency";
     case "soc_on": case "soc_auto": return v === true;
+    case "soc_rk": return Number.isInteger(v) && v >= 0 && v <= 6 ? v : undefined;
     case "soc_old": return Array.isArray(v) ? v.filter(x => obj(x) && /^[a-f0-9]{32}$/.test(x.uid || "") && /^[a-f0-9]{48}$/.test(x.sec || "")).map(x => ({ uid: x.uid, sec: x.sec })).slice(-8) : [];
     case "soc_id": return obj(v) && /^[a-f0-9]{32}$/.test(v.uid || "") && /^[a-f0-9]{48}$/.test(v.sec || "") ? { uid: v.uid, sec: v.sec } : null;
     case "soc_prof": return obj(v) ? { deg: typeof v.deg === "string" ? v.deg.slice(0, 80) : "", yr: /^[1-7]?$/.test(v.yr || "") ? v.yr || "" : "", camp: ["lev", "tal", "tvuna", "lustig"].includes(v.camp) ? v.camp : "" } : null;
@@ -5022,7 +5078,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.22";
+const APP_VERSION = "1.11.0-beta.23";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5096,9 +5152,9 @@ function usageStats() {
     remT: on ? r.task.join("+") || "-" : "", remE: on ? r.exam.join("+") || "-" : "", remC: on ? (r.cls === "none" ? "none" : r.cls + "/" + r.clsMin) : "",
     push: pushOn() ? "on" : pushPerm(), mor: on ? (r.mor || "") : "", mine: (P.mine || []).length, cal: !!(P.feed && P.feed.on), dash: P.dash ? 1 : 0, dashw: P.dash_w ? 1 : 0,
     tt: P.tt.filter(x => !x.priv).length, priv: P.tt.filter(x => x.priv).length, att: P.tt.filter(x => x.att).length,
-    exams: Object.keys(P.exams || {}).length, sem: !!(P.sem && P.sem.s), hidden: P.hidden.length, off: P.off.length, manual: P.manual.length,
+    exams: Object.keys(P.exams || {}).length, sem: !!(P.sem && P.sem.s), hidden: hidN(), off: P.off.length, manual: P.manual.length,
     colors: Object.keys(P.colors || {}).length, sort: P.sort, filter: P.filter, old: P.old_days,
-    dens: P.density || "detailed", xq: (P.xq || []).length, kw: (P.kw || []).length, campus: P.campus || "", zl: P.zl, cdx: P.cdx ? 1 : 0, oldHide: P.old_hide ? 1 : 0, tour: LS.get("tourDone", false) === true,
+    dens: P.density || "detailed", xq: (P.xq || []).length, kw: (P.kw || []).length, campus: P.campus || "", zl: P.zl, cdx: P.cdx ? 1 : 0, tour: LS.get("tourDone", false) === true,
     calm: P.calm ? 1 : 0, logo: P.logo || "", away: AWAY_OPTS.includes(P.away) ? P.away : 5, soc: socOn() ? 1 : 0, socDeg: socOn() && P.soc_prof ? P.soc_prof.deg || "" : "", socYr: socOn() && P.soc_prof ? P.soc_prof.yr || "" : "", socCamp: socOn() && P.soc_prof ? P.soc_prof.camp || "" : "", socPts: socOn() ? LS.get("socPts", 0) : 0, socTimes: socOn() ? (P.soc_asked || []).length : 0, socAuto: socOn() && P.soc_auto ? 1 : 0, socMute: socOn() ? (P.soc_mute || []).length : 0,
     n: LS.get("useCnt", {}),
   };
@@ -5507,16 +5563,18 @@ async function freshScan(d) {
   }
   LS.set("knownDue", nkd);
   if (Date.now() - LS.get("knownFAt", 0) >= 20 * 60e3) {         // files and links: every 20 minutes at most (one call per current course)
-    const kf = LS.get("knownF", {}) || {}, cids = d.courses.filter(c => !isOff(c.id) && courseCurrent(c, now)).map(c => c.id).slice(0, 25);
+    const kf = LS.get("knownF", {}) || {}, cids = d.courses.filter(c => !isOff(c.id) && courseCurrent(c, now)).map(c => c.id).slice(0, 25), vplWas = LS.get("vplMods", {}) || {}; let vplCh = false;
     const res = await pool(cids, 3, async cid => { try { return [cid, await call("core_course_get_contents", { courseid: cid })]; } catch (e) { return [cid, null]; } });
     for (const [cid, secs] of res) {
       if (!Array.isArray(secs)) continue;
-      const items = [];
+      const items = [], vpl = [];
       for (const sec of secs) {
         if (sec.uservisible === false || sec.visible === 0) continue;
         for (const m of sec.modules || []) {
           if (m.uservisible === false || m.visible === 0) continue;
           const nm = stripHtml(m.name || "");
+          // an automatic checker with no date anywhere (no due, no open/close): Moodle's calendar never has it (Hanna)
+          if (m.modname === "vpl" && Array.isArray(m.dates) && !m.dates.some(x => x && Number(x.timestamp) > 0)) vpl.push({ id: Number(m.id), n: nm, done: crsDone(m) });
           if (m.modname === "url") { const c = (m.contents || [])[0]; if (c && c.fileurl) items.push({ id: "u" + m.id, k: "link", n: nm, u: c.fileurl }); }
           else if (m.modname === "resource" || m.modname === "folder")
             for (const c of m.contents || []) if (c.type === "file" && c.fileurl) items.push({ id: "f" + m.id + ":" + (c.filepath || "/") + c.filename, k: "file", n: m.modname === "folder" ? nm + " / " + c.filename : nm || c.filename, u: c.fileurl, s: c.filesize || 0 });
@@ -5525,9 +5583,15 @@ async function freshScan(d) {
       const prev = kf[cid];
       if (Array.isArray(prev)) { const pv = new Set(prev); items.filter(it => !pv.has(it.id)).slice(0, 8).forEach(it => add.push(Object.assign({}, it, { id: cid + ":" + it.id, cid, at: now }))); }
       kf[cid] = items.map(it => it.id).slice(-600);                // the first look at a course only remembers what is there
+      { const vm = LS.get("vplMods", {}) || {}, first = !Array.isArray(vm[cid]); vm[cid] = vpl.slice(0, 20);
+        if (JSON.stringify(vm[cid]) !== JSON.stringify(vplWas[cid] || null)) vplCh = true;
+        if (first && vpl.length) LS.set("knownT", (LS.get("knownT", []) || []).concat(vpl.map(v => "vpl:" + v.id)).slice(-3000));   // not "new" on the first look
+        LS.set("vplMods", vm); }
     }
     try { LS.set("knownF", kf); } catch (e) {}
     LS.set("knownFAt", Date.now());
+    { const vm = LS.get("vplMods", {}) || {}, cur = new Set(cids.map(String)); let drop = false; for (const k of Object.keys(vm)) if (!cur.has(k)) { delete vm[k]; drop = true; } if (drop) { LS.set("vplMods", vm); vplCh = true; } }
+    if (vplCh && V.data === d) { const names = Object.fromEntries(d.courses.map(c => [c.id, c.name])); d.tasks = d.tasks.filter(x => !x.nodate); addVpl(d.tasks, names); LS.set("cache", d); render(); }
   }
   if (!add.length) return;
   const seen = new Set(), list = add.concat(LS.get("fresh", []) || []).filter(x => x && now - x.at < NEWS_DAYS * DAY && !seen.has(x.id) && seen.add(x.id)).slice(0, 200);
@@ -5605,6 +5669,8 @@ async function gradeScan(d, force, only) {
       } catch (e) {}
     }
   } finally { GR.busy = false; }
+  // a grade that just arrived: an activity with a grade was submitted (an automatic checker with no date included), without waiting for the next refresh
+  if (V.data) for (const x of V.data.tasks) if (x.type === "event" && x.via === "online" && x.status !== "submitted" && x.cmid && grItems(x.cid).some(i => i.cmid === x.cmid && (x.nodate ? i.raw != null : i.raw > 0))) x.status = "submitted";
   render();
 }
 function renderGradesCard() {
@@ -6283,7 +6349,7 @@ function renderNow() {
   const isOpen = (k, def) => (V.focus ? true : V.openG[k] !== undefined ? V.openG[k] : (P.filter === "done" && k === "u:done") ? true : def);
   if (SORT === "urgency") {
     const by = {}; GROUPS.forEach(([k]) => by[k] = []);
-    shown.forEach(x => by[groupOf(x, now)].push(x));
+    shown.forEach(x => { const g = groupOf(x, now); by[isReady(x) && g !== "late" && g !== "old" ? "ready" : g].push(x); });      // ready to submit: its own group in the list only (counts and cards still go by the date)
     for (const [k, label] of GROUPS) if (by[k].length) buckets.push({ key: "u:" + k, label: t(label), cls: k, items: by[k].sort((a, b) => k === "done" ? b.due - a.due : dueKey(a) - dueKey(b)), open: isOpen("u:" + k, gDef(k)) });
   } else if (SORT === "est") {
     const est = x => isDone(x) ? 1e6 : estOf(x) || 1e5;
@@ -6308,7 +6374,7 @@ function renderNow() {
       const n = d.tasks.filter(x => counted(x) && isDone(x) && !isOff(x.cid) && inFocus(x, now) && (V.cat === "all" || catOf(x) === V.cat)).length;
       return n ? '<div class="hidbar"><button class="link" data-showdone>' + ic("check") + " " + esc(t("showDone", n)) + "</button></div>" : "";
     })() +
-    (P.hidden.length ? '<div class="hidbar"><button class="link" data-showhid>' + esc(t(V.showHid ? "hidHide" : "hidShow", P.hidden.length)) + "</button></div>" : "") +
+    (hidN() ? '<div class="hidbar"><button class="link" data-showhid>' + esc(t(V.showHid ? "hidHide" : "hidShow", hidN())) + "</button></div>" : "") +
     (ruleCount() ? '<div class="hidbar"><span class="hint">' + esc(t("ruleBar", ruleCount())) + '</span> <button class="link" data-rules>' + esc(t("ruleEdit")) + "</button></div>" : "");
   { const open = d.tasks.filter(x => counted(x) && !isDone(x)), n = c => open.filter(x => c === "all" || catOf(x) === c).length;
     for (const c of ["all", "file", "online", "other", "mine"]) { const el = $("#catN_" + c); if (el) el.textContent = n(c) ? "(" + n(c) + ")" : ""; }
@@ -6360,8 +6426,8 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-gsc]
   P.grp = Object.assign({}, P.grp || {}, { [b.dataset.gsc]: b.dataset.gsv }); savePrefs(); useHit("grpSet"); render(); renderGrpSet(); });
 function renderSheet() {
   applyDensity();
-  const d = V.data; $("#old").value = String(P.old_days); $("#hidn").textContent = P.hidden.length; $("#showHid").checked = V.showHid;
-  $("#oldHide").checked = !!P.old_hide; $("#cdx").checked = !!P.cdx; $("#calm").checked = !!P.calm; $("#newAl").checked = P.newAl !== false; $("#grOn").checked = P.grades !== false; $("#appBadge").checked = P.appBadge !== false; $("#bdgC").value = ["accent", "gray"].includes(P.bdgC) ? P.bdgC : "red";
+  const d = V.data; $("#old").value = String(P.old_days); $("#hidn").textContent = hidN(); $("#showHid").checked = V.showHid;
+  $("#cdx").checked = !!P.cdx; $("#calm").checked = !!P.calm; $("#newAl").checked = P.newAl !== false; $("#grOn").checked = P.grades !== false; $("#appBadge").checked = P.appBadge !== false; $("#bdgC").value = ["accent", "gray"].includes(P.bdgC) ? P.bdgC : "red";
   $("#away").innerHTML = AWAY_OPTS.map(m => '<option value="' + m + '">' + esc(t("away_" + m)) + "</option>").join(""); $("#away").value = String(AWAY_OPTS.includes(P.away) ? P.away : 5);
   $("#zl").innerHTML = [["zoom", "zlZoom"], ["show", "zlShow"], ["hide", "zlHide"]].map(o => '<option value="' + o[0] + '">' + esc(t(o[1])) + "</option>").join(""); $("#zl").value = P.zl;
   $("#campus").innerHTML = [["", "campusAny"], ["lev", "campusLev"], ["tal", "campusTal"]].map(o => '<option value="' + o[0] + '">' + esc(t(o[1])) + "</option>").join(""); $("#campus").value = P.campus;
@@ -6386,7 +6452,7 @@ function renderSheet() {
   const on = P.rem && P.rem.on, cal = P.feed && P.feed.on, so = syncOnNow();
   $("#sumNotif").textContent = t(on ? "sumRemOn" : "sumRemOff") + " · " + t(cal ? "sumCalOn" : "sumCalOff");
   $("#sumLook").textContent = ({ he: "עברית", en: "English", fr: "Français" })[LANG] + " · " + ($(".thcur") ? $(".thcur").textContent : "") + " · " + t("dens_" + (P.density || "detailed"));
-  $("#sumFilter").textContent = t("sumRules", (P.old_hide ? 1 : 0) + (P.zl === "hide" ? 1 : 0) + (P.campus ? 1 : 0) + (P.kw || []).length);
+  $("#sumFilter").textContent = t("sumRules", (P.zl === "hide" ? 1 : 0) + (P.campus ? 1 : 0) + (P.kw || []).length);
   $("#sumCourses").textContent = d ? t("sumCourses", d.courses.filter(c => !isOff(c.id)).length, d.courses.length) : "";
   $("#sumSem").textContent = D ? shortDate(D.s) + "–" + shortDate(addD(D.e, -1)) : t("sumNone");
   $("#sumAcct").textContent = t(so ? "sumSyncOn" : "sumSyncOff") + (d && d.user ? " · " + d.user : "");
@@ -6743,6 +6809,31 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.23", at: "2026-12-22 18:00", th: [],
+    he: ["📤 ״סיימתי, נשאר רק להגיש״: אחרי ✓ על מטלה שעוד לא הוגשה במודל – ״עוד לא הגשתי״, והיא נשארת ברשימה בקבוצה ״מוכנות להגשה״ עד שתגיש. וההודעה אחרי ✓ אומרת לאן המטלה עברה",
+      "🤖 תרגילי בודק אוטומטי בלי מועד במודל מופיעים עכשיו ב״ללא מועד הגשה״",
+      "📹 הסתרת שיעור זום מסתירה גם את השבועות הבאים שלו, ובדף השיעור כתוב מאיפה הוא מגיע",
+      "💬 הודעה חדשה בצ׳אט של מטלה שעוד לא פתחת מקבלת מספר",
+      "🎉 חגיגה כשעולים דרגה בקהילה",
+      "🎨 בלוח האקדמי, חופשת הסמסטר כבר לא באותו צבע של המבחנים בערכות הוורודות",
+      "🧹 בוטלה האפשרות להסתיר לגמרי מטלות ישנות שלא הוגשו – הן נשארות בקבוצה ״ישנות״",
+      "📥 ייבוא המערכת מהלבנט קורא גם קובץ באנגלית, וקובץ שלא נקרא אומר אילו עמודות נמצאו בו"],
+    en: ["📤 “Finished – only submitting left”: after ✓ on a task not yet submitted in Moodle, tap “Not submitted yet” and it stays in the list under “Ready to submit” until you submit. The message after ✓ also says where the task went",
+      "🤖 Automatic-checker exercises with no date in Moodle now show under “No due date”",
+      "📹 Hiding a Zoom class also hides its next weeks, and the class page says where it comes from",
+      "💬 A new message in a task chat you never opened now gets a number",
+      "🎉 A celebration when you move up a rank in the community",
+      "🎨 In the academic calendar, the semester break is no longer the exam colour on pink themes",
+      "🧹 The option to hide old unsubmitted tasks completely is gone – they stay in the “Old” group",
+      "📥 The Levnet timetable import also reads an English file, and a file it can’t read says which columns it found"],
+    fr: ["📤 « Fini – il ne reste qu’à rendre » : après ✓ sur un devoir pas encore rendu sur Moodle, « Pas encore rendu » le garde dans la liste sous « Prêts à rendre » jusqu’au rendu. Le message après ✓ dit aussi où il est passé",
+      "🤖 Les exercices du correcteur automatique sans date sur Moodle apparaissent sous « Sans date limite »",
+      "📹 Masquer un cours Zoom masque aussi ses semaines suivantes, et sa page dit d’où il vient",
+      "💬 Un nouveau message dans le chat d’un devoir jamais ouvert affiche un nombre",
+      "🎉 Une célébration quand vous montez de rang dans la communauté",
+      "🎨 Dans le calendrier académique, les vacances ne sont plus de la couleur des examens sur les thèmes roses",
+      "🧹 L’option pour masquer complètement les anciens devoirs non rendus est supprimée – ils restent dans « Anciens »",
+      "📥 L’import Levnet lit aussi un fichier en anglais, et un fichier illisible indique les colonnes trouvées"] },
   { v: "1.11.0-beta.22", at: "2026-12-22 10:30", th: [],
     he: ["📅 מועדי ב׳ עם שעה למבוא למדעי המחשב, אינפי 1, מערכות ספרתיות, פיזיקה להנדסת מחשבים ומתמטיקה בדידה, כפי שהם בלבנט"],
     en: ["📅 Moed B dates with the hour for Intro to CS, Infi 1, Digital Systems, Physics for Computer Eng. and Discrete Math, as they are on Levnet"],
@@ -8344,9 +8435,14 @@ function renderTask() {
     (x.from && x.from > now ? '<span class="sub">' + esc(t("opens", when(x.from))) + "</span>" : "") + (x.cutoff && !done ? '<span class="sub">' + esc(t("cutoff", when(x.cutoff))) + "</span>" : "") + "</div>";
   { const k = grpAble(x) && groupsIn(x.cid) ? grpOf(x.name) : "", gk = (P.grp || {})[x.cid];
     if (k && (!gk || gk === "all")) h += '<div class="tkgone tkgrp">' + ic("users") + "<span>" + esc(t("grpTk", grpLbl(k))) + '</span><button class="link" data-tkgrp="' + esc(k) + '">' + esc(t("grpIsMine")) + '</button><button class="link" data-tkgrp="!">' + esc(t("grpNotMine")) + "</button></div>"; }
+  if (x.nodate && !isDone(x)) h += '<div class="tkgone">' + ic("circle-help") + "<span>" + esc(t("vplNd")) + "</span></div>";
+  // where a Zoom class comes from, and a lasting way to say "not mine" (the offer after hiding one lived only in a 6-second message)
+  if (x.type === "zoom" && x.cid && !isDone(x)) h += '<div class="tkgone tkzsrc">' + ic("video") + "<span>" + esc(t("zSrc", shortName(x.course))) + '</span> <button class="link" data-tkzoff>' + esc(t("zoomOffAll", shortName(x.course))) + "</button></div>";
   if (x.gone) h += '<div class="tkgone">' + esc(t("tkGone")) + ' <button class="link" data-tknotsub>' + esc(t("notSubBtn")) + "</button></div>";
   else if (x.redo) h += '<div class="tkgone">' + esc(t("redoOn")) + ' <button class="link" data-tkredo="0">' + esc(t("redoOff")) + "</button></div>";
   else if (st === "submitted" && x.type !== "zoom" && (!x.due || x.due > now - 30 * DAY)) h += '<div class="tkgone">' + esc(t("redoQ")) + ' <button class="link" data-tkredo="1">' + esc(t("redoBtn")) + "</button></div>";
+  else if (isReady(x)) h += '<div class="tkgone tkrdy">' + ic("upload") + "<span>" + esc(t("rdyIs")) + '</span> <button class="link" data-tkrdy="0">' + esc(t("rdyOff")) + "</button></div>";
+  else if (readyAble(x) && !man) h += '<div class="tkgone">' + esc(t("rdyQ")) + ' <button class="link" data-tkrdy="1">' + esc(t("rdyBtn")) + "</button></div>";
   if (grOn() && isAct(x)) {
     const cg = grAll().c[x.cid], it = cg && x.cmid ? (cg.items || []).find(i => i.cmid === x.cmid) : null, p = it ? grPct(it) : null;
     const meta = it ? [grKind(it), it.w ? t("grW", grNum(it.w)) : "", it.at ? t("grWhen", ago(it.at)) : ""].filter(Boolean).join(" · ") : "";
@@ -8403,6 +8499,12 @@ function notSubmitted(key) {
 }
 window.notSubmitted = notSubmitted;
 /* "still needs work" on a task Moodle counts as submitted (Avraham, 3.12: a partial submission and then an extension): back among the open tasks on every device, until ✓ or undo */
+function setReady(key, on) {
+  P.ready = (P.ready || []).filter(k => k !== key).concat(on ? [key] : []).slice(-100);
+  if (on) P.manual = P.manual.filter(k => k !== key);
+  savePrefs(); useHit(on ? "ready" : "readyOff"); if (motionOk()) flipList(render); else render(); if (!$("#tkSheet").hidden) renderTask();
+  if (on) toast(t("rdyOn"));
+}
 function setRedo(key, on) {
   P.redo = (P.redo || []).filter(k => k !== key).concat(on ? [key] : []).slice(-100);
   if (on) P.manual = (P.manual || []).filter(k => k !== key);
@@ -8420,6 +8522,7 @@ $("#tkSheet").addEventListener("change", e => { const d = e.target.closest("[dat
 $("#tkSheet").addEventListener("click", e => {
   if (e.target.closest("[data-tknotsub]")) { notSubmitted(TK.key); return renderTask(); }
   { const rb = e.target.closest("[data-tkredo]"); if (rb) return setRedo(TK.key, rb.dataset.tkredo === "1"); }
+  { const rb = e.target.closest("[data-tkrdy]"); if (rb) return setReady(TK.key, rb.dataset.tkrdy === "1"); }
   { const gb = e.target.closest("[data-tkgrp]"), x = gb && tkFind(TK.key); if (gb && x) {
     const G = Object.keys(groupsIn(x.cid) || {}), k = grpOf(x.name), mine = gb.dataset.tkgrp === "!" ? (G.length === 2 ? G.find(y => y !== k) : "") : k;
     if (!mine) { $("#tkSheet").hidden = true; openCourse(x.cid); setTimeout(() => { const el = $("#crsGrp"); if (el) el.scrollIntoView({ block: "center", behavior: smoothB() }); }, 120); return; }
@@ -8434,7 +8537,9 @@ $("#tkSheet").addEventListener("click", e => {
   if (g("[data-tkmore]")) { TK.more = true; return renderTask(); }
   if (g("[data-tklist]")) { close(); return gotoTask(k); }
   if ((b = g("[data-tksnz]"))) { const n = Number(b.dataset.tksnz); return snzSet(k, n ? dayStart(nowS()) + n * 86400 + 8 * 3600 : 0); }
-  if (g("[data-tkhide]")) { const was = P.hidden.includes(k); P.hidden = was ? P.hidden.filter(y => y !== k) : [...P.hidden, k]; savePrefs(); render(); if (!was) { close(); toastUndo(t("hidDone"), () => { P.hidden = P.hidden.filter(y => y !== k); savePrefs(); render(); }); } return; }
+  if (g("[data-tkhide]")) { const was = P.hidden.includes(k); setHidden(k, !was); if (!was) { close(); toastUndo(t("hidDone"), () => setHidden(k, false)); } return; }
+  if (g("[data-tkzoff]")) { const x = tkFind(k); if (!x || !x.cid) return; close(); P.zoomOff = [...new Set((P.zoomOff || []).concat(x.cid))]; savePrefs(); useHit("zoomOffTk"); render();
+    return toastUndo(t("zoomOffDone", shortName(x.course)), () => { P.zoomOff = (P.zoomOff || []).filter(c => c !== x.cid); savePrefs(); render(); }); }
   if (g("[data-tkmine]")) { const x = tkFind(k); close(); if (x && x.mine) openMine(x.mine); return; }
   if (g("[data-tksoc]")) { close(); return socEnsure(() => SOC.intro(true)); }
 });
@@ -9349,7 +9454,6 @@ $("#sMenu").addEventListener("click", e => {
   if (g) { const id = g.dataset.sug, s = suggestions().find(y => y.id === id); LS.set("sugSeen", [...new Set(LS.get("sugSeen", []).concat(id))]); useHit("sug_" + id); renderSug(); if (s) { $("#sheet").hidden = true; s.go(); } return; }
   const b = e.target.closest("[data-go]"); if (b) { setPage(b.dataset.go); V.spMenu = true; } });
 $("#sBack").onclick = () => setPage("");
-$("#oldHide").onchange = e => { P.old_hide = e.target.checked; savePrefs(); render(); renderSheet(); };
 $("#cdx").onchange = e => { P.cdx = e.target.checked; savePrefs(); render(); };
 $("#calWhat").addEventListener("click", e => { const b = e.target.closest("[data-cw]"); if (!b) return; const c = calCfg(); c[b.dataset.cw] = !c[b.dataset.cw]; useHit("calw_" + b.dataset.cw); calWhatSave(c); });
 $("#calCrs").addEventListener("change", e => { const id = Number(e.target.dataset.cwc); if (!id) return; const c = calCfg(), off = new Set(c.off || []); e.target.checked ? off.delete(id) : off.add(id); c.off = [...off]; useHit("calw_crs"); calWhatSave(c); });
@@ -9465,9 +9569,9 @@ $("#list").addEventListener("click", e => {
   const x = e.target.closest("[data-hide]");
   if (x) {
     const k = x.dataset.hide, was = P.hidden.includes(k);
-    P.hidden = was ? P.hidden.filter(y => y !== k) : [...P.hidden, k]; savePrefs(); render();
+    setHidden(k, !was);
     if (!was) {
-      toastUndo(t("hidDone"), () => { P.hidden = P.hidden.filter(y => y !== k); savePrefs(); render(); });
+      toastUndo(t("hidDone"), () => setHidden(k, false));
       // a Zoom meeting comes back every week (Avigail, 24.11: "it shows a Zoom class for linear algebra, we only study in class"): offer the whole course
       const z = V.data && V.data.tasks.find(y => y.key === k);
       if (z && z.type === "zoom" && z.cid) { const b = document.createElement("button"); b.textContent = t("zoomOffAll", shortName(z.course)); b.className = "tzoom";
@@ -9491,9 +9595,14 @@ $("#list").addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => { const c = e.target.closest && e.target.closest('span.crsl[data-crs]'); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openCourse(Number(c.dataset.crs)); } });
 $("#list").addEventListener("keydown", e => { const n = e.target.closest && e.target.closest(".tname[data-tk]"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openTask(n.dataset.tk); } });
+/* hide / show a task; a Zoom class takes its whole weekly series with it */
+function setHidden(k, on) {
+  const z = tkFind(k), zs = z && z.zact ? [z.zact] : [], all = V.data && zs.length ? V.data.tasks.filter(y => y.zact === z.zact).map(y => y.key) : [k];
+  P.hidden = on ? [...new Set(P.hidden.concat(all, zs))] : P.hidden.filter(y => !all.includes(y) && !zs.includes(y) && y !== k); savePrefs(); render();
+}
 function toggleDone(k, hit, from) {
   const was = P.manual.includes(k), left = todayLeft();
-  P.manual = was ? P.manual.filter(y => y !== k) : [...P.manual, k]; savePrefs(); useHit(hit);
+  P.manual = was ? P.manual.filter(y => y !== k) : [...P.manual, k]; if (!was && (P.ready || []).includes(k)) P.ready = P.ready.filter(y => y !== k); savePrefs(); useHit(hit);
   if (!was && from && motionOk()) {          // the ✓ pops and bursts in the course colour, then the list closes the gap
     from.classList.add("on", "pop"); burst(from); try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
     setTimeout(() => { flipList(render); if (left > 0 && todayLeft() === 0) confetti(); }, 280);
@@ -9503,6 +9612,9 @@ function toggleDone(k, hit, from) {
       clearTimeout(toggleDone.ask); P.manual = P.manual.filter(y => y !== k); savePrefs(); if (motionOk()) flipList(render); else render();
       const q = $("#socTime"); if (q && !q.hidden) sheetClose(q);          // Pnina, 30.11: "undo" left "how long did it take?" open
     });
+    // a Moodle task that still needs uploading: "not submitted yet" keeps it in the list as ready to submit (Savion)
+    { const x = tkFind(k); if (readyAble(x)) { const b = document.createElement("button"); b.textContent = t("rdyNot");
+      b.onclick = () => { toastHide(); clearTimeout(toggleDone.ask); const q = $("#socTime"); if (q && !q.hidden) sheetClose(q); setReady(k, true); }; $("#toast").append(b); } }
     // "how long did it take?" waits until the ✓ and the list have moved (Pnina, 30.11: it covered the whole animation), and not at all if undone by then
     if (socOn()) { clearTimeout(toggleDone.ask); toggleDone.ask = setTimeout(() => { if (P.manual.includes(k)) socEnsure(() => SOC.askTime(k, "done")); }, from && motionOk() ? 1100 : 0); }
   }
@@ -9817,7 +9929,7 @@ window.addEventListener("online", () => { if (M.token) refresh(); });
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   const hadSw = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").catch(() => {});
-  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "updated") showUpd(); if (e.data && e.data.type === "openTask") openTaskSoon(e.data.key); if (e.data && e.data.type === "openFbt" && fbtList().some(x => x.id === e.data.id)) { useHit("fbtNotif"); openFbt(e.data.id); } if (e.data && e.data.type === "openFba" && /^[a-f0-9]{24}$/.test(e.data.id || "") && socOn()) socEnsure(() => SOC.openAdmin("fb:" + e.data.id)); });
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "updated") showUpd(); if (e.data && e.data.type === "openTask") openTaskSoon(e.data.key); if (e.data && e.data.type === "fbtPush") fbtPoll(true); if (e.data && e.data.type === "openFbt" && fbtList().some(x => x.id === e.data.id)) { useHit("fbtNotif"); openFbt(e.data.id); } if (e.data && e.data.type === "openFba" && /^[a-f0-9]{24}$/.test(e.data.id || "") && socOn()) socEnsure(() => SOC.openAdmin("fb:" + e.data.id)); });
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSw) showUpd(); });
 }
 function showUpd(line) {
