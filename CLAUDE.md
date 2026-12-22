@@ -23,4 +23,5 @@ The owner is Meir. Read `CONTRIBUTING.md` (Hebrew) for the human workflow; the r
 - Storage: `LS` (localStorage with the `mtb_` prefix in beta). Settings live in `P` and are saved with `savePrefs()`; keys in `SYNC_KEYS` sync between the user's devices through their own Moodle private files.
 - Moodle calls: `call(wsfunction, params)`. Rendering: `render()`; the overview is a grid of cards (`DASH_CARDS`, `CARD_SZ`, `widgetOf`, `layoutDash`).
 - The community (`beta/social.js`) talks to the server through `pushUrl()` + `/social/*`.
+- Usage stats: every new button or feature gets a `useHit("<key>")` count (or `navHit(what, from)` when it can be opened from more than one place), and the key gets a Hebrew name in `STATS.md`. Counts are numbers only: never put names, text, course ids or the token in a key. Read `STATS.md` first.
 - Test on a phone width (~400px) and a computer width, light and dark, in Hebrew (RTL) and English (LTR).

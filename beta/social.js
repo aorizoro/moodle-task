@@ -4,7 +4,7 @@
    the Moodle token never leaves the device. The server is the same Cloudflare worker as the notifications (/social/…). */
 (() => {
 "use strict";
-const SOC_V = "1.11.0-beta.13";
+const SOC_V = "1.11.0-beta.26";
 const MIN_N = 1;                                                   // reports needed before an average is shown
 const HOURS = [[0.5, "zap", "h1"], [2, "timer", "h2"], [4.5, "book-open", "h3"], [8, "flame", "h4"], [12, "skull", "h5"]];   // [hours, icon, label]
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
@@ -57,7 +57,7 @@ Object.assign(I18N.he, {
   chatBtn: "דיון", chatCourse: "הצ'אט של הקורס", chatT: "דיון", chatTC: "הצ'אט של הקורס", chatPh: "כתוב הודעה…", chatEmpty: "עוד אין כאן הודעות. שאלה, טיפ או תשובה – תהיה הראשון!",
   chatDel: "ההודעה נמחקה", mmCopy: "העתקה", mmCopied: "ההודעה הועתקה", mmShare: "שיתוף", mmHint: "טיפ: לחיצה ארוכה על הודעה פותחת תפריט – תגובה, העתקה, שמירה ועוד", mmMenu: "פעולות על ההודעה", chatReply: "הגב", chatReplyTo: n => "תגובה ל" + n, chatStar: "מועיל", chatStarT: "סמן כתשובה מועילה (\u2066+2\u2069 לכותב)", chatStarred: "סימנת כמועיל ★", chatDelQ: "למחוק את ההודעה?",
   chatReact: "הוסף תגובה", chatsT: "צ'אטים ודיונים", chatsBtn: "צ'אטים", chatsNone: "עוד אין דיונים בקורסים שלך", chatMsgs: n => n + " הודעות", chatYou: "את/ה",
-  lgStar: (f, r) => f + " סימן את התשובה שלך כמועילה" + (r ? " ב״" + r + "״" : ""),
+  lgStar: (f, r) => f + " סימן את התשובה שלך כמועילה" + (r ? " ב״" + r + "״" : ""), lgStarO: r => "תשובה סומנה כמועילה" + (r ? " ב״" + r + "״" : ""),
   chvT: "צ'אטים", chvHint: "לכל קורס יש צ'אט כללי, ולכל מטלה בקורס יש דיון משלה.", chvSearch: "חיפוש קורס או מטלה", chvGeneral: "הצ'אט הכללי של הקורס", chvGeneralSub: "שאלות, עדכונים ותיאומים לכל הקורס",
   chvTasks: n => "דיונים במטלות" + (n ? " (" + n + ")" : ""), chvMore: n => "עוד " + n + " מטלות", chvLess: "פחות", chvNoMsg: "אין הודעות עדיין · אפשר לפתוח", chvDue: d => "הגשה " + d, chvNone: "לא נמצאו קורסים או מטלות",
   chvUnread: n => n + " חדשות", chvFUn: "לא נקראו", chvReadAll: "✓ סימון הכל כנקרא", chBread: "הצ'אט הכללי", chDisc: "דיון במטלה",
@@ -107,7 +107,7 @@ Object.assign(I18N.en, {
   chatBtn: "Discuss", chatCourse: "Course chat", chatT: "Discussion", chatTC: "Course chat", chatPh: "Write a message…", chatEmpty: "No messages yet. A question, a tip or an answer – be the first!",
   chatDel: "Message deleted", mmCopy: "Copy", mmCopied: "Message copied", mmShare: "Share", mmHint: "Tip: press and hold a message for a menu – reply, copy, save and more", mmMenu: "Message actions", chatReply: "Reply", chatReplyTo: n => "Replying to " + n, chatStar: "Helpful", chatStarT: "Mark as a helpful answer (+2 to the writer)", chatStarred: "Marked helpful ★", chatDelQ: "Delete this message?",
   chatReact: "React", chatsT: "Chats & discussions", chatsBtn: "Chats", chatsNone: "No discussions in your courses yet", chatMsgs: n => n + " messages", chatYou: "you",
-  lgStar: (f, r) => f + " marked your answer helpful" + (r ? " in “" + r + "”" : ""),
+  lgStar: (f, r) => f + " marked your answer helpful" + (r ? " in “" + r + "”" : ""), lgStarO: r => "An answer was marked helpful" + (r ? " in “" + r + "”" : ""),
   chvT: "Chats", chvHint: "Every course has a general chat, and every task in it has its own discussion.", chvSearch: "Search a course or task", chvGeneral: "The course’s general chat", chvGeneralSub: "Questions, updates and plans for the whole course",
   chvTasks: n => "Task discussions" + (n ? " (" + n + ")" : ""), chvMore: n => n + " more tasks", chvLess: "Less", chvNoMsg: "No messages yet · open it", chvDue: d => "Due " + d, chvNone: "No course or task found",
   chvUnread: n => n + " new", chvFUn: "Unread", chvReadAll: "✓ Mark all as read", chBread: "General chat", chDisc: "Task discussion",
@@ -158,7 +158,7 @@ Object.assign(I18N.fr, {
   chatBtn: "Discuter", chatCourse: "Chat du cours", chatT: "Discussion", chatTC: "Chat du cours", chatPh: "Écrire un message…", chatEmpty: "Pas encore de messages. Une question, une astuce, une réponse – lancez-vous !",
   chatDel: "Message supprimé", mmCopy: "Copier", mmCopied: "Message copié", mmShare: "Partager", mmHint: "Astuce : un appui long sur un message ouvre un menu – répondre, copier, enregistrer…", mmMenu: "Actions sur le message", chatReply: "Répondre", chatReplyTo: n => "En réponse à " + n, chatStar: "Utile", chatStarT: "Marquer comme réponse utile (+2 pour l’auteur)", chatStarred: "Marqué utile ★", chatDelQ: "Supprimer ce message ?",
   chatReact: "Réagir", chatsT: "Chats et discussions", chatsBtn: "Chats", chatsNone: "Pas encore de discussions dans vos cours", chatMsgs: n => n + " messages", chatYou: "vous",
-  lgStar: (f, r) => f + " a marqué votre réponse comme utile" + (r ? " dans « " + r + " »" : ""),
+  lgStar: (f, r) => f + " a marqué votre réponse comme utile" + (r ? " dans « " + r + " »" : ""), lgStarO: r => "Une réponse a été marquée utile" + (r ? " dans « " + r + " »" : ""),
   chvT: "Chats", chvHint: "Chaque cours a un chat général, et chaque devoir du cours a sa propre discussion.", chvSearch: "Chercher un cours ou un devoir", chvGeneral: "Le chat général du cours", chvGeneralSub: "Questions, nouvelles et organisation pour tout le cours",
   chvTasks: n => "Discussions des devoirs" + (n ? " (" + n + ")" : ""), chvMore: n => n + " devoirs de plus", chvLess: "Moins", chvNoMsg: "Pas encore de messages · ouvrir", chvDue: d => "À rendre " + d, chvNone: "Aucun cours ni devoir trouvé",
   chvUnread: n => n + " nouveaux", chvFUn: "Non lus", chvReadAll: "✓ Tout marquer comme lu", chBread: "Chat général", chDisc: "Discussion du devoir",
@@ -373,10 +373,17 @@ function offers(kind, now) {
   const added = new Set(ST.ov.added || []), ign = P.soc_ign || [], out = [];
   const have = new Set((P.xq || []).map(q => q.from).concat((P.mine || []).map(m => m.from)).filter(Boolean));
   const mineSids = new Set((P.xq || []).map(q => q.sid).concat((P.mine || []).map(m => m.sid)).filter(Boolean));
+  /* the same thing already in my list under another share (or added by hand): same course and day – a quiz, or a task of the same name.
+     Real use, 23.12: "X shared a task: בוחן בדידה… · 5.1" while that course's 5.1 quiz was already there */
+  const nm = x => String(x || "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
+  const myQ = new Set((P.xq || []).map(q => q.cid + "|" + String(q.at || "").slice(0, 10)));
+  const myT = new Set((P.mine || []).map(m => m.cid + "|" + (m.due ? ymd(m.due) : "") + "|" + nm(m.title)));
+  const quizLike = x => /בוחן|מבחן|בחינה|מועד|quiz|exam|test|midterm/i.test(x || "");
+  const dupOf = (s, cid) => { const day = ymd(s.at); return s.kind === "xq" ? myQ.has(cid + "|" + day) : myT.has(cid + "|" + day + "|" + nm(s.d && s.d.n)) || (quizLike(s.d && s.d.n) && myQ.has(cid + "|" + day)); };
   for (const c of myCourses()) {
     const cd = cdata(c.id); if (!cd) continue;
     for (const s of cd.sh || []) {
-      if (s.kind !== kind || isMe(s.uid) || mineSids.has(s.id) || muted(s.uid) || !audOk(s) || ign.includes(s.id) || added.has(s.id) || have.has(s.id) || s.at < now - DAY) continue;
+      if (s.kind !== kind || isMe(s.uid) || mineSids.has(s.id) || muted(s.uid) || !audOk(s) || ign.includes(s.id) || added.has(s.id) || have.has(s.id) || s.at < now - DAY || dupOf(s, c.id)) continue;
       out.push(Object.assign({ cid: c.id, cname: shortName(c.name) }, s));
     }
   }
@@ -578,11 +585,11 @@ function chatTitle(cid, tk) {
   if (tk === "c") { const c = courseOf(cid); return c ? shortName(c.name) : ""; }
   const x = V.data && V.data.tasks.find(y => y.key === tk); return x ? x.name : thInfo(cid, tk).ref;
 }
-function openChat(cid, tk) {
+function openChat(cid, tk, jump) {          // jump: a message to scroll to and light up ("to the message" in the files list and the saved ones)
   if (matchMedia("(pointer: coarse)").matches && !LS.get("mmHint", false)) { LS.set("mmHint", true); setTimeout(() => toast(t("mmHint"), 6000), 900); }
   const c = courseOf(cid), title = chatTitle(cid, tk);
   if (ST.chat && ST.chat.timer) clearInterval(ST.chat.timer);
-  ST.chat = { cid, tk, title, ver: null, msgs: [], reply: 0, file: null };
+  ST.chat = { cid, tk, title, ver: null, msgs: [], reply: 0, file: null, jump: jump || 0 };
   const x = tk !== "c" && V.data ? V.data.tasks.find(y => y.key === tk) : null;
   const el = sheet("socChat", "<h3><span>" + (tk === "c" ? icT("chatTC", t("chatTC")) : ic("message-circle", "lic") + esc(title)) + "</span>" + xbtn() + '</h3><div class="schsub" style="--c:' + colorOf(cid) + '"><i></i>' + (c ? '<button class="bc" data-crs="' + cid + '"><bdi>' + esc(shortName(c.name)) + "</bdi></button>" : '<bdi class="bc"></bdi>') +
     '<span class="sep">›</span>' + (tk === "c" ? "<span>" + esc(t("chBread")) + "</span>" : "<span>" + esc(x ? typeLabel(x) : t("chDisc")) + "</span>" + chSubChip(x) + (x && x.due ? '<span class="sep">·</span><span>' + esc(t("chvDue", shortDate(x.due))) + "</span>" : "") + (x ? '<button class="link schtk" data-tkgo="' + esc(x.key) + '">' + esc(t("tkPageBtn")) + "</button>" : "")) + '<button class="link schfl" data-socfiles="' + cid + '">' + ic("library", "lic") + esc(t("fList")) + "</button>" +
@@ -630,7 +637,10 @@ function drawChat() {
       (!m.del && m.stars && (m.sb || []).length ? '<div class="ssb">' + ic("star") + "<span>" + esc(t("chatStarBy", m.sb.map(n => isMeName(n) ? t("chatYou") : n || t("lgSomeone")).join(", "))) + "</span></div>" : "") + "</div>";
   }).join("") : '<div class="hint schempty">' + esc(t("chatEmpty")) + "</div>";
   el.dataset.drawn = "1";
-  if (atEnd) el.scrollTop = el.scrollHeight;
+  const jm = ch.jump && document.getElementById("sm" + ch.jump);
+  if (ch.jump) ch.jump = 0;
+  if (jm) { jm.scrollIntoView({ block: "center" }); jm.classList.add("hl"); setTimeout(() => jm.classList.remove("hl"), 2400); }
+  else if (atEnd) el.scrollTop = el.scrollHeight;
 }
 function setReply(id) {
   const ch = ST.chat, m = ch && ch.msgs.find(x => x.id === id), el = $("#socRep"); if (!el) return;
@@ -781,7 +791,7 @@ function drawFiles() {
       .filter(([k]) => !k || n(k)).map(([k, l]) => '<button class="chip' + (F.k === k ? " on" : "") + '" data-socflk="' + k + '">' + esc(l) + "</button>").join("") + "</div>" +
       (F.L.length > 1 ? '<div class="sflf sfls">' + [[0, "fSortNew"], [1, "fSortTop"]].map(([v, k]) => '<button class="chip' + (!!F.top === !!v ? " on" : "") + '" data-sflsort="' + v + '">' + esc(t(k)) + "</button>").join("") + "</div>" : "") : "") +
     (L.length ? L.map(f => '<div class="sfr">' + attHTML({ id: f.id, n: f.n, s: f.s, t: f.t, k: f.k }) + '<div class="sfm"><span>' + (isMe(f.uid) ? esc(t("chatYou")) : nameBtn(f.uid, f.who)) + " · " + esc(msgTime(f.at)) +
-      " · " + esc(f.tk === "c" ? t("fInChat") : t("fInTask", f.ref || t("chDisc"))) + '</span>' + star(f) + '<button class="link" data-socchat="' + F.cid + "|" + esc(f.tk) + '">' + esc(t("fToChat")) + "</button></div></div>").join("")
+      " · " + esc(f.tk === "c" ? t("fInChat") : t("fInTask", f.ref || t("chDisc"))) + '</span>' + star(f) + '<button class="link" data-socchat="' + F.cid + "|" + esc(f.tk) + "|" + (Number(f.mid) || 0) + '">' + esc(t("fToChat")) + "</button></div></div>").join("")
       : '<div class="hint">' + esc(t("fListNone")) + "</div>") +
     '<div class="hint sfh">' + icT("fHint", t("fHint")) + (F.mine && F.mine.used ? "<br>" + esc(t("fMine", Math.round(F.mine.used / 1048576 * 10) / 10, Math.round(F.mine.max / 1048576))) : "") + "</div>";
 }
@@ -905,7 +915,8 @@ async function openUser(uid) {
   sheet("socUser", "<h3><span>" + esc(t("socLoading")) + "</span>" + xbtn() + "</h3>");
   let r; try { r = await api("user", { who: uid }); } catch (e) { $("#socUser .box").innerHTML = "<h3><span></span>" + xbtn() + '</h3><div class="hint">' + esc(t("socNet")) + "</div>"; return; }
   const u = r.u, me = isMe(u.uid), uf = femOf(u.uid, u.camp), rk = rankOf(u.all, uf);
-  const desc = l => l.kind === "add" ? t("lgAdd", l.fname || t("lgSomeone"), l.ref) : l.kind === "time" ? t("lgTime", l.ref) : l.kind === "wa" ? t("lgWa") : l.kind === "star" ? t("lgStar", l.fname || t("lgSomeone"), l.ref) : l.kind === "admin" ? t("lgAdmin", l.ref) : l.kind;
+  /* someone else's card: who starred or added their things is theirs to know (the 1.7 rule – only the writer sees who starred), and "your answer" was the wrong person */
+  const desc = l => l.kind === "add" ? t("lgAdd", (me && l.fname) || t("lgSomeone"), l.ref) : l.kind === "time" ? t("lgTime", l.ref) : l.kind === "wa" ? t("lgWa") : l.kind === "star" ? (me ? t("lgStar", l.fname || t("lgSomeone"), l.ref) : t("lgStarO", l.ref)) : l.kind === "admin" ? t("lgAdmin", l.ref) : l.kind;
   const day = ms => { try { return new Date(ms).toLocaleString(t("locale"), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
   $("#socUser .box").innerHTML = "<h3><span><bdi>" + esc(u.name) + "</bdi>" + (me ? " (" + esc(t("socYou")) + ")" : "") + "</span>" + xbtn() + "</h3>" +
     '<div class="sprofcard"><div class="sav">' + esc((u.name || "?").trim().charAt(0)) + '</div><div><div class="hint">' + esc(profLine(u.deg, u.yr)) + "</div>" + rankTag(u.all, uf) +
@@ -1108,7 +1119,7 @@ function openSaved() {
     (L.length ? L.map(x => '<div class="svi"' + (x.cid ? ' style="--c:' + colorOf(x.cid) + '"' : "") + '><div class="svh">' + (x.note ? "<b>" + esc(t("svNoteT")) + "</b>" : "<b><bdi>" + esc(x.ttl || "") + "</bdi></b>" + (x.cn && x.tk !== "c" ? " · <bdi>" + esc(x.cn) + "</bdi>" : "")) + "</div>" +
       (x.att ? attHTML(x.att) : "") + (x.b ? '<div class="svb">' + linkify(esc(x.b)) + "</div>" : "") +
       '<div class="svf"><small>' + (x.note ? esc(msgTime(x.sv)) : "<bdi>" + esc(x.n || "") + "</bdi> · " + esc(msgTime(x.at))) + "</small>" +
-      (x.note ? "" : '<button class="link" data-socchat="' + x.cid + "|" + esc(x.tk) + '">' + esc(t("svTo")) + "</button>") +
+      (x.note ? "" : '<button class="link" data-socchat="' + x.cid + "|" + esc(x.tk) + "|" + (Number(x.mid) || 0) + '">' + esc(t("svTo")) + "</button>") +
       '<button class="sic" data-socsvdel="' + esc(x.k) + '" aria-label="' + esc(t("svDel")) + '" title="' + esc(t("svDel")) + '">' + ic("trash-2") + "</button></div></div>").join("")
       : '<p class="hint">' + esc(t("svNone")) + "</p>"));
 }
@@ -1160,8 +1171,8 @@ document.addEventListener("click", e => {
   if ((b = g("[data-socwasave]"))) return saveWa(Number(b.dataset.socwasave), false);
   if ((b = g("[data-socwadel]"))) return saveWa(Number(b.dataset.socwadel), true);
   if ((b = g("[data-socmute]"))) return toggleMute(b.dataset.socmute, b.dataset.n);
-  if ((b = g("[data-socboard]"))) { if (b.closest("#socUser")) close("socUser"); return openBoard(b.dataset.socboard ? Number(b.dataset.socboard) : undefined); }   // from "my points", a course goes to its leaderboard
-  if ((b = g("[data-socme]"))) return P.soc_id && openUser(P.soc_id.uid);
+  if ((b = g("[data-socboard]"))) { if (window.navHit) navHit("board", fromOf(b)); if (b.closest("#socUser")) close("socUser"); return openBoard(b.dataset.socboard ? Number(b.dataset.socboard) : undefined); }   // from "my points", a course goes to its leaderboard
+  if ((b = g("[data-socme]"))) { if (window.navHit) navHit("mypts", fromOf(b)); return P.soc_id && openUser(P.soc_id.uid); }
   if ((b = g("[data-socjoin]"))) return intro(true);
   if ((b = g("[data-socjoinnow]"))) return join();
   if ((b = g("[data-socsh]"))) { const [k, id] = b.dataset.socsh.split("|");
@@ -1176,8 +1187,8 @@ document.addEventListener("click", e => {
   if ((b = g("[data-soccamp]"))) return setCamp(b.dataset.soccamp);
   if ((b = g("[data-socsvadd]"))) return addNote();
   if ((b = g("[data-socsvdel]"))) return delSaved(b.dataset.socsvdel);
-  if ((b = g("[data-socchat]"))) { e.preventDefault(); close("socNote"); close("socFiles"); close("socSaved"); const i = b.dataset.socchat.indexOf("|"); return openChat(Number(b.dataset.socchat.slice(0, i)), b.dataset.socchat.slice(i + 1)); }
-  if ((b = g("[data-socchats]"))) { $$(".sheet").forEach(x => x.hidden = true); setView("chat"); render(); window.scrollTo(0, 0); return; }
+  if ((b = g("[data-socchat]"))) { e.preventDefault(); close("socNote"); close("socFiles"); close("socSaved"); const [cid, tk, mid] = b.dataset.socchat.split("|"); return openChat(Number(cid), tk, Number(mid) || 0); }
+  if ((b = g("[data-socchats]"))) { if (window.navHit) navHit("chat", fromOf(b)); $$(".sheet").forEach(x => x.hidden = true); setView("chat"); render(); window.scrollTo(0, 0); return; }
   if ((b = g("[data-chf]"))) { ST.chf = b.dataset.chf; if (ST.chf !== "un") LS.set("socChF", ST.chf); else useHit("socUnFilter"); return chatView(); }
   if (g("[data-chreadall]")) { for (const c of myCourses()) { const cd = cdata(c.id); if (cd && cd.th) for (const tk in cd.th) if (unread(c.id, tk)) markSeen(c.id, tk, thInfo(c.id, tk).n); } useHit("socReadAll"); ST.chf = LS.get("socChF", "act"); renderTop(nowS()); return chatView(); }
   if ((b = g("[data-socsend]"))) return sendMsg();
@@ -1347,7 +1358,7 @@ html[dir=rtl] .sm{border-radius:16px 16px 4px 16px}html[dir=rtl] .sm.me{border-r
 .smh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:calc(13px*var(--tz))}.smh small{color:var(--muted);font-size:calc(11px*var(--tz))}.smh .srk{font-size:calc(10.5px*var(--tz));padding:1px 6px;margin:0}
 .smb{white-space:pre-wrap;word-break:break-word;font-size:calc(15px*var(--tz));line-height:1.45;margin-top:2px}.smb.del{color:var(--muted);font-style:italic}
 .smb a{color:var(--accent-t);word-break:break-all}
-.sq{font-size:calc(12.5px*var(--tz));color:var(--muted);border-inline-start:3px solid var(--accent);padding:2px 8px;margin:4px 0;border-radius:4px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.sq{font-size:calc(12.5px*var(--tz));color:var(--muted);border-inline-start:3px solid var(--accent);padding:2px 8px;margin:4px 0;border-radius:4px;background:color-mix(in srgb,var(--accent) 6%,transparent);overflow-wrap:anywhere;overflow:hidden}
 .smf{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
 .sre{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:1px 8px;font-size:calc(13px*var(--tz))}.sre.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card))}
 .sstar{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:1px 8px;font-size:calc(12px*var(--tz));font-weight:600;color:var(--muted)}
@@ -1363,6 +1374,7 @@ html[dir=rtl] .sm{border-radius:16px 16px 4px 16px}html[dir=rtl] .sm.me{border-r
 .svf{display:flex;align-items:center;gap:10px}.svf small{flex:1;color:var(--muted)}
 .smenu{position:fixed;z-index:9999;min-width:200px;max-width:min(300px,calc(100vw - 16px));background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:6px;animation:smin .16s var(--e-out,ease-out)}
 @keyframes smin{from{opacity:0;transform:scale(.94)}}
+.sm.hl{box-shadow:0 0 0 2px var(--accent);transition:box-shadow .3s}
 .smenu .smemo{display:flex;justify-content:space-between;gap:2px;padding:2px 2px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}.smenu .smemo button{border:0;background:none;font-size:calc(22px*var(--tz));min-width:40px;min-height:40px;border-radius:12px}
 .smenu > button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:inherit;font:inherit;font-size:calc(15px*var(--tz));padding:10px 12px;min-height:44px;border-radius:10px;text-align:start}.smenu > button .i{width:18px;height:18px;color:var(--muted)}
 .smenu > button:hover,.smenu > button:focus-visible,.smenu .smemo button:hover{background:var(--row)}.smenu > button.danger,.smenu > button.danger .i{color:var(--danger,#d63031)}
@@ -1456,5 +1468,5 @@ html[dir=ltr] .chhead{background:linear-gradient(to right,color-mix(in srgb,var(
 `;
 document.head.appendChild(css);
 
-window.SOC = { audOk, adminClaim, openAdmin, isAdmin, fbu: () => (isAdmin() && ST.ov.me.fbu) || 0, postNote, taskSoc, timeBtn, crsLinks, chatView, v: SOC_V, est, badge, examOffers, render: renderTop, afterFetch, askTime, afterSave, unshare, xqShareBtn, mineShare, taskAct, openChat, openChats, card, page, intro, openBoard, openUser, overview };
+window.SOC = { audOk, adminClaim, openAdmin, isAdmin, fbu: () => (isAdmin() && ST.ov.me.fbu) || 0, postNote, taskSoc, timeBtn, crsLinks, chatView, v: SOC_V, est, badge, examOffers, exv: (k, on) => api("exv", { k, on }), exvMine: () => api("exvmine"), render: renderTop, afterFetch, askTime, afterSave, unshare, xqShareBtn, mineShare, taskAct, openChat, openChats, card, page, intro, openBoard, openUser, overview };
 })();

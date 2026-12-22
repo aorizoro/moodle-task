@@ -350,6 +350,14 @@ export class Community extends DurableObject {
       CREATE INDEX IF NOT EXISTS fbm_t ON fbm (t, id);
       CREATE TABLE IF NOT EXISTS fbrl (k TEXT, at INTEGER);
       CREATE TABLE IF NOT EXISTS adeps (uid TEXT PRIMARY KEY, ep TEXT, at INTEGER);`);
+    /* exam dates checked by students on Levnet (Meir, 22.12.2026: "a button that he checked it on Levnet, after 7 checks by different students it says verified by students").
+       k = course code : sitting : the date shown (a changed date starts again from 0); one row per student, only the count leaves the server */
+    this.sql.exec("CREATE TABLE IF NOT EXISTS exv (k TEXT, uid TEXT, at INTEGER, PRIMARY KEY (k, uid))");
+  }
+  exvCounts() {                       // public: how many different students checked each date (no names, no ids)
+    if (this.exvC && this.exvC.at > Date.now() - 60e3) return this.exvC.v;
+    const v = {}; for (const r of this.q("SELECT k, COUNT(*) AS n FROM exv GROUP BY k")) v[r.k] = r.n;
+    this.exvC = { at: Date.now(), v }; return v;
   }
   /* ---------- feedback conversations: the sender's side (no community account, the request's own key) ---------- */
   fbMsgs(id) { return this.q("SELECT id, w, body, at FROM fbm WHERE t = ? ORDER BY id LIMIT 500", id); }
@@ -614,7 +622,7 @@ export class Community extends DurableObject {
         this.sql.exec("DELETE FROM times WHERE uid = ?", a);
         for (const tb of ["msgs", "shares", "notes"]) this.sql.exec(`UPDATE ${tb} SET uid = ? WHERE uid = ?`, b, a);
         this.sql.exec("UPDATE notes SET from_uid = ? WHERE from_uid = ?", b, a);
-        for (const tb of ["adds", "stars", "reacts"]) { this.sql.exec(`UPDATE OR IGNORE ${tb} SET uid = ? WHERE uid = ?`, b, a); this.sql.exec(`DELETE FROM ${tb} WHERE uid = ?`, a); }
+        for (const tb of ["adds", "stars", "reacts", "exv"]) { this.sql.exec(`UPDATE OR IGNORE ${tb} SET uid = ? WHERE uid = ?`, b, a); this.sql.exec(`DELETE FROM ${tb} WHERE uid = ?`, a); }
         this.sql.exec("UPDATE courses SET wa_by = ? WHERE wa_by = ?", b, a);
         this.sql.exec("DELETE FROM users WHERE uid = ?", a);
       });
@@ -673,6 +681,19 @@ export class Community extends DurableObject {
       const gk = this.gdOn(me.uid) ? await this.gdKey() : null;
       return [200, { me: { uid: me.uid, ...this.pts(me.uid), ...(gk && gk.rt && !gk.err ? { gd: GD_MAX } : {}), ...(this.isAdmin(me.uid) ? { admin: true, fbu: this.one("SELECT COUNT(*) AS n FROM fbt t WHERE EXISTS (SELECT 1 FROM fbm m WHERE m.t = t.id AND m.w = 'u' AND m.id > t.aa)").n } : {}) }, c: out, mine, added, notes, merged }];
     }
+    if (op === "exv") {                                     // "I checked this date on Levnet" (on = false takes it back)
+      const k = String(b.k || "");
+      if (!EXV_K.test(k)) return [400, { error: "bad" }];
+      if (b.on === false) this.sql.exec("DELETE FROM exv WHERE k = ? AND uid = ?", k, me.uid);
+      else {
+        if (this.one("SELECT COUNT(*) AS n FROM exv WHERE uid = ?", me.uid).n >= 200) return [429, { error: "many" }];
+        this.sql.exec("INSERT OR IGNORE INTO exv (k, uid, at) VALUES (?, ?, ?)", k, me.uid, now);
+      }
+      this.exvC = null;
+      const mine = this.q("SELECT k FROM exv WHERE uid = ?", me.uid).map(r => r.k);
+      return [200, { n: this.one("SELECT COUNT(*) AS n FROM exv WHERE k = ?", k).n, mine }];
+    }
+    if (op === "exvmine") return [200, { mine: this.q("SELECT k FROM exv WHERE uid = ?", me.uid).map(r => r.k) }];
     const cid = okCid(b.cid) ? String(b.cid) : "";
     if (op === "time") {
       const h = Number(b.h), aid = clip(b.aid, 40);
@@ -1003,12 +1024,15 @@ export class Community extends DurableObject {
         LEFT JOIN courses c ON c.cid = l.cid WHERE l.uid = ? ORDER BY l.at DESC LIMIT 100`, who);
       const by = this.q("SELECT cid, pts FROM tot WHERE uid = ? AND cid != '' AND per = 'all' ORDER BY pts DESC LIMIT 12", who)
         .map(r => ({ cid: r.cid, pts: r.pts, name: (this.one("SELECT name FROM courses WHERE cid = ?", r.cid) || {}).name || "" }));
-      return [200, { u: { uid: u.uid, name: u.name, deg: u.deg, yr: u.yr, camp: u.camp || "", ...p, pos }, log, by }];
+      // someone else's card: no names of who starred or added their things (only the writer sees who starred – the 1.7 rule; real use 23.12)
+      const own = who === me.uid, logOut = own ? log : log.map(l => (l.kind === "star" || l.kind === "add") ? { ...l, fname: null, fuid: null } : l);
+      return [200, { u: { uid: u.uid, name: u.name, deg: u.deg, yr: u.yr, camp: u.camp || "", ...p, pos }, log: logOut, by }];
     }
     return [404, { error: "not found" }];
   }
 }
 const community = env => env.COMMUNITY.get(env.COMMUNITY.idFromName("main"));
+const EXV_K = /^\d{5,7}:[ab]:\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/;   // an exam date a student checked on Levnet: code : sitting : date (and hour)
 
 /* ---------- the HTTP side the app talks to ---------- */
 export default {
@@ -1022,6 +1046,7 @@ export default {
     const path = new URL(req.url).pathname;
     if (req.method === "GET" && path === "/key") return out({ key: (await vapid(env)).pub });
     if (req.method === "GET" && path === "/") return out({ ok: true });
+    if (req.method === "GET" && path === "/exv") return out(await community(env).exvCounts());   // exam dates checked on Levnet: counts only
     if (req.method === "GET" && path === "/zmanim") {
       return out(await zmanim(ctx));
     }        // a public page's times: nothing private, so no origin check

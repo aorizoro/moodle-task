@@ -25,6 +25,7 @@ guide; the rules below are binding for you. (`CLAUDE.md` holds the same rules fo
   (`margin-inline-start`, `inset-inline-end`, `text-align:start`) so both directions work.
 - Storage: `LS` (localStorage, `mtb_` prefix in beta). Settings live in `P` and are saved with `savePrefs()`.
 - Rendering: `render()`; the overview is a grid of cards (`DASH_CARDS`, `CARD_SZ`, `widgetOf`, `layoutDash`).
+- Usage stats: every new button or feature gets a `useHit("<key>")` count (or `navHit(what, from)` when it can be opened from more than one place), and the key gets a Hebrew name in `STATS.md`. Counts are numbers only: never put names, text, course ids or the token in a key. Read `STATS.md` first.
 
 ## Design decisions (read `DESIGN.md` first – binding)
 - Before ANY change to how something looks, read `DESIGN.md` (Hebrew): almost every look in the app was asked for by students, with who and when.
