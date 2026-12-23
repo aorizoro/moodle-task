@@ -2027,6 +2027,23 @@ input[type=text],input[type=search],input[type=password],input[type=tel],input[t
     box-shadow:0 7px 0 -3px var(--card),0 7px 0 -1.5px var(--ink2)!important}
   body.app main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 }
+/* today's plan: ruled lines, round ticks, the minutes on the end */
+.plw .pltot{font-weight:800;padding:0 5px;border-radius:3px;background:linear-gradient(transparent 50%,var(--hl) 50%,var(--hl) 94%,transparent 94%);color:var(--text)}
+.plw .pll{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.plw .plr{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);min-height:44px}
+.plw .plr:last-child{border-bottom:0}
+.plw .plc{all:unset;box-sizing:border-box;flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--c,var(--text));display:grid;place-items:center;cursor:pointer;position:relative}
+.plw .plc::after{content:"";position:absolute;inset:-9px}
+.plw .plc .i{width:15px;height:15px;stroke-width:3}
+.plw .plr.ok .plc{background:var(--c,var(--ok));color:#fff;border-color:var(--c,var(--ok))}
+.plw .pln{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;flex-direction:column;cursor:pointer}
+.plw .pln b{font-weight:700;font-size:calc(14px*var(--tz));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plw .pln small{color:var(--muted);font-size:calc(12px*var(--tz));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plw .plr.ok .pln b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.plw .plm{flex:none;font-weight:800;font-variant-numeric:tabular-nums;font-size:calc(14px*var(--tz))}
+.plw .plr.ok .plm{color:var(--muted)}
+.plw .plok{font-weight:800;font-size:calc(17px*var(--tz));padding:0 6px;background:linear-gradient(transparent 50%,var(--hlm) 50%,var(--hlm) 94%,transparent 94%)}
+.plw .plhint{margin-top:auto;padding-top:6px}
 </style>
 </head>
 <body>
@@ -2158,6 +2175,7 @@ input[type=text],input[type=search],input[type=password],input[type=tel],input[t
       <div id="load"></div>
     </div>
     <div id="zmCard" class="dcard"><div class="ch"><span data-i18n="zmTitle" data-ic="sunrise"></span></div><div id="zmCardBody"></div></div>
+    <div id="planCard" class="dcard"></div>
     <div id="scCard" class="dcard"><div class="ch"><span data-i18n="scTitle" data-ic="zap"></span><button class="link" data-scedit data-i18n="edit"></button></div><div id="scCardBody"></div></div>
     <div id="icsCard" class="dcard dact">
       <div class="ch"><span data-i18n="remTitle" data-ic="bell"></span></div>
@@ -2936,6 +2954,7 @@ const I18N = {
     pctSem: n => n + "% מהסמסטר", examsLbl: "מבחנים",
     semDates: "תאריכי הסמסטר", semHint: "לפי לוח השנה האקדמי של המוסד. מה שתזין כאן גובר על ברירת המחדל.", semStart: "תחילת הסמסטר", semEnd: "יום הלימודים האחרון",
     exStart: "תחילת המבחנים", exEnd: "סוף המבחנים", semAuto: "↺ מחק את מה שהזנתי",
+    planTitle: "התוכנית להיום", planHint: "לפי הזמן שסטודנטים דיווחו על כל מטלה ומתי צריך להגיש", planMin: n => n + " דק׳", planHr: (h, m) => h + ":" + String(m).padStart(2, "0") + " שע׳", planDue: w => "הגשה בעוד " + w, planDueToday: "הגשה היום", planDone: "סיימת את התוכנית להיום", planDoneSub: "מחר נמשיך מכאן", planEmpty: "אין מה להגיש ב-10 הימים הקרובים", planEmptySub: "תהנה מההפסקה", planChk: "סמן שעבדת על זה היום", dcPlan: "התוכנית להיום",
     tabMore: "עוד", tabMoreT: "עוד דברים", mrSub: "קיצורי דרך לדפים שימושיים שלא צריך כל יום", mrOn: "פועל", mrOff: "כבוי", mrg_study: "כלים", mrg_alerts: "תזכורות ויומן", mrg_soc: "קהילה", mrg_app: "האפליקציה", mrg_pages: "דפים", mrg_info: "עזרה ומידע", sbStudy: "לימודים", scTitle: "קיצורים", msc_levnet: "לב נט", msc_tour: "סיור", msc_zm: "זמני תפילות", msc_ai: "שליחה ל-AI", msc_news: "הודעות", msc_fb: "רעיון או באג", scEdit: "בחירת קיצורים", scHint: "סמנו את הדפים והכלים שתרצו במרחק נגיעה מהסקירה (עד 8).", sbTools: "כלים", mpAll: "כל הכלים והקיצורים", mrMoved: "תזכורות, יומן, מראה, סמסטר וחשבון נמצאים עכשיו ב", mrMovedSoc: "הדירוג והנקודות ב", mr_set: "הגדרות", mrd_set: "כל ההגדרות של האפליקציה", mr_exams: "מבחנים", mrd_exams: "הבחנים והמבחנים הקרובים", mr_grades: "ציונים", mrd_grades: "כל הציונים לפי קורס", mr_courses: "קורסים", mrd_courses: "חומרים, קבצים ופעילויות", mr_news: "הודעות", mrd_news: "הודעות המרצים וחדש בקורסים", mr_mine: "משימה אישית", mrd_mine: "להוסיף משימה משלך, עם תאריך, לצד המטלות מהמודל", mr_ai: "שליחה ל-AI", mrd_ai: "כל המטלות, המבחנים והמערכת כטקסט ל-ChatGPT, Gemini, Claude", mr_levnet: "המערכת מהלב נט", mrd_levnet: "ייבוא מערכת השעות מהלב נט, פעם בסמסטר", mr_sem: "תאריכי הסמסטר", mrd_sem: "מתי הסמסטר מתחיל ונגמר ומתי המבחנים", mr_filter: "מה מוצג ברשימה", mrd_filter: "סוגי מטלות, ישנות, מוסתרות ומיון", mr_rem: "תזכורות", mrd_rem: "התראה לפני הגשה, מבחן או שיעור", mr_cal: "סנכרון ליומן", mrd_cal: "המטלות והמבחנים ביומן של גוגל או אפל, מתעדכן לבד", mr_join: "הצטרפות לקהילה", mrd_join: "צ׳אט לכל קורס ומטלה, סיכומים, נקודות ודירוג", mr_board: "טבלת הדירוג", mrd_board: "מי עזר הכי הרבה, כללית ולכל קורס", mr_mypts: "הנקודות והדרגה שלי", mrd_mypts: "יומן הנקודות, הדרגה ומה חסר לבאה", mr_wa: "קבוצות וואטסאפ וקהילה", mrd_wa: "הקבוצות של הקורסים, משתמשים מושתקים והגדרות", mr_dash: "עריכת הסקירה", mrd_dash: "אילו כרטיסים מופיעים, בכמה גודל ובאיזה סדר", mr_look: "מראה וצבעים", mrd_look: "ערכת נושא, צבעים משלך ולוגו", mr_inst: "התקנה כאפליקציה", mrd_inst: "אייקון במסך הבית או בשולחן העבודה", mr_acct: "חשבון וסנכרון", mrd_acct: "סנכרון בין המכשירים, גיבוי והתנתקות", mr_wn: "מה חדש", mrd_wn: "מה השתנה בגרסאות האחרונות", mr_tour: "סיור באפליקציה", mrd_tour: "הסבר קצר מההתחלה", mr_fb: "רעיון או באג", mrd_fb: "לשלוח לאורי מאיר הצעה, בעיה או מחמאה", mr_admin: "ניהול הקהילה", mrd_admin: "נקודות ידניות, כל הצ׳אטים והפעילות", adJoinFirst: "צריך קודם להצטרף לקהילה, ואז לפתוח שוב את הקישור", mr_help: "עזרה", mrd_help: "שאלות נפוצות ופתרון בעיות",
     tabExams: "מבחנים", tabGrades: "ציונים", tabCourses: "קורסים", tabNews: "הודעות", pgGrOn: "להפעיל את הציונים", pgNew: n => n + " חדש", pgChat: "צ׳אט", pgCrsN: n => n + " קורסים פעילים", pgCrsOld: n => "קורסים קודמים (" + n + ")", pgCrsHid: n => n === 1 ? "קורס אחד מוסתר." : n + " קורסים מוסתרים.", pgManage: "ניהול הקורסים", pgAll: "הכל", pgAnn: "הודעות מהמרצים", pgFresh: "חדש בקורסים (שבוע אחרון)", nkSub: "מהחדש לישן, עד חודשיים אחורה", nkAll: "כל הסוגים", nkPick: "סוג עדכון", markShownRead: n => "סמן " + n + " כנקראו", nkAnn: "הודעות", nkFile: "קבצים", nkLink: "קישורים", nkTask: "מטלות ובחנים", nkGrade: "ציונים", nkDue: "מועדים שזזו", nkNone: "אין כאן פריטים מהסוג הזה", ngToday: "היום", ngWeek: "השבוע האחרון", ngMonth: "החודש האחרון", ngOld: "קודם", pgFreshNone: "אין משהו חדש בשבוע האחרון", pgExAdd: "בוחן או מבחן", pgExEdit: "מועדי המבחנים",
     newsTitle: "הודעות מהקורסים", newsNone: "אין הודעות ב-45 הימים האחרונים", newsOff: "לא הצלחתי לטעון הודעות", markAllRead: "סמן הכל כנקרא", newsOpen: "פתח בפורום ↗",
@@ -3196,6 +3215,7 @@ const I18N = {
     pctSem: n => n + "% of the semester", examsLbl: "Exams",
     semDates: "Semester dates", semHint: "From your institution’s academic calendar. What you enter here overrides the default.", semStart: "Semester start", semEnd: "Last day of classes",
     exStart: "Exams start", exEnd: "Exams end", semAuto: "↺ Clear what I entered",
+    planTitle: "Today’s plan", planHint: "From the time students reported for each task and when it’s due", planMin: n => n + " min", planHr: (h, m) => h + ":" + String(m).padStart(2, "0") + " h", planDue: w => "due in " + w, planDueToday: "due today", planDone: "You’ve done today’s plan", planDoneSub: "We’ll pick it up tomorrow", planEmpty: "Nothing due in the next 10 days", planEmptySub: "Enjoy the break", planChk: "Mark that you worked on this today", dcPlan: "Today’s plan",
     tabMore: "More", tabMoreT: "More", mrSub: "Shortcuts to useful pages you don’t need every day", mrOn: "On", mrOff: "Off", mrg_study: "Tools", mrg_alerts: "Reminders & calendar", mrg_soc: "Community", mrg_app: "The app", mrg_pages: "Pages", mrg_info: "Help & info", sbStudy: "Studies", scTitle: "Shortcuts", msc_levnet: "LevNet", msc_tour: "Tour", msc_zm: "Prayer times", msc_ai: "Send to AI", msc_news: "News", msc_fb: "Idea or bug", scEdit: "Choose shortcuts", scHint: "Pick the pages and tools you want one tap away on the overview (up to 8).", sbTools: "Tools", mpAll: "All tools and shortcuts", mrMoved: "Reminders, calendar, look, semester and account are now in", mrMovedSoc: "the leaderboard and points are in", mr_set: "Settings", mrd_set: "All the app’s settings", mr_exams: "Exams", mrd_exams: "Upcoming quizzes and exams", mr_grades: "Grades", mrd_grades: "All grades by course", mr_courses: "Courses", mrd_courses: "Materials, files and activities", mr_news: "Announcements", mrd_news: "Lecturers’ posts and what’s new", mr_mine: "My own task", mrd_mine: "Add a task of your own, with a date, next to Moodle’s", mr_ai: "Send to AI", mrd_ai: "All tasks, exams and timetable as text for ChatGPT, Gemini, Claude", mr_levnet: "Timetable from LevNet", mrd_levnet: "Import your class timetable from LevNet, once a semester", mr_sem: "Semester dates", mrd_sem: "When the semester starts and ends, and the exams", mr_filter: "What the list shows", mrd_filter: "Task types, old and hidden items, sorting", mr_rem: "Reminders", mrd_rem: "A heads-up before a deadline, exam or class", mr_cal: "Calendar sync", mrd_cal: "Tasks and exams in Google or Apple Calendar, kept up to date", mr_join: "Join the community", mrd_join: "A chat for every course and task, summaries, points and boards", mr_board: "Leaderboard", mrd_board: "Who helped most, overall and per course", mr_mypts: "My points & rank", mrd_mypts: "Your points log, rank and what’s left to the next", mr_wa: "WhatsApp groups & community", mrd_wa: "Course groups, muted users and settings", mr_dash: "Edit the overview", mrd_dash: "Which cards show, their size and order", mr_look: "Look & colours", mrd_look: "Theme, your own colours and logo", mr_inst: "Install the app", mrd_inst: "An icon on your home screen or desktop", mr_acct: "Account & sync", mrd_acct: "Sync between devices, backup and sign out", mr_wn: "What’s new", mrd_wn: "What changed in recent versions", mr_tour: "App tour", mrd_tour: "A short walk-through from the start", mr_fb: "Idea or bug", mrd_fb: "Send Ori Meir a suggestion, a problem or a compliment", mr_admin: "Community admin", mrd_admin: "Manual points, all chats and activity", adJoinFirst: "Join the community first, then open the link again", mr_help: "Help", mrd_help: "Common questions and fixes",
     tabExams: "Exams", tabGrades: "Grades", tabCourses: "Courses", tabNews: "News", pgGrOn: "Turn grades on", pgNew: n => n + " new", pgChat: "Chat", pgCrsN: n => n + " active courses", pgCrsOld: n => "Earlier courses (" + n + ")", pgCrsHid: n => n === 1 ? "1 course is hidden." : n + " courses are hidden.", pgManage: "Manage courses", pgAll: "All", pgAnn: "From the lecturers", pgFresh: "New in your courses (last week)", nkSub: "Newest first, going back two months", nkAll: "All kinds", nkPick: "Kind of update", markShownRead: n => "Mark these " + n + " read", nkAnn: "Announcements", nkFile: "Files", nkLink: "Links", nkTask: "Tasks & quizzes", nkGrade: "Grades", nkDue: "Moved deadlines", nkNone: "Nothing of this kind here", ngToday: "Today", ngWeek: "Last 7 days", ngMonth: "Last 30 days", ngOld: "Earlier", pgFreshNone: "Nothing new in the last week", pgExAdd: "Quiz or exam", pgExEdit: "Exam dates",
     newsTitle: "Course announcements", newsNone: "No announcements in the last 45 days", newsOff: "Couldn’t load announcements", markAllRead: "Mark all read", newsOpen: "Open in forum ↗",
@@ -3456,6 +3476,7 @@ const I18N = {
     pctSem: n => n + " % du semestre", examsLbl: "Examens",
     semDates: "Dates du semestre", semHint: "Selon le calendrier académique de l’établissement. Ce que vous saisissez ici remplace la valeur par défaut.", semStart: "Début du semestre", semEnd: "Dernier jour de cours",
     exStart: "Début des examens", exEnd: "Fin des examens", semAuto: "↺ Effacer mes dates",
+    planTitle: "Le plan du jour", planHint: "D’après le temps indiqué par les étudiants pour chaque devoir et la date de remise", planMin: n => n + " min", planHr: (h, m) => h + " h " + String(m).padStart(2, "0"), planDue: w => "à rendre dans " + w, planDueToday: "à rendre aujourd’hui", planDone: "Plan du jour terminé", planDoneSub: "On reprend demain", planEmpty: "Rien à rendre dans les 10 prochains jours", planEmptySub: "Profitez de la pause", planChk: "Indiquer que vous y avez travaillé aujourd’hui", dcPlan: "Plan du jour",
     tabMore: "Plus", tabMoreT: "Plus", mrSub: "Des raccourcis vers des pages utiles dont on n’a pas besoin chaque jour", mrOn: "Activé", mrOff: "Désactivé", mrg_study: "Outils", mrg_alerts: "Rappels et agenda", mrg_soc: "Communauté", mrg_app: "L’application", mrg_pages: "Pages", mrg_info: "Aide et infos", sbStudy: "Études", scTitle: "Raccourcis", msc_levnet: "LevNet", msc_tour: "Visite", msc_zm: "Prières", msc_ai: "Vers l’IA", msc_news: "Annonces", msc_fb: "Idée ou bug", scEdit: "Choisir les raccourcis", scHint: "Choisissez les pages et outils à garder à portée sur l’aperçu (jusqu’à 8).", sbTools: "Outils", mpAll: "Tous les outils et raccourcis", mrMoved: "Rappels, agenda, apparence, semestre et compte sont maintenant dans", mrMovedSoc: "le classement et les points sont dans", mr_set: "Réglages", mrd_set: "Tous les réglages de l’application", mr_exams: "Examens", mrd_exams: "Contrôles et examens à venir", mr_grades: "Notes", mrd_grades: "Toutes les notes par cours", mr_courses: "Cours", mrd_courses: "Supports, fichiers et activités", mr_news: "Annonces", mrd_news: "Messages des enseignants et nouveautés", mr_mine: "Tâche perso", mrd_mine: "Ajouter votre propre tâche, avec une date, à côté de Moodle", mr_ai: "Envoyer à l’IA", mrd_ai: "Devoirs, examens et emploi du temps en texte pour ChatGPT, Gemini, Claude", mr_levnet: "Emploi du temps de LevNet", mrd_levnet: "Importer votre emploi du temps depuis LevNet, une fois par semestre", mr_sem: "Dates du semestre", mrd_sem: "Début et fin du semestre, et les examens", mr_filter: "Ce que montre la liste", mrd_filter: "Types de devoirs, anciens et masqués, tri", mr_rem: "Rappels", mrd_rem: "Une alerte avant une échéance, un examen ou un cours", mr_cal: "Synchro agenda", mrd_cal: "Devoirs et examens dans Google ou Apple Agenda, à jour", mr_join: "Rejoindre la communauté", mrd_join: "Un chat par cours et devoir, résumés, points et classements", mr_board: "Classement", mrd_board: "Qui a le plus aidé, général et par cours", mr_mypts: "Mes points et rang", mrd_mypts: "Journal des points, rang et ce qui manque", mr_wa: "Groupes WhatsApp et communauté", mrd_wa: "Groupes des cours, utilisateurs masqués, réglages", mr_dash: "Modifier l’aperçu", mrd_dash: "Quelles cartes, leur taille et leur ordre", mr_look: "Apparence et couleurs", mrd_look: "Thème, vos couleurs et logo", mr_inst: "Installer l’app", mrd_inst: "Une icône sur l’écran d’accueil ou le bureau", mr_acct: "Compte et synchro", mrd_acct: "Synchro entre appareils, sauvegarde et déconnexion", mr_wn: "Nouveautés", mrd_wn: "Ce qui a changé récemment", mr_tour: "Visite de l’app", mrd_tour: "Une courte présentation depuis le début", mr_fb: "Idée ou bug", mrd_fb: "Envoyer à Ori Meir une idée, un problème ou un compliment", mr_admin: "Gestion de la communauté", mrd_admin: "Points manuels, tous les chats, l’activité", adJoinFirst: "Rejoignez d’abord la communauté, puis rouvrez le lien", mr_help: "Aide", mrd_help: "Questions fréquentes et solutions",
     tabExams: "Examens", tabGrades: "Notes", tabCourses: "Cours", tabNews: "Annonces", pgGrOn: "Activer les notes", pgNew: n => n + " nouv.", pgChat: "Chat", pgCrsN: n => n + " cours actifs", pgCrsOld: n => "Cours précédents (" + n + ")", pgCrsHid: n => n === 1 ? "1 cours masqué." : n + " cours masqués.", pgManage: "Gérer les cours", pgAll: "Tout", pgAnn: "Des enseignants", pgFresh: "Nouveau dans vos cours (7 jours)", nkSub: "Du plus récent au plus ancien, jusqu’à deux mois", nkAll: "Tous les types", nkPick: "Type de mise à jour", markShownRead: n => "Marquer ces " + n + " comme lus", nkAnn: "Annonces", nkFile: "Fichiers", nkLink: "Liens", nkTask: "Devoirs et quiz", nkGrade: "Notes", nkDue: "Échéances déplacées", nkNone: "Rien de ce type ici", ngToday: "Aujourd’hui", ngWeek: "7 derniers jours", ngMonth: "30 derniers jours", ngOld: "Plus ancien", pgFreshNone: "Rien de nouveau cette semaine", pgExAdd: "Contrôle ou examen", pgExEdit: "Dates d’examen",
     newsTitle: "Annonces des cours", newsNone: "Aucune annonce depuis 45 jours", newsOff: "Impossible de charger les annonces", markAllRead: "Tout marquer comme lu", newsOpen: "Ouvrir dans le forum ↗",
@@ -8166,10 +8187,48 @@ function wToday(now) {
   let later = null; if (!nx) for (let i = 1; i <= 14 && !later; i++) { const dt = new Date(nd); dt.setDate(nd.getDate() + i); const dd = dt.getDay(), L = P.tt.filter(x => ttOn(x, dt)).sort((a, b) => hm(a.s) - hm(b.s)); if (L.length) later = { x: L[0], d: dd, i }; }
   return { today, cur, nx, later, m };
 }
+/* ---------- LAB: today's plan (what to work on today so nothing piles up before a deadline) ----------
+   Every open task due in the next 10 days gets its share of today: the time students reported for it (the community's estimate, or a guess by kind)
+   spread over the days left until it's due. A tick = "I worked on it today" (kept for today only); the last tick gets confetti */
+const PLAN_DAYS = 10;
+function planHours(x) { const e = window.SOC && SOC.est ? +SOC.est(x) || 0 : 0; return e > 0 ? e : /^quiz:/.test(x.key) ? 0.75 : /^assign:/.test(x.key) ? 2 : 1; }
+function planDone() { const v = LS.get("planDone", null), k = dayKey(new Date()); return v && v.d === k ? v.k : []; }
+function planToday(d, now) {
+  const d0 = dayStart(now), out = [];
+  for (const x of d.tasks.filter(counted)) {
+    if (isDone(x) || !x.due || x.due < now || x.due > now + PLAN_DAYS * DAY) continue;
+    const last = new Date(x.due * 1000).getHours() < 8 ? dayStart(x.due) - DAY : dayStart(x.due);      // due before 8 in the morning: the night before is the last day to work on it
+    const days = Math.max(1, Math.round((last - d0) / DAY) + 1);
+    const min = Math.min(180, Math.max(15, Math.round(planHours(x) * 60 / days / 15) * 15));
+    out.push({ x, min, today: dayStart(x.due) === d0 });
+  }
+  return out.sort((a, b) => a.x.due - b.x.due);
+}
+const planFmt = m => m < 60 ? t("planMin", m) : t("planHr", Math.floor(m / 60), m % 60);
+function planWidget(K, d, now) {
+  const L = planToday(d, now), done = planDone(), rows = K === "2x2" ? 3 : K === "4x2" ? 4 : 6, show = L.slice(0, rows);
+  if (!L.length) return { a: "", cls: "plw", h: wHead("list-checks", t("planTitle")) + '<div class="wcen"><div class="wemo">' + ic("coffee") + "</div>" + wFit(t("planEmpty"), "wt", 16, 11) + '<div class="wl1">' + esc(t("planEmptySub")) + "</div></div>" };
+  const left = show.filter(r => !done.includes(r.x.key)), tot = left.reduce((a, r) => a + r.min, 0);
+  if (!left.length) return { a: "", cls: "plw pldone", h: wHead("list-checks", t("planTitle")) + '<div class="wcen"><div class="wemo">' + ic("party-popper") + '</div><div class="plok">' + esc(t("planDone")) + '</div><div class="wl1">' + esc(t("planDoneSub")) + "</div></div>" };
+  return { a: "", cls: "plw", h: wHead("list-checks", t("planTitle"), '<span class="pltot">' + esc(planFmt(tot)) + "</span>") + '<div class="pll">' + show.map(r => {
+    const ok = done.includes(r.x.key);
+    return '<div class="plr' + (ok ? " ok" : "") + '" style="--c:' + esc(colorOf(r.x.cid)) + '"><button class="plc" data-plan="' + esc(r.x.key) + '" aria-pressed="' + ok + '" aria-label="' + esc(t("planChk")) + '">' + (ok ? ic("check") : "") + "</button>" +
+      '<button class="pln" data-tk="' + esc(r.x.key) + '"><b><bdi>' + wEsc(r.x.name) + "</bdi></b>" + (K === "2x2" ? "" : "<small><bdi>" + wEsc(shortName(r.x.course)) + "</bdi> · " + esc(r.today ? t("planDueToday") : t("planDue", cdShort(r.x.due - now))) + "</small>") + "</button>" +
+      '<span class="plm">' + esc(planFmt(r.min)) + "</span></div>"; }).join("") + "</div>" + (K === "4x3" ? '<div class="wl1 plhint">' + esc(t("planHint")) + "</div>" : "") };
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-plan]"); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const k = b.dataset.plan, day = dayKey(new Date()), cur = planDone(), on = !cur.includes(k), nx = on ? cur.concat(k) : cur.filter(x => x !== k);
+  LS.set("planDone", { d: day, k: nx }); useHit(on ? "plan_chk" : "plan_unchk");
+  if (on && V.data) { const L = planToday(V.data, nowS()).slice(0, 6); if (L.length && L.every(r => nx.includes(r.x.key))) { try { confetti(); } catch (er) {} } else { try { burst(b); } catch (er) {} } }
+  renderMini();
+}, true);
 function widgetOf(id, w, h, d, now) {
   const rl = d.tasks.filter(counted), open = rl.filter(x => !isDone(x) && x.due), late = open.filter(x => groupOf(x, now) === "late");
   const K = w + "x" + h;
   switch (id) {
+    case "planCard": return planWidget(K, d, now);
     case "hero": {
       const nx = open.filter(x => x.due >= now).sort((a, b) => a.due - b.due)[0];
       if (!nx) return { a: "", h: wHead("alarm-clock", t("upNext")) + '<div class="wcen"><div class="wemo">' + ic("party-popper") + '</div>' + wFit(t("allDone"), "wt", 18, 12) + "</div>" };
@@ -8369,11 +8428,12 @@ const CARD_SZ = {
   icsCard:     { "1x1": "w", "2x1": "w", "4x2": "f" },
   zmCard:      { "1x1": "w", "2x1": "w", "4x1": "w", "2x2": "w", "4x2": "w" },
   scCard:      { "2x1": "w", "4x1": "w", "2x2": "w", "4x2": "w" },
+  planCard:    { "2x2": "w", "4x2": "w", "4x3": "w" },
 };
 const isFull = (id, w, h) => (CARD_SZ[id] || {})[w + "x" + h] === "f";
 const szAllowed = id => SIZES.filter(sz => sz in (CARD_SZ[id] || { "4x2": "f" }));
 const DASH_COLS = { phone: 4, tab: 8, wide: 8 };
-const DASH_SZ0 = { hero: "4x2", stats: "4x2", todayCard: "4x2", examCard: "4x2", semCard: "4x2", weekCard: "4x2", monthCard: "4x4", newsCard: "4x2", aiCard: "4x1", coursesCard: "4x2", gradesCard: "4x3", loadCard: "4x2", icsCard: "4x2", zmCard: "2x1", scCard: "4x1" };
+const DASH_SZ0 = { hero: "4x2", stats: "4x2", todayCard: "4x2", examCard: "4x2", semCard: "4x2", weekCard: "4x2", monthCard: "4x4", newsCard: "4x2", aiCard: "4x1", coursesCard: "4x2", gradesCard: "4x3", loadCard: "4x2", icsCard: "4x2", zmCard: "2x1", scCard: "4x1", planCard: "4x2" };
 const devKind = () => !bigScreen() ? "phone" : matchMedia("(pointer: coarse)").matches ? "tab" : "wide";
 /* place the cards in order, each in the first free spot it fits (top to bottom, start to end). Every card keeps exactly the size picked:
    a space nothing fits into stays empty until the student fills it (Meir's choice – stretching a neighbour made shrinking look like it did nothing) */
@@ -9001,7 +9061,7 @@ $("#aiPrevBtn").onclick = () => aiPrevShow($("#aiText").hidden);
 $("#aiShare").onclick = async () => { useHit("aiShare"); try { await navigator.share({ title: t("aiH"), text: aiText() }); } catch (e) {} };
 
 /* ---------- arrange the overview: the order of its cards, and which are shown ---------- */
-const DASH_CARDS = [{ id: "hero", k: "dcHero", ic: "alarm-clock" }, { id: "stats", k: "dcStats", ic: "chart-column" }, { id: "todayCard", k: "dcToday", ic: "clock" }, { id: "examCard", k: "dcExams", ic: "graduation-cap" }, { id: "semCard", k: "dcSem", ic: "flag" },
+const DASH_CARDS = [{ id: "hero", k: "dcHero", ic: "alarm-clock" }, { id: "planCard", k: "dcPlan", ic: "list-checks" }, { id: "stats", k: "dcStats", ic: "chart-column" }, { id: "todayCard", k: "dcToday", ic: "clock" }, { id: "examCard", k: "dcExams", ic: "graduation-cap" }, { id: "semCard", k: "dcSem", ic: "flag" },
   { id: "weekCard", k: "dcWeek", ic: "calendar-days" }, { id: "monthCard", k: "dcMonth", ic: "calendar-range" }, { id: "newsCard", k: "dcNews", ic: "megaphone" }, { id: "aiCard", k: "dcAi", ic: "bot" }, { id: "coursesCard", k: "dcCourses", ic: "book-open" },
   { id: "gradesCard", k: "dcGrades", ic: "award" }, { id: "loadCard", k: "dcLoad", ic: "layers" }, { id: "icsCard", k: "dcRem", ic: "bell" }, { id: "zmCard", k: "zmTitle", ic: "sunrise" }, { id: "scCard", k: "scTitle", ic: "zap" }];
 /* ready-made choices for the overview (the first time, and any time from "edit the overview") */
@@ -9031,8 +9091,13 @@ function semBack(v) {
   if (off.includes("semCard")) { v.off = off.filter(x => x !== "semCard"); const o = (Array.isArray(v.order) ? v.order : []).filter(x => x !== "semCard"), i = o.indexOf("stats"); o.splice(i >= 0 ? i + 1 : Math.min(1, o.length), 0, "semCard"); v.order = o; }
   v.sz = Object.assign({}, v.sz, { semCard: "4x2" }); savePrefs();
 }
+function planIn(v) {
+  v.plan1 = 1; const o = (Array.isArray(v.order) ? v.order : []).filter(x => x !== "planCard"), i = o.indexOf("hero"); o.splice(i >= 0 ? i + 1 : 0, 0, "planCard"); v.order = o;
+  v.off = (Array.isArray(v.off) ? v.off : []).filter(x => x !== "planCard"); savePrefs();
+}
 function dashCfg() {
   if (P[DK()] && !P[DK()].sem1) semBack(P[DK()]);
+  if (P[DK()] && !P[DK()].plan1) planIn(P[DK()]);
   const ids = DASH_CARDS.map(c => c.id), v = P[DK()] || (DK() === "dash_t" && P.dash_w) || {}, order = (Array.isArray(v.order) ? v.order : []).filter(x => ids.includes(x));
   const sz = {}; for (const id of ids) { const n = v.sz && v.sz[id]; sz[id] = typeof n === "string" && szAllowed(id).includes(n) ? n : id === "hero" && DK() === "dash" ? "4x3" : DASH_SZ0[id]; }   // a phone's "next up" is one row taller, so it fits the greeting, label and date like before
   const late = DASH_LATE.filter(x => !order.includes(x));
