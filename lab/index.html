@@ -2158,6 +2158,11 @@ input[type=text],input[type=search],input[type=password],input[type=tel],input[t
 #crsBox[data-tabs~=grades] details.crss[data-crss=grades],#crsBox[data-tabs~=exams] details.crss[data-crss=exams],#crsBox[data-tabs~=tt] details.crss[data-crss=tt],
 #crsBox[data-tabs~=soc] details.crss[data-crss=soc],#crsBox[data-tabs~=news] details.crss[data-crss=news],#crsBox[data-tabs~=set] details.crss[data-crss=set]{display:block}
 #crsBox[data-tab]:not([data-tab=""]) details.crss > summary{pointer-events:none}
+/* Today on the phone: more air between the cards, the "edit" link quieter */
+@media (max-width:599px){
+  #dash{row-gap:16px!important}
+  .dtop{margin-bottom:12px}
+}
 </style>
 </head>
 <body>
@@ -8370,7 +8375,7 @@ function planToday(d, now) {
 }
 const planFmt = m => m < 60 ? t("planMin", m) : t("planHr", Math.floor(m / 60), m % 60);
 function planWidget(K, d, now) {
-  const L = planToday(d, now), done = planDone(), rows = K === "2x2" ? 3 : K === "4x2" ? 4 : 6, show = L.slice(0, rows);
+  const L = planToday(d, now), done = planDone(), rows = K === "2x2" ? 3 : K === "4x2" ? 3 : 6, show = L.slice(0, rows);
   if (!L.length) return { a: "", cls: "plw", h: wHead("list-checks", t("planTitle")) + '<div class="wcen"><div class="wemo">' + ic("coffee") + "</div>" + wFit(t("planEmpty"), "wt", 16, 11) + '<div class="wl1">' + esc(t("planEmptySub")) + "</div></div>" };
   const left = show.filter(r => !done.includes(r.x.key)), tot = left.reduce((a, r) => a + r.min, 0);
   if (!left.length) return { a: "", cls: "plw pldone", h: wHead("list-checks", t("planTitle")) + '<div class="wcen"><div class="wemo">' + ic("party-popper") + '</div><div class="plok">' + esc(t("planDone")) + '</div><div class="wl1">' + esc(t("planDoneSub")) + "</div></div>" };
@@ -9399,7 +9404,16 @@ function planIn(v) {
   v.plan1 = 1; const o = (Array.isArray(v.order) ? v.order : []).filter(x => x !== "planCard"), i = o.indexOf("hero"); o.splice(i >= 0 ? i + 1 : 0, 0, "planCard"); v.order = o;
   v.off = (Array.isArray(v.off) ? v.off : []).filter(x => x !== "planCard"); savePrefs();
 }
+/* LAB: the phone's Today is one calm column, once – what's due, today's plan, today's classes, exams, news. The numbers moved to the chips under the hello;
+   everything else is one tap away in "edit" (nothing is deleted, only hidden) */
+const CALM = ["hero", "planCard", "todayCard", "examCard", "newsCard", "weekCard"];
+function labCalm(v) {
+  v.calm1 = 1; const all = DASH_CARDS.map(c => c.id);
+  v.order = CALM.concat(all.filter(x => !CALM.includes(x))); v.off = all.filter(x => !CALM.includes(x) && x !== "hero");
+  v.sz = Object.assign({}, v.sz, { planCard: "4x2", todayCard: "4x2", examCard: "4x2", newsCard: "4x2", weekCard: "4x2" }); v.plan1 = 1; savePrefs();
+}
 function dashCfg() {
+  if (DK() === "dash") { if (!P.dash) P.dash = {}; if (!P.dash.calm1) labCalm(P.dash); }
   if (P[DK()] && !P[DK()].sem1) semBack(P[DK()]);
   if (P[DK()] && !P[DK()].plan1) planIn(P[DK()]);
   const ids = DASH_CARDS.map(c => c.id), v = P[DK()] || (DK() === "dash_t" && P.dash_w) || {}, order = (Array.isArray(v.order) ? v.order : []).filter(x => ids.includes(x));
