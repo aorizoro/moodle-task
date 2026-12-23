@@ -4,7 +4,7 @@
    the Moodle token never leaves the device. The server is the same Cloudflare worker as the notifications (/social/…). */
 (() => {
 "use strict";
-const SOC_V = "1.11.0-beta.33";
+const SOC_V = "1.11.0-beta.34";
 const MIN_N = 1;                                                   // reports needed before an average is shown
 const HOURS = [[0.5, "zap", "h1"], [2, "timer", "h2"], [4.5, "book-open", "h3"], [8, "flame", "h4"], [12, "skull", "h5"]];   // [hours, icon, label]
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
@@ -1009,6 +1009,7 @@ async function loadBoard() {
 }
 
 /* ---------- settings: the profile card on top, and the community page ---------- */
+const profSub = () => { const pr = prof(); return [profLine(pr.deg, pr.yr), pr.camp && CAMPL[pr.camp] ? t(CAMPL[pr.camp]) : ""].filter(Boolean).join(" · "); };      // "Computer science · 1st year · Machon Lev", also for the "More" page
 function card() {          // Settings, top row (vote of 23.12, topic 3 ב): who I am, my rank and points – a tap opens the profile and community page
   const el = $("#socCard"); if (!el) return;
   if (!socOn()) { el.innerHTML = ""; return; }
@@ -1479,5 +1480,5 @@ html[dir=ltr] .chhead{background:linear-gradient(to right,color-mix(in srgb,var(
 `;
 document.head.appendChild(css);
 
-window.SOC = { audOk, adminClaim, openAdmin, isAdmin, fbu: () => (isAdmin() && ST.ov.me.fbu) || 0, postNote, taskSoc, timeBtn, crsLinks, chatView, v: SOC_V, est, badge, examOffers, exv: (k, on) => api("exv", { k, on }), exvMine: () => api("exvmine"), render: renderTop, afterFetch, askTime, afterSave, unshare, xqShareBtn, mineShare, taskAct, openChat, openChats, card, page, intro, openBoard, openUser, overview };
+window.SOC = { profSub, audOk, adminClaim, openAdmin, isAdmin, fbu: () => (isAdmin() && ST.ov.me.fbu) || 0, postNote, taskSoc, timeBtn, crsLinks, chatView, v: SOC_V, est, badge, examOffers, exv: (k, on) => api("exv", { k, on }), exvMine: () => api("exvmine"), render: renderTop, afterFetch, askTime, afterSave, unshare, xqShareBtn, mineShare, taskAct, openChat, openChats, card, page, intro, openBoard, openUser, overview };
 })();

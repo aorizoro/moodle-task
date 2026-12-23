@@ -1961,8 +1961,8 @@ html.lg[data-theme=night]{--bg:#000!important;--card:#1c1c1e!important;--text:#f
 html.lg{--g0:255 255 255;--ga:.56;--gr:255 255 255;--gl:rgb(var(--g0)/var(--ga));--gl2:rgb(var(--g0)/.74);--sbg:var(--card);--cell:var(--row);--fill:color-mix(in srgb,var(--text) 7%,transparent);
   --glsh:inset 0 1px 1px -.5px rgb(var(--gr)/.95),inset 0 0 0 .5px rgb(var(--gr)/.5),inset 0 -1px 1px -.5px rgb(var(--gr)/.6),0 0 0 .5px rgb(0 0 0/.07),0 8px 28px rgb(0 0 0/.13);
   --glb:blur(8px) saturate(1.6);--glb2:blur(22px) saturate(1.7);--sh1:none;--sh2:none}
-html.lg[data-dk]{--g0:42 44 52;--gr:255 255 255;--glsh:inset 0 1px 1px -.5px rgb(255 255 255/.42),inset 0 0 0 .5px rgb(255 255 255/.14),inset 0 -1px 1px -.5px rgb(255 255 255/.2),0 0 0 .5px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.34)}
-@media (prefers-color-scheme:dark){ html.lg[data-theme=auto]{--g0:42 44 52;--glsh:inset 0 1px 1px -.5px rgb(255 255 255/.42),inset 0 0 0 .5px rgb(255 255 255/.14),inset 0 -1px 1px -.5px rgb(255 255 255/.2),0 0 0 .5px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.34)} }
+html.lg[data-dk]{--lr:.5;--g0:42 44 52;--gr:255 255 255;--glsh:inset 0 1px 1px -.5px rgb(255 255 255/.42),inset 0 0 0 .5px rgb(255 255 255/.14),inset 0 -1px 1px -.5px rgb(255 255 255/.2),0 0 0 .5px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.34)}
+@media (prefers-color-scheme:dark){ html.lg[data-theme=auto]{--lr:.5;--g0:42 44 52;--glsh:inset 0 1px 1px -.5px rgb(255 255 255/.42),inset 0 0 0 .5px rgb(255 255 255/.14),inset 0 -1px 1px -.5px rgb(255 255 255/.2),0 0 0 .5px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.34)} }
 /* the Liquid Glass themes: a still wash of light behind everything */
 html.lg[data-wall]{background:var(--bg)} html.lg[data-wall] body{background:none}
 html.lg[data-wall] body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wall);pointer-events:none}
@@ -1984,16 +1984,18 @@ html.lg .top .ic{width:44px;height:44px;border-radius:50%;corner-shape:round;bor
   html.lg .tabbar button.on{color:var(--accent-t);background:none}
   html.lg .tabbar button.on b{color:var(--text);font-weight:700}      /* the name stays readable over any content; the icon and the pill carry the choice */
   html.lg .tabbar button.on .ti{background:none}
-  html.lg #lgSel{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:99px;background:color-mix(in srgb,var(--text) 9%,transparent);transition:transform .42s var(--e-soft),width .3s var(--e-out),opacity .2s,top .22s var(--e-out),bottom .22s var(--e-out),background .2s}
-  /* sliding along the bar: the pill is a drop of glass that rises past the bar's edges; the tab under it grows */
-  html.lg .tabbar{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:scale .25s var(--e-out)}
+  /* the bubble: a wide capsule. Only transform and the opacity of its two faces change (the quiet pill, the drop of glass), so nothing is repainted while it moves */
+  html.lg #lgSel{position:absolute;top:50%;left:0;pointer-events:none;will-change:transform;transform-origin:50% 50%}
+  html.lg #lgSel::before,html.lg #lgSel::after{content:"";position:absolute;inset:0;border-radius:99px;transition:opacity .16s linear}
+  html.lg #lgSel::before{background:color-mix(in srgb,var(--text) 9%,transparent)}
+  html.lg #lgSel::after{opacity:0;background:linear-gradient(rgb(var(--gr)/.28),rgb(var(--gr)/.05) 45%,rgb(var(--gr)/.14)),color-mix(in srgb,var(--text) 4%,transparent);
+    box-shadow:inset 0 1.5px 1.5px -.5px rgb(255 255 255/var(--lr,.95)),inset 0 -1.5px 1.5px -.5px rgb(255 255 255/calc(var(--lr,.95)*.7)),inset 1.5px 0 2px -1px rgb(255 255 255/calc(var(--lr,.95)*.7)),inset -1.5px 0 2px -1px rgb(255 255 255/calc(var(--lr,.95)*.7)),inset 0 0 10px rgb(0 0 0/.09),0 0 0 .5px rgb(0 0 0/.14),0 6px 18px rgb(0 0 0/.18)}
+  html.lg .tabbar.lgdrag #lgSel::before{opacity:0} html.lg .tabbar.lgdrag #lgSel::after{opacity:1}
+  html.lg .tabbar{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   html.lg .tabbar button{touch-action:none}
-  html.lg .tabbar button :is(.ti,b){transition:scale .2s var(--e-out),translate .2s var(--e-out)}
-  html.lg .tabbar.lgdrag{scale:1.025}
-  html.lg .tabbar.lgdrag #lgSel{top:-7px;bottom:-7px;background:linear-gradient(rgb(var(--gr)/.3),rgb(var(--gr)/.06) 45%,rgb(var(--gr)/.16)),color-mix(in srgb,var(--text) 4%,transparent);transition:transform .13s ease-out,width .2s var(--e-out),top .2s var(--e-out),bottom .2s var(--e-out);
-    box-shadow:inset 0 1.5px 1.5px -.5px rgb(255 255 255/.95),inset 0 -1.5px 1.5px -.5px rgb(255 255 255/.7),inset 1.5px 0 2px -1px rgb(255 255 255/.7),inset -1.5px 0 2px -1px rgb(255 255 255/.7),inset 0 0 10px rgb(0 0 0/.09),0 0 0 .5px rgb(0 0 0/.14),0 8px 22px rgb(0 0 0/.2)}
+  html.lg .tabbar button :is(.ti,b){transition:scale .18s var(--e-out)}
   html.lg .tabbar.lgdrag button{color:var(--text)} html.lg .tabbar.lgdrag button.lgat{color:var(--accent-t)}
-  html.lg .tabbar.lgdrag button.lgat .ti{scale:1.2;translate:0 -1px} html.lg .tabbar.lgdrag button.lgat b{scale:1.06}
+  html.lg .tabbar.lgdrag button.lgat .ti{scale:1.16} html.lg .tabbar.lgdrag button.lgat b{scale:1.05}
   html.lg .tabbar button:active .ti{transform:none} html.lg .tabbar button.on .ti{animation:none}
 }
 @media (max-width:599px){
@@ -2073,6 +2075,17 @@ html.lg .prow{background:var(--cell);border-radius:22px;min-height:50px;margin-t
 html.lg .mrow{min-height:58px;border-bottom:0;position:relative} html.lg .mrow + .mrow::before{content:"";position:absolute;top:0;inset-inline:60px 14px;height:.5px;background:color-mix(in srgb,var(--text) 14%,transparent)}
 html.lg .mrow .mi{border-radius:50%;corner-shape:round;width:36px;height:36px}
 html.lg :is(.mrow,.prow):active{background:var(--fill)}
+/* "More" as a list */
+html.lg .mrlist{max-width:1100px;margin-inline:auto;padding-inline:4px}
+html.lg .mrt{margin:4px 14px 14px;font-size:calc(32px*var(--tzb));font-weight:700;letter-spacing:-.02em;line-height:1.15}
+@media (min-width:1000px){ html.lg .mrt{display:none} }      /* the computer's top bar already says it */
+html.lg .mrcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 18px;align-items:start}
+html.lg .mrh{margin:0 0 7px;padding-inline:16px;font-size:calc(15px*var(--tz));font-weight:600;color:var(--muted)}
+html.lg #pgv .mgroup{margin:0;background:var(--card);border-radius:24px;corner-shape:round}
+html.lg #pgv .mrow{min-height:54px;padding:9px 14px} html.lg #pgv .mrow b{font-size:calc(16.5px*var(--tz));font-weight:500}
+html.lg .mrow .mv{flex:none;color:var(--muted);font-size:calc(15px*var(--tz));font-variant-numeric:tabular-nums} html.lg #pgv .mrow :is(.nb,.rdot){position:static;flex:none}
+html.lg .mrf{margin:7px 0 0;padding-inline:16px;font-size:calc(13px*var(--tz));line-height:1.45;color:var(--muted)} html.lg .mrf .link{padding:0;font-size:inherit;background:none;border-radius:0}
+html.lg .mrlist .sprofrow{margin:0 0 22px;padding:12px 14px;min-height:76px;border:0;border-radius:24px;background:var(--card)} html.lg .mrlist .sprofrow .chev{color:var(--muted)}
 /* a switch (in a row of settings) */
 html.lg :is(.srow > input[type=checkbox],.sswitch > input[type=checkbox]){-webkit-appearance:none;appearance:none;position:relative;flex:none;width:60px;height:28px;margin:0;border:0;border-radius:99px;cursor:pointer;background:color-mix(in srgb,var(--text) 18%,transparent);transition:background .22s}
 html.lg :is(.srow > input[type=checkbox],.sswitch > input[type=checkbox])::before{content:"";position:absolute;top:2px;inset-inline-start:2px;width:36px;height:24px;border-radius:99px;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.18);transition:inset-inline-start .26s var(--e-soft),scale .2s var(--e-out),background .2s}
@@ -3022,6 +3035,7 @@ const I18N = {
     nbT_tasks: "מטלות", nbT_files: "קבצים", nbT_grades: "ציונים", nbT_exams: "מבחנים", nbT_tt: "שיעורים", nbT_chat: "צ׳אט", nbT_news: "הודעות", nbT_set: "הגדרות",
     akNo: "ביטול", akOk: "אישור", akOut: "התנתקות", akDel: "מחיקה", akImp: "ייבוא", akAdd: "הוספה", akGo: "המשך", akCols: "לשלוח את שמות העמודות?",
     lgSolid: "במכשיר הזה מופעלת ״הפחתת שקיפות״ או ״ניגודיות גבוהה״ (בהגדרות הנגישות או התצוגה שלו), ולכן הזכוכית כאן אטומה.",
+    mrg_learn: "לימודים", mrIn: n => "בעוד " + n + " ימים", mrProf: "הפרופיל והקהילה שלי", mrSetF: "תזכורות, יומן, מראה וצבעים, סמסטר וחשבון",
     logoutConfirm: "למחוק את הטוקן מהטלפון הזה? כדי לחזור תצטרך להתחבר שוב.",
     gLate: "באיחור", gToday: "היום", gWeek: "עוד השבוע", gNext: "בשבוע הבא", gLater: "בהמשך", gNodue: "ללא מועד הגשה", gOld: "ישנות (באיחור)", gDone: "הוגשו",
     tAssign: "מטלה", tQuiz: "בוחן", tEvent: "אירוע", viaFile: "הגשת קובץ", viaPdf: "הגשת PDF", viaOnline: "מענה במודל", viaNone: "בלי הגשה במודל",
@@ -3285,6 +3299,7 @@ const I18N = {
     nbT_tasks: "Tasks", nbT_files: "Files", nbT_grades: "Grades", nbT_exams: "Exams", nbT_tt: "Classes", nbT_chat: "Chat", nbT_news: "News", nbT_set: "Settings",
     akNo: "Cancel", akOk: "OK", akOut: "Log out", akDel: "Delete", akImp: "Import", akAdd: "Add", akGo: "Continue", akCols: "Send the column names?",
     lgSolid: "This device asks for less transparency or more contrast (in its accessibility or display settings), so the glass here is solid.",
+    mrg_learn: "Studies", mrIn: n => "in " + n + " days", mrProf: "My profile and community", mrSetF: "Reminders, calendar, look and colours, semester and account",
     logoutConfirm: "Delete the token from this phone? You will need to connect again.",
     gLate: "Overdue", gToday: "Today", gWeek: "Later this week", gNext: "Next week", gLater: "Later", gNodue: "No due date", gOld: "Old (overdue)", gDone: "Submitted",
     tAssign: "Assignment", tQuiz: "Quiz", tEvent: "Event", viaFile: "Upload a file", viaPdf: "Upload a PDF", viaOnline: "Answer in Moodle", viaNone: "No Moodle submission",
@@ -3548,6 +3563,7 @@ const I18N = {
     nbT_tasks: "Devoirs", nbT_files: "Fichiers", nbT_grades: "Notes", nbT_exams: "Examens", nbT_tt: "Cours", nbT_chat: "Chat", nbT_news: "Annonces", nbT_set: "Réglages",
     akNo: "Annuler", akOk: "OK", akOut: "Se déconnecter", akDel: "Supprimer", akImp: "Importer", akAdd: "Ajouter", akGo: "Continuer", akCols: "Envoyer les noms des colonnes ?",
     lgSolid: "Cet appareil demande moins de transparence ou plus de contraste (dans ses réglages d’accessibilité ou d’affichage) : le verre est donc opaque ici.",
+    mrg_learn: "Études", mrIn: n => "dans " + n + " jours", mrProf: "Mon profil et la communauté", mrSetF: "Rappels, agenda, apparence et couleurs, semestre et compte",
     logoutConfirm: "Supprimer le jeton de ce téléphone ? Il faudra vous reconnecter.",
     gLate: "En retard", gToday: "Aujourd’hui", gWeek: "Plus tard cette semaine", gNext: "La semaine prochaine", gLater: "Plus tard", gNodue: "Sans date limite", gOld: "Anciens (en retard)", gDone: "Rendus",
     tAssign: "Devoir", tQuiz: "Test", tEvent: "Événement", viaFile: "Déposer un fichier", viaPdf: "Déposer un PDF", viaOnline: "Réponse sur Moodle", viaNone: "Sans dépôt Moodle",
@@ -5446,7 +5462,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.33";
+const APP_VERSION = "1.11.0-beta.34";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -6600,7 +6616,24 @@ function moreBadge(v) {
   if (P.appBadge === false || !V.data) return 0;
   const el = $(v === "news" ? "#xbNews" : v === "exams" ? "#xbExams" : v === "grades" ? "#xbGrades" : "#none"); return el && !el.hidden ? Number(el.textContent) || el.textContent : 0;
 }
+/* Liquid Glass: "More" as a list, like Settings on the iPhone and in WhatsApp (Meir, 23.12: "arrange More like those apps, and more intuitive"): who I am on top, then groups of
+   rows – icon, name, what's waiting there (days to the next exam, a red number) and an arrow. The tiles stay for whoever turns the glass off */
+function pgMoreList() {
+  const now = nowS(), d = V.data, n = (d && d.user) || "", ex = d ? examList().filter(x => exLive(x, now)).sort((a, b) => a.ts - b.ts)[0] : null, exD = ex ? daysBetween(now, ex.ts) : 0;
+  const val = { exams: () => !ex ? "" : exD <= 0 ? t("exToday") : exD === 1 ? t("exTomorrow") : t("mrIn", exD), courses: () => d ? String(d.courses.filter(c => !isOff(c.id) && courseCurrent(c, now)).length) : "", wn: () => "\u2066" + APP_VERSION.replace(/-beta\.\d+$/, "") + "\u2069" };
+  const row = x => { const bd = x.bd ? x.bd() : 0, dot = x.dot && x.dot(), v = val[x.id] ? val[x.id]() : "";
+    return '<button class="mrow" data-pgmore="' + x.id + '"><span class="mi" style="--mc:' + x.c + '">' + ic(x.ic) + '</span><span class="mt"><b>' + esc(t("mr_" + x.id)) + "</b></span>" + (v ? '<span class="mv">' + esc(v) + "</span>" : "") +
+      (bd ? '<i class="nb">' + bd + "</i>" : dot ? '<i class="rdot" role="img" aria-label="' + esc(t("sugNew")) + '"></i>' : "") + "</button>"; };
+  const grp = (id, L, foot) => { L = L.filter(x => !x.on || x.on()); return L.length ? '<section class="mrsec">' + (id ? '<h3 class="mrh">' + esc(t(id)) + "</h3>" : "") + '<div class="mgroup">' + L.map(row).join("") + "</div>" + (foot || "") + "</section>" : ""; };
+  const by = Object.fromEntries(MORE), pages = by.pages.filter(x => x.id !== "set"), set = by.pages.filter(x => x.id === "set");
+  let h = '<div class="mrlist"><h2 class="mrt">' + esc(t("tabMore")) + "</h2>";
+  if (n && !wideW()) h += '<button class="sprofrow" data-pgmore="prof"><span class="sav">' + esc(n.trim().charAt(0)) + '</span><span class="sw"><b><bdi>' + esc(n) + '</bdi></b><small class="hint"><bdi>' + esc((socOn() && window.SOC && SOC.profSub && SOC.profSub()) || t(socOn() ? "mrProf" : "sProfOff")) + "</bdi></small></span>" + ic("chevron-left", "chev") + "</button>";
+  h += '<div class="mrcols">' + grp("mrg_learn", pages) + grp("", set, '<p class="mrf">' + esc(t("mrSetF")) + "</p>") + grp("mrg_study", by.study) +
+    grp("mrg_info", by.info, socOn() ? '<p class="mrf">' + esc(t("mrMovedSoc")) + (LANG === "he" ? "" : " ") + '<button class="link" data-pgmore="chats">' + esc(t("viewChat")) + "</button></p>" : "") + "</div></div>";
+  return h;
+}
 function pgMore() {
+  if (lgOn()) return pgMoreList();
   let h = pgHead("layout-grid", t("tabMoreT"), "", "");
   for (const [g, L] of MORE) {
     const items = L.filter(x => !x.on || x.on()); if (!items.length) continue;
@@ -6650,6 +6683,7 @@ $("#pgv").addEventListener("click", e => {
   { const b = g("[data-exdone]"); if (b) return exDoneTap(b); }
   { const b = g("[data-pgmore]"); if (b) { const id = b.dataset.pgmore, x = MORE.flatMap(m => m[1]).find(y => y.id === id); useHit("more_" + id);
     if (id === "chats") { setView("chat"); render(); window.scrollTo(0, 0); return; }
+    if (id === "prof") return openSetPage("soc");
     if (x) x.go(); else if (id === "set") { SETFROM = "more"; $("#bSet").click(); } return; } }
   if (g("[data-exedit]")) return openExams();
   { const xe = g("[data-xqedit]"); if (xe) { openExams(); xqFill((P.xq || []).find(q => q.id === xe.dataset.xqedit)); return; } }
@@ -7213,6 +7247,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.34", at: "2026-12-23 13:25", th: [],
+    he: ["📋 ״עוד״ מסודר מחדש: הפרופיל למעלה, ואחריו רשימה ברורה עם מה שמחכה בכל דף", "👆 הגרירה על הסרגל צמודה לאצבע גם באייפון, והבועה בצורת קפסולה"],
+    en: ["📋 \"More\" rearranged: your profile on top, then a clear list with what’s waiting on each page", "👆 Sliding on the bar stays under your finger on the iPhone too, and the bubble is a capsule"],
+    fr: ["📋 « Plus » réorganisé : votre profil en haut, puis une liste claire avec ce qui vous attend sur chaque page", "👆 Le glissement sur la barre suit le doigt aussi sur iPhone, et la bulle est une capsule"] },
   { v: "1.11.0-beta.33", at: "2026-12-23 13:15", th: [],
     he: ["💧 Liquid Glass בכל האפליקציה: תפריטים, הודעות, חלונות, הגדרות וכפתורים, ואותה שקיפות בכל ערכת נושא", "👆 גוררים על הסרגל: לוחצים, מחליקים מעל הכפתורים ומשחררים על מה שרוצים, כמו בוואטסאפ באייפון", "🎨 תשע ערכות נושא חדשות: שחר, לגונה, אחו, חולות, כסף, זוהר צפוני, חצות, שקיעה וגרפיט (הגדרות ← מראה)", "📓 הקורסים נראים כמו מחברות: כריכה בצבע הקורס, ובפנים טאבים למטלות, קבצים, ציונים, מבחנים ועוד", "🔘 מתג אחד מכבה הכול: הגדרות ← מראה ← Liquid Glass, והאפליקציה חוזרת למראה הקודם"],
     en: ["💧 Liquid Glass everywhere: menus, messages, windows, settings and buttons, equally see-through in every theme", "👆 Slide along the bar: press, slide over the tabs and let go on the one you want, like WhatsApp on the iPhone", "🎨 Nine new themes: Dawn, Lagoon, Meadow, Dunes, Silver, Aurora, Midnight, Sunset and Graphite (Settings → Look)", "📓 Courses look like notebooks: a cover in the course’s colour, and tabs inside for tasks, files, grades, exams and more", "🔘 One switch turns it all off: Settings → Look → Liquid Glass, and the app goes back to the previous look"],
@@ -9974,31 +10012,57 @@ $("#shFull").onchange = e => { P.shfull = e.target.checked; savePrefs(); useHit(
 $("#hintsOn").onchange = e => { P.hintsOn = e.target.checked; savePrefs(); useHit(P.hintsOn ? "hintsOn" : "hintsOff"); render(); };
 for (const k of HINT_FADE) $$('.hint[data-i18n="' + k + '"]').forEach(el => el.classList.add("hfade"));
 /* ---------- Liquid Glass: the switch, the pill that slides under the tabs, and the lens ---------- */
+/* the bubble on the tab bar. One element, always the size of the big drop; at rest it is scaled down to a pill. Only its transform ever changes, and never through a
+   CSS transition: Safari restarts a transition on every move of the finger, so the bubble lagged behind, stuck and flashed at two places (Meir's video, 23.12).
+   While dragging, lgLoop writes one transform per frame, on the finger; a tap or letting go is a single animation that the phone runs by itself, even while the next page is being drawn */
+const LGT = { on: false, id: null, x: 0, y: 0, b: null, tm: 0, block: false, wait: false, raf: 0, an: null, g: null, end: "" };
+function lgGeo() {
+  const bar = $("#tabbar"), s = $("#lgSel"), h = bar.offsetHeight, T = [...bar.querySelectorAll("button")].filter(b => b.offsetParent).map(b => ({ b, w: b.offsetWidth, c: b.offsetLeft + b.offsetWidth / 2 })).sort((a, b) => a.c - b.c);
+  if (!T.length || !h) return null; const w = Math.max(...T.map(x => x.w)), H = h + 8, W = Math.round(Math.max(w + 28, H * 1.45)), g = { T, H, W, sx: w / W, sy: (h - 10) / H, left: bar.getBoundingClientRect().left + bar.clientLeft };
+  if (s && s.dataset.k !== W + "x" + H) { s.dataset.k = W + "x" + H; s.style.width = W + "px"; s.style.height = H + "px"; s.style.marginTop = -H / 2 + "px"; LGT.end = ""; }
+  return g;
+}
+const lgTf = (g, c, sx, sy) => "translate3d(" + (c - g.W / 2).toFixed(2) + "px,0,0) scale(" + sx.toFixed(4) + "," + sy.toFixed(4) + ")";
+function lgNow(s, g) { const m = /^matrix\(([^)]+)\)/.exec(getComputedStyle(s).transform || ""), v = m ? m[1].split(",").map(Number) : null; return v ? { c: v[4] + g.W / 2, sx: v[0], sy: v[3] } : null; }      // where it is right now, also in the middle of an animation
+function lgRest(s, g, x) {
+  const to = lgTf(g, x.c, x.w / g.W, g.sy); if (LGT.end === to) return; const from = LGT.end && motionOk() && s.animate ? lgNow(s, g) : null;
+  if (LGT.an) { LGT.an.cancel(); LGT.an = null; } LGT.end = to; s.style.transform = to;
+  if (from) LGT.an = s.animate([{ transform: lgTf(g, from.c, from.sx, from.sy) }, { transform: to }], { duration: 360, easing: "cubic-bezier(.3,1.25,.5,1)" });
+}
 function lgSel() {
-  const bar = $("#tabbar"); if (!bar || LGT.on) return; let s = $("#lgSel"); if (!s) { s = document.createElement("span"); s.id = "lgSel"; s.setAttribute("aria-hidden", "true"); bar.prepend(s); }
-  const on = [...bar.querySelectorAll("button.on")].find(b => b.offsetParent);
-  s.style.opacity = on ? 1 : 0; if (on) { s.style.width = on.offsetWidth + "px"; s.style.transform = "translateX(" + on.offsetLeft + "px)"; }
+  const bar = $("#tabbar"); if (!bar || LGT.on || LGT.wait || !lgOn() || innerWidth >= 1000) return; let s = $("#lgSel"); if (!s) { s = document.createElement("span"); s.id = "lgSel"; s.setAttribute("aria-hidden", "true"); bar.prepend(s); }
+  const g = lgGeo(); if (!g) return; const x = g.T.find(x => x.b.classList.contains("on")); s.style.opacity = x ? 1 : 0; if (x) lgRest(s, g, x); else LGT.end = "";
 }
-/* press the bar and slide, like WhatsApp on the iPhone (Meir, 23.12): the pill rises into a drop of glass, follows the finger, the tab under it grows,
+/* press the bar and slide, like WhatsApp on the iPhone (Meir, 23.12): the pill rises into a drop of glass, stays under the finger, the tab under it grows,
    and letting go opens it. A short tap is still a tap; sliding far off the bar and letting go changes nothing */
-const LGT = { on: false, id: null, x: 0, y: 0, b: null, tm: 0, block: false };
-function lgDrag(x) {
-  const bar = $("#tabbar"), s = $("#lgSel"), r = bar.getBoundingClientRect(), k = bar.offsetWidth / r.width, L = [...bar.querySelectorAll("button")].filter(b => b.offsetParent).sort((a, b) => a.offsetLeft - b.offsetLeft);
-  if (!L.length || !s) return; const lx = (x - r.left) * k, last = L[L.length - 1], b = L.find(e => lx < e.offsetLeft + e.offsetWidth) || last, w = b.offsetWidth;
-  s.style.opacity = 1; s.style.width = w + "px"; s.style.transform = "translateX(" + Math.min(Math.max(lx - w / 2, L[0].offsetLeft), last.offsetLeft + last.offsetWidth - w) + "px)";
-  if (b !== LGT.b) { if (LGT.b) { LGT.b.classList.remove("lgat"); fbBuzz(8); } b.classList.add("lgat"); LGT.b = b; }
+function lgLift() {
+  clearTimeout(LGT.tm); if (LGT.on || LGT.id === null) return; const bar = $("#tabbar"), s = $("#lgSel"), g = s && lgGeo(); if (!g) return;
+  const at = lgNow(s, g) || { c: g.T[0].c, sx: g.sx, sy: g.sy }; if (LGT.an) { LGT.an.cancel(); LGT.an = null; }
+  const lo = g.T[0].c, hi = g.T[g.T.length - 1].c, aim = () => Math.min(Math.max(LGT.x - g.left, lo), hi), mo = motionOk(), d0 = mo ? aim() - at.c : 0; let t0 = 0, last = at.c, tl = 0, v = 0;
+  Object.assign(LGT, { on: true, b: null, g, aim, end: "" }); s.style.opacity = 1; s.style.transform = lgTf(g, at.c, at.sx, at.sy); bar.classList.add("lgdrag"); try { bar.setPointerCapture(LGT.id); } catch (e) {} fbBuzz(10);
+  const step = now => {
+    if (!LGT.on) return; if (!t0) { t0 = now - 8; tl = now - 16; } const k = mo ? Math.exp(-(now - t0) / 45) : 0, c = aim() - d0 * k, dt = Math.max(4, now - tl);
+    v += ((c - last) / dt - v) * .35; last = c; tl = now; const st = mo ? Math.min(.13, Math.abs(v) * .07) : 0;      // fast = a little longer and flatter, like a drop
+    s.style.transform = lgTf(g, c, (1 + (at.sx - 1) * k) * (1 + st), (1 + (at.sy - 1) * k) * (1 - st * .5));
+    const x = g.T.reduce((a, b) => Math.abs(b.c - c) < Math.abs(a.c - c) ? b : a);
+    if (x !== LGT.b) { if (LGT.b) { LGT.b.b.classList.remove("lgat"); fbBuzz(8); } x.b.classList.add("lgat"); LGT.b = x; }
+    LGT.raf = requestAnimationFrame(step);
+  };
+  LGT.raf = requestAnimationFrame(step);
 }
-function lgLift(x) { clearTimeout(LGT.tm); if (LGT.on || LGT.id === null) return; LGT.on = true; LGT.b = null; $("#tabbar").classList.add("lgdrag"); try { $("#tabbar").setPointerCapture(LGT.id); } catch (e) {} fbBuzz(10); lgDrag(x); }
 function lgDrop(pick) {
-  clearTimeout(LGT.tm); const was = LGT.on, b = LGT.b; LGT.on = false; LGT.id = null; LGT.b = null; if (!was) return;
-  $("#tabbar").classList.remove("lgdrag"); if (b) b.classList.remove("lgat");
+  clearTimeout(LGT.tm); const was = LGT.on, g = LGT.g, s = $("#lgSel"); LGT.id = null; if (!was) return;
+  cancelAnimationFrame(LGT.raf); const c = LGT.aim(), x = g.T.reduce((a, b) => Math.abs(b.c - c) < Math.abs(a.c - c) ? b : a); if (LGT.b) LGT.b.b.classList.remove("lgat");
+  LGT.wait = true; LGT.on = false; LGT.b = null; $("#tabbar").classList.remove("lgdrag");
   LGT.block = true; setTimeout(() => { LGT.block = false; }, 80);      // the browser's own click after a drag isn't a choice
-  if (pick && b) { if (!b.classList.contains("on")) useHit("barDrag"); b.click(); } lgSel();
+  if (!pick) { LGT.wait = false; LGT.end = "x"; return lgSel(); }
+  LGT.end = "x"; lgRest(s, g, x);      // first the bubble settles (the phone runs it alone), and a frame later the page is drawn
+  requestAnimationFrame(() => setTimeout(() => { if (!x.b.classList.contains("on")) useHit("barDrag"); x.b.click(); LGT.wait = false; lgSel(); }, 0));
 }
 { const bar = $("#tabbar");
-  bar.addEventListener("pointerdown", e => { if (!lgOn() || innerWidth >= 1000 || e.button || !e.isPrimary || !e.target.closest("button")) return; LGT.id = e.pointerId; LGT.x = e.clientX; LGT.y = e.clientY; clearTimeout(LGT.tm); LGT.tm = setTimeout(() => lgLift(LGT.x), 180); });
-  addEventListener("pointermove", e => { if (e.pointerId !== LGT.id) return; if (LGT.on) lgDrag(e.clientX); else if (Math.abs(e.clientX - LGT.x) > 7) lgLift(e.clientX); });
-  addEventListener("pointerup", e => { if (e.pointerId === LGT.id) lgDrop(Math.abs(e.clientY - LGT.y) < 110); }); addEventListener("pointercancel", e => { if (e.pointerId === LGT.id) lgDrop(false); });
+  bar.addEventListener("pointerdown", e => { if (!lgOn() || innerWidth >= 1000 || e.button || !e.isPrimary || !e.target.closest("button")) return; LGT.id = e.pointerId; LGT.x = LGT.x0 = e.clientX; LGT.y = e.clientY; clearTimeout(LGT.tm); LGT.tm = setTimeout(lgLift, 180); });
+  addEventListener("pointermove", e => { if (e.pointerId !== LGT.id) return; LGT.x = e.clientX; if (!LGT.on && Math.abs(e.clientX - LGT.x0) > 6) lgLift(); }, { passive: true });
+  addEventListener("pointerup", e => { if (e.pointerId === LGT.id) { LGT.x = e.clientX; lgDrop(Math.abs(e.clientY - LGT.y) < 110); } }); addEventListener("pointercancel", e => { if (e.pointerId === LGT.id) lgDrop(false); });
   bar.addEventListener("click", e => { if (LGT.block && e.isTrusted) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   bar.addEventListener("contextmenu", e => { if (lgOn() && LGT.id !== null) e.preventDefault(); }); }
 /* a question with two buttons, like an iOS alert: what will happen in the title, Cancel first, the action named by its verb. Liquid Glass off = the browser's own confirm, as before.
