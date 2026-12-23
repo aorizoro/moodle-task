@@ -4,7 +4,7 @@
    the Moodle token never leaves the device. The server is the same Cloudflare worker as the notifications (/social/…). */
 (() => {
 "use strict";
-const SOC_V = "1.11.0-beta.28";
+const SOC_V = "1.11.0-beta.29";
 const MIN_N = 1;                                                   // reports needed before an average is shown
 const HOURS = [[0.5, "zap", "h1"], [2, "timer", "h2"], [4.5, "book-open", "h3"], [8, "flame", "h4"], [12, "skull", "h5"]];   // [hours, icon, label]
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
@@ -576,8 +576,11 @@ function chSubChip(x) {
   if (!chSubOk(x) && !(x && isManual(x))) return "";
   return '<span class="schst">' + stChip(x, x.due && x.due < nowS() && !isDone(x) ? "late" : "") + "</span>";
 }
+/* a task the student hid (by hand, or a language copy / group they don't take) is not theirs to submit: no red "not submitted" in Chats (night of 23.12, real Moodle) */
+const notMine = x => !!x && (typeof counted === "function" ? !counted(x) : (P.hidden || []).includes(x.key));
 function chSubMark(x) {
   if (!chSubOk(x) && !(x && isManual(x))) return "";
+  if (notMine(x) && !isDone(x)) return "";
   const done = isDone(x), dr = !done && x.status === "draft";
   return ' <span class="chst ' + (done ? "ok" : dr ? "dr" : "no") + '">' + esc(done ? t(x.status === "submitted" ? "stSubmitted" : "stManual") : t(dr ? "stDraft" : "stNone")) + "</span>";
 }
@@ -859,7 +862,7 @@ function chatView() {
     rows.push({ kind: "c", c, cname, tk: "c", title: cname, i: thInfo(c.id, "c"), u: unread(c.id, "c"), wa: cd.wa });
     const seen = new Set();
     for (const x of ((V.data && V.data.tasks) || []).filter(x => x.cid === c.id && chattable(x))) {
-      const i = thInfo(c.id, x.key); if (!(i.n > 0 || (!isDone(x) && (!x.due || x.due > now - 2 * DAY)))) continue;
+      const i = thInfo(c.id, x.key); if (!(i.n > 0 || (!isDone(x) && !notMine(x) && (!x.due || x.due > now - 2 * DAY)))) continue;
       seen.add(x.key); rows.push({ kind: "t", c, cname, tk: x.key, x, title: x.name, i, u: unread(c.id, x.key) });
     }
     for (const tk in th) if (tk !== "c" && !seen.has(tk)) rows.push({ kind: "t", c, cname, tk, x: null, title: th[tk][2] || tk, i: thInfo(c.id, tk), u: unread(c.id, tk) });
@@ -915,6 +918,7 @@ function chatRow(cid, tk, title) {
 async function openUser(uid) {
   sheet("socUser", "<h3><span>" + esc(t("socLoading")) + "</span>" + xbtn() + "</h3>");
   let r; try { r = await api("user", { who: uid }); } catch (e) { $("#socUser .box").innerHTML = "<h3><span></span>" + xbtn() + '</h3><div class="hint">' + esc(t("socNet")) + "</div>"; return; }
+  if (!r || !r.u) { $("#socUser .box").innerHTML = "<h3><span></span>" + xbtn() + '</h3><div class="hint">' + esc(t("socNet")) + "</div>"; return; }
   const u = r.u, me = isMe(u.uid), uf = femOf(u.uid, u.camp), rk = rankOf(u.all, uf);
   /* someone else's card: who starred or added their things is theirs to know (the 1.7 rule – only the writer sees who starred), and "your answer" was the wrong person */
   const desc = l => l.kind === "add" ? t("lgAdd", (me && l.fname) || t("lgSomeone"), l.ref) : l.kind === "time" ? t("lgTime", l.ref) : l.kind === "wa" ? t("lgWa") : l.kind === "star" ? (me ? t("lgStar", l.fname || t("lgSomeone"), l.ref) : t("lgStarO", l.ref)) : l.kind === "admin" ? t("lgAdmin", l.ref) : l.kind;
@@ -998,10 +1002,10 @@ async function loadBoard() {
   el.innerHTML = '<div class="hint">' + esc(t("socLoading")) + "</div>";
   let r; try { r = await api("board", { cid: b.cid, per: b.per, deg: b.deg }); } catch (e) { el.innerHTML = '<div class="hint">' + esc(t("socNet")) + "</div>"; return; }
   if (ST.board !== b || $("#socBl") !== el) return;
-  const rows = r.rows.filter(x => !muted(x.uid));
+  const rows = ((r && r.rows) || []).filter(x => !muted(x.uid));      // an odd answer from the server shows "empty", not a frozen "loading"
   el.innerHTML = (rows.length ? rows.map((x, i) => '<button class="sbr' + (isMe(x.uid) ? " me" : "") + '" data-socu="' + esc(x.uid) + '"><span class="sn">' + (i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1) + '</span><span class="sw"><b><bdi>' + esc(x.name) + "</bdi>" + (isMe(x.uid) ? " (" + esc(t("socYou")) + ")" : "") +
       "</b><small>" + esc(profLine(x.deg, x.yr)) + "</small>" + rankTag(x.total, femOf(x.uid, x.camp)) + '</span><span class="sv">' + x.pts + "</span></button>").join("") : '<div class="hint">' + esc(t("socEmpty")) + "</div>") +
-    '<div class="hint sme">' + esc(r.me.pos ? t("socYourPos", r.me.pos, r.me.pts) : t("socNoPos")) + "</div>";
+    '<div class="hint sme">' + esc(r && r.me && r.me.pos ? t("socYourPos", r.me.pos, r.me.pts) : t("socNoPos")) + "</div>";
 }
 
 /* ---------- settings: the profile card on top, and the community page ---------- */
