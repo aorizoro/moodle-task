@@ -2098,13 +2098,13 @@ input[type=text],input[type=search],input[type=password],input[type=tel],input[t
 /* ======== LAB 2: "today + notebooks" – four tabs on the phone, an avatar for everything else ======== */
 @media (max-width:599px){
   .tabbar [data-v=tt],.tabbar [data-v=more],.tabbar [data-v=more]:not([hidden]),.tabbar .sbset{display:none!important}
-  .tabbar [data-v=courses]{display:flex!important}
-  .tabbar .home{order:1!important}.tabbar [data-v=tasks]{order:2!important}.tabbar [data-v=courses]{order:3!important}.tabbar [data-v=chat]{order:4!important}
+  html body .tabbar .xtab[data-v=courses]{display:flex!important}
+  html body .tabbar .home{order:1!important} html body .tabbar [data-v=tasks]{order:2!important} html body .tabbar .xtab[data-v=courses]{order:3!important} html body .tabbar [data-v=chat]{order:4!important}
 }
 @media (min-width:600px) and (max-width:999px){
-  .tabbar [data-v=grades]{display:none!important}
-  .tabbar [data-v=courses]{display:flex!important}
-  .tabbar .home{order:1!important}.tabbar [data-v=tasks]{order:2!important}.tabbar [data-v=courses]{order:3!important}.tabbar [data-v=chat]{order:4!important}.tabbar [data-v=tt]{order:5!important}.tabbar [data-v=more]{order:6!important}
+  html body .tabbar .xtab[data-v=grades]{display:none!important}
+  html body .tabbar .xtab[data-v=courses]{display:flex!important}
+  html body .tabbar .home{order:1!important} html body .tabbar [data-v=tasks]{order:2!important} html body .tabbar .xtab[data-v=courses]{order:3!important} html body .tabbar [data-v=chat]{order:4!important} html body .tabbar [data-v=tt]{order:5!important} html body .tabbar .xtab[data-v=more]{order:6!important}
 }
 .top .me{display:none}
 @media (max-width:999px){
