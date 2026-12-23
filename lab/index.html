@@ -2142,6 +2142,22 @@ input[type=text],input[type=search],input[type=password],input[type=tel],input[t
 .pgcrs .pgtl{background:color-mix(in srgb,var(--c) 22%,var(--card));padding-bottom:14px;margin-bottom:6px}
 .pgcrs .pgtl span{background:var(--card);border-radius:10px;padding:4px 10px;border:1px solid var(--line)}
 .pgcrs .pgtl b{font-weight:800}
+/* inside a notebook: the cover in the course colour with the spiral, tabs under it, one part at a time */
+@media (max-width:599px){ #crsSheet .box.crs{max-height:100dvh;height:100dvh;border-radius:0} }
+#crsBox .crshead{background:color-mix(in srgb,var(--c) 24%,var(--card))!important;padding-inline-start:34px;border-bottom:1.5px solid var(--ink2)}
+#crsBox .crshead::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:18px;background:var(--c);
+  -webkit-mask:radial-gradient(circle at 50% 14px,transparent 4px,#000 4.5px) 0 0/100% 28px;mask:radial-gradient(circle at 50% 14px,transparent 4px,#000 4.5px) 0 0/100% 28px}
+#crsBox .crshead h3{font-size:calc(24px*var(--tzb));font-weight:800;letter-spacing:-.02em}
+#crsBox .nbtabs{position:sticky;top:var(--nbtop,74px);z-index:2;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 12px;padding:8px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+#crsBox .nbtabs::-webkit-scrollbar{display:none}
+#crsBox .nbtabs button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border-radius:99px;border:1.5px solid var(--ink2);background:var(--card);font-weight:700;font-size:calc(13.5px*var(--tz))}
+#crsBox .nbtabs button .i{width:16px;height:16px}
+#crsBox .nbtabs button[aria-selected=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+#crsBox[data-tab]:not([data-tab=""]) details.crss{display:none}
+#crsBox[data-tabs~=tasks] details.crss[data-crss=tasks],#crsBox[data-tabs~=done] details.crss[data-crss=done],#crsBox[data-tabs~=moodle] details.crss[data-crss=moodle],
+#crsBox[data-tabs~=grades] details.crss[data-crss=grades],#crsBox[data-tabs~=exams] details.crss[data-crss=exams],#crsBox[data-tabs~=tt] details.crss[data-crss=tt],
+#crsBox[data-tabs~=soc] details.crss[data-crss=soc],#crsBox[data-tabs~=news] details.crss[data-crss=news],#crsBox[data-tabs~=set] details.crss[data-crss=set]{display:block}
+#crsBox[data-tab]:not([data-tab=""]) details.crss > summary{pointer-events:none}
 </style>
 </head>
 <body>
@@ -3053,6 +3069,7 @@ const I18N = {
     pctSem: n => n + "% מהסמסטר", examsLbl: "מבחנים",
     semDates: "תאריכי הסמסטר", semHint: "לפי לוח השנה האקדמי של המוסד. מה שתזין כאן גובר על ברירת המחדל.", semStart: "תחילת הסמסטר", semEnd: "יום הלימודים האחרון",
     exStart: "תחילת המבחנים", exEnd: "סוף המבחנים", semAuto: "↺ מחק את מה שהזנתי",
+    nbT_tasks: "מטלות", nbT_files: "קבצים", nbT_grades: "ציונים", nbT_exams: "מבחנים", nbT_tt: "שיעורים", nbT_chat: "צ׳אט", nbT_news: "הודעות", nbT_set: "הגדרות",
     stk: n => n + " ימים ברצף", stkKeep: n => "רצף של " + n + " – תעבוד היום כדי לשמור עליו", stkWow: n => n + " ימים ברצף! 🔥", inv: "להזמין חבר", invText: "אני משתמש ב-MoodlePro למודל של לב: כל המטלות, המבחנים והצ׳אט של הקורסים במקום אחד. תנסה:", invCopied: "הקישור הועתק. אפשר להדביק בוואטסאפ",
     lbToday: "היום", lbNb: "מחברות", lbNbT: "המחברות שלי", lbNow: "עכשיו: ", lbNext: "אחר כך: ", lbFree: "היום אין שיעורים", lbOver: "השיעורים של היום נגמרו", lbExIn: (n, w) => w + " בעוד " + n, lbChats: n => n === 1 ? "הודעה חדשה בצ'אטים" : n + " הודעות חדשות בצ'אטים",
     wkBtn: "השבוע שלי", wkTitle: "השבוע שלי", wkDone: "מטלות הוגשו השבוע", wkOf: (a, b) => a + " מתוך " + b, wkFocus: m => m + " של עבודה מרוכזת", wkLeft: n => n === 1 ? "נשארה עוד מטלה אחת" : "נשארו עוד " + n + " מטלות", wkAll: "הכל הוגש!", wkNone: "השבוע בלי הגשות", wkShare: "לשתף", wkSave: "לשמור תמונה", wkHint: "תמונה לסטטוס או לקבוצה. רק המספרים שלך, בלי שמות של מטלות.", wkText: "השבוע שלי ב-MoodlePro 📓",
@@ -3318,6 +3335,7 @@ const I18N = {
     pctSem: n => n + "% of the semester", examsLbl: "Exams",
     semDates: "Semester dates", semHint: "From your institution’s academic calendar. What you enter here overrides the default.", semStart: "Semester start", semEnd: "Last day of classes",
     exStart: "Exams start", exEnd: "Exams end", semAuto: "↺ Clear what I entered",
+    nbT_tasks: "Tasks", nbT_files: "Files", nbT_grades: "Grades", nbT_exams: "Exams", nbT_tt: "Classes", nbT_chat: "Chat", nbT_news: "News", nbT_set: "Settings",
     stk: n => n + "-day streak", stkKeep: n => n + "-day streak – work today to keep it", stkWow: n => n + " days in a row! 🔥", inv: "Invite a friend", invText: "I use MoodlePro for Lev’s Moodle: all the tasks, exams and course chats in one place. Try it:", invCopied: "Link copied – paste it in WhatsApp",
     lbToday: "Today", lbNb: "Notebooks", lbNbT: "My notebooks", lbNow: "Now: ", lbNext: "Next: ", lbFree: "No classes today", lbOver: "Today’s classes are over", lbExIn: (n, w) => w + " in " + n, lbChats: n => n === 1 ? "1 new chat message" : n + " new chat messages",
     wkBtn: "My week", wkTitle: "My week", wkDone: "tasks handed in this week", wkOf: (a, b) => a + " of " + b, wkFocus: m => m + " of focused work", wkLeft: n => n === 1 ? "one task left" : n + " tasks left", wkAll: "All handed in!", wkNone: "No hand-ins this week", wkShare: "Share", wkSave: "Save image", wkHint: "An image for your status or a group. Only your numbers, no task names.", wkText: "My week on MoodlePro 📓",
@@ -3583,6 +3601,7 @@ const I18N = {
     pctSem: n => n + " % du semestre", examsLbl: "Examens",
     semDates: "Dates du semestre", semHint: "Selon le calendrier académique de l’établissement. Ce que vous saisissez ici remplace la valeur par défaut.", semStart: "Début du semestre", semEnd: "Dernier jour de cours",
     exStart: "Début des examens", exEnd: "Fin des examens", semAuto: "↺ Effacer mes dates",
+    nbT_tasks: "Devoirs", nbT_files: "Fichiers", nbT_grades: "Notes", nbT_exams: "Examens", nbT_tt: "Cours", nbT_chat: "Chat", nbT_news: "Annonces", nbT_set: "Réglages",
     stk: n => n + " jours d’affilée", stkKeep: n => n + " jours d’affilée – travaillez aujourd’hui pour garder la série", stkWow: n => n + " jours d’affilée ! 🔥", inv: "Inviter un ami", invText: "J’utilise MoodlePro pour le Moodle de Lev : tous les devoirs, examens et chats de cours au même endroit. Essayez :", invCopied: "Lien copié – collez-le dans WhatsApp",
     lbToday: "Aujourd’hui", lbNb: "Cahiers", lbNbT: "Mes cahiers", lbNow: "Maintenant : ", lbNext: "Ensuite : ", lbFree: "Pas de cours aujourd’hui", lbOver: "Les cours du jour sont finis", lbExIn: (n, w) => w + " dans " + n, lbChats: n => n === 1 ? "1 nouveau message" : n + " nouveaux messages",
     wkBtn: "Ma semaine", wkTitle: "Ma semaine", wkDone: "devoirs rendus cette semaine", wkOf: (a, b) => a + " sur " + b, wkFocus: m => m + " de travail concentré", wkLeft: n => n === 1 ? "encore un devoir" : "encore " + n + " devoirs", wkAll: "Tout est rendu !", wkNone: "Pas de remise cette semaine", wkShare: "Partager", wkSave: "Enregistrer l’image", wkHint: "Une image pour votre statut ou un groupe. Seulement vos chiffres, sans noms de devoirs.", wkText: "Ma semaine sur MoodlePro 📓",
@@ -7775,7 +7794,7 @@ function renderRemCard() {
 }
 
 /* ---------- a page for every course: what's coming, its materials in Moodle, and everything the app does for it ---------- */
-const CRS = { cid: 0, c: LS.get("crsC", {}), busy: {}, q: "", open: {} };
+const CRS = { cid: 0, c: LS.get("crsC", {}), busy: {}, q: "", open: {}, tab: "tasks" };
 const crsOf = cid => ((V.data && V.data.courses) || []).find(c => c.id === cid);
 function crsClasses(cid) { return (P.tt || []).filter(x => ttCid(x) === cid).sort((a, b) => a.day - b.day || hm(a.s) - hm(b.s)); }
 function crsNextClass(cid, now) {
@@ -7985,7 +8004,14 @@ function renderCourse() {
     '<div class="srow"><span>' + esc(t("crsShow")) + '</span><input type="checkbox" data-crsoff' + (isOff(cid) ? "" : " checked") + "></div>" +
     '<p class="hint">' + esc(t("crsShowHint")) + "</p>", isOpenS("set", false));
   const keep = document.activeElement && document.activeElement.id === "crsQ" ? document.activeElement.selectionStart : null, top = box.scrollTop;
+  /* LAB: the course is a notebook – tabs under the cover, one part at a time (the search above still looks through everything) */
+  const NB = [["tasks", "list-checks", ["tasks", "done"]], ["files", "folder", ["moodle"]], ["grades", "award", ["grades"]], ["exams", "graduation-cap", ["exams"]], ["tt", "clock", ["tt"]], ["chat", "message-circle", ["soc"]], ["news", "megaphone", ["news"]], ["set", "settings", ["set"]]];
+  const has = id => h.includes('data-crss="' + id + '"'), tabs = NB.filter(x => x[2].some(has)); if (!tabs.some(x => x[0] === CRS.tab)) CRS.tab = "tasks";
+  const tabRow = '<div class="nbtabs" role="tablist">' + tabs.map(x => '<button role="tab" data-nbtab="' + x[0] + '" aria-selected="' + (CRS.tab === x[0]) + '">' + ic(x[1]) + "<span>" + esc(t("nbT_" + x[0])) + "</span></button>").join("") + "</div>";
+  h = h.replace('<div id="crsExplain"></div>', tabRow + '<div id="crsExplain"></div>');
   keepNote(box, () => { box.innerHTML = h; }); box.scrollTop = top;
+  box.dataset.tab = qq ? "" : CRS.tab; box.dataset.tabs = (NB.find(x => x[0] === CRS.tab) || NB[0])[2].join(" ");
+  if (!qq) for (const d of box.querySelectorAll("details.crss")) if (box.dataset.tabs.split(" ").includes(d.dataset.crss)) d.open = true;
   explainDraw("crs", $("#crsExplain"));
   const qi = $("#crsQ"); if (qi) { qi.oninput = () => { CRS.q = qi.value; renderCourse(); }; if (keep !== null) { qi.focus(); try { qi.setSelectionRange(keep, keep); } catch (e) {} } }
 }
@@ -8492,6 +8518,11 @@ addEventListener("click", e => {
   if (e.target.closest("#bMe")) { e.preventDefault(); setView("more"); render(); scrollTo(0, 0); }
   if (e.target.closest("[data-invite]")) { e.preventDefault(); e.stopPropagation(); useHit("invite"); const url = "https://aorizoro.github.io/moodle-task/", txt = t("invText");
     if (navigator.share) navigator.share({ text: txt + " " + url }).catch(() => {}); else { try { navigator.clipboard.writeText(txt + " " + url); toast(t("invCopied")); } catch (er) {} } }
+}, true);
+addEventListener("click", e => {
+  const b = e.target.closest("#crsBox [data-nbtab]"); if (!b) return;
+  e.preventDefault(); e.stopPropagation(); CRS.tab = b.dataset.nbtab; useHit("nb_" + CRS.tab); renderCourse(); const box = $("#crsBox"), hd = box && box.querySelector(".crstiles");
+  if (box) box.scrollTop = hd ? Math.min(box.scrollTop, hd.offsetTop + hd.offsetHeight) : 0;
 }, true);
 function labMe() {          // the avatar: the first letter of the student's name, a dot when something waits in "more"
   const n = ((V.data && V.data.user) || "").trim(), el = $("#meIni"); if (el) el.textContent = n ? n[0] : "☺";
