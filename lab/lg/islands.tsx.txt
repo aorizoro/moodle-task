@@ -1,0 +1,33 @@
+// MoodlePro LAB – islands of Liquid Glass UI (bilalgursen/liquid-glass, MIT) inside a page that isn't React.
+// The kit's files are copied verbatim into ./components/liquid-glass; this file only mounts them and passes props.
+import { createRoot, type Root } from 'react-dom/client'
+import type { ReactNode } from 'react'
+import { GlassTabs, GlassButton } from './components/liquid-glass'
+import { GlassToaster, toast } from './components/liquid-glass/glass-toast'
+import './lg.css'
+
+const roots = new Map<Element, Root>()
+const mount = (el: Element, node: ReactNode) => { let r = roots.get(el); if (!r) { r = createRoot(el); roots.set(el, r) } r.render(node) }
+const svg = (id: string) => <svg className="i lgi" aria-hidden="true"><use href={'#i-' + id} /></svg>
+const scope = (dark: boolean, node: ReactNode, cls = '') => <div className={'lg-scope ' + cls} data-theme={dark ? 'dark' : 'light'}>{node}</div>
+
+type TabOpt = { value: string; label: string; icon: string; badge?: number; dot?: boolean }
+type TabsProps = { options: TabOpt[]; value: string; onChange: (v: string) => void; label: string; size?: 'sm' | 'md' | 'lg'; dark: boolean; orientation?: 'horizontal' | 'vertical'; className?: string; highlight?: string }
+/* tints are named here, so Tailwind sees the classes when it builds */
+const TINTS: Record<string, string> = { hl: 'bg-yellow-300 text-neutral-900', ink: 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900', blue: 'bg-blue-700 text-white dark:bg-sky-300 dark:text-neutral-900' }
+type ButtonProps = { label?: string; icon?: string; aria?: string; tint?: string; size?: 'sm' | 'md' | 'lg'; dark: boolean; onClick?: () => void; className?: string }
+
+declare global { interface Window { LG: unknown } }
+window.LG = {
+  tabs(el: Element, p: TabsProps) {
+    mount(el, scope(p.dark, <GlassTabs aria-label={p.label} size={p.size || 'lg'} orientation={p.orientation || 'horizontal'} value={p.value} onValueChange={p.onChange} className={p.className || ''}
+      highlightClassName={p.highlight === 'hl' ? 'bg-yellow-300 dark:bg-sky-300/40' : undefined}
+      options={p.options.map(o => ({ value: o.value, 'aria-label': o.label, icon: <span className="lgic">{svg(o.icon)}{o.badge ? <i className="lgb">{o.badge > 99 ? '99+' : o.badge}</i> : o.dot ? <i className="lgd" /> : null}</span>, label: <span className="lgl">{o.label}</span> }))} />))
+  },
+  button(el: Element, p: ButtonProps) {
+    mount(el, scope(p.dark, <GlassButton material={p.tint ? 'tinted' : 'clear'} className={(TINTS[p.tint || ''] || '') + ' ' + (p.className || '')} size={p.size || 'md'} aria-label={p.aria} icon={p.icon ? svg(p.icon) : undefined} onClick={p.onClick}>{p.label}</GlassButton>))
+  },
+  toaster(el: Element, dark: boolean) { mount(el, scope(dark, <GlassToaster side="bottom" />)) },
+  toast(msg: string) { toast(msg) },
+  unmount(el: Element) { const r = roots.get(el); if (r) { r.unmount(); roots.delete(el) } },
+}

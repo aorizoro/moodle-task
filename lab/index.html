@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="text-scale" content="scale">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https: http://localhost:* http://127.0.0.1:*; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src https: http://localhost:* http://127.0.0.1:*; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>MoodlePro Lab</title>
 <meta name="robots" content="noindex, nofollow">
@@ -1928,6 +1928,8 @@ input[type=text]:focus,input[type=search]:focus,input[type=password]:focus,input
 /* hints read as quiet helper text, their icon in the accent colour */
 .hint{line-height:1.5}
 </style>
+<link rel="stylesheet" href="lg/lg.css">
+<script src="lg/lg.js" defer></script>
 <style id="skin">
 /* ======================= LAB – the new look (Meir, 23.12.2026: "a completely new look, it should really feel like something new") =======================
    By day "מחברת" – an engineering student's graph-paper notebook: ink-blue text on squared paper, a highlighter for what matters now.
@@ -2203,6 +2205,20 @@ html .chrow2 .chav{border-radius:14px!important;background:color-mix(in srgb,var
 html .chrow2 .scnt.new{background:var(--text)!important;color:var(--bg)!important;font-weight:800}
 html .chrow2.un .chl1 small{padding:0 5px;border-radius:3px;background:linear-gradient(transparent 45%,var(--hl) 45%,var(--hl) 95%,transparent 95%);color:var(--text)!important;font-weight:700}
 html .chthb{border:1.5px solid var(--ink2)!important;background:var(--card)!important}
+/* Liquid Glass islands: our page-wide button look stays out of the kit's buttons (same weight as our rule, later, so the kit's own classes still win) */
+:where(.lg-scope) button{border:0;background:transparent;padding:0;border-radius:0;color:inherit;font:inherit;min-height:0}
+#lgbar{position:fixed;z-index:13;inset-inline:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+#lgbar .lg-scope{pointer-events:auto;max-width:calc(100% - 20px)}
+#lgbar .lgic{position:relative;display:inline-flex}
+#lgbar .lgb{position:absolute;top:-7px;inset-inline-end:-9px;min-width:17px;height:17px;line-height:17px;padding:0 4px;border-radius:99px;background:#e03131;color:#fff;font-size:10.5px;font-weight:800;font-style:normal;text-align:center}
+#lgbar .lgd{position:absolute;top:-3px;inset-inline-end:-4px;width:8px;height:8px;border-radius:50%;background:#e03131}
+@media (max-width:420px){ #lgbar .lgl{display:none} #lgbar [aria-checked=true] .lgl,#lgbar [data-state=checked] .lgl,#lgbar [aria-pressed=true] .lgl{display:inline} }
+body.lgon .tabbar{display:none!important}
+body.lgon #fcw.fcpill{bottom:calc(76px + env(safe-area-inset-bottom))}
+#bMe.lghid{display:none!important}
+#lgme{display:none}
+@media (max-width:999px){ #lgme{display:inline-flex;flex:none} }
+#lgtoast{position:relative;z-index:70}
 </style>
 </head>
 <body>
@@ -5550,7 +5566,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "2.0.0-lab.1";
+const APP_VERSION = "2.0.0-lab.2";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -8590,7 +8606,42 @@ function labIntro() {
   draw();
 }
 setTimeout(labIntro, 600);
+/* ---------- LAB: Liquid Glass UI (bilalgursen/liquid-glass, MIT; Meir, 23.12: "use this skill for the LAB").
+   The kit is React; it is built once into lg/lg.js (the kit's files verbatim) and mounted here as islands:
+   the tab bar on phones and tablets (GlassTabs – the selection travels as a glass lens), the avatar (GlassButton), the toasts (GlassToaster) ---------- */
+const LGX = { bar: null, me: null, toaster: null, sig: "" };
+const lgDark = () => (document.documentElement.style.colorScheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+function lgBar() {
+  if (!window.LG || innerWidth >= 1000) { if (LGX.bar) { LG.unmount(LGX.bar); LGX.bar.remove(); LGX.bar = null; LGX.sig = ""; document.body.classList.remove("lgon"); } return; }
+  if (!LGX.bar) { LGX.bar = document.createElement("nav"); LGX.bar.id = "lgbar"; LGX.bar.setAttribute("aria-label", t("viewDash")); document.body.appendChild(LGX.bar); document.body.classList.add("lgon"); }
+  const n = id => +((document.getElementById(id) || {}).textContent || 0) || 0, tab = innerWidth >= 600;
+  const opts = [{ value: "dash", label: t("viewDash"), icon: "layout-dashboard" }, { value: "tasks", label: t("viewTasks"), icon: "list-checks", badge: n("tabBadge") },
+    { value: "courses", label: t("tabCourses"), icon: "book-open" }, { value: "chat", label: t("viewChat"), icon: "message-circle", badge: n("chatBadge") }]
+    .concat(tab ? [{ value: "tt", label: t("viewTT"), icon: "calendar-days" }, { value: "more", label: t("tabMore"), icon: "layout-grid", dot: !$("#xbMore") || !$("#xbMore").hidden }] : []);
+  const val = opts.some(o => o.value === V.view) ? V.view : "", dark = lgDark(), sig = JSON.stringify([opts, val, dark, LANG]);
+  if (sig === LGX.sig) return; LGX.sig = sig;
+  LG.tabs(LGX.bar, { options: opts, value: val, label: t("viewDash"), size: "lg", dark, highlight: "hl", className: "lgtabs",
+    onChange: v => { if (v === V.view) return; setView(v); render(); scrollTo(0, 0); } });
+}
+function lgMe() {
+  if (!window.LG) return; const host = $("#bMe"); if (!host) return;
+  const n = ((V.data && V.data.user) || "").trim(), ini = n ? n[0] : "☺";
+  if (!LGX.me) { LGX.me = document.createElement("span"); LGX.me.id = "lgme"; host.after(LGX.me); host.classList.add("lghid"); }
+  LG.button(LGX.me, { label: ini, aria: t("tabMoreT"), tint: "hl", size: "md", dark: lgDark(), className: "w-10 !px-0", onClick: () => { setView("more"); render(); scrollTo(0, 0); } });
+}
+function lgInit() {
+  if (!window.LG) return void setTimeout(lgInit, 300);
+  if (!LGX.toaster) { LGX.toaster = document.createElement("div"); LGX.toaster.id = "lgtoast"; document.body.appendChild(LGX.toaster); LG.toaster(LGX.toaster, lgDark()); }
+  lgBar(); lgMe();
+  const tb = document.getElementById("tabbar"); if (tb) new MutationObserver(() => lgBar()).observe(tb, { subtree: true, attributes: true, attributeFilter: ["class", "hidden"], childList: true, characterData: true });
+  addEventListener("resize", () => lgBar()); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { LGX.sig = ""; lgBar(); lgMe(); });
+}
+setTimeout(lgInit, 0);
+/* the app's notes become glass toasts once the kit is there */
+const toastOld = toast;
+toast = function (m, ms, icn) { if (window.LG && LGX.toaster && !icn) { try { LG.toast(String(m)); return; } catch (e) {} } return toastOld(m, ms, icn); };
 function labMe() {          // the avatar: the first letter of the student's name, a dot when something waits in "more"
+  try { lgMe(); } catch (e) {}
   const n = ((V.data && V.data.user) || "").trim(), el = $("#meIni"); if (el) el.textContent = n ? n[0] : "☺";
   const dot = $("#meDot"); if (dot) dot.hidden = !(typeof sugUnread === "function" && sugUnread());
 }
