@@ -2082,6 +2082,16 @@ input[type=text],input[type=search],input[type=password],input[type=tel],input[t
 .wkbtns{display:flex;gap:10px;margin-top:10px}
 .wkbtns button{flex:1;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .wkbtns .i{width:18px;height:18px}
+/* swiping a task */
+#list .task{touch-action:pan-y;transition:transform .22s var(--e-out),background-color .15s}
+#list .task.swp{transition:background-color .15s}
+#list .task[data-swp=done]{background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+#list .task[data-swp=hide]{background:color-mix(in srgb,var(--muted) 18%,var(--card))}
+#list .task[data-swp]::after{position:absolute;top:50%;transform:translateY(-50%);font-weight:800;font-size:calc(22px*var(--tz));inset-inline-end:-36px;opacity:.35}
+#list .task[data-swp=pre-done]::after,#list .task[data-swp=done]::after{content:"✓";color:var(--ok);inset-inline-start:-34px;inset-inline-end:auto}
+#list .task[data-swp=pre-hide]::after,#list .task[data-swp=hide]::after{content:"✕";color:var(--muted)}
+#list .task[data-swp=done]::after,#list .task[data-swp=hide]::after{opacity:1}
+@media (prefers-reduced-motion:reduce){ #list .task{transition:none} }
 </style>
 </head>
 <body>
@@ -8373,6 +8383,26 @@ addEventListener("click", async e => {
   if (g.dataset.wkgo === "share") { useHit("wk_share"); try { await navigator.share({ files: [wkOpen.f], text: t("wkText") + " aorizoro.github.io/moodle-task" }); } catch (er) {} }
   else { useHit("wk_save"); const a = document.createElement("a"); a.href = wkOpen.url; a.download = "moodlepro-week.png"; document.body.appendChild(a); a.click(); a.remove(); }
 }, true);
+/* ---------- LAB: swipe a task (touch screens) – toward where you read = "I did it" (the ✓), the other way = hide it (the ×). Past 90px it's taken ---------- */
+(() => {
+  let S = null;
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse") return;
+    const card = e.target.closest("#list .task"); if (!card || e.target.closest("button,a,input,summary,select,textarea")) return;
+    S = { card, x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
+  }, { passive: true });
+  document.addEventListener("pointermove", e => {
+    if (!S || e.pointerId !== S.id) return;
+    const dx = e.clientX - S.x, dy = e.clientY - S.y;
+    if (!S.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { S = null; return; } if (Math.abs(dx) < 14) return; S.on = true; S.card.classList.add("swp"); }
+    const fwd = (document.documentElement.dir === "rtl" ? -dx : dx) > 0, can = fwd ? S.card.querySelector("[data-done]") : S.card.querySelector("[data-hide]");
+    const k = can ? dx : dx * 0.25; S.card.style.transform = "translateX(" + k + "px)";
+    S.card.dataset.swp = can && Math.abs(dx) > 90 ? (fwd ? "done" : "hide") : fwd ? "pre-done" : "pre-hide";
+  }, { passive: true });
+  const end = () => { if (!S) return; const c = S.card, act = c.dataset.swp; c.style.transform = ""; c.classList.remove("swp"); delete c.dataset.swp; S = null;
+    if (act === "done") { useHit("swipe_done"); c.querySelector("[data-done]").click(); } else if (act === "hide") { useHit("swipe_hide"); c.querySelector("[data-hide]").click(); } };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+})();
 function widgetOf(id, w, h, d, now) {
   const rl = d.tasks.filter(counted), open = rl.filter(x => !isDone(x) && x.due), late = open.filter(x => groupOf(x, now) === "late");
   const K = w + "x" + h;
