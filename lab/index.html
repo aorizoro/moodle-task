@@ -2163,6 +2163,27 @@ input[type=text],input[type=search],input[type=password],input[type=tel],input[t
   #dash{row-gap:16px!important}
   .dtop{margin-bottom:12px}
 }
+/* tasks: one clean line per task – the tick, the name with its course under it, the time left on the end; the rest is on the task's own page (tap the name).
+   Hide = swipe (or × on hover with a mouse); a task in today's plan shows its minutes with a ▶ that starts the timer */
+#list .task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"ck tl due";align-items:center;column-gap:12px;padding:12px 14px 12px 12px;min-height:64px}
+#list .task > .ck{grid-area:ck;position:static!important;margin:0!important}
+#list .task > .tl{grid-area:tl;min-width:0;padding:0!important;margin:0!important}
+#list .task > .due{grid-area:due;text-align:end;max-width:118px;margin:0!important;position:static!important}
+#list .task > .due b,#list .task > .due br{display:none}
+#list .task > .due .cd{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--row);font-weight:800;font-size:calc(12.5px*var(--tz));line-height:1.3}
+#list .task > .due .cd.soon{background:var(--hl);color:var(--text)}
+#list .task > .due .cd.late{background:var(--hlp);color:var(--text)}
+#list .task > details,#list .task > .act,#list .task > .xp{display:none}
+#list .task > .x{display:none;position:absolute;top:6px;inset-inline-end:6px}
+@media (pointer:fine){ #list .task:hover > .x{display:grid} #list .task:hover > .due{visibility:hidden} }
+#list .task .tname{display:block;font-weight:700;font-size:calc(15.5px*var(--tz));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#list .task .tc{display:block;font-size:calc(12.5px*var(--tz));color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#list .task .tc .crsl{background:none!important;padding:0!important;color:inherit;font-weight:600}
+#list .task .st{display:inline;background:none!important;border:0!important;padding:0!important;font-size:calc(12px*var(--tz));font-weight:700}
+#list .task .st.none{color:var(--warn)}
+#list .task .tpl{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-top:6px;min-height:30px;padding:0 10px;border-radius:99px;border:1.5px solid var(--c);font-weight:800;font-size:calc(12px*var(--tz))}
+#list .task .tpl .i{width:12px;height:12px}
+#list .task.done .tname{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -8529,6 +8550,12 @@ addEventListener("click", e => {
   e.preventDefault(); e.stopPropagation(); CRS.tab = b.dataset.nbtab; useHit("nb_" + CRS.tab); renderCourse(); const box = $("#crsBox"), hd = box && box.querySelector(".crstiles");
   if (box) box.scrollTop = hd ? Math.min(box.scrollTop, hd.offsetTop + hd.offsetHeight) : 0;
 }, true);
+function labPlanRows() {
+  const L = $("#list"); if (!L || !V.data) return; const P0 = planToday(V.data, nowS()), done = planDone();
+  for (const r of P0) { const el = L.querySelector('.task[data-key="' + CSS.escape(r.x.key) + '"] > .tl'); if (!el || el.querySelector(".tpl") || done.includes(r.x.key)) continue;
+    el.insertAdjacentHTML("beforeend", '<button class="tpl" data-focus="' + esc(r.x.key) + '" data-fmin="' + r.min + '" title="' + esc(t("fcStart", planFmt(r.min))) + '">' + ic("play") + "<span>" + esc(planFmt(r.min)) + " " + esc(t("lbToday")) + "</span></button>"); }
+}
+{ let q = 0; const mo = new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; labPlanRows(); }); }); const L = document.getElementById("list"); if (L) mo.observe(L, { childList: true, subtree: false }); }
 function labMe() {          // the avatar: the first letter of the student's name, a dot when something waits in "more"
   const n = ((V.data && V.data.user) || "").trim(), el = $("#meIni"); if (el) el.textContent = n ? n[0] : "☺";
   const dot = $("#meDot"); if (dot) dot.hidden = !(typeof sugUnread === "function" && sugUnread());
