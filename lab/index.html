@@ -1963,18 +1963,21 @@ button,input,select,textarea{font-family:inherit}
 .top .ttl b{font-weight:800;letter-spacing:-.02em}
 
 /* next up: a sheet torn from the notebook – the course colour is its margin line, the time left is highlighted */
-.hero{background:var(--card)!important;color:var(--text)!important;border:1.5px solid var(--ink2)!important;border-radius:var(--r1)!important;padding-inline-start:36px!important;
+.hero{background:var(--card)!important;color:var(--text)!important;border:1.5px solid var(--ink2)!important;border-radius:var(--r1)!important;padding-inline-start:30px!important;
   box-shadow:0 7px 0 -3px var(--card),0 7px 0 -1.5px var(--ink2)!important}
-.hero::before{content:"";position:absolute;inset-block:0;inset-inline-start:20px;width:2px;background:var(--c);opacity:.9;pointer-events:none}
+.hero::before{content:"";position:absolute;inset-block:0;inset-inline-start:16px;width:2px;background:var(--c);opacity:.9;pointer-events:none}
 .hero .gr,.hero .lbl,.hero .when,.hero .hsh{color:var(--muted)!important;opacity:1!important}
 .hero .lbl{letter-spacing:0;font-weight:600}
-.hero .nm{color:var(--text)!important;font-weight:800;font-size:calc(21px*var(--tzb));letter-spacing:-.02em}
+.hero .nm{color:var(--text)!important;font-weight:800;letter-spacing:-.02em}
 .hero .crs{background:color-mix(in srgb,var(--c) 15%,transparent)!important;color:var(--text)!important;font-weight:600}
-.hero .big{color:var(--text)!important;font-weight:800;font-size:calc(30px*var(--tzb))!important;width:max-content;max-width:100%;padding:0 6px;margin-inline-start:-6px;border-radius:4px;
-  background:linear-gradient(transparent 54%,var(--hl) 54%,var(--hl) 94%,transparent 94%)}
-.hero.done .big{background:linear-gradient(transparent 54%,var(--hlm) 54%,var(--hlm) 94%,transparent 94%)}
+/* the time left: the highlighter runs under each line (a long "1 day, 12 h, 4 min" can wrap) and the size still gives way to heroFit's smaller steps */
+.hero .bigw{margin-top:10px;line-height:1.3}
+.hero .big{display:inline;margin:0!important;color:var(--text)!important;font-weight:800;font-size:calc(24px*var(--tzb));padding:0 5px;border-radius:3px;
+  background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero.done .big{background:linear-gradient(transparent 52%,var(--hlm) 52%,var(--hlm) 94%,transparent 94%)}
 .hero button,.hero button.hsh{background:transparent!important;border:1.5px solid var(--text)!important;color:var(--text)!important;border-radius:99px!important}
 .hero button.hnd,.hero button.hsr,.hero .hpg .hpb{border:0!important;color:var(--text)!important}
+.hero button.hsh{border:0!important;padding:4px 0!important;text-decoration:underline;text-underline-offset:3px}
 .hero .emo{background:var(--row)!important}
 
 /* cards: plain paper, a thin line, no fuzzy shadow */
@@ -4405,7 +4408,7 @@ function renderDash(d, now) {
       hero.className = "dcard hero" + (deck.length > 1 ? " hdeck" : ""); hero.style.setProperty("--c", colorOf(cur.cid));
       const keep = [...hero.children].filter(c => c.matches(".dtool,.drsz,.dxx,.dmore"));        // the card's own edit and "more" controls stay
       hero.innerHTML = hi + '<div class="lbl">' + esc(t("upNext")) + '</div><div class="nm"><bdi>' + esc(cur.name) + "</bdi></div>" +
-        '<span class="crs"><bdi>' + esc(shortName(cur.course)) + "</bdi></span>" + S("badge", cur) + cdSpan(cur.due, nw, "big") + '<div class="when">' + esc(when(cur.due)) + "</div>" + heroSame(cur, deck, nw) +
+        '<span class="crs"><bdi>' + esc(shortName(cur.course)) + "</bdi></span>" + S("badge", cur) + '<div class="bigw">' + cdSpan(cur.due, nw, "big") + "</div>" + '<div class="when">' + esc(when(cur.due)) + "</div>" + heroSame(cur, deck, nw) +
         '<button data-tk="' + esc(cur.key) + '">' + esc(t("openTask")) + "</button>" + ndL +
         (deck.length > 1 ? '<div class="hpg" role="group" aria-label="' + esc(t("heroSame", deck.length - 1)) + '"><button class="hpb" data-hnav="-1" aria-label="' + esc(t("heroPrev")) + '">' + ic("chevron-left") + '</button><span class="hpn" aria-live="polite">' +
           esc(t("heroPos", i + 1, deck.length)) + '</span><button class="hpb" data-hnav="1" aria-label="' + esc(t("heroNext")) + '">' + ic("chevron-right") + "</button></div>" : "");
