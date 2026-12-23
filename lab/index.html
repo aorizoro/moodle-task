@@ -2197,6 +2197,12 @@ input[type=text],input[type=search],input[type=password],input[type=tel],input[t
 #intro2 .indots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .25s var(--e-out)}
 #intro2 .indots i.on{width:26px;background:var(--text)}
 #intro2 .inbtn{width:100%;min-height:54px;font-size:calc(16px*var(--tz))}
+/* chats in the notebook look: the course colour as the margin line, unread counts in ink, unread times highlighted */
+html .chrow2{border-inline-start:4px solid var(--c)!important}
+html .chrow2 .chav{border-radius:14px!important;background:color-mix(in srgb,var(--c) 20%,var(--card))!important;color:var(--text)!important;font-weight:800}
+html .chrow2 .scnt.new{background:var(--text)!important;color:var(--bg)!important;font-weight:800}
+html .chrow2.un .chl1 small{padding:0 5px;border-radius:3px;background:linear-gradient(transparent 45%,var(--hl) 45%,var(--hl) 95%,transparent 95%);color:var(--text)!important;font-weight:700}
+html .chthb{border:1.5px solid var(--ink2)!important;background:var(--card)!important}
 </style>
 </head>
 <body>
