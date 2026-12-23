@@ -42,10 +42,22 @@ const THEMES = [
   { id: "grape", g: "dark", he: "ענבים", en: "Grape", fr: "Raisin", c: { bg: "#1e1b2e", card: "#282540", text: "#f1effa", muted: "#a49fc4", line: "#38345a", accent: "#bd93f9" } },
   { id: "coffee", g: "dark", he: "קפה", en: "Coffee", fr: "Café", c: { bg: "#1c1612", card: "#26201a", text: "#f1e8df", muted: "#a8968a", line: "#3a3029", accent: "#e0a96d" } },
   { id: "dusk", g: "dark", he: "פסטל לילי", en: "Pastel night", fr: "Pastel de nuit", c: { bg: "#1d1b26", card: "#262433", text: "#ece9f5", muted: "#a7a2bd", line: "#363347", accent: "#f5b8d0", ok: "#a8e6cf", warn: "#ffd3a5", err: "#ff9aa2" } },
+  /* Liquid Glass (Meir, 23.12): a soft wash of light (w) behind plain cards, so the glass has something to pick up. Shown only while Liquid Glass is on */
+  { id: "g_dawn", g: "glass", he: "שחר", en: "Dawn", fr: "Aube", w: "linear-gradient(168deg,#ffe2d2,#fbdfe8 38%,#e6ddfa 74%,#dbe6fd)", c: { bg: "#fbe9e6", card: "#ffffff", text: "#2a1f2b", muted: "#665563", line: "#eee1e8", accent: "#a82f5e", ok: "#006b27", warn: "#9d4100", err: "#bf0c21" } },
+  { id: "g_lagoon", g: "glass", he: "לגונה", en: "Lagoon", fr: "Lagon", w: "linear-gradient(168deg,#d0f3ea,#cdeaf8 48%,#d6dffb)", c: { bg: "#d9f2f0", card: "#ffffff", text: "#10272e", muted: "#475f67", line: "#dbe8ec", accent: "#09667a", ok: "#006b27", warn: "#9d4100", err: "#bf0c21" } },
+  { id: "g_meadow", g: "glass", he: "אחו", en: "Meadow", fr: "Prairie", w: "linear-gradient(168deg,#e8f7d0,#d3f0da 46%,#cfeaf1)", c: { bg: "#e4f4d8", card: "#ffffff", text: "#17281c", muted: "#4c6153", line: "#dde9dd", accent: "#216b34", ok: "#006b27", warn: "#9d4100", err: "#bf0c21" } },
+  { id: "g_sand", g: "glass", he: "חולות", en: "Dunes", fr: "Dunes", w: "linear-gradient(168deg,#fdeccd,#f6e1d4 50%,#ece1ea)", c: { bg: "#f9e9d3", card: "#ffffff", text: "#2d241a", muted: "#665848", line: "#ede3d8", accent: "#8b4d0a", ok: "#006b27", warn: "#9d4100", err: "#bf0c21" } },
+  { id: "g_silver", g: "glass", he: "כסף", en: "Silver", fr: "Argent", w: "linear-gradient(168deg,#f7f8fa,#e2e6ec 55%,#eff1f4)", c: { bg: "#eff1f4", card: "#ffffff", text: "#16191d", muted: "#575e68", line: "#e2e5ea", accent: "#3a4656", ok: "#006b27", warn: "#9d4100", err: "#bf0c21" } },
+  { id: "g_aurora", g: "glass", he: "זוהר צפוני", en: "Aurora", fr: "Aurore", w: "linear-gradient(168deg,#06343a,#0b1f3f 46%,#291547)", c: { bg: "#08262f", card: "#14232f", text: "#e9f5f4", muted: "#a3b8bd", line: "#263845", accent: "#5be3c0", ok: "#6fe08a", warn: "#ffb067", err: "#ff8a8e" } },
+  { id: "g_midnight", g: "glass", he: "חצות", en: "Midnight", fr: "Minuit", w: "linear-gradient(168deg,#14205a,#0c1130 52%,#231450)", c: { bg: "#111a48", card: "#191d38", text: "#eef0ff", muted: "#a9afd2", line: "#2b3055", accent: "#93a6ff", ok: "#6fe08a", warn: "#ffb067", err: "#ff8a8e" } },
+  { id: "g_sunset", g: "glass", he: "שקיעה", en: "Sunset", fr: "Coucher de soleil", w: "linear-gradient(168deg,#5a2126,#33142f 50%,#17112f)", c: { bg: "#471b28", card: "#2a1a27", text: "#ffeff0", muted: "#cbaeb8", line: "#432c3c", accent: "#ff9f7d", ok: "#7be08f", warn: "#ffc27a", err: "#ff8f9c" } },
+  { id: "g_graphite", g: "glass", he: "גרפיט", en: "Graphite", fr: "Graphite", w: "linear-gradient(168deg,#2b2f36,#131417 55%,#202227)", c: { bg: "#212429", card: "#1e2024", text: "#f3f4f6", muted: "#a9adb5", line: "#33363c", accent: "#d3d7de", ok: "#6fe08a", warn: "#ffb067", err: "#ff8a8e" } },
 ];
+/* is Liquid Glass on? (Settings -> Look). Everything the design changes – colours, menus, messages, courses – asks this one place, so the one switch turns all of it off */
+const lgOn = () => document.documentElement.classList.contains("lg");
 const TH_FIELDS = ["bg", "card", "text", "muted", "line", "accent", "ok", "warn", "err"];
 const TH_STATUS = { light: { ok: "#2b8a3e", warn: "#e8590c", err: "#c92a2a" }, dark: { ok: "#69db7c", warn: "#ffa94d", err: "#ff8787" } };
-const TH_VARS = ["--bg", "--card", "--text", "--muted", "--line", "--accent", "--accent-t", "--accent-d", "--accent-soft", "--on-accent", "--ok", "--warn", "--err", "--new", "--newbg", "--updbg", "--okbg", "--row", "--track", "--mixk", "--mixp", "--hol", "--elul"];
+const TH_VARS = ["--bg", "--card", "--text", "--muted", "--line", "--accent", "--accent-t", "--accent-d", "--accent-soft", "--on-accent", "--ok", "--warn", "--err", "--new", "--newbg", "--updbg", "--okbg", "--row", "--track", "--mixk", "--mixp", "--hol", "--elul", "--wall"];
 const thRGB = h => { h = String(h).replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&"); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) || 0); };
 const thHex = a => "#" + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
 const thMix = (a, b, t) => { const x = thRGB(a), y = thRGB(b); return thHex(x.map((v, i) => v + (y[i] - v) * t)); };     // t = share of b
@@ -71,15 +83,16 @@ function themeVars(c0) {
 /* the colours a theme setting stands for (null = the original, which follows the phone's light/dark setting) */
 function themeColors(th) {
   if (th && th.id === "custom" && th.c) return th.c;
-  const p = THEMES.find(x => x.id === (th && th.id)); return p && p.c ? p.c : null;
+  const p = THEMES.find(x => x.id === (th && th.id)); return p && p.c && (p.g !== "glass" || lgOn()) ? p.c : null;      // the glass themes rest while Liquid Glass is off (the original look shows)
 }
 function applyTheme(th) {
   const r = document.documentElement, c = themeColors(th), meta = document.querySelector('meta[name="theme-color"]');
   for (const k of TH_VARS) r.style.removeProperty(k);
-  r.style.removeProperty("color-scheme"); r.dataset.theme = c ? (th.id || "custom") : "auto";
-  const lg = r.classList.contains("lg"), dk = matchMedia("(prefers-color-scheme: dark)").matches;
+  r.style.removeProperty("color-scheme"); r.dataset.theme = c ? (th.id || "custom") : "auto"; delete r.dataset.dk; delete r.dataset.wall;
+  const lg = lgOn(), wl = lg && c && (THEMES.find(x => x.id === th.id) || {}).w, dk = matchMedia("(prefers-color-scheme: dark)").matches;
   if (!c) { if (meta) meta.content = lg ? (dk ? "#000000" : "#f2f2f7") : "#3b5bdb"; return; }
   const t = themeVars(c); for (const k in t.v) r.style.setProperty(k, t.v[k]);
+  if (t.dark) r.dataset.dk = "1"; if (wl) { r.dataset.wall = "1"; r.style.setProperty("--wall", wl); }
   r.style.colorScheme = t.dark ? "dark" : "light"; if (meta) meta.content = lg && th.id === "classic" ? "#f2f2f7" : lg && th.id === "night" ? "#000000" : c.bg;
 }
 /* text size: "auto" = the device's own setting – iPhone/iPad: Settings → Display → Text Size (read through -apple-system-body, 17px at the
@@ -152,7 +165,7 @@ body:has(#setup:not([hidden])) .top .by{display:none}
 .top .ttl .hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* scrolling down, the top bar shrinks to the logo and MoodlePro; scrolling up brings it back (Mendi) */
 .top,.top .logo,.top .ttl b,.top .ttl .hint,.top .ic{transition:padding .3s ease,width .3s ease,height .3s ease,font-size .3s ease,opacity .25s ease,max-height .3s ease,margin .3s ease}
-.top .ttl .hint{max-height:20px}
+.top .ttl .hint{max-height:calc(20px*var(--tz))}
 body.hdrs .top .ttl .hint,body.hdrs .top .betatag{max-height:0;opacity:0;margin:0}
 body.hdrs .top .logo{width:26px;height:26px;border-radius:7px}
 body.hdrs .top .ttl b{font-size:calc(16px*var(--tz))}
@@ -1943,9 +1956,19 @@ html.lg[data-theme=night]{--bg:#000!important;--card:#1c1c1e!important;--text:#f
 @media (prefers-color-scheme:dark){ html.lg[data-theme=auto]{--bg:#000!important;--card:#1c1c1e!important;--text:#f5f5f7!important;--muted:#a1a1a8!important;--line:#2f2f33!important;--row:#2a2a2d!important;--track:#2c2c2e!important;
   --accent:#5cb0ff!important;--accent-t:#5cb0ff!important;--accent-d:#86c5ff!important;--accent-soft:#16304a!important;--on-accent:#00203c!important;--new:#5cb0ff!important;--newbg:#16304a!important;
   --ok:#4ad968!important;--warn:#ffa056!important;--err:#ff7074!important;--okbg:#15301c!important;--updbg:#3a2815!important} }
-html.lg{--gl:color-mix(in srgb,var(--card) 58%,transparent);--gl2:color-mix(in srgb,var(--card) 80%,transparent);--gle:color-mix(in srgb,var(--card) 74%,#fff);
-  --glsh:inset 0 1px 1px -.5px var(--gle),inset 0 0 0 .5px color-mix(in srgb,var(--gle) 70%,transparent),inset 0 -1px 1px -.5px color-mix(in srgb,var(--gle) 60%,transparent),0 0 0 .5px rgb(0 0 0/.07),0 8px 28px rgb(0 0 0/.13);
-  --glb:blur(14px) saturate(1.7);--sh1:none;--sh2:none}
+/* the glass itself: neutral, the same in every theme (Meir, 23.12: "the transparency isn't the same for all the testers – Ocean, Lemon…"). One recipe for light
+   themes and one for dark, the same share see-through, the same blur in every browser. Never made from the theme's own colours */
+html.lg{--g0:255 255 255;--ga:.56;--gr:255 255 255;--gl:rgb(var(--g0)/var(--ga));--gl2:rgb(var(--g0)/.74);--sbg:var(--card);--cell:var(--row);--fill:color-mix(in srgb,var(--text) 7%,transparent);
+  --glsh:inset 0 1px 1px -.5px rgb(var(--gr)/.95),inset 0 0 0 .5px rgb(var(--gr)/.5),inset 0 -1px 1px -.5px rgb(var(--gr)/.6),0 0 0 .5px rgb(0 0 0/.07),0 8px 28px rgb(0 0 0/.13);
+  --glb:blur(8px) saturate(1.6);--glb2:blur(22px) saturate(1.7);--sh1:none;--sh2:none}
+html.lg[data-dk]{--g0:42 44 52;--gr:255 255 255;--glsh:inset 0 1px 1px -.5px rgb(255 255 255/.42),inset 0 0 0 .5px rgb(255 255 255/.14),inset 0 -1px 1px -.5px rgb(255 255 255/.2),0 0 0 .5px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.34)}
+@media (prefers-color-scheme:dark){ html.lg[data-theme=auto]{--g0:42 44 52;--glsh:inset 0 1px 1px -.5px rgb(255 255 255/.42),inset 0 0 0 .5px rgb(255 255 255/.14),inset 0 -1px 1px -.5px rgb(255 255 255/.2),0 0 0 .5px rgb(0 0 0/.3),0 8px 28px rgb(0 0 0/.34)} }
+/* the Liquid Glass themes: a still wash of light behind everything */
+html.lg[data-wall]{background:var(--bg)} html.lg[data-wall] body{background:none}
+html.lg[data-wall] body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wall);pointer-events:none}
+html.lg[data-wall] .top::before{background:linear-gradient(color-mix(in srgb,var(--bg) 72%,transparent) 30%,color-mix(in srgb,var(--bg) 40%,transparent) 72%,transparent)}
+
+html:not(.lg) #lgSel{display:none}      /* off: the pill must not take a place in the bar */
 
 /* --- on top: no bar, a scroll edge, round glass buttons --- */
 html.lg .top{background:none;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -1961,16 +1984,26 @@ html.lg .top .ic{width:44px;height:44px;border-radius:50%;corner-shape:round;bor
   html.lg .tabbar button.on{color:var(--accent-t);background:none}
   html.lg .tabbar button.on b{color:var(--text);font-weight:700}      /* the name stays readable over any content; the icon and the pill carry the choice */
   html.lg .tabbar button.on .ti{background:none}
-  html.lg #lgSel{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:99px;background:color-mix(in srgb,var(--text) 9%,transparent);transition:transform .42s var(--e-soft),width .3s var(--e-out),opacity .2s}
+  html.lg #lgSel{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:99px;background:color-mix(in srgb,var(--text) 9%,transparent);transition:transform .42s var(--e-soft),width .3s var(--e-out),opacity .2s,top .22s var(--e-out),bottom .22s var(--e-out),background .2s}
+  /* sliding along the bar: the pill is a drop of glass that rises past the bar's edges; the tab under it grows */
+  html.lg .tabbar{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:scale .25s var(--e-out)}
+  html.lg .tabbar button{touch-action:none}
+  html.lg .tabbar button :is(.ti,b){transition:scale .2s var(--e-out),translate .2s var(--e-out)}
+  html.lg .tabbar.lgdrag{scale:1.025}
+  html.lg .tabbar.lgdrag #lgSel{top:-7px;bottom:-7px;background:linear-gradient(rgb(var(--gr)/.3),rgb(var(--gr)/.06) 45%,rgb(var(--gr)/.16)),color-mix(in srgb,var(--text) 4%,transparent);transition:transform .13s ease-out,width .2s var(--e-out),top .2s var(--e-out),bottom .2s var(--e-out);
+    box-shadow:inset 0 1.5px 1.5px -.5px rgb(255 255 255/.95),inset 0 -1.5px 1.5px -.5px rgb(255 255 255/.7),inset 1.5px 0 2px -1px rgb(255 255 255/.7),inset -1.5px 0 2px -1px rgb(255 255 255/.7),inset 0 0 10px rgb(0 0 0/.09),0 0 0 .5px rgb(0 0 0/.14),0 8px 22px rgb(0 0 0/.2)}
+  html.lg .tabbar.lgdrag button{color:var(--text)} html.lg .tabbar.lgdrag button.lgat{color:var(--accent-t)}
+  html.lg .tabbar.lgdrag button.lgat .ti{scale:1.2;translate:0 -1px} html.lg .tabbar.lgdrag button.lgat b{scale:1.06}
+  html.lg .tabbar button:active .ti{transform:none} html.lg .tabbar button.on .ti{animation:none}
 }
 @media (max-width:599px){
   html.lg .tabbar{inset-inline:14px;bottom:max(12px,env(safe-area-inset-bottom));padding:5px;gap:0}
   html.lg .tabbar button{padding:5px 2px 4px;min-height:52px;justify-content:center;gap:1px}
   html.lg .tabbar .ti{height:26px}
-  html.lg .tabbar .home{padding:0 2px}
-  html.lg .tabbar .home .ti,html.lg .tabbar .home:not(.on) .ti{width:52px;height:52px;margin:0;box-shadow:none;background:color-mix(in srgb,var(--text) 4.5%,transparent)!important;color:var(--text)}
-  html.lg .tabbar .home.on .ti{background:var(--accent)!important;color:var(--on-accent);box-shadow:inset 0 1px 1px rgb(255 255 255/.45),0 4px 12px color-mix(in srgb,var(--accent) 35%,transparent)}
-  html.lg .tabbar .home b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}      /* the circle speaks for itself; its name stays for screen readers */
+  /* like WhatsApp on the iPhone: every tab the same – icon and name – and the overview keeps its place in the middle */
+  html.lg .tabbar .home{padding:5px 2px 4px} html.lg .tabbar .home,html.lg .tabbar .home:not(.on){color:var(--text)} html.lg .tabbar .home.on{color:var(--accent-t)}
+  html.lg .tabbar .home .ti,html.lg .tabbar .home:not(.on) .ti{width:56px;height:26px;margin:0;border-radius:99px;box-shadow:none;border:0;background:none!important;color:inherit}
+  html.lg .tabbar .home .ti .i{width:22px;height:22px}
   html.lg body.app main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 }
 /* computer: the side bar floats like iPadOS / macOS – larger, so nearly opaque */
@@ -1979,7 +2012,6 @@ html.lg .top .ic{width:44px;height:44px;border-radius:50%;corner-shape:round;bor
   html.lg body.app .tabbar button.on::before{border-radius:14px;background:color-mix(in srgb,var(--text) 8%,transparent)}
   html.lg #lgSel{display:none}
 }
-html.lg #morePop{border:0;border-radius:30px;background:var(--gl2);box-shadow:var(--glsh);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7)}
 html.lg #toast{border-radius:26px;background:rgb(40 40 44/.78);color:#fff;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 .5px 0 rgb(255 255 255/.3),0 8px 28px rgb(0 0 0/.2);padding:12px 20px}
 
 /* --- content: plain and quiet --- */
@@ -2000,16 +2032,126 @@ html.lg .sheet :is(input[type=text],input[type=search],input[type=password],inpu
 html.lg :is(.mrow .mi,.pgti .mi){background:color-mix(in srgb,var(--mc) 15%,var(--card));color:color-mix(in srgb,var(--mc) 78%,var(--text));box-shadow:none}
 html.lg .mgroup{border-color:transparent;border-radius:20px}
 html.lg .fbtn{border-color:transparent;border-radius:99px}
-html.lg .sheet{background:rgb(0 0 0/.32)}
 @media (max-width:759px){ html.lg:not(.shfull) .sheet > .box,html.lg:not(.shfull) #sheet .box{border-radius:34px 34px 0 0;corner-shape:round} }
 @media (min-width:760px){ html.lg .sheet > .box{border-radius:32px;corner-shape:round} }
 
+/* --- menus, notes and questions: everything that floats is one glass (thicker, so the words on it stay readable) --- */
+html.lg :is(#morePop,.smenu,#ttTip,#szPick,#dEditBar){border:0;border-radius:28px;corner-shape:round;background:var(--gl2);box-shadow:var(--glsh);-webkit-backdrop-filter:var(--glb2);backdrop-filter:var(--glb2)}
+html.lg #morePop [data-mp]{background:none;border-radius:18px} html.lg #morePop [data-mp]:is(:hover,:focus-visible){background:var(--fill)}
+html.lg .morepop .mi{background:color-mix(in srgb,var(--mc) 18%,var(--card));color:color-mix(in srgb,var(--mc) 78%,var(--text));border-radius:50%;corner-shape:round;width:42px;height:42px}
+html.lg .smenu{padding:8px;min-width:220px} html.lg .smenu > button{border-radius:18px;font-size:calc(16px*var(--tz))} html.lg .smenu > button .i{color:var(--text)} html.lg .smenu > button:is(.danger,.danger:hover){color:var(--err)} html.lg .smenu > button.danger .i{color:var(--err)}
+html.lg .smenu .smemo{border-bottom:.5px solid color-mix(in srgb,var(--text) 14%,transparent)} html.lg .smenu .smemo button{border-radius:50%}
+html.lg .smenu > button:is(:hover,:focus-visible),html.lg .smenu .smemo button:hover{background:var(--fill)}
+html.lg #updBar{border-radius:99px;padding-inline:20px 8px;box-shadow:inset 0 1px 1px rgb(255 255 255/.45),0 8px 28px rgb(0 0 0/.2)}
+.lgask{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:rgb(0 0 0/.28);animation:lgFade .18s ease}
+.lgask.out{opacity:0;transition:opacity .15s}
+.lgaskb{width:min(320px,100%);max-height:80dvh;overflow:auto;padding:22px 16px 16px;border-radius:34px;color:var(--text);background:var(--gl2);box-shadow:var(--glsh);-webkit-backdrop-filter:var(--glb2);backdrop-filter:var(--glb2);animation:lgPop .24s var(--e-out)}
+.lgaskb b{display:block;padding:0 8px;font-size:calc(17px*var(--tz));font-weight:700;line-height:1.35} .lgaskb p{margin:6px 0 0;padding:0 8px;font-size:calc(15px*var(--tz));line-height:1.45;white-space:pre-line;color:color-mix(in srgb,var(--text) 82%,transparent);overflow-wrap:anywhere}
+.lgaskr{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px} html .lgaskr button{flex:1 1 120px;min-height:48px;border:0;border-radius:99px;font-size:calc(16px*var(--tz));font-weight:600;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text)}
+html .lgaskr button.go{background:var(--accent);color:var(--on-accent)} html .lgaskr button.bad{background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--err)}
+@keyframes lgFade{from{opacity:0}} @keyframes lgPop{from{opacity:0;transform:scale(1.08)}}
+
+/* --- windows: the title is a scroll edge, the round button on it is glass --- */
+html.lg .sheet{background:rgb(0 0 0/.32)}
+html.lg .sheet > .box{background:var(--sbg)} html.lg .tbox{border-radius:34px;corner-shape:round;padding:22px 20px 18px}
+html.lg #sheet{--sbg:var(--bg);--cell:var(--card)}
+html.lg #sheet .mgroup{background:var(--cell)}
+html.lg .sheet .box > h3:first-child{background:linear-gradient(var(--sbg) 62%,color-mix(in srgb,var(--sbg) 60%,transparent) 84%,transparent);padding-bottom:18px;margin-bottom:2px;font-size:calc(20px*var(--tz));letter-spacing:-.01em}
+html.lg .sheet .xbtn,html.lg .sback{width:40px;height:40px;border-radius:50%;corner-shape:round;border:0;padding:0;display:grid;place-items:center;color:var(--text);background:var(--fill);box-shadow:inset 0 1px 1px -.5px rgb(var(--gr)/.8),inset 0 0 0 .5px rgb(var(--gr)/.3)}
+html.lg .sheet .xbtn .i{stroke-width:2.2}
+
+/* --- settings, like iOS: rounded cells, a footnote under them, switches, pop-up buttons, capsules --- */
+html.lg .srow,html.lg .sswitch{position:relative;min-height:50px;padding:8px 14px;border:0;border-radius:0;background:var(--cell)}
+html.lg .sswitch{border-radius:22px;padding:12px 14px}
+html.lg .srow:not(.srow + .srow){border-start-start-radius:22px;border-start-end-radius:22px}
+html.lg .srow:not(:has(+ .srow)){border-end-start-radius:22px;border-end-end-radius:22px}
+html.lg .spage .srow:not(.srow + .srow){margin-top:12px}
+html.lg .srow + .srow::before{content:"";position:absolute;top:0;inset-inline:14px;height:.5px;background:color-mix(in srgb,var(--text) 14%,transparent)}
+html.lg .srow + .hint:not([hidden]),html.lg .srow + [hidden] + .hint:not([hidden]){padding:7px 14px 0;margin:0 0 18px}
+html.lg .spage > .stitle{margin:24px 0 8px;padding-inline:14px;font-size:calc(15px*var(--tz));font-weight:600;color:var(--muted)}
+html.lg .prow{background:var(--cell);border-radius:22px;min-height:50px;margin-top:10px}
+html.lg .mrow{min-height:58px;border-bottom:0;position:relative} html.lg .mrow + .mrow::before{content:"";position:absolute;top:0;inset-inline:60px 14px;height:.5px;background:color-mix(in srgb,var(--text) 14%,transparent)}
+html.lg .mrow .mi{border-radius:50%;corner-shape:round;width:36px;height:36px}
+html.lg :is(.mrow,.prow):active{background:var(--fill)}
+/* a switch (in a row of settings) */
+html.lg :is(.srow > input[type=checkbox],.sswitch > input[type=checkbox]){-webkit-appearance:none;appearance:none;position:relative;flex:none;width:60px;height:28px;margin:0;border:0;border-radius:99px;cursor:pointer;background:color-mix(in srgb,var(--text) 18%,transparent);transition:background .22s}
+html.lg :is(.srow > input[type=checkbox],.sswitch > input[type=checkbox])::before{content:"";position:absolute;top:2px;inset-inline-start:2px;width:36px;height:24px;border-radius:99px;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.18);transition:inset-inline-start .26s var(--e-soft),scale .2s var(--e-out),background .2s}
+html.lg :is(.srow > input[type=checkbox],.sswitch > input[type=checkbox])::after{content:"";position:absolute;inset:-8px 0}
+html.lg :is(.srow > input[type=checkbox],.sswitch > input[type=checkbox]):checked{background:#2fb350}
+html.lg :is(.srow > input[type=checkbox],.sswitch > input[type=checkbox]):checked::before{inset-inline-start:22px}
+html.lg :is(.srow > input[type=checkbox],.sswitch > input[type=checkbox]):active::before{scale:1.18;background:rgb(255 255 255/.62);box-shadow:inset 0 1px 1px #fff,inset 0 0 0 .5px rgb(255 255 255/.8),0 2px 8px rgb(0 0 0/.22)}
+/* a tick in a list */
+html.lg :is(.chk,.fbcredit,.rmin,.scp,.socchk,.cn) input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:24px!important;height:24px;margin:0;border:1.5px solid color-mix(in srgb,var(--text) 34%,transparent);border-radius:50%;background:none;position:relative;cursor:pointer;transition:background .16s,border-color .16s}
+html.lg :is(.chk,.fbcredit,.rmin,.scp,.socchk,.cn) input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+html.lg :is(.chk,.fbcredit,.rmin,.scp,.socchk,.cn) input[type=checkbox]:checked::before{content:"";position:absolute;left:7px;top:2.5px;width:6px;height:12px;border:solid var(--on-accent);border-width:0 2.2px 2.2px 0;transform:rotate(42deg)}
+/* a pop-up button (choose one) */
+html.lg select{-webkit-appearance:none;appearance:none;min-height:36px;padding:6px 14px 6px 32px;border:0;border-radius:99px;color:var(--text);font-weight:500;
+  background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%238a8a90' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6 6 2.5 9.5 6M2.5 10 6 13.5 9.5 10'/%3E%3C/svg%3E") no-repeat 12px 50%}
+html.lg[dir=ltr] select{padding:6px 32px 6px 14px;background-position:right 12px center}
+html.lg select option{background:var(--card);color:var(--text)}
+/* one of a few: a capsule with a pill in it */
+html.lg .seg:not(.cats){border-radius:99px;padding:3px;background:var(--fill)}
+html.lg .seg:not(.cats) button{border-radius:99px!important;corner-shape:round;min-height:36px;background:none}
+html.lg .seg:not(.cats) button.on{background:var(--card);box-shadow:0 1px 4px rgb(0 0 0/.14),0 0 0 .5px rgb(0 0 0/.05)}
+html.lg[data-dk] .seg:not(.cats) button.on{background:color-mix(in srgb,var(--text) 22%,var(--card))} @media (prefers-color-scheme:dark){ html.lg[data-theme=auto] .seg:not(.cats) button.on{background:color-mix(in srgb,var(--text) 22%,var(--card))} }
+html.lg :is(.dens button,.fzs button,.thsw){border-color:transparent;background:var(--cell);border-radius:22px;corner-shape:round}
+html.lg .thsw{border-radius:20px;padding:7px} html.lg .thp{border-radius:14px;border-color:transparent} html.lg .thc{border-radius:9px}
+html.lg :is(.dens button,.fzs button,.thsw).on{box-shadow:0 0 0 2.5px var(--accent);border-color:transparent}
+html.lg input[type=color]{-webkit-appearance:none;appearance:none;width:34px;height:34px;min-height:34px!important;padding:0;border:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--cell),0 0 0 3px color-mix(in srgb,var(--text) 18%,transparent);background:none}
+html.lg input[type=color]::-webkit-color-swatch-wrapper{padding:0} html.lg input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+/* plain buttons: grey capsules without an outline (weak on purpose: anything with a look of its own keeps it) */
+:where(html.lg) button{border-color:transparent;border-radius:99px;background:var(--fill)}
+:where(html.lg) .btn{border-radius:99px} html.lg .btn:not(.primary){border-color:transparent;background:var(--fill);border-radius:99px} html.lg .sbtns button{border-radius:99px;min-height:38px;padding-inline:16px}
+
+/* circles and capsules are true ones here, not squircles */
+html.lg :is(.tile,.task,.sheet .box,.prow,.mgroup,.seg,.seg button,.fbtn,.tbar #q,button.primary,.btn.primary,.acsoon button,.er,.tr,.ni){corner-shape:round}
+html.lg .seg.cats button{border-radius:99px!important;padding-inline:15px} html.lg .tbar :is(#q,.fbtn){border-radius:99px} html.lg .tbar #q{padding-inline:18px}
+html.lg .schin textarea{border-radius:22px;padding-inline:16px;background:var(--fill)} html.lg .schin button.primary{border-radius:50%;width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none} html.lg .schin .sattb{border-radius:50%;width:44px} html.lg .schc{border-top-color:transparent}
+html.lg .morepop .mpall{border:0;border-radius:18px;background:var(--fill)} html.lg #morePop .mpall:is(:hover,:focus-visible){background:color-mix(in srgb,var(--text) 12%,transparent)}
+/* what is left of the outlines: quiet cells instead */
+html.lg :is(.crst,.crsli,.tkdue,.pvsec,.wnx,.aibtn,.sugsum,.sprofrow,#fbKinds button,.fbshot,.grc){border-color:transparent;border-radius:20px;corner-shape:round}
+html.lg :is(.crst,.crsli,.wnx,#fbKinds button,.fbshot){background:var(--cell)} html.lg :is(.pvsec,#socCard .sprofrow,#socPage .sprofrow){background:var(--cell)}
+html.lg .fbshot{border:1.5px dashed color-mix(in srgb,var(--text) 22%,transparent)}
+html.lg #fbKinds button[aria-checked=true]{box-shadow:0 0 0 2.5px var(--accent);background:var(--accent-soft)}
+html.lg :is(input:not([type]),input[type=date],input[type=time],textarea){border-color:transparent;border-radius:16px} html.lg .sheet input:not([type]){background:var(--cell)} html.lg .srow :is(input[type=date],input[type=time]){background:var(--fill);border-radius:99px;padding-inline:14px;min-height:36px}
+html.lg .ssearch{border-color:transparent;border-radius:99px;corner-shape:round;background:var(--fill)} html.lg .ssearch input{background:none}
+html.lg #szPick .szo{border-color:transparent;border-radius:18px;background:var(--fill)}
+html.lg .seg.cats button{border-color:transparent!important} html.lg .pchips button,html.lg .kwchip{border-color:transparent;border-radius:99px} html.lg .pchips button:not(.on),html.lg .kwchip.add{background:var(--fill)}
+html.lg a.btn:not(.primary){color:var(--accent-t)}
+
+/* --- courses as notebooks (from the lab): a cover in the course's colour, a spiral down the side, the page underneath; inside – tabs, one part at a time --- */
+html.lg{--ink2:color-mix(in srgb,var(--text) 13%,transparent)}
+html.lg .pgcrsg{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+html.lg .pgcrs{border:1px solid var(--ink2);border-top:0;border-radius:8px 22px 22px 8px;corner-shape:round;position:relative;padding-inline-start:18px;box-shadow:0 6px 0 -3px var(--card),0 6px 0 -2px var(--ink2)}
+html.lg[dir=rtl] .pgcrs{border-radius:22px 8px 8px 22px}
+html.lg .pgcrs::before,html.lg #crsBox .crshead::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:18px;background:var(--c);
+  -webkit-mask:radial-gradient(circle at 50% 14px,transparent 4px,#000 4.5px) 0 0/100% 28px;mask:radial-gradient(circle at 50% 14px,transparent 4px,#000 4.5px) 0 0/100% 28px}
+html.lg .pgcrs .pgch{padding:16px 14px 4px;background:color-mix(in srgb,var(--c) 20%,var(--card))}
+html.lg .pgcrs .pgch b{font-size:calc(19px*var(--tzb));letter-spacing:-.01em}
+html.lg .pgcrs .pgtl{background:color-mix(in srgb,var(--c) 20%,var(--card));padding-bottom:14px;margin-bottom:4px}
+html.lg .pgcrs .pgtl span{background:var(--card);border-radius:14px;padding:5px 10px}
+html.lg .pgcrs :is(.pgnx,.pgbt){border-top-color:color-mix(in srgb,var(--text) 8%,transparent)}
+html.lg #crsBox .crshead{background:color-mix(in srgb,var(--c) 22%,var(--card));padding-inline-start:36px;border-bottom:0}
+html.lg #crsBox{background:linear-gradient(color-mix(in srgb,var(--crs,var(--card)) 22%,var(--card)) 60px,var(--card) 60px)}
+html.lg #tkBox{background:linear-gradient(color-mix(in srgb,var(--crs,var(--card)) 18%,var(--card)) 40px,var(--card) 40px)} html.lg #tkBox .crshead{border-bottom:0}
+html.lg #crsBox .crshead h3{font-size:calc(23px*var(--tzb));letter-spacing:-.01em} html.lg #crsBox .crsht .dot{display:none}
+html.lg #crsBox .crshead .hint{color:color-mix(in srgb,var(--text) 74%,transparent)}
+html.lg #crsBox .nbtabs{position:sticky;top:var(--nbtop,74px);z-index:2;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:-10px -18px 12px;padding:10px 18px;background:linear-gradient(var(--card) 78%,transparent)}
+html.lg #crsBox .nbtabs::-webkit-scrollbar{display:none}
+html.lg #crsBox .nbtabs button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--text);font-weight:600;font-size:calc(14px*var(--tz))}
+html.lg #crsBox .nbtabs button .i{width:17px;height:17px}
+html.lg #crsBox .nbtabs button[aria-selected=true]{background:color-mix(in srgb,var(--crs,var(--accent)) 20%,var(--card));font-weight:700}
+html.lg #crsBox[data-tab]:not([data-tab=""]) details.crss{display:none;border-top:0}
+html.lg #crsBox[data-tab][data-tabs~=tasks] details.crss[data-crss=tasks],html.lg #crsBox[data-tab][data-tabs~=done] details.crss[data-crss=done],html.lg #crsBox[data-tab][data-tabs~=moodle] details.crss[data-crss=moodle],html.lg #crsBox[data-tab][data-tabs~=grades] details.crss[data-crss=grades],html.lg #crsBox[data-tab][data-tabs~=exams] details.crss[data-crss=exams],html.lg #crsBox[data-tab][data-tabs~=tt] details.crss[data-crss=tt],html.lg #crsBox[data-tab][data-tabs~=soc] details.crss[data-crss=soc],html.lg #crsBox[data-tab][data-tabs~=news] details.crss[data-crss=news],html.lg #crsBox[data-tab][data-tabs~=set] details.crss[data-crss=set]{display:block}
+html.lg #crsBox[data-tab]:not([data-tab=""]) details.crss > summary{pointer-events:none} html.lg #crsBox[data-tab]:not([data-tab=""]) details.crss > summary::after{content:none}
+
 /* people who asked their device for less transparency or more contrast get solid surfaces */
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
-  html.lg{--gl:var(--card);--gl2:var(--card);--glb:none;--glsh:0 0 0 1px var(--muted),0 4px 14px rgb(0 0 0/.15)}
+  html.lg,html.lg[data-dk],html.lg[data-theme]{--gl:var(--card);--gl2:var(--card);--glb:none;--glb2:none;--glsh:0 0 0 1px var(--muted),0 4px 14px rgb(0 0 0/.15)}
   html.lg .top::before{background:var(--bg);-webkit-mask:none;mask:none;inset:0} html.lg #toast{background:#28282c}
 }
-@media (prefers-reduced-motion:reduce){ html.lg #lgSel{transition:none} } html.lg.calm #lgSel{transition:none}
+@media (prefers-reduced-motion:reduce){ html.lg :is(#lgSel,.tabbar,.tabbar button :is(.ti,b),.lgask,.lgaskb){transition:none!important;animation:none!important} }
+html.lg body.calm :is(#lgSel,.tabbar,.tabbar button :is(.ti,b),.lgask,.lgaskb){transition:none!important;animation:none!important}
 </style>
 </head>
 <body>
@@ -2264,6 +2406,7 @@ html.lg .sheet{background:rgb(0 0 0/.32)}
       <div class="srow"><span data-i18n="language"></span><select class="langSel"><option value="he">עברית</option><option value="en">English</option><option value="fr">Français</option></select></div>
       <div class="srow"><span>Liquid Glass</span><input type="checkbox" id="lgOn"></div>
       <div class="hint" data-i18n="lgHint"></div>
+      <div class="hint" id="lgSolid" data-i18n="lgSolid" hidden></div>
       <div id="thInline"></div>
       <button class="prow" data-go="courses"><svg class="i"><use href="#i-palette"/></svg><span data-i18n="lkCrsColors"></span></button>
       <button id="bDashArr" class="prow" data-i18n="daTitle" data-ic="layout-grid"></button>
@@ -2625,6 +2768,7 @@ html.lg .sheet{background:rgb(0 0 0/.32)}
     <p class="hint" data-i18n="thIntro"></p>
     <div class="thgrp" data-i18n="logoTitle"></div><p class="hint" data-i18n="logoHint"></p><div class="lgrid" id="logoGrid"></div>
     <div class="thgrp" data-i18n="thg_base"></div><div class="thgrid" id="th_base"></div>
+    <div id="thGlassG"><div class="thgrp">Liquid Glass</div><div class="thgrid" id="th_glass"></div></div>
     <div class="thgrp" data-i18n="thg_pastel"></div><div class="thgrid" id="th_pastel"></div>
     <div class="thgrp" data-i18n="thg_vivid"></div><div class="thgrid" id="th_vivid"></div>
     <div class="thgrp" data-i18n="thg_dark"></div><div class="thgrid" id="th_dark"></div>
@@ -2755,7 +2899,7 @@ const I18N = {
         wnAllTitle: "כל העדכונים", wnAllBtn: "כל העדכונים – מה נוסף ומתי", wnFix: "תיקונים", wnYours: "הגרסה שלך", wnFromTo: (a, b) => "עודכנת מגרסה " + a + " לגרסה " + b + ". זה כל מה שהשתנה בדרך:",
         fzTitle: "גודל הכתב", fzAuto: "כמו בטלפון", fzS: "קטן", fzM: "רגיל", fzL: "גדול", fzXL: "גדול יותר", fzXXL: "הכי גדול",
         fzHintAuto: n => "לפי גודל הטקסט שבהגדרות הטלפון או הדפדפן (עכשיו " + n + "%). אפשר לבחור גודל אחר רק לאפליקציה.", fzHintMan: n => n + "% – רק באפליקציה, רק במכשיר הזה.",
-        lgHint: "סרגל וכפתורים מזכוכית שהדף עובר מתחתיהם, ותוכן נקי ורגוע. כבוי = המראה הקודם.", densTitle: "צפיפות התצוגה", densDetailed: "מפורטת", densCompact: "קומפקטית", densClean: "נקייה",
+        lgHint: "סרגל, תפריטים, הודעות וכפתורים מזכוכית, קורסים במראה מחברות ותוכן נקי ורגוע. כבוי = הכול חוזר למראה הקודם.", densTitle: "צפיפות התצוגה", densDetailed: "מפורטת", densCompact: "קומפקטית", densClean: "נקייה",
     densDetailedD: "כל הפרטים, קבצים וכפתורים", densCompactD: "יותר בכל מסך, שורות צפופות", densCleanD: "רק מה שחשוב, בלי רעש",
     dens_detailed: "מפורטת", dens_compact: "קומפקטית", dens_clean: "נקייה",
     cbAll: "הצג הכל", cbNone: "הסתר הכל", cbCur: "רק קורסים פעילים", cqPh: "חיפוש קורס…", cbNow: "פעיל",
@@ -2875,6 +3019,9 @@ const I18N = {
     fOpen: "לא הוגשו", fAll: "הכל", fDone: "הוגשו", fNodue: "בלי מועד", ndLine: n => "" + (n === 1 ? "משימה אחת" : n + " משימות") + " בלי מועד הגשה", sort: "מיון", sUrgency: "דחיפות", sCourse: "קורס", sDate: "תאריך", searchPh: "חיפוש משימה או קורס…",
     oldLabel: "משימה עוברת ל״ישנות״ אחרי איחור של", never: "אף פעם", showHidden: "הצג משימות שהסתרתי", coursesColors: "קורסים וצבעים",
     coursesHint: "לחיצה על שם הקורס מציגה או מסתירה אותו. לחיצה על הצבע משנה אותו.", logout: "נתק את הטלפון הזה (מוחק את הטוקן ממנו)",
+    nbT_tasks: "מטלות", nbT_files: "קבצים", nbT_grades: "ציונים", nbT_exams: "מבחנים", nbT_tt: "שיעורים", nbT_chat: "צ׳אט", nbT_news: "הודעות", nbT_set: "הגדרות",
+    akNo: "ביטול", akOk: "אישור", akOut: "התנתקות", akDel: "מחיקה", akImp: "ייבוא", akAdd: "הוספה", akGo: "המשך", akCols: "לשלוח את שמות העמודות?",
+    lgSolid: "במכשיר הזה מופעלת ״הפחתת שקיפות״ או ״ניגודיות גבוהה״ (בהגדרות הנגישות או התצוגה שלו), ולכן הזכוכית כאן אטומה.",
     logoutConfirm: "למחוק את הטוקן מהטלפון הזה? כדי לחזור תצטרך להתחבר שוב.",
     gLate: "באיחור", gToday: "היום", gWeek: "עוד השבוע", gNext: "בשבוע הבא", gLater: "בהמשך", gNodue: "ללא מועד הגשה", gOld: "ישנות (באיחור)", gDone: "הוגשו",
     tAssign: "מטלה", tQuiz: "בוחן", tEvent: "אירוע", viaFile: "הגשת קובץ", viaPdf: "הגשת PDF", viaOnline: "מענה במודל", viaNone: "בלי הגשה במודל",
@@ -3015,7 +3162,7 @@ const I18N = {
         wnAllTitle: "All updates", wnAllBtn: "All updates – what was added when", wnFix: "fixes", wnYours: "your version", wnFromTo: (a, b) => "You were updated from version " + a + " to " + b + ". Here’s everything that changed:",
         fzTitle: "Text size", fzAuto: "Like my phone", fzS: "Small", fzM: "Normal", fzL: "Large", fzXL: "Larger", fzXXL: "Largest",
         fzHintAuto: n => "Follows the text size in your phone or browser settings (now " + n + "%). You can pick another size for the app only.", fzHintMan: n => n + "% – in the app only, on this device only.",
-        lgHint: "The bar and buttons are glass the page slides under; the content is plain and calm. Off = the previous look.", densTitle: "Display density", densDetailed: "Detailed", densCompact: "Compact", densClean: "Clean",
+        lgHint: "The bar, menus, messages and buttons are glass, courses look like notebooks and the content is plain and calm. Off = everything goes back to the previous look.", densTitle: "Display density", densDetailed: "Detailed", densCompact: "Compact", densClean: "Clean",
     densDetailedD: "Every detail, files and buttons", densCompactD: "More on screen, tighter rows", densCleanD: "Only what matters, no clutter",
     dens_detailed: "detailed", dens_compact: "compact", dens_clean: "clean",
     cbAll: "Show all", cbNone: "Hide all", cbCur: "Current courses only", cqPh: "Search courses…", cbNow: "current",
@@ -3135,6 +3282,9 @@ const I18N = {
     fOpen: "To do", fAll: "All", fDone: "Done", fNodue: "No due date", ndLine: n => "" + n + (n === 1 ? " task" : " tasks") + " with no due date", sort: "Sort", sUrgency: "Urgency", sCourse: "Course", sDate: "Date", searchPh: "Search task or course…",
     oldLabel: "Move overdue tasks to “Old” after", never: "Never", showHidden: "Show tasks I hid", coursesColors: "Courses & colours",
     coursesHint: "Tap a course name to show or hide it. Tap the colour to change it.", logout: "Disconnect this phone (deletes the token from it)",
+    nbT_tasks: "Tasks", nbT_files: "Files", nbT_grades: "Grades", nbT_exams: "Exams", nbT_tt: "Classes", nbT_chat: "Chat", nbT_news: "News", nbT_set: "Settings",
+    akNo: "Cancel", akOk: "OK", akOut: "Log out", akDel: "Delete", akImp: "Import", akAdd: "Add", akGo: "Continue", akCols: "Send the column names?",
+    lgSolid: "This device asks for less transparency or more contrast (in its accessibility or display settings), so the glass here is solid.",
     logoutConfirm: "Delete the token from this phone? You will need to connect again.",
     gLate: "Overdue", gToday: "Today", gWeek: "Later this week", gNext: "Next week", gLater: "Later", gNodue: "No due date", gOld: "Old (overdue)", gDone: "Submitted",
     tAssign: "Assignment", tQuiz: "Quiz", tEvent: "Event", viaFile: "Upload a file", viaPdf: "Upload a PDF", viaOnline: "Answer in Moodle", viaNone: "No Moodle submission",
@@ -3275,7 +3425,7 @@ const I18N = {
         wnAllTitle: "Toutes les mises à jour", wnAllBtn: "Toutes les mises à jour – quoi et quand", wnFix: "correctifs", wnYours: "votre version", wnFromTo: (a, b) => "Mise à jour de la version " + a + " à la " + b + ". Voici tout ce qui a changé :",
         fzTitle: "Taille du texte", fzAuto: "Comme mon téléphone", fzS: "Petit", fzM: "Normal", fzL: "Grand", fzXL: "Plus grand", fzXXL: "Le plus grand",
         fzHintAuto: n => "Suit la taille du texte des réglages du téléphone ou du navigateur (actuellement " + n + " %). Vous pouvez choisir une autre taille pour l’application seulement.", fzHintMan: n => n + " % – dans l’application seulement, sur cet appareil seulement.",
-        lgHint: "La barre et les boutons sont en verre, la page glisse dessous ; le contenu est sobre et calme. Désactivé = l’apparence précédente.", densTitle: "Densité d’affichage", densDetailed: "Détaillée", densCompact: "Compacte", densClean: "Épurée",
+        lgHint: "La barre, les menus, les messages et les boutons sont en verre, les cours ressemblent à des cahiers et le contenu est sobre. Désactivé = tout revient à l’apparence précédente.", densTitle: "Densité d’affichage", densDetailed: "Détaillée", densCompact: "Compacte", densClean: "Épurée",
     densDetailedD: "Tous les détails, fichiers et boutons", densCompactD: "Plus à l’écran, lignes serrées", densCleanD: "L’essentiel, sans encombrement",
     dens_detailed: "détaillée", dens_compact: "compacte", dens_clean: "épurée",
     cbAll: "Tout afficher", cbNone: "Tout masquer", cbCur: "Cours actuels seulement", cqPh: "Chercher un cours…", cbNow: "actuel",
@@ -3395,6 +3545,9 @@ const I18N = {
     fOpen: "À rendre", fAll: "Tout", fDone: "Rendus", fNodue: "Sans date", ndLine: n => "" + n + (n === 1 ? " tâche" : " tâches") + " sans date limite", sort: "Tri", sUrgency: "Urgence", sCourse: "Cours", sDate: "Date", searchPh: "Rechercher un devoir ou un cours…",
     oldLabel: "Classer en « Anciens » après un retard de", never: "Jamais", showHidden: "Afficher les devoirs masqués", coursesColors: "Cours et couleurs",
     coursesHint: "Appuyez sur un cours pour l’afficher ou le masquer, et sur la couleur pour la changer.", logout: "Déconnecter ce téléphone (supprime le jeton)",
+    nbT_tasks: "Devoirs", nbT_files: "Fichiers", nbT_grades: "Notes", nbT_exams: "Examens", nbT_tt: "Cours", nbT_chat: "Chat", nbT_news: "Annonces", nbT_set: "Réglages",
+    akNo: "Annuler", akOk: "OK", akOut: "Se déconnecter", akDel: "Supprimer", akImp: "Importer", akAdd: "Ajouter", akGo: "Continuer", akCols: "Envoyer les noms des colonnes ?",
+    lgSolid: "Cet appareil demande moins de transparence ou plus de contraste (dans ses réglages d’accessibilité ou d’affichage) : le verre est donc opaque ici.",
     logoutConfirm: "Supprimer le jeton de ce téléphone ? Il faudra vous reconnecter.",
     gLate: "En retard", gToday: "Aujourd’hui", gWeek: "Plus tard cette semaine", gNext: "La semaine prochaine", gLater: "Plus tard", gNodue: "Sans date limite", gOld: "Anciens (en retard)", gDone: "Rendus",
     tAssign: "Devoir", tQuiz: "Test", tEvent: "Événement", viaFile: "Déposer un fichier", viaPdf: "Déposer un PDF", viaOnline: "Réponse sur Moodle", viaNone: "Sans dépôt Moodle",
@@ -4807,17 +4960,17 @@ async function importLevnet(buf) {
   if (L === "oldxls") { toast(t("ttFileOld"), 10000); return openLevnet(); }
   if (L && L.bad) {          // read, but the columns aren't the ones we know: say what's there, and offer to send only the column names
     useHit("ttImportCols");
-    if (confirm(t("ttFileCols", L.head.join(" · ") || "—"))) { openFb(); $("#fbMsg").value = t("ttFileColsFb", L.head.join(" | ")); fbAutoKind(); fbMeter(true); }
+    if (await ask(t("ttFileCols", L.head.join(" · ") || "—"), { t: t("akCols"), ok: t("akGo") })) { openFb(); $("#fbMsg").value = t("ttFileColsFb", L.head.join(" | ")); fbAutoKind(); fbMeter(true); }
     return;
   }
   if (!L || !L.length) { toast(t("ttFileBad"), 9000); return openLevnet(); }
   const old = P.tt.filter(x => !x.priv).length, courses = new Set(L.map(x => x.code || x.title)).size;
-  if (!confirm(t("ttFileAsk", L.length, courses, old))) return;
+  if (!await ask(t("ttFileAsk", L.length, courses, old), { ok: t("akImp") })) return;
   P.tt = P.tt.filter(x => x.priv).concat(L); savePrefs(); render(); toast(t("ttFileDone", L.length)); useHit("ttImport");
 }
 
 /* a shared link only ever adds after the user approves what it contains */
-function importShared(q) {
+async function importShared(q) {
   const parts = [], tt = q.get("tt"), cc = q.get("cc"); let list = null, cols = null;
   if (tt) { try { list = cleanTT(JSON.parse(b64dec(tt))); } catch (e) {} }
   if (cc) { try { cols = cleanColors(JSON.parse(b64dec(cc)), /^\d{5,7}$/); } catch (e) {} }
@@ -4827,7 +4980,7 @@ function importShared(q) {
   } else list = null;
   if (cols && Object.keys(cols).length) parts.push(t("importCC", Object.keys(cols).length)); else cols = null;
   if (!parts.length) return toast(t("ttBadLink"));
-  if (!confirm(t("importAsk", parts))) return;
+  if (!await ask(t("importAsk", parts), { ok: t("akAdd") })) return;
   if (list) P.tt = list;
   if (cols) Object.assign(P.ccode, cols);
   savePrefs(); toast(t("importDone"));
@@ -5293,7 +5446,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.32";
+const APP_VERSION = "1.11.0-beta.33";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -7060,6 +7213,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.33", at: "2026-12-23 13:15", th: [],
+    he: ["💧 Liquid Glass בכל האפליקציה: תפריטים, הודעות, חלונות, הגדרות וכפתורים, ואותה שקיפות בכל ערכת נושא", "👆 גוררים על הסרגל: לוחצים, מחליקים מעל הכפתורים ומשחררים על מה שרוצים, כמו בוואטסאפ באייפון", "🎨 תשע ערכות נושא חדשות: שחר, לגונה, אחו, חולות, כסף, זוהר צפוני, חצות, שקיעה וגרפיט (הגדרות ← מראה)", "📓 הקורסים נראים כמו מחברות: כריכה בצבע הקורס, ובפנים טאבים למטלות, קבצים, ציונים, מבחנים ועוד", "🔘 מתג אחד מכבה הכול: הגדרות ← מראה ← Liquid Glass, והאפליקציה חוזרת למראה הקודם"],
+    en: ["💧 Liquid Glass everywhere: menus, messages, windows, settings and buttons, equally see-through in every theme", "👆 Slide along the bar: press, slide over the tabs and let go on the one you want, like WhatsApp on the iPhone", "🎨 Nine new themes: Dawn, Lagoon, Meadow, Dunes, Silver, Aurora, Midnight, Sunset and Graphite (Settings → Look)", "📓 Courses look like notebooks: a cover in the course’s colour, and tabs inside for tasks, files, grades, exams and more", "🔘 One switch turns it all off: Settings → Look → Liquid Glass, and the app goes back to the previous look"],
+    fr: ["💧 Liquid Glass partout : menus, messages, fenêtres, réglages et boutons, avec la même transparence dans chaque thème", "👆 Glissez sur la barre : appuyez, glissez sur les onglets et relâchez sur le bon, comme WhatsApp sur iPhone", "🎨 Neuf nouveaux thèmes : Aube, Lagon, Prairie, Dunes, Argent, Aurore, Minuit, Coucher de soleil et Graphite (Réglages → Apparence)", "📓 Les cours ressemblent à des cahiers : une couverture à la couleur du cours et des onglets pour devoirs, fichiers, notes, examens, etc.", "🔘 Un seul bouton désactive tout : Réglages → Apparence → Liquid Glass, et l’app retrouve son apparence précédente"] },
   { v: "1.11.0-beta.32", at: "2026-12-23 12:30", th: [],
     he: ["🫧 מראה חדש, Liquid Glass: סרגל וכפתורים מזכוכית שהדף עובר מתחתיהם", "🤍 עיצוב נקי יותר: כרטיסים בלי מסגרות וצללים, ופחות צבעים", "↩️ מעדיפים את המראה הקודם? הגדרות ← מראה ← Liquid Glass"],
     en: ["🫧 A new look, Liquid Glass: the bar and buttons are glass the page slides under", "🤍 Cleaner design: cards with no outlines or shadows, and fewer colours", "↩️ Prefer the previous look? Settings → Look → Liquid Glass"],
@@ -7589,7 +7746,9 @@ function renderRemCard() {
 }
 
 /* ---------- a page for every course: what's coming, its materials in Moodle, and everything the app does for it ---------- */
-const CRS = { cid: 0, c: LS.get("crsC", {}), busy: {}, q: "", open: {} };
+const CRS = { cid: 0, c: LS.get("crsC", {}), busy: {}, q: "", open: {}, tab: "tasks" };
+/* Liquid Glass: a course looks like a notebook (from the lab; Meir, 23.12: "bring the notebooks' look, but the page stays named Courses") – tabs under the cover, one part at a time */
+const CRS_NB = [["tasks", "list-checks", ["tasks", "done"]], ["files", "folder", ["moodle"]], ["grades", "award", ["grades"]], ["exams", "graduation-cap", ["exams"]], ["tt", "clock", ["tt"]], ["chat", "message-circle", ["soc"]], ["news", "megaphone", ["news"]], ["set", "settings", ["set"]]];
 const crsOf = cid => ((V.data && V.data.courses) || []).find(c => c.id === cid);
 function crsClasses(cid) { return (P.tt || []).filter(x => ttCid(x) === cid).sort((a, b) => a.day - b.day || hm(a.s) - hm(b.s)); }
 function crsNextClass(cid, now) {
@@ -7632,10 +7791,10 @@ document.addEventListener("click", e => {
 function openCourse(cid, part) {
   if (!crsOf(cid)) return;
   if (part) CRS.open[part] = true;
-  useHit("crsPage"); CRS.cid = cid; CRS.q = "";
+  useHit("crsPage"); if (CRS.cid !== cid || part) CRS.tab = ((part && CRS_NB.find(x => x[2].includes(part))) || CRS_NB[0])[0]; CRS.cid = cid; CRS.q = "";
   $$(".sheet:not([hidden])").forEach(sh => { if (sh.id !== "crsSheet") sh.hidden = true; });
   renderCourse(); $("#crsSheet").hidden = false; $("#crsBox").scrollTop = 0;
-  if (part) setTimeout(() => { const el = $('#crsBox [data-crss="' + part + '"]'), box = $("#crsBox"); if (el && box) box.scrollTop = el.offsetTop - ($("#crsBox .crshead") || { offsetHeight: 0 }).offsetHeight - 8; }, 120);
+  if (part && !lgOn()) setTimeout(() => { const el = $('#crsBox [data-crss="' + part + '"]'), box = $("#crsBox"); if (el && box) box.scrollTop = el.offsetTop - ($("#crsBox .crshead") || { offsetHeight: 0 }).offsetHeight - 8; }, 120);
   if (part === "grades" && Date.now() - ((grAll().c[cid] || {}).at || 0) > 5 * 60e3) gradeScan(V.data, true, cid);
   explain("crs");
   if (!CRS.c[cid] || Date.now() - CRS.c[cid].at > 3600e3) crsLoad(cid);
@@ -7799,7 +7958,17 @@ function renderCourse() {
     '<div class="srow"><span>' + esc(t("crsShow")) + '</span><input type="checkbox" data-crsoff' + (isOff(cid) ? "" : " checked") + "></div>" +
     '<p class="hint">' + esc(t("crsShowHint")) + "</p>", isOpenS("set", false));
   const keep = document.activeElement && document.activeElement.id === "crsQ" ? document.activeElement.selectionStart : null, top = box.scrollTop;
+  if (lgOn()) {
+    const has = id => h.includes('data-crss="' + id + '"'), tabs = CRS_NB.filter(x => x[2].some(has)); if (!tabs.some(x => x[0] === CRS.tab)) CRS.tab = "tasks";
+    h = h.replace('<div id="crsExplain"></div>', () => '<div class="nbtabs" role="tablist">' + tabs.map(x => '<button role="tab" data-nbtab="' + x[0] + '" aria-selected="' + (CRS.tab === x[0]) + '">' + ic(x[1]) + "<span>" + esc(t("nbT_" + x[0])) + "</span></button>").join("") + '</div><div id="crsExplain"></div>');
+  }
+  const nbx = (box.querySelector(".nbtabs") || {}).scrollLeft;
   keepNote(box, () => { box.innerHTML = h; }); box.scrollTop = top;
+  if (lgOn()) {      // the search still looks through every part, so while searching nothing is hidden
+    box.dataset.tab = qq ? "" : CRS.tab; box.dataset.tabs = (CRS_NB.find(x => x[0] === CRS.tab) || CRS_NB[0])[2].join(" ");
+    if (!qq) for (const d of box.querySelectorAll("details.crss")) if (box.dataset.tabs.split(" ").includes(d.dataset.crss)) d.open = true;
+    box.style.setProperty("--crs", col); const nt = box.querySelector(".nbtabs"); if (nbx) nt.scrollLeft = nbx; requestAnimationFrame(() => { const hd = box.querySelector(".crshead"); if (hd && hd.offsetHeight) box.style.setProperty("--nbtop", hd.offsetHeight + "px"); });
+  } else { delete box.dataset.tab; delete box.dataset.tabs; }
   explainDraw("crs", $("#crsExplain"));
   const qi = $("#crsQ"); if (qi) { qi.oninput = () => { CRS.q = qi.value; renderCourse(); }; if (keep !== null) { qi.focus(); try { qi.setSelectionRange(keep, keep); } catch (e) {} } }
 }
@@ -7807,7 +7976,13 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-crs]"); if (b && !e.target.closest("#crsSheet")) { e.preventDefault(); openCourse(Number(b.dataset.crs)); }
 });
 $("#bFocusCrs").onclick = () => { if (V.focus && V.focus.kind === "course") openCourse(V.focus.cid); };
-$("#crsSheet").addEventListener("toggle", e => { const d = e.target.closest && e.target.closest("[data-crss],[data-crsm]"); if (d) { const k = d.dataset.crss || "m" + d.dataset.crsm; CRS.open[k] = d.open; } }, true);
+document.addEventListener("click", e => {
+  const b = e.target.closest("#crsBox [data-nbtab]"); if (!b) return; e.preventDefault(); e.stopPropagation(); CRS.tab = b.dataset.nbtab; useHit("nb_" + CRS.tab); renderCourse();
+  const box = $("#crsBox"), hd = box.querySelector(".crstiles"), n = box.querySelector('[data-nbtab="' + CRS.tab + '"]'); box.scrollTop = hd ? Math.min(box.scrollTop, hd.offsetTop + hd.offsetHeight) : 0;
+  if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+}, true);
+$("#crsSheet").addEventListener("toggle", e => { if (lgOn() && !CRS.q) return;      // with tabs, the open part is the tab's doing, not a choice to remember
+  const d = e.target.closest && e.target.closest("[data-crss],[data-crsm]"); if (d) { const k = d.dataset.crss || "m" + d.dataset.crsm; CRS.open[k] = d.open; } }, true);
 $("#crsSheet").addEventListener("click", e => {
   const g = sel => e.target.closest(sel), cid = CRS.cid, close = () => { $("#crsSheet").hidden = true; };
   if (e.target.id === "crsSheet" || g("[data-crsx]")) return close();
@@ -8718,7 +8893,7 @@ function openTask(key) {
   renderTask(); $("#tkSheet").hidden = false; $("#tkBox").scrollTop = 0;
 }
 function renderTask() {
-  const x = tkFind(TK.key), box = $("#tkBox"); if (!box) return;
+  const x = tkFind(TK.key), box = $("#tkBox"); if (!box) return; if (x) box.style.setProperty("--crs", colorOf(x.cid));
   if (!x) { $("#tkSheet").hidden = true; return; }
   const now = nowS(), col = colorOf(x.cid), g = groupOf(x, now), st = x.status, man = isManual(x), done = isDone(x), hid = P.hidden.includes(x.key), crs = x.cid > 0 && crsOf(x.cid);
   const sect = (icn, title, body) => '<details class="crss" open><summary>' + ic(icn) + "<span>" + esc(title) + "</span></summary>" + body + "</details>";
@@ -9351,13 +9526,13 @@ function remModeUI(how) {
   $("#remCalDel").hidden = $("#remCalDelHint").hidden = !calUsed;
 }
 /* ---------- the theme picker: ready-made looks in groups, and a custom one built colour by colour ---------- */
-const TH_GROUPS = ["base", "pastel", "vivid", "dark"];
+const TH_GROUPS = ["base", "glass", "pastel", "vivid", "dark"];
 const TH_FEATURED = ["auto", "blossom", "mint", "marker", "neon", "grape"];
 const thName = p => p[LANG] || p.he;
-const thCur = () => (P.theme && P.theme.id) || "auto";
+const thCur = () => { const id = (P.theme && P.theme.id) || "auto"; return /^g_/.test(id) && !lgOn() ? "auto" : id; };
 function thSwatch(p, on) {
   const c = p.c || null;
-  const st = c ? "--sb:" + c.bg + ";--sc:" + c.card + ";--st:" + c.text + ";--sa:" + c.accent + ";--sm:" + c.muted
+  const st = c ? "--sb:" + (p.w || c.bg) + ";--sc:" + c.card + ";--st:" + c.text + ";--sa:" + c.accent + ";--sm:" + c.muted
     : "--sb:linear-gradient(90deg,#f4f6fb 50%,#12151d 50%);--sc:#ffffff;--st:#1d2433;--sa:#3b5bdb;--sm:#98a2b3";
   return '<button class="thsw' + (on ? " on" : "") + '" data-th="' + p.id + '" aria-pressed="' + on + '" style="' + st + '"><span class="thp"><i class="thc"><b></b><em></em><u></u></i></span><span class="thn">' + esc(thName(p)) + "</span></button>";
 }
@@ -9374,7 +9549,7 @@ function renderThemes() {
   const cc = thEffective(), row = f => '<label class="throw"><span>' + esc(t("thf_" + f)) + '</span><input type="color" data-thf="' + f + '" value="' + cc[f] + '"></label>';
   $("#thEdit").innerHTML = ["bg", "card", "text", "muted", "accent"].map(row).join("") +
     '<details class="thmore"><summary>' + esc(t("thMore")) + "</summary>" + ["line", "ok", "warn", "err"].map(row).join("") + "</details>";
-  $("#thCustomOn").hidden = cur !== "custom";
+  $("#thCustomOn").hidden = cur !== "custom"; $("#thGlassG").hidden = !lgOn();
   $$(".thcur").forEach(e => e.textContent = cur === "custom" ? t("thCustom") : thName(THEMES.find(p => p.id === cur) || THEMES[0]));
 }
 function setTheme(th) {
@@ -9800,9 +9975,48 @@ $("#hintsOn").onchange = e => { P.hintsOn = e.target.checked; savePrefs(); useHi
 for (const k of HINT_FADE) $$('.hint[data-i18n="' + k + '"]').forEach(el => el.classList.add("hfade"));
 /* ---------- Liquid Glass: the switch, the pill that slides under the tabs, and the lens ---------- */
 function lgSel() {
-  const bar = $("#tabbar"); if (!bar) return; let s = $("#lgSel"); if (!s) { s = document.createElement("span"); s.id = "lgSel"; s.setAttribute("aria-hidden", "true"); bar.prepend(s); }
-  const on = [...bar.querySelectorAll("button.on")].find(b => b.offsetParent), hide = !on || (innerWidth < 600 && on.classList.contains("home"));
-  s.style.opacity = hide ? 0 : 1; if (on) { s.style.width = on.offsetWidth + "px"; s.style.transform = "translateX(" + on.offsetLeft + "px)"; }
+  const bar = $("#tabbar"); if (!bar || LGT.on) return; let s = $("#lgSel"); if (!s) { s = document.createElement("span"); s.id = "lgSel"; s.setAttribute("aria-hidden", "true"); bar.prepend(s); }
+  const on = [...bar.querySelectorAll("button.on")].find(b => b.offsetParent);
+  s.style.opacity = on ? 1 : 0; if (on) { s.style.width = on.offsetWidth + "px"; s.style.transform = "translateX(" + on.offsetLeft + "px)"; }
+}
+/* press the bar and slide, like WhatsApp on the iPhone (Meir, 23.12): the pill rises into a drop of glass, follows the finger, the tab under it grows,
+   and letting go opens it. A short tap is still a tap; sliding far off the bar and letting go changes nothing */
+const LGT = { on: false, id: null, x: 0, y: 0, b: null, tm: 0, block: false };
+function lgDrag(x) {
+  const bar = $("#tabbar"), s = $("#lgSel"), r = bar.getBoundingClientRect(), k = bar.offsetWidth / r.width, L = [...bar.querySelectorAll("button")].filter(b => b.offsetParent).sort((a, b) => a.offsetLeft - b.offsetLeft);
+  if (!L.length || !s) return; const lx = (x - r.left) * k, last = L[L.length - 1], b = L.find(e => lx < e.offsetLeft + e.offsetWidth) || last, w = b.offsetWidth;
+  s.style.opacity = 1; s.style.width = w + "px"; s.style.transform = "translateX(" + Math.min(Math.max(lx - w / 2, L[0].offsetLeft), last.offsetLeft + last.offsetWidth - w) + "px)";
+  if (b !== LGT.b) { if (LGT.b) { LGT.b.classList.remove("lgat"); fbBuzz(8); } b.classList.add("lgat"); LGT.b = b; }
+}
+function lgLift(x) { clearTimeout(LGT.tm); if (LGT.on || LGT.id === null) return; LGT.on = true; LGT.b = null; $("#tabbar").classList.add("lgdrag"); try { $("#tabbar").setPointerCapture(LGT.id); } catch (e) {} fbBuzz(10); lgDrag(x); }
+function lgDrop(pick) {
+  clearTimeout(LGT.tm); const was = LGT.on, b = LGT.b; LGT.on = false; LGT.id = null; LGT.b = null; if (!was) return;
+  $("#tabbar").classList.remove("lgdrag"); if (b) b.classList.remove("lgat");
+  LGT.block = true; setTimeout(() => { LGT.block = false; }, 80);      // the browser's own click after a drag isn't a choice
+  if (pick && b) { if (!b.classList.contains("on")) useHit("barDrag"); b.click(); } lgSel();
+}
+{ const bar = $("#tabbar");
+  bar.addEventListener("pointerdown", e => { if (!lgOn() || innerWidth >= 1000 || e.button || !e.isPrimary || !e.target.closest("button")) return; LGT.id = e.pointerId; LGT.x = e.clientX; LGT.y = e.clientY; clearTimeout(LGT.tm); LGT.tm = setTimeout(() => lgLift(LGT.x), 180); });
+  addEventListener("pointermove", e => { if (e.pointerId !== LGT.id) return; if (LGT.on) lgDrag(e.clientX); else if (Math.abs(e.clientX - LGT.x) > 7) lgLift(e.clientX); });
+  addEventListener("pointerup", e => { if (e.pointerId === LGT.id) lgDrop(Math.abs(e.clientY - LGT.y) < 110); }); addEventListener("pointercancel", e => { if (e.pointerId === LGT.id) lgDrop(false); });
+  bar.addEventListener("click", e => { if (LGT.block && e.isTrusted) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  bar.addEventListener("contextmenu", e => { if (lgOn() && LGT.id !== null) e.preventDefault(); }); }
+/* a question with two buttons, like an iOS alert: what will happen in the title, Cancel first, the action named by its verb. Liquid Glass off = the browser's own confirm, as before.
+   o: { t: title (else the question found in the text), ok: the action's name, bad: it deletes something } */
+function ask(msg, o) {
+  o = o || {}; if (!lgOn()) return Promise.resolve(confirm(msg));
+  let ti = o.t, tx = msg; const P0 = msg.split("\n\n");
+  if (!ti && P0.length > 1 && /\?\s*$/.test(P0[P0.length - 1])) { ti = P0.pop(); tx = P0.join("\n\n"); } else if (!ti) { const m = /^([^?]*\?)\s*([\s\S]*)$/.exec(msg); if (m) { ti = m[1]; tx = m[2]; } else { ti = msg; tx = ""; } }
+  return new Promise(res => {
+    const back = document.activeElement, d = document.createElement("div"); d.className = "lgask";
+    d.innerHTML = '<div class="lgaskb" role="alertdialog" aria-modal="true" aria-labelledby="lgAkT"' + (tx ? ' aria-describedby="lgAkX"' : "") + '><b id="lgAkT">' + esc(ti) + "</b>" + (tx ? '<p id="lgAkX">' + esc(tx) + "</p>" : "") +
+      '<div class="lgaskr"><button data-ak="0">' + esc(t("akNo")) + '</button><button data-ak="1" class="' + (o.bad ? "bad" : "go") + '">' + esc(o.ok || t("akOk")) + "</button></div></div>";
+    const end = v => { removeEventListener("keydown", key, true); removeEventListener("popstate", back1); d.classList.add("out"); setTimeout(() => d.remove(), motionOk() ? 160 : 0); if (back && back.focus) try { back.focus({ preventScroll: true }); } catch (e) {} res(v); };
+    const key = e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); end(false); } else if (e.key === "Tab") { e.preventDefault(); const B = [...d.querySelectorAll("button")]; B[(B.indexOf(document.activeElement) + 1) % 2].focus(); } };
+    d.addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("[data-ak]"); if (b) end(b.dataset.ak === "1"); });
+    const back1 = () => end(false);
+    addEventListener("keydown", key, true); addEventListener("popstate", back1); document.body.appendChild(d);      // on window, so Esc closes the question and not the page under it d.querySelector("[data-ak=\"0\"]").focus({ preventScroll: true });
+  });
 }
 /* the lens: a map of how far each point near the rim looks sideways (a rounded edge of glass), drawn once per size and used as an SVG displacement
    on the backdrop. Only Chromium draws an SVG filter on a backdrop; others keep the frosted glass from the CSS */
@@ -9823,13 +10037,15 @@ function lgLens(el, id, rim, scale) {
     f.dataset.k = key; for (const [k, v] of Object.entries({ x: 0, y: 0, width: w, height: h, filterUnits: "userSpaceOnUse", primitiveUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" })) f.setAttribute(k, v);
     f.innerHTML = '<feImage href="' + c.toDataURL() + '" x="0" y="0" width="' + w + '" height="' + h + '" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="' + scale + '" xChannelSelector="R" yChannelSelector="G"/>';
   }
-  el.style.backdropFilter = "blur(5px) url(#" + id + ") saturate(1.7)";
+  el.style.backdropFilter = "blur(8px) url(#" + id + ") saturate(1.6)";      // the same blur as --glb in the CSS: every browser shows the same amount of what is behind
 }
-function lgDraw() { if (!document.documentElement.classList.contains("lg")) { for (const e of [$("#tabbar"), $("#bRefresh"), $("#bSet")]) if (e) e.style.backdropFilter = ""; return; }
+function lgDraw() { const so = $("#lgSolid"); if (so) so.hidden = !(lgOn() && matchMedia("(prefers-reduced-transparency: reduce), (prefers-contrast: more)").matches);
+  if (!lgOn()) { for (const e of [$("#tabbar"), $("#bRefresh"), $("#bSet")]) if (e) e.style.backdropFilter = ""; return; }
   lgSel(); const b = $("#tabbar"); if (b && !b.hidden) lgLens(b, "lgfBar", 20, 44); for (const [q, id] of [["#bRefresh", "lgfR"], ["#bSet", "lgfS"]]) { const e = $(q); if (e && !e.hidden) lgLens(e, id, 14, 26); } }
 if ("ResizeObserver" in window) { const o = new ResizeObserver(() => lgDraw()); o.observe($("#tabbar")); } addEventListener("resize", lgDraw);
 new MutationObserver(lgSel).observe($("#tabbar"), { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] }); setTimeout(lgDraw, 0);
-$("#lgOn").onchange = e => { P.glass = e.target.checked; savePrefs(); useHit(P.glass ? "glassOn" : "glassOff"); document.documentElement.classList.toggle("lg", P.glass); applyTheme(P.theme); lgDraw(); render(); };
+$("#lgOn").onchange = e => { P.glass = e.target.checked; savePrefs(); useHit(P.glass ? "glassOn" : "glassOff"); document.documentElement.classList.toggle("lg", P.glass); applyTheme(P.theme); renderThemes(); lgDraw(); render(); };
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (lgOn()) applyTheme(P.theme); });
 $("#calm").onchange = e => { P.calm = e.target.checked; savePrefs(); render(); };
 $("#grOn").onchange = e => { P.grades = e.target.checked; savePrefs(); useHit("grades_" + (P.grades ? 1 : 0)); if (P.grades && V.data) gradeScan(V.data, true); render(); };
 $("#newAl").onchange = e => { P.newAl = e.target.checked; savePrefs(); useHit("newAl_" + (P.newAl ? 1 : 0)); render(); };
@@ -9869,8 +10085,8 @@ document.addEventListener("visibilitychange", () => {      // the phone's text s
 });
 $("#dens").addEventListener("click", e => { const b = e.target.closest("[data-dn]"); if (!b) return; P.density = b.dataset.dn; savePrefs(); useHit("dens_" + P.density); render(); renderSheet(); });
 $("#clist").addEventListener("input", e => { if (e.target.dataset.cc) { P.colors[e.target.dataset.cc] = e.target.value; savePrefs(); render(); } });
-$("#bLogout").onclick = () => {
-  if (!confirm(t("logoutConfirm"))) return;
+$("#bLogout").onclick = async () => {
+  if (!await ask(t("logoutConfirm"), { ok: t("akOut"), bad: true })) return;
   ["token", "cache", "seen", "syncOn", "syncUid", "syncState", "uid", "syncStore"].forEach(k => LS.del(k)); V.data = null; M.token = ""; $("#sheet").hidden = true; swPut(null);
   try { navigator.clearAppBadge && navigator.clearAppBadge(); } catch (e) {}
   showSetup();
@@ -10152,7 +10368,7 @@ $("#ttVw").addEventListener("click", e => {
   else return;
   P.ttv = v; savePrefs(); renderTtView(); renderTT(nowS());
 });
-$("#bTtClear").onclick = () => { if (P.tt.length && confirm(t("ttClearConfirm", P.tt.length))) { P.tt = []; savePrefs(); render(); } };
+$("#bTtClear").onclick = async () => { if (P.tt.length && await ask(t("ttClearConfirm", P.tt.length), { ok: t("akDel"), bad: true })) { P.tt = []; savePrefs(); render(); } };
 $("#scClose").onclick = () => $("#scSheet").hidden = true;
 $("#scSheet").addEventListener("click", e => { if (e.target.id === "scSheet") $("#scSheet").hidden = true; });
 $("#scList").addEventListener("change", scCount);
@@ -10193,7 +10409,7 @@ $("#ttClose").onclick = () => $("#ttSheet").hidden = true;
 $("#ttSheet").addEventListener("click", e => { if (e.target.id === "ttSheet") $("#ttSheet").hidden = true; });
 $("#fCourse").onchange = ttTitlePh;
 $("#fSave").onclick = saveTT;
-$("#fDel").onclick = () => { if (!confirm(t("delConfirm"))) return; P.tt = P.tt.filter(y => y.id !== ttEditId); savePrefs(); $("#ttSheet").hidden = true; render(); };
+$("#fDel").onclick = async () => { if (!await ask(t("delConfirm"), { ok: t("akDel"), bad: true })) return; P.tt = P.tt.filter(y => y.id !== ttEditId); savePrefs(); $("#ttSheet").hidden = true; render(); };
 $$("[data-sem]").forEach(i => i.addEventListener("change", () => {
   if (/^\d{4}-\d{2}-\d{2}$/.test(i.value)) P.sem[i.dataset.sem] = i.value; else delete P.sem[i.dataset.sem];
   savePrefs(); render(); renderSheet();

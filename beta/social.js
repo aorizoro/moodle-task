@@ -4,7 +4,7 @@
    the Moodle token never leaves the device. The server is the same Cloudflare worker as the notifications (/social/…). */
 (() => {
 "use strict";
-const SOC_V = "1.11.0-beta.32";
+const SOC_V = "1.11.0-beta.33";
 const MIN_N = 1;                                                   // reports needed before an average is shown
 const HOURS = [[0.5, "zap", "h1"], [2, "timer", "h2"], [4.5, "book-open", "h3"], [8, "flame", "h4"], [12, "skull", "h5"]];   // [hours, icon, label]
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
@@ -1212,7 +1212,7 @@ document.addEventListener("click", e => {
   if ((b = g("[data-socpick]"))) return pickEmoji(Number(b.dataset.socpick));
   if ((b = g("[data-socemo]"))) { const [id, emo] = b.dataset.socemo.split("|"); const pk = $(".spick"); if (pk) pk.remove(); return chatAct("react", { id: Number(id), emo }); }
   if ((b = g("[data-socstar]"))) { if (b.classList.contains("on")) return; return chatAct("star", { id: Number(b.dataset.socstar) }); }
-  if ((b = g("[data-socmdel]"))) { if (!confirm(t("chatDelQ"))) return; return chatAct("msgdel", { id: Number(b.dataset.socmdel) }); }
+  if ((b = g("[data-socmdel]"))) { const id = Number(b.dataset.socmdel); ask(t("chatDelQ"), { ok: t("akDel"), bad: true }).then(y => { if (y) chatAct("msgdel", { id }); }); return; }
 }, true);
 
 /* ---------- icons this file needs (Lucide, ISC) ---------- */
