@@ -2184,6 +2184,19 @@ input[type=text],input[type=search],input[type=password],input[type=tel],input[t
 #list .task .tpl{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-top:6px;min-height:30px;padding:0 10px;border-radius:99px;border:1.5px solid var(--c);font-weight:800;font-size:calc(12px*var(--tz))}
 #list .task .tpl .i{width:12px;height:12px}
 #list .task.done .tname{color:var(--muted)}
+/* first run */
+#intro2{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+#intro2 .inbox{width:min(420px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;padding-top:40px}
+#intro2 .inskip{position:absolute;top:0;inset-inline-end:0;border:0;background:none;color:var(--muted);font-weight:700}
+#intro2 .inart{width:140px;height:140px;border-radius:32px;display:grid;place-items:center;background:var(--hl);border:1.5px solid var(--text);box-shadow:0 8px 0 -3px var(--bg),0 8px 0 -1.5px var(--text);margin-bottom:28px}
+#intro2 .inart .i{width:64px;height:64px;color:#16223f;stroke-width:1.8}
+#intro2 h2{margin:0 0 10px;font-size:calc(30px*var(--tzb));font-weight:800;letter-spacing:-.03em;line-height:1.15}
+#intro2 p{margin:0;color:var(--muted);font-size:calc(16px*var(--tz));line-height:1.5;max-width:34ch}
+#intro2 .indots{display:flex;gap:8px;margin:28px 0}
+#intro2 .indots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .25s var(--e-out)}
+#intro2 .indots i.on{width:26px;background:var(--text)}
+#intro2 .inbtn{width:100%;min-height:54px;font-size:calc(16px*var(--tz))}
 </style>
 </head>
 <body>
@@ -3095,6 +3108,7 @@ const I18N = {
     pctSem: n => n + "% מהסמסטר", examsLbl: "מבחנים",
     semDates: "תאריכי הסמסטר", semHint: "לפי לוח השנה האקדמי של המוסד. מה שתזין כאן גובר על ברירת המחדל.", semStart: "תחילת הסמסטר", semEnd: "יום הלימודים האחרון",
     exStart: "תחילת המבחנים", exEnd: "סוף המבחנים", semAuto: "↺ מחק את מה שהזנתי",
+    in1t: "כל המודל במחברת אחת", in1s: "מטלות, מבחנים, קבצים וציונים מכל הקורסים, במקום אחד ובעברית.", in2t: "יודעים מה לעשות היום", in2s: "תוכנית יומית לפי הזמן שסטודנטים באמת השקיעו, וטיימר שעוזר להתרכז.", in3t: "לומדים ביחד", in3s: "צ׳אט לכל מטלה וקורס עם הסטודנטים ממכון לב. שואלים, עוזרים, צוברים נקודות.", inNext: "הבא", inGo: "להתחבר למודל", inSkip: "דילוג",
     nbT_tasks: "מטלות", nbT_files: "קבצים", nbT_grades: "ציונים", nbT_exams: "מבחנים", nbT_tt: "שיעורים", nbT_chat: "צ׳אט", nbT_news: "הודעות", nbT_set: "הגדרות",
     stk: n => n + " ימים ברצף", stkKeep: n => "רצף של " + n + " – תעבוד היום כדי לשמור עליו", stkWow: n => n + " ימים ברצף! 🔥", inv: "להזמין חבר", invText: "אני משתמש ב-MoodlePro למודל של לב: כל המטלות, המבחנים והצ׳אט של הקורסים במקום אחד. תנסה:", invCopied: "הקישור הועתק. אפשר להדביק בוואטסאפ",
     lbToday: "היום", lbNb: "מחברות", lbNbT: "המחברות שלי", lbNow: "עכשיו: ", lbNext: "אחר כך: ", lbFree: "היום אין שיעורים", lbOver: "השיעורים של היום נגמרו", lbExIn: (n, w) => w + " בעוד " + n, lbChats: n => n === 1 ? "הודעה חדשה בצ'אטים" : n + " הודעות חדשות בצ'אטים",
@@ -3361,6 +3375,7 @@ const I18N = {
     pctSem: n => n + "% of the semester", examsLbl: "Exams",
     semDates: "Semester dates", semHint: "From your institution’s academic calendar. What you enter here overrides the default.", semStart: "Semester start", semEnd: "Last day of classes",
     exStart: "Exams start", exEnd: "Exams end", semAuto: "↺ Clear what I entered",
+    in1t: "All of Moodle in one notebook", in1s: "Tasks, exams, files and grades from every course, in one place.", in2t: "Know what to do today", in2s: "A daily plan from the time students really spent, and a timer that helps you focus.", in3t: "Study together", in3s: "A chat for every task and course with Lev students. Ask, help, earn points.", inNext: "Next", inGo: "Connect to Moodle", inSkip: "Skip",
     nbT_tasks: "Tasks", nbT_files: "Files", nbT_grades: "Grades", nbT_exams: "Exams", nbT_tt: "Classes", nbT_chat: "Chat", nbT_news: "News", nbT_set: "Settings",
     stk: n => n + "-day streak", stkKeep: n => n + "-day streak – work today to keep it", stkWow: n => n + " days in a row! 🔥", inv: "Invite a friend", invText: "I use MoodlePro for Lev’s Moodle: all the tasks, exams and course chats in one place. Try it:", invCopied: "Link copied – paste it in WhatsApp",
     lbToday: "Today", lbNb: "Notebooks", lbNbT: "My notebooks", lbNow: "Now: ", lbNext: "Next: ", lbFree: "No classes today", lbOver: "Today’s classes are over", lbExIn: (n, w) => w + " in " + n, lbChats: n => n === 1 ? "1 new chat message" : n + " new chat messages",
@@ -3627,6 +3642,7 @@ const I18N = {
     pctSem: n => n + " % du semestre", examsLbl: "Examens",
     semDates: "Dates du semestre", semHint: "Selon le calendrier académique de l’établissement. Ce que vous saisissez ici remplace la valeur par défaut.", semStart: "Début du semestre", semEnd: "Dernier jour de cours",
     exStart: "Début des examens", exEnd: "Fin des examens", semAuto: "↺ Effacer mes dates",
+    in1t: "Tout Moodle dans un cahier", in1s: "Devoirs, examens, fichiers et notes de tous les cours, au même endroit.", in2t: "Savoir quoi faire aujourd’hui", in2s: "Un plan du jour d’après le temps vraiment passé par les étudiants, et un minuteur pour se concentrer.", in3t: "Étudier ensemble", in3s: "Un chat pour chaque devoir et cours avec les étudiants de Lev. Demandez, aidez, gagnez des points.", inNext: "Suivant", inGo: "Se connecter à Moodle", inSkip: "Passer",
     nbT_tasks: "Devoirs", nbT_files: "Fichiers", nbT_grades: "Notes", nbT_exams: "Examens", nbT_tt: "Cours", nbT_chat: "Chat", nbT_news: "Annonces", nbT_set: "Réglages",
     stk: n => n + " jours d’affilée", stkKeep: n => n + " jours d’affilée – travaillez aujourd’hui pour garder la série", stkWow: n => n + " jours d’affilée ! 🔥", inv: "Inviter un ami", invText: "J’utilise MoodlePro pour le Moodle de Lev : tous les devoirs, examens et chats de cours au même endroit. Essayez :", invCopied: "Lien copié – collez-le dans WhatsApp",
     lbToday: "Aujourd’hui", lbNb: "Cahiers", lbNbT: "Mes cahiers", lbNow: "Maintenant : ", lbNext: "Ensuite : ", lbFree: "Pas de cours aujourd’hui", lbOver: "Les cours du jour sont finis", lbExIn: (n, w) => w + " dans " + n, lbChats: n => n === 1 ? "1 nouveau message" : n + " nouveaux messages",
@@ -8556,6 +8572,18 @@ function labPlanRows() {
     el.insertAdjacentHTML("beforeend", '<button class="tpl" data-focus="' + esc(r.x.key) + '" data-fmin="' + r.min + '" title="' + esc(t("fcStart", planFmt(r.min))) + '">' + ic("play") + "<span>" + esc(planFmt(r.min)) + " " + esc(t("lbToday")) + "</span></button>"); }
 }
 { let q = 0; const mo = new MutationObserver(() => { if (q) return; q = requestAnimationFrame(() => { q = 0; labPlanRows(); }); }); const L = document.getElementById("list"); if (L) mo.observe(L, { childList: true, subtree: false }); }
+/* LAB first run: three short pages for someone who isn't connected yet – what it is, then "connect" */
+function labIntro() {
+  if (M.token || LS.get("intro2", false) || $("#intro2")) return;
+  const P3 = [["book-open", "in1"], ["list-checks", "in2"], ["message-circle", "in3"]]; let i = 0;
+  const el = document.createElement("div"); el.id = "intro2"; document.body.appendChild(el);
+  const draw = () => { const [icn, k] = P3[i];
+    el.innerHTML = '<div class="inbox"><button class="inskip" data-in="skip">' + esc(t("inSkip")) + '</button><div class="inart">' + ic(icn) + '</div><h2>' + esc(t(k + "t")) + "</h2><p>" + esc(t(k + "s")) + '</p><div class="indots">' + P3.map((_, j) => "<i" + (j === i ? ' class="on"' : "") + "></i>").join("") +
+      '</div><button class="primary inbtn" data-in="' + (i < 2 ? "next" : "go") + '">' + esc(t(i < 2 ? "inNext" : "inGo")) + "</button></div>"; };
+  el.onclick = e => { const b = e.target.closest("[data-in]"); if (!b) return; if (b.dataset.in === "next") { i++; draw(); return; } LS.set("intro2", true); useHit("intro2_" + b.dataset.in + "_" + i); el.remove(); };
+  draw();
+}
+setTimeout(labIntro, 600);
 function labMe() {          // the avatar: the first letter of the student's name, a dot when something waits in "more"
   const n = ((V.data && V.data.user) || "").trim(), el = $("#meIni"); if (el) el.textContent = n ? n[0] : "☺";
   const dot = $("#meDot"); if (dot) dot.hidden = !(typeof sugUnread === "function" && sugUnread());
