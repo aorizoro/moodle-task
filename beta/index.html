@@ -1352,7 +1352,7 @@ html[dir=rtl] .fbm{border-radius:16px 16px 4px 16px}html[dir=rtl] .fbm.me{border
 .wscn{font-size:calc(11.5px*var(--tz));font-weight:600;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center}
 .wscedit{margin-inline-start:auto;background:none;border:0;color:var(--muted);padding:2px;min-width:32px;min-height:32px;cursor:pointer}.wscedit .i{width:16px;height:16px}
 .wscw.one{position:relative}.wscw.one .wscedit{position:absolute;top:2px;inset-inline-end:2px;min-width:28px;min-height:28px;z-index:1}
-.wsc.one{height:100%}.wsc.one .wsci{min-height:0;padding:4px 2px;gap:3px}.wsc.one .wsci .mi{width:28px;height:28px}.wsc.one .wscn{-webkit-line-clamp:1}
+.wsc.one{height:100%;padding-inline-end:26px}.wsc.one .wsci{min-height:0;padding:4px 2px;gap:3px}.wsc.one .wsci .mi{width:28px;height:28px}.wsc.one .wscn{-webkit-line-clamp:1}
 .scpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
 .scp{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer}.scp input{flex:none;width:20px;height:20px;accent-color:var(--accent)}
 .scp .mi{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--mc);color:#fff}.scp .mi .i{width:17px;height:17px}.scp b{font-size:calc(14px*var(--tz));font-weight:600}
@@ -5205,7 +5205,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.29";
+const APP_VERSION = "1.11.0-beta.30";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -6612,7 +6612,9 @@ function renderSheet() {
   /* one-line summaries on the menu */
   const on = P.rem && P.rem.on, cal = P.feed && P.feed.on, so = syncOnNow();
   $("#sumNotif").textContent = t(on ? "sumRemOn" : "sumRemOff") + " · " + t(cal ? "sumCalOn" : "sumCalOff");
-  $("#sumLook").textContent = ({ he: "עברית", en: "English", fr: "Français" })[LANG] + " · " + ($(".thcur") ? $(".thcur").textContent : "") + " · " + t("dens_" + (P.density || "detailed"));
+  /* the theme's name straight from the theme (the .thcur label may not be filled yet: "English · · detailed", night of 23.12) */
+  let thn = ""; try { thn = thCur() === "custom" ? t("thCustom") : thName(THEMES.find(p => p.id === thCur()) || THEMES[0]); } catch (e) { thn = $(".thcur") ? $(".thcur").textContent : ""; }
+  $("#sumLook").textContent = [({ he: "עברית", en: "English", fr: "Français" })[LANG], thn, t("dens_" + (P.density || "detailed"))].filter(Boolean).join(" · ");
   $("#sumFilter").textContent = t("sumRules", (P.zl === "hide" ? 1 : 0) + (P.campus ? 1 : 0) + (P.kw || []).length);
   $("#sumCourses").textContent = d ? t("sumCourses", d.courses.filter(c => !isOff(c.id)).length, d.courses.length) : "";
   $("#sumSem").textContent = D ? shortDate(D.s) + "–" + shortDate(addD(D.e, -1)) : t("sumNone");
