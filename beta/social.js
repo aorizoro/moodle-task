@@ -4,7 +4,7 @@
    the Moodle token never leaves the device. The server is the same Cloudflare worker as the notifications (/social/…). */
 (() => {
 "use strict";
-const SOC_V = "1.11.0-beta.30";
+const SOC_V = "1.11.0-beta.31";
 const MIN_N = 1;                                                   // reports needed before an average is shown
 const HOURS = [[0.5, "zap", "h1"], [2, "timer", "h2"], [4.5, "book-open", "h3"], [8, "flame", "h4"], [12, "skull", "h5"]];   // [hours, icon, label]
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
@@ -57,7 +57,7 @@ Object.assign(I18N.he, {
   chatBtn: "דיון", chatCourse: "הצ'אט של הקורס", chatT: "דיון", chatTC: "הצ'אט של הקורס", chatPh: "כתוב הודעה…", chatEmpty: "עוד אין כאן הודעות. שאלה, טיפ או תשובה – תהיה הראשון!",
   chatDel: "ההודעה נמחקה", mmCopy: "העתקה", mmCopied: "ההודעה הועתקה", mmShare: "שיתוף", mmHint: "טיפ: לחיצה ארוכה על הודעה פותחת תפריט – תגובה, העתקה, שמירה ועוד", mmMenu: "פעולות על ההודעה", chatReply: "הגב", chatReplyTo: n => "תגובה ל" + n, chatStar: "מועיל", chatStarT: "סמן כתשובה מועילה (\u2066+2\u2069 לכותב)", chatStarred: "סימנת כמועיל ★", chatDelQ: "למחוק את ההודעה?",
   chatReact: "הוסף תגובה", chatsT: "צ'אטים ודיונים", chatsBtn: "צ'אטים", chatsNone: "עוד אין דיונים בקורסים שלך", chatMsgs: n => n + " הודעות", chatYou: "את/ה",
-  lgStar: (f, r) => f + " סימן את התשובה שלך כמועילה" + (r ? " ב״" + r + "״" : ""), lgStarO: r => "תשובה סומנה כמועילה" + (r ? " ב״" + r + "״" : ""),
+  lgStar: (f, r) => f + " סימן את התשובה שלך כמועילה" + (r ? " ב״" + r + "״" : ""), lgStarO: (f, r) => f + " סימן את התשובה כמועילה" + (r ? " ב״" + r + "״" : ""),
   chvT: "צ'אטים", chvHint: "לכל קורס יש צ'אט כללי, ולכל מטלה בקורס יש דיון משלה.", chvSearch: "חיפוש קורס או מטלה", chvGeneral: "הצ'אט הכללי של הקורס", chvGeneralSub: "שאלות, עדכונים ותיאומים לכל הקורס",
   chvTasks: n => "דיונים במטלות" + (n ? " (" + n + ")" : ""), chvMore: n => "עוד " + n + " מטלות", chvLess: "פחות", chvNoMsg: "אין הודעות עדיין · אפשר לפתוח", chvDue: d => "הגשה " + d, chvNone: "לא נמצאו קורסים או מטלות",
   chvUnread: n => n + " חדשות", chvFUn: "לא נקראו", chvReadAll: "✓ סימון הכל כנקרא", chBread: "הצ'אט הכללי", chDisc: "דיון במטלה",
@@ -107,7 +107,7 @@ Object.assign(I18N.en, {
   chatBtn: "Discuss", chatCourse: "Course chat", chatT: "Discussion", chatTC: "Course chat", chatPh: "Write a message…", chatEmpty: "No messages yet. A question, a tip or an answer – be the first!",
   chatDel: "Message deleted", mmCopy: "Copy", mmCopied: "Message copied", mmShare: "Share", mmHint: "Tip: press and hold a message for a menu – reply, copy, save and more", mmMenu: "Message actions", chatReply: "Reply", chatReplyTo: n => "Replying to " + n, chatStar: "Helpful", chatStarT: "Mark as a helpful answer (+2 to the writer)", chatStarred: "Marked helpful ★", chatDelQ: "Delete this message?",
   chatReact: "React", chatsT: "Chats & discussions", chatsBtn: "Chats", chatsNone: "No discussions in your courses yet", chatMsgs: n => n + " messages", chatYou: "you",
-  lgStar: (f, r) => f + " marked your answer helpful" + (r ? " in “" + r + "”" : ""), lgStarO: r => "An answer was marked helpful" + (r ? " in “" + r + "”" : ""),
+  lgStar: (f, r) => f + " marked your answer helpful" + (r ? " in “" + r + "”" : ""), lgStarO: (f, r) => f + " marked the answer helpful" + (r ? " in “" + r + "”" : ""),
   chvT: "Chats", chvHint: "Every course has a general chat, and every task in it has its own discussion.", chvSearch: "Search a course or task", chvGeneral: "The course’s general chat", chvGeneralSub: "Questions, updates and plans for the whole course",
   chvTasks: n => "Task discussions" + (n ? " (" + n + ")" : ""), chvMore: n => n + " more tasks", chvLess: "Less", chvNoMsg: "No messages yet · open it", chvDue: d => "Due " + d, chvNone: "No course or task found",
   chvUnread: n => n + " new", chvFUn: "Unread", chvReadAll: "✓ Mark all as read", chBread: "General chat", chDisc: "Task discussion",
@@ -158,7 +158,7 @@ Object.assign(I18N.fr, {
   chatBtn: "Discuter", chatCourse: "Chat du cours", chatT: "Discussion", chatTC: "Chat du cours", chatPh: "Écrire un message…", chatEmpty: "Pas encore de messages. Une question, une astuce, une réponse – lancez-vous !",
   chatDel: "Message supprimé", mmCopy: "Copier", mmCopied: "Message copié", mmShare: "Partager", mmHint: "Astuce : un appui long sur un message ouvre un menu – répondre, copier, enregistrer…", mmMenu: "Actions sur le message", chatReply: "Répondre", chatReplyTo: n => "En réponse à " + n, chatStar: "Utile", chatStarT: "Marquer comme réponse utile (+2 pour l’auteur)", chatStarred: "Marqué utile ★", chatDelQ: "Supprimer ce message ?",
   chatReact: "Réagir", chatsT: "Chats et discussions", chatsBtn: "Chats", chatsNone: "Pas encore de discussions dans vos cours", chatMsgs: n => n + " messages", chatYou: "vous",
-  lgStar: (f, r) => f + " a marqué votre réponse comme utile" + (r ? " dans « " + r + " »" : ""), lgStarO: r => "Une réponse a été marquée utile" + (r ? " dans « " + r + " »" : ""),
+  lgStar: (f, r) => f + " a marqué votre réponse comme utile" + (r ? " dans « " + r + " »" : ""), lgStarO: (f, r) => f + " a marqué la réponse comme utile" + (r ? " dans « " + r + " »" : ""),
   chvT: "Chats", chvHint: "Chaque cours a un chat général, et chaque devoir du cours a sa propre discussion.", chvSearch: "Chercher un cours ou un devoir", chvGeneral: "Le chat général du cours", chvGeneralSub: "Questions, nouvelles et organisation pour tout le cours",
   chvTasks: n => "Discussions des devoirs" + (n ? " (" + n + ")" : ""), chvMore: n => n + " devoirs de plus", chvLess: "Moins", chvNoMsg: "Pas encore de messages · ouvrir", chvDue: d => "À rendre " + d, chvNone: "Aucun cours ni devoir trouvé",
   chvUnread: n => n + " nouveaux", chvFUn: "Non lus", chvReadAll: "✓ Tout marquer comme lu", chBread: "Chat général", chDisc: "Discussion du devoir",
@@ -920,8 +920,8 @@ async function openUser(uid) {
   let r; try { r = await api("user", { who: uid }); } catch (e) { $("#socUser .box").innerHTML = "<h3><span></span>" + xbtn() + '</h3><div class="hint">' + esc(t("socNet")) + "</div>"; return; }
   if (!r || !r.u) { $("#socUser .box").innerHTML = "<h3><span></span>" + xbtn() + '</h3><div class="hint">' + esc(t("socNet")) + "</div>"; return; }
   const u = r.u, me = isMe(u.uid), uf = femOf(u.uid, u.camp), rk = rankOf(u.all, uf);
-  /* someone else's card: who starred or added their things is theirs to know (the 1.7 rule – only the writer sees who starred), and "your answer" was the wrong person */
-  const desc = l => l.kind === "add" ? t("lgAdd", (me && l.fname) || t("lgSomeone"), l.ref) : l.kind === "time" ? t("lgTime", l.ref) : l.kind === "wa" ? t("lgWa") : l.kind === "star" ? (me ? t("lgStar", l.fname || t("lgSomeone"), l.ref) : t("lgStarO", l.ref)) : l.kind === "admin" ? t("lgAdmin", l.ref) : l.kind;
+  /* someone else's card shows who gave each point too (Meir, 23.12: transparency) – only the wording changes: "the answer", not "your answer" */
+  const desc = l => l.kind === "add" ? t("lgAdd", l.fname || t("lgSomeone"), l.ref) : l.kind === "time" ? t("lgTime", l.ref) : l.kind === "wa" ? t("lgWa") : l.kind === "star" ? t(me ? "lgStar" : "lgStarO", l.fname || t("lgSomeone"), l.ref) : l.kind === "admin" ? t("lgAdmin", l.ref) : l.kind;
   const day = ms => { try { return new Date(ms).toLocaleString(t("locale"), { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
   $("#socUser .box").innerHTML = "<h3><span><bdi>" + esc(u.name) + "</bdi>" + (me ? " (" + esc(t("socYou")) + ")" : "") + "</span>" + xbtn() + "</h3>" +
     '<div class="sprofcard"><div class="sav">' + esc((u.name || "?").trim().charAt(0)) + '</div><div><div class="hint">' + esc(profLine(u.deg, u.yr)) + "</div>" + rankTag(u.all, uf) +

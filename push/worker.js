@@ -1024,9 +1024,8 @@ export class Community extends DurableObject {
         LEFT JOIN courses c ON c.cid = l.cid WHERE l.uid = ? ORDER BY l.at DESC LIMIT 100`, who);
       const by = this.q("SELECT cid, pts FROM tot WHERE uid = ? AND cid != '' AND per = 'all' ORDER BY pts DESC LIMIT 12", who)
         .map(r => ({ cid: r.cid, pts: r.pts, name: (this.one("SELECT name FROM courses WHERE cid = ?", r.cid) || {}).name || "" }));
-      // someone else's card: no names of who starred or added their things (only the writer sees who starred – the 1.7 rule; real use 23.12)
-      const own = who === me.uid, logOut = own ? log : log.map(l => (l.kind === "star" || l.kind === "add") ? { ...l, fname: null, fuid: null } : l);
-      return [200, { u: { uid: u.uid, name: u.name, deg: u.deg, yr: u.yr, camp: u.camp || "", ...p, pos }, log: logOut, by }];
+      // every card shows who gave each point, also someone else's (Meir, 23.12.2026: "that's the whole point – transparency")
+      return [200, { u: { uid: u.uid, name: u.name, deg: u.deg, yr: u.yr, camp: u.camp || "", ...p, pos }, log, by }];
     }
     return [404, { error: "not found" }];
   }
