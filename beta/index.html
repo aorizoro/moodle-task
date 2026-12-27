@@ -6612,6 +6612,7 @@ function scEdit() {
 }
 function sheetBox(id, html) { let el = document.getElementById(id); if (!el) { el = document.createElement("div"); el.className = "sheet"; el.id = id; el.innerHTML = '<div class="box"></div>'; document.body.appendChild(el); } const b = el.querySelector(".box"); b.innerHTML = html; el.hidden = false; return b; }
 document.addEventListener("click", e => {
+  if (document.body.classList.contains("dashed") && e.target.closest("#dash")) return;
   const g = e.target.closest("[data-scgo]");
   if (g) { e.preventDefault(); e.stopPropagation(); const x = scAll().find(y => y.id === g.dataset.scgo); useHit("sc_" + g.dataset.scgo); if (x) x.go(); return; }
   if (e.target.closest("[data-scedit]")) { e.preventDefault(); e.stopPropagation(); scEdit(); return; }
@@ -8799,6 +8800,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("#dash [data-mini-ai]")) return openAi();
   if (e.target.closest("#dash [data-mini-rem]")) return openRem();
   if (e.target.closest("#dash [data-zmgo]")) return openZm();
+  if (e.target.closest("#dash [data-scgo], #dash [data-scedit]")) return;
   if (e.target.closest("#dash .dw") && e.target.closest("#dash .dw [data-crs], #dash .dw [data-tk], #dash .dw [data-fg], #dash .dw [data-fc], #dash .dw [data-grall], #dash .dw [data-day], #dash .dw [data-ttlev], #dash .dw [data-semedit]")) return;
   { const w = e.target.closest("#dash .dw[data-tk], #dash .dw[data-fg], #dash .dw[data-fc], #dash .dw[data-ttlev], #dash .dw[data-semedit]"); if (w) return; }
   if (e.target.closest("[data-dexpx]") || e.target.id === "dExpBg") return dExpClose();
