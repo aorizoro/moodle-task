@@ -18,6 +18,8 @@
 <meta name="apple-mobile-web-app-title" content="MoodlePro">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
+/* Liquid Glass is only in the beta for now (Meir, 1.1.2027: 1.11.0 goes out without it, its improvements are still being chosen). To give it to everyone: true */
+const GLASS_OK = /\/beta\//.test(location.pathname);
 /* ---------- themes: ready-made looks plus a custom one. Applied here, in <head>, so the page never flashes the wrong colours ---------- */
 const THEMES = [
   { id: "auto", g: "base", he: "מקורי (לפי הטלפון)", en: "Original (follows phone)", fr: "Original (selon le téléphone)" },
@@ -112,7 +114,7 @@ function applyFz(v) {
   const k = typeof v === "number" && FZ_OPTS.includes(v) ? v : deviceFz();
   const r = document.documentElement.style; r.setProperty("--tz", String(Math.round(k * 100) / 100)); r.setProperty("--tzb", String(Math.round((1 + (k - 1) / 2) * 100) / 100)); return k;
 }
-try { const k = (/\/beta\//.test(location.pathname) ? "mtb_" : "mt_") + "prefs", pr = JSON.parse(localStorage.getItem(k) || "{}") || {}; document.documentElement.classList.toggle("lg", pr.glass !== false); applyTheme(pr.theme); applyFz(pr.fz); } catch (e) { applyFz(); }
+try { const k = (/\/beta\//.test(location.pathname) ? "mtb_" : "mt_") + "prefs", pr = JSON.parse(localStorage.getItem(k) || "{}") || {}; document.documentElement.classList.toggle("lg", GLASS_OK && pr.glass !== false); applyTheme(pr.theme); applyFz(pr.fz); } catch (e) { applyFz(); }
 </script>
 <style>
 /* text size (29.11, Meir: older students find the text small): every font size is N px × --tz – the phone's own text size, or the size chosen in
@@ -1858,7 +1860,9 @@ body[data-bdg=accent]{--bdg:var(--accent);--bdg-t:var(--on-accent)}
 body[data-bdg=gray]{--bdg:#5f6673;--bdg-t:#fff}
 .tabbar .badge,.pgchips .pgn,.nb{background:var(--bdg);color:var(--bdg-t)}
 /* rows that scroll sideways with a finger have no way to scroll with a mouse (Pnina, 1.12: "English is cut, no way to reach all the courses") – with a mouse they wrap */
-@media (hover:hover) and (pointer:fine){ .pgchips,.chips,.seg.cats,.acsoon{flex-wrap:wrap;overflow-x:visible} }
+@media (hover:hover) and (pointer:fine){ .pgchips,.chips,.seg.cats{flex-wrap:wrap;overflow-x:visible}
+  /* "coming up" in the academic calendar: equal boxes in straight columns, not rows of uneven ones (Pnina, 1.1) */
+  .acsoon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));overflow-x:visible}.acsoon button{max-width:none;min-width:0}.acsoon b{max-width:100%;white-space:normal}.acsoon small{white-space:normal} }
 .fbtn .badge{position:absolute;top:-6px;inset-inline-end:-6px;min-width:calc(18px*var(--tz));height:calc(18px*var(--tz));line-height:calc(18px*var(--tz));padding:0 5px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:calc(11px*var(--tz));font-weight:700;font-style:normal;text-align:center}
 #fSheet .seg{display:flex;width:100%}
 #fSheet .seg button{flex:1}
@@ -1931,7 +1935,8 @@ html.kb .schc{padding-bottom:8px}
 .fpc[open] > summary{border-bottom:1px solid var(--line);margin-bottom:6px}
 .fpc .fps{margin:0 0 6px}
 .hwc{margin-bottom:12px}.hwc > summary > .i{color:var(--accent-t);width:19px;height:19px;flex:none}.hwc .fpcrs .i,.hwh .link .i{width:15px;height:15px;vertical-align:-2px;margin-inline-end:4px}
-.hwg{margin:0 0 12px}.hwh{display:flex;align-items:center;gap:8px;min-height:40px;font-size:calc(14px*var(--tz))}.hwh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hwh .cd0{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}.hwh .cnt{color:var(--muted);font-size:calc(13px*var(--tz));font-weight:600}.hwh .link{min-height:40px;font-size:calc(13px*var(--tz))}
+.hwg{margin:0;border-top:1px solid var(--line)}.hwg .files{margin-bottom:10px}.hwm{margin:4px 0 8px}.hwok{color:var(--ok);font-weight:600}.hwh{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;font-size:calc(14px*var(--tz))}.hwh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hwh .cd0{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}.hwh .cnt{color:var(--muted);font-size:calc(13px*var(--tz));font-weight:600}.hwh .link{min-height:40px;font-size:calc(13px*var(--tz))}
+.hwh::-webkit-details-marker{display:none}.hwh::before{content:"";flex:none;width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;rotate:-45deg;transition:rotate .15s}[dir=rtl] .hwh::before{rotate:135deg}.hwg[open] > .hwh::before{rotate:45deg}
 .tkzip{display:inline-flex;align-items:center;gap:6px;margin-top:8px}
 .tkfbk{display:block}.fbktx{margin-top:6px;white-space:pre-wrap;font-weight:400;overflow-wrap:anywhere}.tkfbk .files{margin-top:8px}
 .fpc .fpload{animation:fpPulse 1.4s ease-in-out infinite}
@@ -2463,8 +2468,8 @@ html.lg body.calm :is(#lgSel,.tabbar,.tabbar button :is(.ti,b),.lgask,.lgaskb){t
 
     <div class="spage" data-page="look" hidden>
       <div class="srow"><span data-i18n="language"></span><select class="langSel"><option value="he">עברית</option><option value="en">English</option><option value="fr">Français</option></select></div>
-      <div class="srow"><span>Liquid Glass</span><input type="checkbox" id="lgOn"></div>
-      <div class="hint" data-i18n="lgHint"></div>
+      <div class="srow" id="lgRow"><span>Liquid Glass</span><input type="checkbox" id="lgOn"></div>
+      <div class="hint" id="lgHintE" data-i18n="lgHint"></div>
       <div class="hint" id="lgSolid" data-i18n="lgSolid" hidden></div>
       <div id="thInline"></div>
       <button class="prow" data-go="courses"><svg class="i"><use href="#i-palette"/></svg><span data-i18n="lkCrsColors"></span></button>
@@ -3105,7 +3110,7 @@ const I18N = {
     checking: "בודק…", connected: "מחובר ✓", clipFail: "לא הצלחתי לקרוא מהלוח. הדבק ידנית בשדה (לחיצה ארוכה ← הדבק).", phoneConnected: "הטלפון חובר ✓",
     lessHour: "פחות משעה", hours: n => n === 1 ? "שעה" : n + " שעות", days: n => n === 1 ? "יום אחד" : n + " ימים", months: n => n === 1 ? "חודש" : n + " חודשים", years: n => n === 1 ? "שנה" : n + " שנים",
     fut: x => "בעוד " + x, past: x => "לפני " + x, cdH: n => n + " שע׳", cdM: n => n + " דק׳", cdS: n => n + " שנ׳", left: x => "נותרו " + x, overdueBy: x => "באיחור של " + x,
-    now: "עכשיו", agoM: n => "לפני " + n + " דק׳", agoH: n => "לפני " + n + " שע׳", agoD: n => "לפני " + n + " ימים", closedArrow: "◂",
+    now: "עכשיו", agoM: n => "לפני " + n + " דק׳", agoH: n => "לפני " + n + " שע׳", agoD: n => n === 1 ? "לפני יום" : n === 2 ? "לפני יומיים" : "לפני " + n + " ימים", closedArrow: "◂",
     viewDash: "סקירה", viewTasks: "משימות", morning: "בוקר טוב", noon: "צהריים טובים", evening: "ערב טוב", night: "לילה טוב",
     upNext: "הבאה בתור", zmTitle: "זמני תפילות", zmSub: "בית המדרש במכון לב · היום", zmSh: "שחרית", zmMi: "מנחה", zmMa: "ערבית", zmDay: "זמני היום", zmNext: "הבא", zmThen: (tm, p) => "אחר כך " + tm + " " + p, zmNone: "אין עוד תפילות היום", zmLoading: "טוען…", zmFail: "לא הצלחנו לקרוא את הזמנים כרגע. אפשר לראות אותם באתר בית המדרש.", zmFailS: "לא נטען", zmHoriz: "* זמני היום מחושבים לאופק ירושלים", zmFrom: "הזמנים מאתר בית המדרש של מכון לב.", zmOpen: "לאתר", mr_zm: "זמני תפילות", mrd_zm: "מניינים בבית המדרש וזמני היום", dd_zmCard: "המניין הבא בבית המדרש, וזמני היום", bdgCLbl: "צבע המספרים על הטאבים", bdgRed: "אדום", bdgAcc: "בצבע הערכה", bdgGray: "אפור שקט", bdgCHint: "המספרים הקטנים על משימות, מבחנים, הודעות וציונים.", exDone: "עשיתי", exDoneA: n => "עשיתי את " + n, exDoneT: "סומן שעשית ✓ – כבר לא יופיע", subOk: n => "מודל אישר: „" + n + "” הוגשה", subOkN: n => "מודל אישר " + n + " הגשות", heroPrev: "המטלה הקודמת באותו יום", heroNext: "המטלה הבאה באותו יום", heroPos: (i, n) => i + "/" + n, heroSame: n => n === 1 ? "עוד מטלה באותו יום" : "עוד " + n + " מטלות באותו יום", heroSameMore: n => "ועוד " + n, allDone: "אין מטלות פתוחות", allDoneSub: "כל מה שיש לו מועד הגשה הוגש. כל הכבוד!", openTask: "לפרטים ←",
     tLate: "באיחור", tToday: "להיום", tWeek: "ב-7 הימים הקרובים", tProgress: "הוגשו השבוע", progressOf: (a, b) => a + " מתוך " + b, noWeekTasks: "אין מטלות השבוע",
@@ -5214,7 +5219,7 @@ function renderExSheet() {
   const cs = ((V.data && V.data.courses) || []).filter(c => !isOff(c.id));
   $("#exList").innerHTML = cs.length ? cs.map(c => {
     const e = P.exams[c.id] || {}, sug = (V.exSug || []).filter(x => x.cid === c.id), lvs = levnetAll(c);
-    const row = m => "<span>" + esc(t(m === "a" ? "moedA" : "moedB")) + '</span><input type="datetime-local" data-ex="' + c.id + '" data-m="' + m + '" value="' + esc(e[m] || "") + '">';
+    const row = m => "<span>" + esc(t(m === "a" ? "moedA" : "moedB")) + '</span><input type="datetime-local" data-ex="' + c.id + '" data-m="' + m + '"' + (e[m] && parseDT(e[m]) < nowS() ? "" : ' min="' + ymd(nowS()) + 'T00:00"') + ' value="' + esc(e[m] || "") + '">';
     return '<div class="xrow" style="--c:' + colorOf(c.id) + '"><div class="xn"><i></i><bdi>' + esc(shortName(c.name)) + '</bdi></div><div class="xm">' + row("a") + row("b") +
       (lvs.length ? '<div class="xsug lvrow"><span>' + icT("exLevRow", t(lvs.some(x => x.draft) ? "exLevRow" : "exLevRowF")) + " " + lvs.map(lv => "<b>" + esc((lvs.length > 1 ? t(lv.m === "a" ? "moedA" : "moedB") + ": " : "") + (lv.allDay ? dayDate(lv.ts) : when(lv.ts)) + (lv.note ? " · " + lv.note : "")) + "</b> " + '<span class="lvrep" data-cid="' + c.id + '" data-m="' + lv.m + '"' + (e[lv.m] ? "" : " hidden") + ">" + esc(t("exLevReplaced")) + "</span>").join(" ") +
         '</span><button class="link" data-nolev="' + c.id + '">' + esc(t(e.noLev ? "exShowLev" : "exHideLev")) + "</button></div>" +
@@ -5234,7 +5239,7 @@ function renderXq() {
   if (cur && [...$("#xqCourse").options].some(o => o.value === cur)) $("#xqCourse").value = cur;
   const kc = $("#xqKind").value || "quiz";
   $("#xqKind").innerHTML = XQ_KINDS.map(k => '<option value="' + k + '">' + esc(t("xq_" + k)) + "</option>").join(""); $("#xqKind").value = kc;
-  $("#xqName").hidden = $("#xqCourse").value !== "0";
+  $("#xqName").hidden = $("#xqCourse").value !== "0"; if (!V.xqEdit) $("#xqDate").min = ymd(nowS());
   const L = (P.xq || []).map(q => ({ q, ts: xqTs(q) })).sort((a, b) => (a.ts < now - DAY) - (b.ts < now - DAY) || a.ts - b.ts);
   $("#xqList").innerHTML = L.map(({ q, ts }) => {
     const x = { cid: q.cid, n: q.cid ? "" : q.n, m: "q", k: q.k, note: q.note };
@@ -5257,6 +5262,7 @@ async function xqFromLink(raw) {
   const n = x && typeof x.n === "string" ? x.n.replace(/\s+/g, " ").trim().slice(0, 60) : "", at = x && typeof x.at === "string" && /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(x.at) ? x.at : "";
   const q = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), cid: 0, n, k: x && XQ_KINDS.includes(x.k) ? x.k : "quiz", at, note: x && typeof x.note === "string" ? x.note.trim().slice(0, 80) : "" }, ts = n && at ? xqTs(q) : 0;
   if (!ts) return toast(t("ttBadLink"));
+  if (ts < dayStart(nowS())) return toast(t("xqPast"), 4500);
   if ((P.xq || []).some(y => !y.cid && y.n === n && y.at === at && y.k === q.k)) return toast(t("xqHave"), 5000);
   if (!await ask(t("xqAsk", exLbl({ cid: 0, n, m: "q", k: q.k, note: q.note }), n, at.length > 10 ? when(ts) : dayDate(ts)), { ok: t("akAdd") })) return;
   P.xq = (P.xq || []).concat(q); savePrefs(); useHit("xqFromLink"); render(); toast(t("xqAdded"));
@@ -5264,6 +5270,7 @@ async function xqFromLink(raw) {
 function xqFill(q) {
   V.xqEdit = q ? q.id : ""; renderXq();
   $("#xqCourse").value = q ? String(q.cid || 0) : ""; $("#xqKind").value = q ? q.k : "quiz"; $("#xqName").value = q ? q.n || "" : ""; $("#xqName").hidden = !(q && !q.cid);
+  $("#xqDate").min = q && q.at.slice(0, 10) < ymd(nowS()) ? q.at.slice(0, 10) : ymd(nowS());
   $("#xqDate").value = q ? q.at.slice(0, 10) : ""; $("#xqTime").value = q && q.at.length > 10 ? q.at.slice(11, 16) : ""; $("#xqNote").value = q ? q.note || "" : ""; $("#xqMsg").textContent = "";
   $("#xqSave").textContent = t(V.xqEdit ? "xqSaveEdit" : "xqAdd"); $("#xqCancel").hidden = !V.xqEdit;
 }
@@ -5271,6 +5278,7 @@ function xqSave() {
   const cv = $("#xqCourse").value, cid = Number(cv) || 0, n = $("#xqName").value.trim(), d = $("#xqDate").value, tm = $("#xqTime").value;
   if (cv === "" || (cv === "0" && !n)) { $("#xqMsg").textContent = t("xqNeedCourse"); return; }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { $("#xqMsg").textContent = t("xqNeedDate"); return; }
+  { const old = V.xqEdit && (P.xq || []).find(x => x.id === V.xqEdit); if (d < ymd(nowS()) && !(old && old.at.slice(0, 10) === d)) { $("#xqMsg").textContent = t("xqPast"); return; } }      // Pnina, 1.1: only from today on (editing the note of one that passed still works)
   const c = ((V.data && V.data.courses) || []).find(y => y.id === cid);
   const q = { id: V.xqEdit || Date.now().toString(36) + Math.random().toString(36).slice(2, 5), cid, n: cid ? (c ? shortName(c.name) : "") : n.slice(0, 60), k: $("#xqKind").value, at: d + (/^\d{2}:\d{2}$/.test(tm) ? "T" + tm : ""), note: $("#xqNote").value.trim().slice(0, 80) };
   const was = (P.xq || []).find(x => x.id === q.id); if (was) Object.assign(q, socRef(was));
@@ -5555,7 +5563,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.41";
+const APP_VERSION = "1.12.0-beta.1";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -6136,15 +6144,27 @@ function grNoZero(cg, p) {
   const sum = got.reduce((a, i) => a + i.w * grPct(i), 0);
   return Math.abs(sum / 100 - p) <= 0.75 ? Math.min(110, sum / gw) : null;
 }
+/* Pnina, 1.1: "100/100 · weight 3.03%". That is 1 of 33: nobody set weights in Moodle, so it shares the course equally by points – not what the syllabus says.
+   def: every weight simply follows the item's points (in the course and inside every category) → no weight is shown. rel: Moodle gives weights only among
+   what's already graded → said so. Items the lecturer really weighted differently keep showing their weight */
+function grWKind(gi) {
+  const cats = new Set(gi.filter(g => g.itemtype === "category" && g.iteminstance != null).map(g => Number(g.iteminstance))), by = {}, its = gi.filter(g => g.itemtype !== "course" && !g.gradeishidden);
+  const W = g => g.weightraw != null ? Number(g.weightraw) : parseFloat(g.weightformatted) / 100;
+  for (const g of its) { const w = W(g), m = Number(g.grademax); if (!(w > 0) || !(m > 0)) continue; const k = g.itemtype !== "category" && cats.has(Number(g.categoryid)) ? Number(g.categoryid) : "top"; (by[k] = by[k] || []).push(w / m); }
+  const L = Object.values(by), flat = a => Math.max(...a) - Math.min(...a) <= Math.max(...a) * 0.02, n = L.reduce((a, x) => a + x.length, 0);
+  const leaf = its.filter(g => g.itemtype !== "category"), none = leaf.filter(g => g.graderaw == null), rel = none.length > 0 && !none.some(g => W(g) > 0) && leaf.some(g => g.graderaw != null && W(g) > 0);
+  return { def: n >= 3 && L.every(flat), rel };
+}
+const grWTxt = (cid, it) => { const c = grAll().c[cid] || {}; return !it.w || c.def ? "" : t(c.rel ? "grWr" : "grW", grNum(it.w)); };
 function gradeOfTask(x) { if (!grOn() || !x || !(x.cid > 0) || !x.cmid) return null; return grItems(x.cid).find(i => i.cmid === x.cmid && i.raw != null) || null; }
 async function gradeScan(d, force, only) {
   if (!grOn() || GR.busy || !d || !M.token) return;
-  const old = grAll(); if (!force && Date.now() - (old.at || 0) < 15 * 60e3) return;
+  const old = grAll(); if (!force && old.v === 2 && Date.now() - (old.at || 0) < 15 * 60e3) return;
   GR.busy = true; if (!$("#crsSheet").hidden) renderCourse();
   try {
     const now = nowS(), cids = only ? [only] : d.courses.filter(c => !isOff(c.id) && courseCurrent(c, now)).map(c => c.id).slice(0, 25);
     const res = await pool(cids, 3, async cid => { try { return [cid, await call("gradereport_user_get_grade_items", { courseid: cid, userid: d.userid })]; } catch (e) { return [cid, { err: e.code === "network" || e.code === "invalidtoken" ? "net" : /permission|cannotview|viewgrades|לא ניתן לצפות/i.test((e.code || "") + " " + (e.message || "")) ? "hidden" : "fail" }]; } });
-    const out = { at: only ? old.at : Date.now(), c: Object.assign({}, old.c) }, add = [];
+    const out = { at: only ? old.at : Date.now(), v: only ? old.v : 2, c: Object.assign({}, old.c) }, add = [];
     for (const [cid, r] of res) {
       if (r.err) { if (r.err === "hidden" || !old.c[cid]) out.c[cid] = { at: Date.now(), err: r.err, items: (old.c[cid] || {}).items || [], total: (old.c[cid] || {}).total || null }; continue; }   // a failed try keeps what we had
       const gi = (((r.usergrades || [])[0] || {}).gradeitems) || [], items = [], tot = gi.find(g => g.itemtype === "course");
@@ -6157,7 +6177,7 @@ async function gradeScan(d, force, only) {
         items.push({ id: Number(g.id) || 0, cmid: Number(g.cmid) || 0, mod: g.itemmodule || "", n: stripHtml(g.itemname || "").trim() || t("grItem"), raw: g.graderaw == null ? null : Number(g.graderaw),
           max: Number(g.grademax) || 0, ...(Number(g.grademin) > 0 ? { min: Number(g.grademin) } : {}), fmt: String(g.gradeformatted || "").trim(), w: Number.isFinite(w) ? Math.round(w * 100) / 100 : null, at: Number(g.gradedategraded) || 0, fb: stripHtml(g.feedback || "").trim().slice(0, 500), avg: grAvg(g.averageformatted) });
       }
-      out.c[cid] = { at: Date.now(), items, total: tot && tot.graderaw != null && !tot.gradeishidden ? { raw: Number(tot.graderaw), max: Number(tot.grademax) || 100, fmt: String(tot.gradeformatted || "").trim(), avg: grAvg(tot.averageformatted) } : null };
+      out.c[cid] = { at: Date.now(), ...grWKind(gi), items, total: tot && tot.graderaw != null && !tot.gradeishidden ? { raw: Number(tot.graderaw), max: Number(tot.grademax) || 100, fmt: String(tot.gradeformatted || "").trim(), avg: grAvg(tot.averageformatted) } : null };
       const prev = old.c[cid];
       if (prev && Array.isArray(prev.items) && !prev.err) {
         const pm = new Map(prev.items.map(i => [i.id, i]));
@@ -6208,7 +6228,7 @@ const grIcon = it => grIsAtt(it) ? "users" : it.mod === "vpl" ? "file-code" : it
 /* one grade row: what it is, its weight and when it was graded, and the grade (coloured by how high it is). A tap opens its task, when it is one */
 function grRow(it, cid, showCourse, isNew) {
   const x = it.cmid && V.data ? V.data.tasks.find(y => y.cid === cid && y.cmid === it.cmid) : null, p = grPct(it);
-  const sub = [showCourse ? shortName(courseName(cid)) : "", grKind(it), it.w ? t("grW", grNum(it.w)) : "", it.at ? ago(it.at) : ""].filter(Boolean).join(" · ");
+  const sub = [showCourse ? shortName(courseName(cid)) : "", grKind(it), grWTxt(cid, it), it.at ? ago(it.at) : ""].filter(Boolean).join(" · ");
   return '<div class="grrow' + (grIsAtt(it) ? " att" : "") + (it.raw == null ? " none" : "") + (isNew ? " grnew" : "") + '"' + (x ? ' data-tkgo="' + esc(x.key) + '" role="button" tabindex="0"' : "") + (showCourse ? ' style="--c:' + colorOf(cid) + '"' : "") + ">" + ic(grIcon(it)) +
     '<span class="sw"><b>' + (isNew ? '<i class="grnb">' + esc(t("grNewB")) + "</i> " : "") + "<bdi>" + esc(it.n) + "</bdi></b><small>" + esc(sub) + "</small>" + (it.avg ? '<small class="gravg">' + esc(t("grAvg", it.avg)) + "</small>" : "") + (it.fb ? '<small class="grfb"><bdi>' + esc(it.fb) + "</bdi></small>" : "") + "</span>" +
     (it.raw != null ? '<span class="grv' + grCls(p) + '"><b>' + esc(grTxt(it)) + "</b>" + (p != null && it.max !== 100 ? "<small>" + esc(grNum(p)) + "%</small>" : "") + "</span>" : '<span class="grv dim">' + esc(t("grNoYet")) + "</span>") + "</div>";
@@ -6232,13 +6252,13 @@ function grCourseBody(cid, showLink) {
   if (cg.err && !(cg.items || []).length) return '<p class="hint">' + esc(t("grFail")) + "</p>" + (showLink ? gl : "");
   const all = (cg.items || []).filter(i => !attOff(cid, i)), its = grShown(cid, all), hid = all.length - its.length, got = its.filter(i => i.raw != null).sort((a, b) => b.at - a.at), none = its.filter(i => i.raw == null);
   const tasks = got.filter(i => !grIsAtt(i)), att = got.filter(grIsAtt), wDone = got.reduce((n, i) => n + (i.w || 0), 0);
-  const gt = grTot(cg); let h = gt ? '<div class="grtot"><span>' + esc(t("grTotal")) + (wDone ? "<small>" + esc(t("grCounted", grNum(Math.min(100, wDone)))) + "</small>" : "") + (gt.zero ? "<small>" + esc(t("grZero", grNum(gt.zero.raw) + "/" + grNum(gt.zero.max))) + "</small>" : "") + (cg.total && cg.total.avg ? "<small>" + esc(t("grAvg", cg.total.avg)) + "</small>" : "") + '</span><b class="' + grCls(gt.p).trim() + '">' + esc(grNum(gt.raw)) + "<small>/" + esc(grNum(gt.max)) + "</small></b></div>" : "";
+  const gt = grTot(cg); let h = gt ? '<div class="grtot"><span>' + esc(t("grTotal")) + (wDone && !cg.def && !cg.rel ? "<small>" + esc(t("grCounted", grNum(Math.min(100, wDone)))) + "</small>" : "") + (gt.zero ? "<small>" + esc(t("grZero", grNum(gt.zero.raw) + "/" + grNum(gt.zero.max))) + "</small>" : "") + (cg.total && cg.total.avg ? "<small>" + esc(t("grAvg", cg.total.avg)) + "</small>" : "") + '</span><b class="' + grCls(gt.p).trim() + '">' + esc(grNum(gt.raw)) + "<small>/" + esc(grNum(gt.max)) + "</small></b></div>" : "";
   if (tasks.length) h += '<div class="grsub">' + esc(t("grTasksH", tasks.length)) + "</div>" + tasks.map(i => grRow(i, cid)).join("");
   if (att.length) h += '<div class="grsub">' + esc(t("grAttH")) + "</div>" + att.map(i => grRow(i, cid)).join("");
   if (!got.length) h += '<p class="hint">' + esc(t("grNoneYet")) + "</p>";
   if (none.length) h += '<details class="grmore"><summary>' + esc(t("grNoGrade", none.length)) + "</summary>" + none.map(i => grRow(i, cid)).join("") + "</details>";
   if (hid) h += '<p class="hint">' + esc(t("grLangHid", hid, t("lang_" + grMyLang(cid, all)))) + "</p>";
-  return h + '<p class="hint">' + esc(t("grWHint")) + "</p>" + (showLink ? gl : "");
+  return h + '<p class="hint">' + esc(t(cg.def ? "grWDef" : cg.rel ? "grWRel" : "grWHint")) + "</p>" + (showLink ? gl : "");
 }
 function grSection(cid) {
   if (!grOn()) return '<p class="hint">' + esc(t("grOffHint")) + "</p>";
@@ -6412,7 +6432,7 @@ function cardGrade(x) {
   if (!cg || !cg.at) return x.grade ? '<div class="tgr has">' + ic("award") + "<span><b>" + esc(t("grade", x.grade)) + "</b></span></div>" : "";
   if (cg.err === "hidden") return '<div class="tgr">' + ic("award") + "<span>" + esc(t("grHiddenShort")) + "</span></div>";
   const it = x.cmid ? (cg.items || []).find(i => i.cmid === x.cmid) : null, vpl = (it && it.mod === "vpl") || x.mod === "vpl";
-  const extra = [it && it.w ? t("grW", grNum(it.w)) : "", vpl ? t("grVpl") : ""].filter(Boolean).join(" · ");
+  const extra = [it ? grWTxt(x.cid, it) : "", vpl ? t("grVpl") : ""].filter(Boolean).join(" · ");
   if (it && it.raw != null) return '<div class="tgr has' + grCls(grPct(it)) + '">' + ic("award") + "<span><b>" + esc(t("grade", grTxt(it))) + "</b>" + (extra ? " · " + esc(extra) : "") + "</span></div>";
   if (x.grade) return '<div class="tgr has">' + ic("award") + "<span><b>" + esc(t("grade", x.grade)) + "</b></span></div>";
   return '<div class="tgr">' + ic("award") + "<span>" + esc(t("grNoYetLong")) + (extra ? " · " + esc(extra) : "") + "</span></div>";
@@ -6610,7 +6630,10 @@ Object.assign(I18N.fr, {
 });
 /* ---------- homework files together (Yitzhak, 31.12.2026: "a place to download all the homework files directly instead of going to Moodle") ---------- */
 Object.assign(I18N.he, {
-  dlH: "הורדה", hwkT: "שיעורי בית", hwAll: "הורדת הכול", hwHint: "הקבצים שצורפו למטלות, וקבצים מהקורסים ששמם אומר שהם תרגיל או שיעורי בית. ההורדה היא קובץ ZIP אחד, עם תיקייה לכל קורס.", hwCrs: "מקבצי הקורס", hwTk: n => "הורדת כל הקבצים (" + n + ")",
+  grWr: w => "משקל " + w + "% ממה שנבדק", grWDef: "במודל לא הוגדרו כנראה משקלים: כל הפריטים שווים לפי הנקודות שלהם. לכן לא מוצג כאן משקל; המשקל האמיתי כתוב בסילבוס.", grWRel: "המשקלים מגיעים מהמודל, והם מתוך מה שכבר נבדק ולא מתוך כל הקורס.",
+  xqPast: "אפשר לקבוע רק מהיום והלאה",
+  hwOpenM: "עוד לא הוגשו", hwAllM: "הכול", hwNew: n => n === 1 ? "הורדת החדש" : "הורדת " + n + " החדשים", hwAgain: "הורדה שוב", hwGot: "ירד ✓", hwkMore: n => "להציג עוד " + n, hwOth: n => "לא נכנסים להורדה (" + n + "): פתרונות, הנחיות, מצגות ושפות אחרות", hwZipH: "הקובץ שיורד הוא תיקייה דחוסה (ZIP): לוחצים עליו והוא נפתח.", hwNoOpen: "הגשת הכול 🎉",
+  dlH: "הורדה", hwkT: "שיעורי בית", hwAll: "הורדת הכול", hwCrs: "מקבצי הקורס", hwTk: n => "הורדת כל הקבצים (" + n + ")",
   hwGo: (a, b) => "מוריד " + a + " מתוך " + b + "…", hwOk: n => n === 1 ? "הקובץ ירד ✓" : n + " קבצים ירדו ✓", hwPart: (a, b) => (a === 1 ? "ירד קובץ אחד" : "ירדו " + a + " קבצים") + ", ו" + (b === 1 ? "קובץ אחד לא ירד" : "-" + b + " לא ירדו") + ". הרשימה בקובץ ״לא ירדו״ שבתוך ה-ZIP", hwFail: "לא הצלחתי להוריד. אפשר להוריד כל קובץ בנפרד עם החץ שלידו", hwBig: mb => "להוריד " + mb + "MB?\n\nזה הרבה נתונים, עדיף ב-Wi-Fi.", hwName: "שיעורי בית", hwMiss: "לא ירדו",
   frFbk: "משוב חדש על מטלה", fbkT: "משוב מהמרצה", grZero: x => "במודל כתוב " + x + ", כי שם מה שעוד לא נבדק נספר כ-0",
   attNot: "לא שלי", attNotDone: "רישום הנוכחות הוסתר", attHidN: n => n === 1 ? "רישום נוכחות אחד מוסתר" : n + " רישומי נוכחות מוסתרים", attBack: "להציג הכול",
@@ -6619,7 +6642,10 @@ Object.assign(I18N.he, {
   fbNever: "לא לשאול אותי שוב", fbNeverOk: "לא נשאל שוב. הפידבק תמיד נמצא בהגדרות",
 });
 Object.assign(I18N.en, {
-  dlH: "Download", hwkT: "Homework", hwAll: "Download all", hwHint: "Files attached to assignments, and course files whose name says they are an exercise or homework. The download is one ZIP file with a folder for each course.", hwCrs: "From the course files", hwTk: n => "Download all files (" + n + ")",
+  grWr: w => "weight " + w + "% of what’s graded", grWDef: "It looks like no weights were set in Moodle: every item simply counts by its points. So no weight is shown here; the real one is in the syllabus.", grWRel: "Weights come from Moodle and are out of what’s been graded so far, not of the whole course.",
+  xqPast: "Only from today on",
+  hwOpenM: "Not submitted yet", hwAllM: "All", hwNew: n => "Download " + n + " new", hwAgain: "Download again", hwGot: "Downloaded ✓", hwkMore: n => "Show " + n + " more", hwOth: n => "Not in the download (" + n + "): solutions, instructions, slides and other languages", hwZipH: "What you get is a compressed folder (ZIP): tap it and it opens.", hwNoOpen: "Everything is submitted 🎉",
+  dlH: "Download", hwkT: "Homework", hwAll: "Download all", hwCrs: "From the course files", hwTk: n => "Download all files (" + n + ")",
   hwGo: (a, b) => "Downloading " + a + " of " + b + "…", hwOk: n => n === 1 ? "File downloaded ✓" : n + " files downloaded ✓", hwPart: (a, b) => "Downloaded: " + a + ". Not downloaded: " + b + " – listed in the “not downloaded” file inside the ZIP", hwFail: "Couldn’t download. You can still download each file with the arrow next to it", hwBig: mb => "Download " + mb + "MB?\n\nThat’s a lot of data, better on Wi-Fi.", hwName: "Homework", hwMiss: "not downloaded",
   frFbk: "New feedback on a task", fbkT: "Lecturer’s feedback", grZero: x => "Moodle shows " + x + ", because it counts what isn’t graded yet as 0",
   attNot: "Not mine", attNotDone: "Attendance register hidden", attHidN: n => n === 1 ? "1 attendance register hidden" : n + " attendance registers hidden", attBack: "Show all",
@@ -6628,7 +6654,10 @@ Object.assign(I18N.en, {
   fbNever: "Don’t ask me again", fbNeverOk: "We won’t ask again. Feedback is always in Settings",
 });
 Object.assign(I18N.fr, {
-  dlH: "Télécharger", hwkT: "Devoirs", hwAll: "Tout télécharger", hwHint: "Les fichiers joints aux devoirs, et les fichiers des cours dont le nom indique un exercice ou un devoir. Le téléchargement est un seul fichier ZIP, avec un dossier par cours.", hwCrs: "Des fichiers du cours", hwTk: n => "Télécharger tous les fichiers (" + n + ")",
+  grWr: w => "poids " + w + " % de ce qui est noté", grWDef: "Aucun poids ne semble défini dans Moodle : chaque élément compte selon ses points. Aucun poids n’est donc affiché ici ; le vrai est dans le syllabus.", grWRel: "Les poids viennent de Moodle, sur ce qui est déjà noté et non sur tout le cours.",
+  xqPast: "Seulement à partir d’aujourd’hui",
+  hwOpenM: "Pas encore rendus", hwAllM: "Tout", hwNew: n => "Télécharger " + n + " nouveaux", hwAgain: "Télécharger à nouveau", hwGot: "Téléchargé ✓", hwkMore: n => "Afficher " + n + " de plus", hwOth: n => "Hors téléchargement (" + n + ") : corrigés, consignes, diapos et autres langues", hwZipH: "Le fichier est un dossier compressé (ZIP) : touchez-le pour l’ouvrir.", hwNoOpen: "Tout est rendu 🎉",
+  dlH: "Télécharger", hwkT: "Devoirs", hwAll: "Tout télécharger", hwCrs: "Des fichiers du cours", hwTk: n => "Télécharger tous les fichiers (" + n + ")",
   hwGo: (a, b) => "Téléchargement " + a + " sur " + b + "…", hwOk: n => n === 1 ? "Fichier téléchargé ✓" : n + " fichiers téléchargés ✓", hwPart: (a, b) => "Téléchargés : " + a + ". Échecs : " + b + " – la liste est dans le fichier « non téléchargés » du ZIP", hwFail: "Téléchargement impossible. Vous pouvez télécharger chaque fichier avec sa flèche", hwBig: mb => "Télécharger " + mb + " Mo ?\n\nC’est beaucoup de données, mieux vaut le Wi-Fi.", hwName: "Devoirs", hwMiss: "non téléchargés",
   frFbk: "Nouveau commentaire sur un devoir", fbkT: "Commentaire de l’enseignant", grZero: x => "Moodle affiche " + x + ", car il compte 0 pour ce qui n’est pas encore noté",
   attNot: "Pas à moi", attNotDone: "Registre de présence masqué", attHidN: n => n === 1 ? "1 registre de présence masqué" : n + " registres de présence masqués", attBack: "Tout afficher",
@@ -6636,29 +6665,49 @@ Object.assign(I18N.fr, {
   ft_hw: "Télécharger tous les devoirs", fd_hw: "Plus → Fichiers → Devoirs : tous les fichiers en un téléchargement",
   fbNever: "Ne plus me demander", fbNeverOk: "Nous ne demanderons plus. Les commentaires sont toujours dans Paramètres",
 });
-const HW = { busy: false, open: false };
+const HW = { busy: false, open: false, mode: "", crs: {}, more: {}, oth: false };
 const HW_RE = /תרגיל|שיעורי?[\s_-]*(ה)?בית|ש["״'׳]{1,2}ב(?![א-ת])|מטל(ה|ות|ת)|עבוד(ה|ת|ות)[\s_-]*(ה)?בית|home\s?work|exercise|assignment|(^|[^a-z])hw(?![a-z])|(^|[^a-z])ex[\s_-]?\d|devoirs?|exercice/i;
 const hwPath = u => { try { return decodeURIComponent(new URL(u).pathname).replace("/webservice/pluginfile.php/", "/pluginfile.php/"); } catch (e) { return u; } };
 /* one task's own files on the Moodle site (attached, or linked in the instructions) */
 const hwTask = x => (x.files || []).concat(x.links || []).filter(f => f.u && isMoodleFile(f.u)).map(f => ({ n: f.n, u: f.u, s: f.s || 0 }));
-/* a course's homework: the files of its tasks (latest due first), then course files named like homework that no task already has */
+/* Pnina, 1.1, on the first version: 210 files in one list, copies in other languages and groups, and solutions, instructions and slides among the exercises; and students go one
+   exercise at a time. So: courses are folded, "not submitted yet" comes first, what isn't an exercise stays out of the download, and what was already downloaded isn't again.
+   (Meir: the ZIP stays) */
+const HW_NOT = /פתרו(ן|נות)|פתור(ה|ים|ות)?(?![א-ת])|הנחיות|הוראות|נהלי|תבנית|מצגת|solution|solved|answers?(?![a-z])|guideline|instruction|template|slides|corrig|consigne/i, HW_NOTX = /\.(pptx?|ppsx|odp)$/i;
+const hwGot = () => new Set(LS.get("hwGot", []) || []), hwMark = L => LS.set("hwGot", [...new Set((LS.get("hwGot", []) || []).concat(L.map(f => hwPath(f.u))))].slice(-1500));
+/* a course's homework: the files of its tasks (latest due first), then course files named like homework that no task already has. o: still to submit; x: not an exercise */
 function hwOf(cid) {
-  const seen = new Set(), out = [], put = (w, f, d) => { const p = hwPath(f.u); if (seen.has(p)) return; seen.add(p); out.push({ cid, w, n: f.n || p.split("/").pop(), u: f.u, s: f.s || 0, d }); };
-  for (const x of V.data.tasks.filter(x => x.cid === cid && isAct(x) && !P.hidden.includes(x.key) && !grpHidden(x)).sort((a, b) => (b.due || 0) - (a.due || 0))) for (const f of hwTask(x)) put(x.name, f, 1);
+  const seen = new Set(), out = [], LG = langsIn(cid), pk = langKeep(cid), lk = pk === "all" || !LG ? "" : pk || (LG[LANG] ? LANG : LG.he ? "he" : ""), gk = (P.grp || {})[cid];
+  const lang = n => lk && langOf(n || "") && langOf(n || "") !== lk, grp = n => gk && gk !== "all" && grpOf(n) && grpOf(n) !== gk, not = f => HW_NOT.test(f.n || "") || HW_NOTX.test(hwPath(f.u));
+  const put = (w, f, o, x) => { const p = hwPath(f.u); if (seen.has(p)) return; seen.add(p); out.push({ cid, w, n: f.n || p.split("/").pop(), u: f.u, s: f.s || 0, o, x }); };
+  for (const x of V.data.tasks.filter(x => x.cid === cid && isAct(x) && !P.hidden.includes(x.key) && !grpHidden(x)).sort((a, b) => (b.due || 0) - (a.due || 0))) {
+    const L = hwTask(x), only = L.every(not); for (const f of L) put(x.name, f, !isDone(x), lang(x.name) || (!only && not(f))); }      // "instructions.pdf" alone on a task is the exercise itself
   for (const sec of fpSecs(cid) || []) for (const it of sec.items) {
-    if (it.k === "file" && (HW_RE.test(it.n) || HW_RE.test(it.f || ""))) put("", { n: it.n, u: it.u, s: it.s }, 0);
-    else if (it.k === "folder") { const all = HW_RE.test(it.n); for (const f of it.files) if (all || HW_RE.test(f.f)) put("", { n: f.f, u: f.u, s: f.s }, 0); }
+    const one = (n, u, s, hit) => { if (hit && !grp(n) && !grp(it.n)) put("", { n, u, s }, false, lang(n) || not({ n, u })); };
+    if (it.k === "file") one(it.n, it.u, it.s, HW_RE.test(it.n) || HW_RE.test(it.f || ""));
+    else if (it.k === "folder") for (const f of it.files) one(f.f, f.u, f.s, HW_RE.test(it.n) || HW_RE.test(f.f));
   }
   return out;
 }
 const hwMB = L => { const b = L.reduce((a, f) => a + (f.s || 0), 0); return b ? fsize(b) : ""; };
+/* which files the card works on: still to submit (when there are any), or all */
+function hwSel(cs) {
+  const all = [].concat(...cs.map(c => hwOf(c.id))), main = all.filter(f => !f.x), open = main.filter(f => f.o), mode = HW.mode || (open.length ? "open" : "all");
+  return { mode, main, open, oth: all.filter(f => f.x), L: mode === "open" ? open : main };
+}
 function hwHTML(cs) {
-  const by = cs.map(c => [c.id, hwOf(c.id)]).filter(x => x[1].length), n = by.reduce((a, x) => a + x[1].length, 0); if (!n) return "";
-  const all = [].concat(...by.map(x => x[1])), dl = (k, lbl, cls) => '<button class="' + cls + '" data-hwdl="' + k + '"' + (HW.busy ? " disabled" : "") + ">" + ic("download", "lic") + esc(lbl) + "</button>";
-  return '<details class="fpc hwc" data-hwc style="--c:var(--accent)"' + (HW.open ? " open" : "") + "><summary>" + ic("file-up") + "<b>" + esc(t("hwkT")) + '</b><span class="cnt">' + esc(t("fpN", n)) + "</span>" + dl(0, t("hwAll"), "link fpcrs") + "</summary>" +
-    '<p class="hint">' + esc(t("hwHint")) + (hwMB(all) ? " · \u2066" + esc(hwMB(all)) + "\u2069" : "") + "</p>" +
-    by.map(([cid, L]) => '<div class="hwg" style="--c:' + colorOf(cid) + '"><div class="hwh"><i class="cd0"></i><b><bdi>' + esc(courseName(cid)) + '</bdi></b><span class="cnt">' + L.length + "</span>" + (by.length > 1 ? dl(cid, t("dlH"), "link") : "") + "</div>" +
-      '<div class="files crsallf">' + L.map(f => '<div class="crsaf">' + fileLink(f) + '<small class="hint"><bdi>' + esc(f.w || t("hwCrs")) + "</bdi></small></div>").join("") + "</div></div>").join("") + "</details>";
+  const S = hwSel(cs); if (!S.main.length) return "";
+  const got = hwGot(), isNew = f => !got.has(hwPath(f.u));
+  const lbl = L => { const n = L.filter(isNew).length; return !n ? t("hwAgain") : n < L.length ? t("hwNew", n) : t("hwAll"); };
+  const dl = (k, L, cls) => L.length ? '<button class="' + cls + '" data-hwdl="' + k + '"' + (HW.busy ? " disabled" : "") + ">" + ic("download", "lic") + esc(k ? (L.some(isNew) ? (L.every(isNew) ? t("dlH") : lbl(L)) : t("hwAgain")) : lbl(L)) + "</button>" : "";
+  const row = f => '<div class="crsaf">' + fileLink(f) + '<small class="hint"><bdi>' + esc(f.w || t("hwCrs")) + "</bdi>" + (isNew(f) ? "" : ' · <b class="hwok">' + esc(t("hwGot")) + "</b>") + "</small></div>";
+  const by = cs.map(c => [c.id, S.L.filter(f => f.cid === c.id)]).filter(x => x[1].length), one = by.length === 1, seg = (m, k, n) => '<button data-hwm="' + m + '"' + (S.mode === m ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + ">" + esc(t(k)) + " (" + n + ")</button>";
+  return '<details class="fpc hwc" data-hwc style="--c:var(--accent)"' + (HW.open ? " open" : "") + "><summary>" + ic("file-up") + "<b>" + esc(t("hwkT")) + '</b><span class="cnt">' + esc(t("fpN", S.L.length)) + "</span>" + dl(0, S.L, "link fpcrs") + "</summary>" +
+    '<div class="pchips hwm">' + seg("open", "hwOpenM", S.open.length) + seg("all", "hwAllM", S.main.length) + "</div>" +
+    (S.L.length ? '<p class="hint">' + esc(t("hwZipH")) + (hwMB(S.L) ? " \u2066" + esc(hwMB(S.L)) + "\u2069" : "") + "</p>" : '<p class="hint">' + esc(t("hwNoOpen")) + "</p>") +
+    by.map(([cid, L]) => { const op = one || HW.crs[cid], N = HW.more[cid] ? L.length : 12; return '<details class="hwg" data-hwcid="' + cid + '" style="--c:' + colorOf(cid) + '"' + (op ? " open" : "") + '><summary class="hwh"><i class="cd0"></i><b><bdi>' + esc(courseName(cid)) + '</bdi></b><span class="cnt">' + L.length + "</span>" + (one ? "" : dl(cid, L, "link")) + "</summary>" +
+      '<div class="files crsallf">' + L.slice(0, N).map(row).join("") + "</div>" + (L.length > N ? '<button class="link" data-hwmore="' + cid + '">' + esc(t("hwkMore", L.length - N)) + "</button>" : "") + "</details>"; }).join("") +
+    (S.mode === "all" && S.oth.length ? '<details class="hwg hwo"' + (HW.oth ? " open" : "") + ' data-hwoth><summary class="hwh"><span class="hint">' + esc(t("hwOth", S.oth.length)) + '</span></summary><div class="files crsallf">' + S.oth.map(f => '<div class="crsaf">' + fileLink(f) + '<small class="hint"><bdi>' + esc(courseName(f.cid)) + "</bdi></small></div>").join("") + "</div></details>" : "") + "</details>";
 }
 /* a ZIP without compression (PDFs don't shrink anyway), written here so the app needs no library. Names in UTF-8 */
 const CRC_T = (() => { const T = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; } return T; })();
@@ -6692,17 +6741,23 @@ async function hwDownload(L, name, folders) {
       const dir = folders ? fnSafe(courseName(f.cid)) + "/" + (f.w ? fnSafe(f.w) + "/" : "") : "", fn = hwFn(f), ext = (/\.[^.]+$/.exec(fn) || [""])[0]; let p = dir + fn; for (let k = 2; used.has(p.toLowerCase()); k++) p = dir + fn.slice(0, fn.length - ext.length) + " (" + k + ")" + ext;
       used.add(p.toLowerCase()); out.push({ name: p, data: got[i] }); });
     if (!out.length) { useHit("hwFail"); return toast(t("hwFail"), 8000); }
+    hwMark(L.filter((f, i) => got[i]));
     if (out.length === 1 && !miss.length) saveBlob(new Blob([out[0].data]), out[0].name.split("/").pop());
     else { if (miss.length) out.push({ name: fnSafe(t("hwMiss")) + ".txt", data: new TextEncoder().encode("\ufeff" + miss.map(f => courseName(f.cid) + " · " + (f.w ? f.w + " · " : "") + hwFn(f)).join("\r\n")) }); saveBlob(zipBlob(out), fnSafe(name) + ".zip"); }
     toast(miss.length ? t("hwPart", out.length - 1, miss.length) : t("hwOk", out.length), miss.length ? 8000 : 4000);
-  } catch (e) { toast(t("hwFail"), 8000); } finally { HW.busy = false; lock(false); }
+  } catch (e) { toast(t("hwFail"), 8000); } finally { HW.busy = false; lock(false); if (V.view === "files") fpBody(); }
 }
 document.addEventListener("click", e => {
+  { const m = e.target.closest("[data-hwm]"), mo = e.target.closest("[data-hwmore]"), one = e.target.closest(".hwc .flw a");
+    if (m) { HW.mode = m.dataset.hwm; useHit("hwMode_" + HW.mode); return fpBody(); }
+    if (mo) { HW.more[mo.dataset.hwmore] = true; return fpBody(); }
+    if (one) { try { hwMark([{ u: one.href }]); } catch (x) {} setTimeout(() => { if (V.view === "files") fpBody(); }, 600); return; } }
   const b = e.target.closest("[data-hwdl]"), k = e.target.closest("[data-tkzip]"); if (!b && !k) return;
   e.preventDefault(); e.stopPropagation(); if (!V.data) return;
   if (k) { const x = tkFind(TK.key); if (x) { useHit("hwZip_task"); hwDownload(hwTask(x).map(f => Object.assign({ cid: x.cid, w: "" }, f)), x.name, false); } return; }
   const cid = Number(b.dataset.hwdl), cs = fpCourses(V.data, nowS()).filter(c => cid ? c.id === cid : !FP.c || c.id === FP.c); useHit(cid || FP.c ? "hwZip_crs" : "hwZip_all");
-  hwDownload([].concat(...cs.map(c => hwOf(c.id))), t("hwName") + (cs.length === 1 ? " " + courseName(cs[0].id) : "") + " " + ymd(nowS()), true);
+  const L = hwSel(cs).L, got = hwGot(), fresh = L.filter(f => !got.has(hwPath(f.u)));
+  hwDownload(fresh.length ? fresh : L, t("hwName") + (cs.length === 1 ? " " + courseName(cs[0].id) : "") + " " + ymd(nowS()), true);
 }, true);
 const FP = { q: "", c: 0, open: {}, run: false };
 const FP_OLD = 6 * 3600e3;
@@ -6779,6 +6834,8 @@ $("#pgv").addEventListener("input", e => { if (e.target.id !== "fpQ") return; FP
 $("#pgv").addEventListener("toggle", e => {          // remember which courses and topics were left open or closed
   const el = e.target; if (!(el instanceof HTMLDetailsElement)) return;
   if ("hwc" in el.dataset) { if (el.open && !HW.open) useHit("hwOpen"); HW.open = el.open; return; }
+  if (el.dataset.hwcid) { HW.crs[el.dataset.hwcid] = el.open; return; }
+  if ("hwoth" in el.dataset) { HW.oth = el.open; return; }
   if (el.dataset.fpcid && !FP.q && !FP.c) FP.open[el.dataset.fpcid] = el.open;
   else if (el.dataset.fps && !FP.q) FP.open[el.dataset.fps] = el.open;
 }, true);
@@ -6815,6 +6872,7 @@ function scEdit() {
 }
 function sheetBox(id, html) { let el = document.getElementById(id); if (!el) { el = document.createElement("div"); el.className = "sheet"; el.id = id; el.innerHTML = '<div class="box"></div>'; document.body.appendChild(el); } const b = el.querySelector(".box"); b.innerHTML = html; el.hidden = false; return b; }
 document.addEventListener("click", e => {
+  if (document.body.classList.contains("dashed") && e.target.closest("#dash")) return;
   const g = e.target.closest("[data-scgo]");
   if (g) { e.preventDefault(); e.stopPropagation(); const x = scAll().find(y => y.id === g.dataset.scgo); useHit("sc_" + g.dataset.scgo); if (x) x.go(); return; }
   if (e.target.closest("[data-scedit]")) { e.preventDefault(); e.stopPropagation(); scEdit(); return; }
@@ -7060,7 +7118,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-gsc]
 function renderSheet() {
   applyDensity();
   const d = V.data; $("#old").value = String(P.old_days); $("#hidn").textContent = hidN(); { const n = hidLive(), b = $("#bHidAll"); b.hidden = !hidN(); b.innerHTML = ic("eye") + "<span>" + esc(t("hidAll", n)) + "</span>"; } $("#showHid").checked = V.showHid;
-  $("#cdx").checked = !!P.cdx; $("#calm").checked = !!P.calm; $("#lgOn").checked = P.glass !== false; $("#newAl").checked = P.newAl !== false; $("#grOn").checked = P.grades !== false; $("#appBadge").checked = P.appBadge !== false; $("#bdgC").value = ["accent", "gray"].includes(P.bdgC) ? P.bdgC : "red";
+  $("#cdx").checked = !!P.cdx; $("#calm").checked = !!P.calm; $("#lgOn").checked = P.glass !== false; $("#lgRow").hidden = $("#lgHintE").hidden = !GLASS_OK; $("#newAl").checked = P.newAl !== false; $("#grOn").checked = P.grades !== false; $("#appBadge").checked = P.appBadge !== false; $("#bdgC").value = ["accent", "gray"].includes(P.bdgC) ? P.bdgC : "red";
   $("#away").innerHTML = AWAY_OPTS.map(m => '<option value="' + m + '">' + esc(t("away_" + m)) + "</option>").join(""); $("#away").value = String(AWAY_OPTS.includes(P.away) ? P.away : 5);
   $("#zl").innerHTML = [["zoom", "zlZoom"], ["show", "zlShow"], ["hide", "zlHide"]].map(o => '<option value="' + o[0] + '">' + esc(t(o[1])) + "</option>").join(""); $("#zl").value = P.zl;
   $("#campus").innerHTML = [["", "campusAny"], ["lev", "campusLev"], ["tal", "campusTal"]].map(o => '<option value="' + o[0] + '">' + esc(t(o[1])) + "</option>").join(""); $("#campus").value = P.campus;
@@ -7182,7 +7240,7 @@ $("#dgPrev").addEventListener("toggle", () => { if ($("#dgPrev").open) dgPage();
 const RST = {
   notif: () => ({ newAl: true, grades: true, appBadge: true, bdgC: "red", calf: { task: true, exam: true, cls: true, off: [] },
     rem: (r => Object.assign({}, r, remDefaults(), { asked: r.asked, bg: true, mor: r.on && r.how !== "cal" ? "08:00" : "" }))(remCfg()) }),
-  look: () => ({ glass: true, theme: { id: "auto" }, logo: "", density: "detailed", fz: "auto", cdx: false, shfull: false, hintsOn: null, calm: false, away: 5 }),
+  look: () => ({ ...(GLASS_OK ? { glass: true } : {}), theme: { id: "auto" }, logo: "", density: "detailed", fz: "auto", cdx: false, shfull: false, hintsOn: null, calm: false, away: 5 }),
   filter: () => ({ old_days: 14, zl: "zoom", campus: "", grp: {}, lang_keep: {}, zoomOff: [], kw: [], filter: "open" }),        // with what was picked on a course's page or in the list: all of it hides tasks
   courses: () => { if (!V.data) return {}; const now = nowS(), cs = V.data.courses, ids = cs.map(c => c.id);       // as on the first visit: courses that ended are off
     return { colors: {}, ccode: {}, off: P.off.filter(id => !ids.includes(id)).concat(cs.filter(c => c.end && c.end < now).map(c => c.id)) }; },
@@ -7212,7 +7270,7 @@ function rstDraw() {
 }
 function rstApply(patch) {
   Object.assign(P, patch); savePrefs();
-  if ("glass" in patch) document.documentElement.classList.toggle("lg", P.glass !== false);
+  if ("glass" in patch) document.documentElement.classList.toggle("lg", GLASS_OK && P.glass !== false);
   if ("glass" in patch || "theme" in patch) applyTheme(P.theme);
   if ("calf" in patch) LS.set("feedSig", null);
   if ("grades" in patch && P.grades && V.data) gradeScan(V.data, true);
@@ -7592,6 +7650,18 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.12.0-beta.1", at: "2027-01-01 14:49", quiet: true, th: [],
+    he: ["🫧 הבטא ממשיכה עם Liquid Glass: 1.11.0 יצאה לכולם בלי העיצוב החדש, וכאן ממשיכים לשפר אותו"],
+    en: ["🫧 The beta goes on with Liquid Glass: 1.11.0 went out to everyone without the new design, and here we keep improving it"],
+    fr: ["🫧 La bêta continue avec Liquid Glass : la 1.11.0 est sortie pour tous sans le nouveau design, qui continue de s’améliorer ici"] },
+  { v: "1.11.0", at: "2027-01-01 14:49", th: ["פנינה", "רוני", "דוד", "נועם", "איתן", "יצחק", "שירה", "סביון", "חנה", "אביגיל", "פרי", "יעל", "אברהם", "מיכל", "שולמית", "משה", "עילאי", "אבינועם", "אלחנן", "מתן", "יוסף"],
+    he: ["⏰ לא מפספסים הגשה: בשעה האחרונה מופיע פס אדום בראש כל מסך, ומגיעה עוד תזכורת שעה לפני", "📁 כל הקבצים במקום אחד: לשונית קבצים חדשה, ומשם גם הורדה של כל קבצי שיעורי הבית יחד", "🧭 תפריטים מסודרים: ההגדרות בכפתור למעלה, ו״עוד״ רק ללימודים. גם סרגל חדש בטאבלט ובמחשב", "🔎 חיפוש חכם: סולח לשגיאות הקלדה ומוצא לפי מילות מפתח (״אינפי 4״ מוצא את תרגיל 4)", "📅 מועדי ב׳ לכל הקורסים: עם השעה, ועם אימות של סטודנטים שבדקו בלבנט", "🎓 ציונים מדויקים יותר: החישוב תוקן, ויש ״מה אפשר לשפר״ ומשוב של המרצה גם בלי ציון", "📤 סיימתי ועוד לא הגשתי: אחרי ✓ המטלה יכולה להישאר ב״מוכנות להגשה״, ומטלה שהוגשה חלקית אפשר להחזיר", "👥 הקבוצה שלי: בכל קורס עם כמה קבוצות, מטלות וזום של קבוצות אחרות נעלמים", "👀 מטלות שהוסתרו בלי לשים לב: תזכורת לפני ההגשה וכפתור שמחזיר את כולן", "📌 מטלות בלי מועד: מוצגות בסקירה וברשימה, גם של הבודק האוטומטי", "💬 צ׳אטים: לחיצה ארוכה על הודעה פותחת תפריט, רואים אם הגשת את המטלה, ואפשר לדרג סיכומים ב-⭐", "📢 הודעות מהקורסים: חודשיים אחורה, עם סינון לפי קורס וסוג", "🌴 ספירה לאחור לחופשה הבאה בכרטיס הסמסטר", "🔗 מבחן שלא במודל: אפשר לשתף עם הקבוצה בקישור", "✨ מראה נקי יותר: אייקונים במקום אימוג׳ים וליטוש של הכרטיסים", "🛠 הגדרות: איפוס לכל דף, ודוח לבדיקת באג", "🐛 תוקנו עשרות באגים: זום של קבוצה אחרת שחזר כל שבוע, מועד ב׳ כפול, הגדרות שחזרו לבד, מספר שחסר על צ׳אט חדש ועוד", "🔕 בקשת הפידבק קופצת הרבה פחות, ואפשר לבטל אותה"],
+    en: ["⏰ Don’t miss a deadline: in the last hour a red strip shows on top of every screen, and one more reminder comes an hour before", "📁 All files in one place: a new Files tab, with all homework files in one download", "🧭 Tidier menus: Settings is a button on top, and More is only for your studies. A new bar on tablets and computers too", "🔎 Smart search: forgives typos and finds by keywords", "📅 Second exam dates (moed B) for every course: with the hour, and checked by students in Levnet", "🎓 More accurate grades: the calculation was fixed, plus “what you can improve” and the lecturer’s feedback even without a grade", "📤 Finished but not submitted: after ✓ a task can stay under “Ready to submit”, and a partly submitted one can come back", "👥 My group: other groups’ tasks and Zoom disappear in courses with several groups", "👀 Tasks hidden by accident: a reminder before the deadline and a button that brings them all back", "📌 Tasks with no date: shown on the overview and in the list, from the automatic checker too", "💬 Chats: press and hold a message for a menu, see whether you submitted the task, and rate summaries with ⭐", "📢 Course announcements: two months back, filtered by course and kind", "🌴 A countdown to the next break on the semester card", "🔗 An exam that isn’t in Moodle: share it with your group by link", "✨ A cleaner look: icons instead of emoji, and polished cards", "🛠 Settings: a reset on every page, and a bug report", "🐛 Dozens of bugs fixed: another group’s Zoom that came back every week, moed B twice, settings that went back by themselves, a missing number on a new chat and more", "🔕 The feedback request pops up much less, and can be turned off"],
+    fr: ["⏰ Ne ratez plus un rendu : la dernière heure, une bande rouge apparaît en haut de chaque écran, et un rappel de plus arrive une heure avant", "📁 Tous les fichiers au même endroit : un nouvel onglet Fichiers, avec tous les devoirs en un téléchargement", "🧭 Menus mieux rangés : les Paramètres sont un bouton en haut, et Plus ne contient que les études. Nouvelle barre sur tablette et ordinateur", "🔎 Recherche intelligente : tolère les fautes de frappe et cherche par mots-clés", "📅 Dates de moed B pour tous les cours : avec l’heure, vérifiées par des étudiants sur Levnet", "🎓 Notes plus justes : calcul corrigé, « à améliorer » et commentaires de l’enseignant même sans note", "📤 Fini mais pas rendu : après ✓ un devoir peut rester dans « Prêts à rendre »", "👥 Mon groupe : les devoirs et Zoom des autres groupes disparaissent", "👀 Tâches masquées par erreur : un rappel avant l’échéance et un bouton pour toutes les rétablir", "📌 Tâches sans date : affichées dans l’aperçu et la liste", "💬 Chats : appui long pour un menu, statut du rendu, et résumés notés avec ⭐", "📢 Annonces des cours : deux mois en arrière, avec filtres", "🌴 Compte à rebours jusqu’aux prochaines vacances", "🔗 Un examen absent de Moodle : à partager par lien", "✨ Une apparence plus nette : des icônes à la place des emojis", "🛠 Paramètres : réinitialisation par page et rapport de bogue", "🐛 Des dizaines de bogues corrigés", "🔕 La demande d’avis apparaît bien moins souvent"] },
+  { v: "1.11.0-beta.42", at: "2027-01-01 14:46", th: ["פנינה"],
+    he: ["📥 שיעורי בית מסודרים יותר: קודם מה שעוד לא הוגש, כל קורס מקופל, בלי פתרונות, מצגות ושפות אחרות, ומה שכבר ירד לא יורד שוב", "🎓 משקל של מטלה: לא מוצג כשהמרצה לא הגדיר משקלים במודל (הופיע למשל 3.03%)", "📅 מבחנים: אפשר לקבוע רק מהיום והלאה, והלוח האקדמי מסודר יותר במחשב", "⚡ כרטיס הקיצורים: כבר לא נפתח חלון ריק מאחוריו"],
+    en: ["📥 Tidier homework files: what isn’t submitted yet first, every course folded, without solutions, slides and other languages, and what you already downloaded isn’t downloaded again", "🎓 A task’s weight: not shown when no weights were set in Moodle (it said 3.03%, for example)", "📅 Exams: only from today on, and the academic calendar is tidier on a computer", "⚡ The shortcuts card: no more empty window behind it"],
+    fr: ["📥 Devoirs mieux rangés : d’abord ce qui n’est pas rendu, chaque cours replié, sans corrigés, diapos ni autres langues, et ce qui est déjà téléchargé ne l’est plus", "🎓 Poids d’un devoir : masqué quand aucun poids n’est défini dans Moodle (3,03 % par exemple)", "📅 Examens : seulement à partir d’aujourd’hui, et calendrier académique mieux rangé sur ordinateur", "⚡ La carte des raccourcis : plus de fenêtre vide derrière"] },
   { v: "1.11.0-beta.40", at: "2027-01-01 07:53", quiet: true, th: [],
     he: ["📚 דפי לימוד למבחנים (LomedPro): הסבר מאפס ותרגול על שאלות ממבחנים אמיתיים. הקישור ב״עוד״ ובעמוד המבחנים"],
     en: ["📚 Study pages for exams (LomedPro): explained from scratch, with questions from real exams. The link is in “More” and on the exams page"],
@@ -9172,6 +9242,7 @@ document.addEventListener("click", e => {
   if (e.target.closest("#dash [data-mini-ai]")) return openAi();
   if (e.target.closest("#dash [data-mini-rem]")) return openRem();
   if (e.target.closest("#dash [data-zmgo]")) return openZm();
+  if (e.target.closest("#dash [data-scgo], #dash [data-scedit]")) return;      // the shortcuts card has its own handler: without this an empty card also opened behind its window (Pnina, pull request 2)
   if (e.target.closest("#dash .dw") && e.target.closest("#dash .dw [data-crs], #dash .dw [data-tk], #dash .dw [data-fg], #dash .dw [data-fc], #dash .dw [data-grall], #dash .dw [data-day], #dash .dw [data-ttlev], #dash .dw [data-semedit]")) return;
   { const w = e.target.closest("#dash .dw[data-tk], #dash .dw[data-fg], #dash .dw[data-fc], #dash .dw[data-ttlev], #dash .dw[data-semedit]"); if (w) return; }
   if (e.target.closest("[data-dexpx]") || e.target.id === "dExpBg") return dExpClose();
@@ -9332,13 +9403,13 @@ function renderTask() {
   else if (readyAble(x) && !man) h += '<div class="tkgone">' + esc(t("rdyQ")) + ' <button class="link" data-tkrdy="1">' + esc(t("rdyBtn")) + "</button></div>";
   if (grOn() && isAct(x)) {
     const cg = grAll().c[x.cid], it = cg && x.cmid ? (cg.items || []).find(i => i.cmid === x.cmid) : null, p = it ? grPct(it) : null;
-    const meta = it ? [grKind(it), it.w ? t("grW", grNum(it.w)) : "", it.at ? t("grWhen", ago(it.at)) : ""].filter(Boolean).join(" · ") : "";
+    const meta = it ? [grKind(it), grWTxt(x.cid, it), it.at ? t("grWhen", ago(it.at)) : ""].filter(Boolean).join(" · ") : "";
     if (it && it.raw != null) h += '<div class="tkgr' + grCls(p) + '"><span>' + ic("award") + esc(t("grTk")) + "</span><b>" + esc(grTxt(it)) + "</b>" + (p != null && it.max !== 100 ? "<small>" + esc(grNum(p)) + "%</small>" : "") + '<small class="m">' + esc(meta) + "</small>" +
       (it.avg ? '<div class="gravg">' + esc(t("grAvg", it.avg)) + "</div>" : "") + (it.fb ? '<div class="grfb"><b>' + esc(t("grFb")) + "</b> <bdi>" + esc(it.fb) + "</bdi></div>" : "") + '<button class="link" data-grall="' + x.cid + '">' + esc(t("grAllCourse")) + "</button></div>";
     else if (x.grade) h += '<div class="tkgr"><span>' + ic("award") + esc(t("grTk")) + "</span><b>" + esc(x.grade) + "</b></div>";
     else if (cg && cg.err === "hidden") h += '<div class="tkgr none"><span>' + ic("award") + esc(t("grHidden")) + "</span></div>";
     else if (cg && cg.at && (x.status === "submitted" || isDone(x))) h += '<div class="tkgr none"><span>' + ic("award") + esc(t("grNoYetLong")) + "</span>" + (meta ? '<small class="m">' + esc(meta) + "</small>" : "") + "</div>";
-    else if (it && it.w) h += '<div class="tkgr none"><span>' + ic("award") + esc(t("grWorth", grNum(it.w))) + "</span></div>";
+    else if (it && it.w && !cg.def && !cg.rel) h += '<div class="tkgr none"><span>' + ic("award") + esc(t("grWorth", grNum(it.w))) + "</span></div>";
   }
   /* the lecturer's feedback, with or without a grade (the grade box above already shows the gradebook's copy of the words) */
   { const gi = grOn() && x.cmid ? grItems(x.cid).find(i => i.cmid === x.cmid) : null, shown = gi && gi.raw != null && gi.fb, fk = x.fbk || (gi && gi.raw == null && gi.fb ? { t: gi.fb, f: [] } : null), tx = fk && !shown ? fk.t : "";
@@ -10519,7 +10590,7 @@ function lgDraw() { const so = $("#lgSolid"); if (so) so.hidden = !(lgOn() && ma
   lgSel(); const b = $("#tabbar"); if (b && !b.hidden) lgLens(b, "lgfBar", 20, 44); for (const [q, id] of [["#bRefresh", "lgfR"], ["#bSet", "lgfS"]]) { const e = $(q); if (e && !e.hidden) lgLens(e, id, 14, 26); } }
 if ("ResizeObserver" in window) { const o = new ResizeObserver(() => lgDraw()); o.observe($("#tabbar")); } addEventListener("resize", lgDraw);
 new MutationObserver(lgSel).observe($("#tabbar"), { subtree: true, attributes: true, attributeFilter: ["class", "hidden"] }); setTimeout(lgDraw, 0);
-$("#lgOn").onchange = e => { P.glass = e.target.checked; savePrefs(); useHit(P.glass ? "glassOn" : "glassOff"); document.documentElement.classList.toggle("lg", P.glass); applyTheme(P.theme); renderThemes(); lgDraw(); render(); };
+$("#lgOn").onchange = e => { P.glass = e.target.checked; savePrefs(); useHit(P.glass ? "glassOn" : "glassOff"); document.documentElement.classList.toggle("lg", GLASS_OK && P.glass); applyTheme(P.theme); renderThemes(); lgDraw(); render(); };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (lgOn()) applyTheme(P.theme); });
 $("#calm").onchange = e => { P.calm = e.target.checked; savePrefs(); render(); };
 $("#grOn").onchange = e => { P.grades = e.target.checked; savePrefs(); useHit("grades_" + (P.grades ? 1 : 0)); if (P.grades && V.data) gradeScan(V.data, true); render(); };
@@ -10896,6 +10967,7 @@ $("#exClose").onclick = () => $("#exSheet").hidden = true;
 $("#exSheet").addEventListener("click", e => { if (e.target.id === "exSheet") $("#exSheet").hidden = true; });
 $("#exList").addEventListener("change", e => {
   const i = e.target.closest("[data-ex]"); if (!i) return;
+  { const ts = parseDT(i.value), was = (P.exams[i.dataset.ex] || {})[i.dataset.m] || ""; if (ts && ts < dayStart(nowS()) && i.value !== was) { i.value = was; return toast(t("xqPast"), 4500); } }
   setExam(Number(i.dataset.ex), i.dataset.m, i.value);
   const sp = $("#exList").querySelector('.lvrep[data-cid="' + i.dataset.ex + '"][data-m="' + i.dataset.m + '"]');
   if (sp) sp.hidden = !(P.exams[i.dataset.ex] || {})[i.dataset.m];
