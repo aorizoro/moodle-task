@@ -349,10 +349,11 @@ summary{cursor:pointer;padding:4px 0;font-weight:600}
 .pgold .chip{display:inline-flex;align-items:center;gap:6px}
 /* LomedPro: the row on the exams page and the one-time window */
 .lprow{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;margin:0 0 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}
-.lprow .mi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#4c6ef5;color:#fff}.lprow .sw{flex:1;min-width:0;display:flex;flex-direction:column}.lprow small{color:var(--muted);font-size:calc(13px*var(--tz))}.lprow > .i{flex:none;width:17px;height:17px;color:var(--muted)}
+.lprow .mi{flex:none;display:grid;place-items:center;width:36px;height:36px;}.lprow .sw{flex:1;min-width:0;display:flex;flex-direction:column}.lprow small{color:var(--muted);font-size:calc(13px*var(--tz))}.lprow > .i{flex:none;width:17px;height:17px;color:var(--muted)}
 #lpSheet .box{text-align:center;max-width:420px;position:relative}
 @media (max-width:599px){ html #lpSheet .box{max-width:none;height:auto!important;min-height:0;padding-bottom:calc(18px + env(safe-area-inset-bottom))} html #lpSheet{align-items:flex-end} }
-.lpb .xbtn{position:absolute;top:14px;inset-inline-end:14px}.lphero{display:grid;place-items:center;width:76px;height:76px;margin:18px auto 12px;border-radius:22px;background:linear-gradient(145deg,#4c6ef5,#7048e8);color:#fff}.lphero .i{width:38px;height:38px}
+.lpb .xbtn{position:absolute;top:14px;inset-inline-end:14px}.lphero{display:grid;place-items:center;width:76px;height:76px;margin:18px auto 12px;}.lphero .i{width:76px;height:76px}
+.lpi{display:block;object-fit:contain;flex:none}.mi:has(> .lpi){background:none!important;box-shadow:none!important}.mi > .lpi{width:100%!important;height:100%!important}
 #lpSheet h3{display:block;text-align:center;font-size:calc(21px*var(--tzb,var(--tz)));margin:0 0 8px;position:static}.lpb p{margin:0 auto 14px;line-height:1.5;max-width:34ch}.lpb p.hint{margin:6px auto 0}
 .lpc{margin:0 0 16px}.lpc small{display:block;color:var(--muted);font-size:calc(13px*var(--tz));margin:8px 0 6px}.lpc div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.lpc span{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:var(--row);font-size:calc(14px*var(--tz));font-weight:600}.lpc .ok .i{width:14px;height:14px;color:var(--ok)}
 .lpgo{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;min-height:48px;text-decoration:none}.lpgo .i{width:17px;height:17px}.lpb > .link{width:100%;min-height:44px;margin-top:4px}
@@ -3223,7 +3224,7 @@ function t(key, ...a) {
   return typeof v === "function" ? v(...a) : (v === undefined ? key : v);
 }
 const lbl = (k, n) => ic(n) + '<span>' + esc(noEmo(t(k))) + '</span>';
-const ic = (n, cls) => '<svg class="i' + (cls ? " " + cls : "") + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+const ic = (n, cls) => n === "lomedpro" ? '<img class="i lpi" src="lomedpro.svg" alt="">' : '<svg class="i' + (cls ? " " + cls : "") + '" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
 const noEmo = s => String(s).replace(/^[\p{Extended_Pictographic}\p{So}\u2190-\u21ff\u2713\u2714\u2795\ufe0f\u200d\s]+/u, "");
 function applyLang(l) {
   if (l) { LANG = I18N[l] ? l : "he"; LS.set("lang", LANG); }
@@ -4812,7 +4813,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.10.4";
+const APP_VERSION = "1.10.5";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5746,7 +5747,7 @@ const MORE = [
     { id: "ai", ic: "bot", c: "#5856d6", go: () => openAi() },
     { id: "levnet", ic: "graduation-cap", c: "#af52de", go: () => openLevnet() },
     { id: "zm", ic: "sunrise", c: "#ff9f0a", go: () => openZm() },
-    { id: "lp", ic: "book-open", c: "#4c6ef5", go: () => { const a = document.createElement("a"); a.href = LP_URL; a.target = "_blank"; a.rel = "noopener"; a.click(); }, on: () => lpOn() },
+    { id: "lp", ic: "lomedpro", c: "#4c6ef5", go: () => { const a = document.createElement("a"); a.href = LP_URL; a.target = "_blank"; a.rel = "noopener"; a.click(); }, on: () => lpOn() },
     { id: "sem", ic: "calendar-range", c: "#ff9500", go: () => openSetPage("sem") },
     { id: "filter", ic: "sliders-horizontal", c: "#8e8e93", go: () => openSetPage("filter") } ]],
   ["alerts", [
@@ -7939,10 +7940,10 @@ Object.assign(I18N.he, { mr_lp: "דפי לימוד למבחנים", mrd_lp: "Lom
 Object.assign(I18N.en, { mr_lp: "Exam study pages", mrd_lp: "LomedPro: explained from scratch, with questions from real exams", lpT: "New: study pages for exams", lpP: "LomedPro explains every topic from scratch, then you practise on questions from real exams. No sign-up and no password. In Hebrew.", lpRd: "Ready", lpBl: "Already open, still being built", lpGo: "Open the study pages", lpNo: "Not now", lpWh: "The link stays in “More” and on the exams page.", lpC: "Intro to CS|Calculus 1|Discrete Math|Physics A|Digital Systems" });
 Object.assign(I18N.fr, { mr_lp: "Fiches pour les examens", mrd_lp: "LomedPro : expliqué depuis zéro, avec des questions de vrais examens", lpT: "Nouveau : des pages pour réviser", lpP: "LomedPro explique chaque sujet depuis zéro, puis on s’entraîne sur des questions de vrais examens. Sans inscription ni mot de passe. En hébreu.", lpRd: "Prêt", lpBl: "Déjà ouverts, encore en construction", lpGo: "Ouvrir les pages", lpNo: "Pas maintenant", lpWh: "Le lien reste dans « Plus » et sur la page des examens.", lpC: "Intro à l’informatique|Analyse 1|Maths discrètes|Physique A|Systèmes numériques" });
 const lpOn = () => /(^|\.)jct\.ac\.il$/.test((() => { try { return new URL(M.url || DEFAULT_SITE).hostname; } catch (e) { return ""; } })());      // the pages are for Machon Lev's courses
-const lpLink = () => lpOn() ? '<a class="lprow" href="' + LP_URL + '" target="_blank" rel="noopener" data-lpgo="lpExams"><span class="mi">' + ic("book-open") + '</span><span class="sw"><b>' + esc(t("mr_lp")) + "</b><small>" + esc(t("mrd_lp")) + "</small></span>" + ic("external-link") + "</a>" : "";
+const lpLink = () => lpOn() ? '<a class="lprow" href="' + LP_URL + '" target="_blank" rel="noopener" data-lpgo="lpExams"><span class="mi">' + ic("lomedpro") + '</span><span class="sw"><b>' + esc(t("mr_lp")) + "</b><small>" + esc(t("mrd_lp")) + "</small></span>" + ic("external-link") + "</a>" : "";
 function openLp() {
   const C = t("lpC").split("|");
-  $("#lpBox").innerHTML = '<button class="xbtn" data-lpx aria-label="' + esc(t("close")) + '">' + ic("x") + '</button><div class="lphero" aria-hidden="true">' + ic("book-open") + "</div><h3>" + esc(t("lpT")) + "</h3><p>" + esc(t("lpP")) + "</p>" +
+  $("#lpBox").innerHTML = '<button class="xbtn" data-lpx aria-label="' + esc(t("close")) + '">' + ic("x") + '</button><div class="lphero" aria-hidden="true">' + ic("lomedpro") + "</div><h3>" + esc(t("lpT")) + "</h3><p>" + esc(t("lpP")) + "</p>" +
     '<div class="lpc"><small>' + esc(t("lpRd")) + '</small><div><span class="ok">' + ic("check") + esc(C[0]) + "</span></div><small>" + esc(t("lpBl")) + "</small><div>" + C.slice(1).map(c => "<span>" + esc(c) + "</span>").join("") + "</div></div>" +
     '<a class="btn primary lpgo" href="' + LP_URL + '" target="_blank" rel="noopener" data-lpgo="lpGo">' + esc(t("lpGo")) + " " + ic("external-link") + '</a><button class="link" data-lpx>' + esc(t("lpNo")) + '</button><p class="hint">' + esc(t("lpWh")) + "</p>";
   $("#lpSheet").hidden = false; $("#lpBox").scrollTop = 0;
