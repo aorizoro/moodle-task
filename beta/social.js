@@ -4,7 +4,7 @@
    the Moodle token never leaves the device. The server is the same Cloudflare worker as the notifications (/social/…). */
 (() => {
 "use strict";
-const SOC_V = "1.11.0-beta.35";
+const SOC_V = "1.11.0-beta.39";
 const MIN_N = 1;                                                   // reports needed before an average is shown
 const HOURS = [[0.5, "zap", "h1"], [2, "timer", "h2"], [4.5, "book-open", "h3"], [8, "flame", "h4"], [12, "skull", "h5"]];   // [hours, icon, label]
 /* ranks coloured like loot in games: grey < green < blue < purple < orange < red < shining gold (the campus legend) */
@@ -850,10 +850,16 @@ function pickEmoji(id) {
   row.innerHTML = ["👍", "❤️", "🔥", "😂", "🙏"].map(e => '<button data-socemo="' + id + "|" + e + '">' + e + "</button>").join("");
   const m = $("#sm" + id); if (m) m.appendChild(row);
 }
+Object.assign(I18N.he, { netT: "אין חיבור לשרת הקהילה", netP: "המשימות והציונים לא תלויים בזה וממשיכים לעבוד. אם זה קורה רק ברשת אחת, כנראה שהסינון שלה חוסם את הקהילה: כדאי לנסות ברשת אחרת, או לבקש מספק הסינון לפתוח את הכתובת", netRe: "לנסות שוב" });
+Object.assign(I18N.en, { netT: "Can’t reach the community server", netP: "Your tasks and grades don’t depend on it and keep working. If it only happens on one network, its filter is probably blocking the community: try another network, or ask the filter provider to allow this address", netRe: "Try again" });
+Object.assign(I18N.fr, { netT: "Serveur de la communauté injoignable", netP: "Vos tâches et vos notes n’en dépendent pas et continuent de fonctionner. Si cela n’arrive que sur un réseau, son filtre bloque sans doute la communauté : essayez un autre réseau, ou demandez au fournisseur du filtre d’autoriser cette adresse", netRe: "Réessayer" });
+const netHint = () => '<div class="chempty snet"><b>' + esc(t("netT")) + "</b><p>" + esc(t("netP")) + ':</p><p><bdi dir="ltr" style="user-select:all;overflow-wrap:anywhere">' + esc(new URL(pushUrl()).host) + '</bdi></p><button class="primary" data-socnet>' + esc(t("netRe")) + "</button></div>";
 function chatView() {
   const el = $("#chatList"); if (!el) return;
   const typing = document.activeElement && document.activeElement.id === "chq" ? document.activeElement.selectionStart : null;
-  if (!ST.ov) { el.innerHTML = '<div class="hint" style="padding:20px;text-align:center">' + esc(t("socLoading")) + "</div>"; overview(); return; }
+  /* it said "loading…" forever when the community's server couldn't be reached (Shira, 17.12: "it doesn't let me connect to the community or see chats – is it my wifi?") */
+  if (!ST.ov && ST.err && !ST.busy) { el.innerHTML = netHint(); return; }
+  if (!ST.ov) { el.innerHTML = '<div class="hint" style="padding:20px;text-align:center">' + esc(t("socLoading")) + "</div>"; overview().then(o => { if (!o && !ST.ov) chatView(); }); return; }
   /* one list, like WhatsApp: every conversation is a row that says plainly where it belongs (a course's chat, or a task's discussion inside a course) */
   const now = nowS(), q = (ST.chq || "").trim().toLowerCase(); let f = ["act", "course", "task", "un"].includes(ST.chf) ? ST.chf : "act";
   const rows = [];
@@ -1053,7 +1059,7 @@ function page() {
       '<div class="stitle">' + esc(t("rkG")) + '</div><select class="rkgsel" id="socRkG" aria-label="' + esc(t("rkG")) + '">' + [["", "rkGa"], ["m", "rkGm"], ["f", "rkGf"]].map(([v, k]) => '<option value="' + v + '"' + ((P.rkg || "") === v ? " selected" : "") + ">" + esc(t(k)) + "</option>").join("") + "</select>" +
       howPts((ST.ov && ST.ov.me && ST.ov.me.all) || LS.get("socPts", 0)) +
       (isAdmin() ? '<button class="btn" data-socadmin style="margin-top:12px;width:100%">' + ic("shield") + " " + esc(t("adT")) + "</button>" : "") +
-      (ST.err ? '<div class="hint">' + esc(t("socNet")) + "</div>" : "") + '<div class="hint" style="margin-top:10px">' + esc(t("socPriv")) + "</div>"
+      (ST.err ? netHint() : "") + '<div class="hint" style="margin-top:10px">' + esc(t("socPriv")) + "</div>"
       : '<button class="primary" data-socjoin style="width:100%;margin-top:10px">' + esc(t("socJoinBtn")) + "</button>");
   $("#socOnBox").onchange = e => { if (e.target.checked) { e.target.checked = false; intro(true); } else { P.soc_on = false; savePrefs(); render(); page(); renderSheet(); } };
   if (on) $("#socAutoPg").onchange = e => setAuto(e.target.checked);
@@ -1195,6 +1201,7 @@ document.addEventListener("click", e => {
   if ((b = g("[data-socsvdel]"))) return delSaved(b.dataset.socsvdel);
   if ((b = g("[data-socchat]"))) { e.preventDefault(); close("socNote"); close("socFiles"); close("socSaved"); const [cid, tk, mid] = b.dataset.socchat.split("|"); return openChat(Number(cid), tk, Number(mid) || 0); }
   if ((b = g("[data-socchats]"))) { if (window.navHit) navHit("chat", fromOf(b)); $$(".sheet").forEach(x => x.hidden = true); setView("chat"); render(); window.scrollTo(0, 0); return; }
+  if ((b = g("[data-socnet]"))) { useHit("socNetRe"); b.disabled = true; return overview(true).then(() => { if (b.closest("#chatList")) chatView(); else page(); }); }
   if ((b = g("[data-chf]"))) { ST.chf = b.dataset.chf; if (ST.chf !== "un") LS.set("socChF", ST.chf); else useHit("socUnFilter"); return chatView(); }
   if (g("[data-chreadall]")) { for (const c of myCourses()) { const cd = cdata(c.id); if (cd && cd.th) for (const tk in cd.th) if (unread(c.id, tk)) markSeen(c.id, tk, thInfo(c.id, tk).n); } useHit("socReadAll"); ST.chf = LS.get("socChF", "act"); renderTop(nowS()); return chatView(); }
   if ((b = g("[data-socsend]"))) return sendMsg();
@@ -1455,7 +1462,7 @@ html[dir=ltr] .chhead{background:linear-gradient(to right,color-mix(in srgb,var(
 .chsub{font-size:calc(12.5px*var(--tz));font-weight:700;color:var(--muted);margin:12px 8px 4px;text-transform:none}
 .chtree{margin-inline-start:22px;padding-inline-start:10px;border-inline-start:2px solid color-mix(in srgb,var(--c) 35%,var(--line))}
 .chmore{margin:4px 8px}
-.chfs{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto}
+.chfs{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}.chfs::-webkit-scrollbar{display:none}
 .chf{flex:none;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:650;font-size:calc(13.5px*var(--tz))}
 .chf.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}.chf .n{opacity:.7;font-weight:500}
 .chlist{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}

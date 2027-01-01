@@ -584,10 +584,11 @@ body.dexpo #dExpBg{display:block}
 body.dexpo .tabbar{z-index:27}
 #dash > .dexp{position:fixed!important;z-index:25;inset:max(16px,env(safe-area-inset-top)) 12px calc(84px + env(safe-area-inset-bottom));margin:auto!important;max-width:760px;max-height:calc(100dvh - 32px);height:auto!important;overflow:auto!important;container-type:normal!important;box-shadow:0 20px 60px #0008}
 #dash > .dexp > .dw,#dash > .dexp > .dmore{display:none!important}
-#dash > .dexp > :not(.dw):not(.dtool):not(.drsz):not(.dmore){display:revert}
+/* only "next up" and the numbers hide parts of themselves when small. On the other cards "revert" also threw away their own layout: the month opened as one long column (Noam, 30.12) */
+#dash > :is(.hero,.stats).dexp > :not(.dw):not(.dtool):not(.drsz):not(.dmore){display:revert}
 #dash > .dexp > *{pointer-events:auto}
 #dash > .dexp .dxx{display:flex}
-.dxx{display:none;position:sticky;top:0;float:left;z-index:3;margin:-6px -6px 4px 8px;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.dxx{display:none;position:sticky;top:0;float:left;z-index:3;margin:-6px 8px 4px -6px;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
 .dxx .i{width:18px;height:18px}
 html[dir=ltr] .dxx{float:right;margin:-6px -6px 4px 8px}
 /* editing right on the overview: a small bar on each card (size, move, hide), a corner to drag the size, "done" at the bottom */
@@ -1580,6 +1581,7 @@ body.app[data-lz=acad] #ttCard{display:none}
 @media (min-width:760px){ .ad{min-height:74px} .ad .lb{font-size:calc(10.5px*var(--tz))} }
 .sheet h3 .sh{display:flex;align-items:center;gap:6px;min-width:0}
 .sback{font-size:calc(20px*var(--tz));line-height:1;padding:2px 8px}
+.sback .i{display:block;width:22px;height:22px}
 .mgroup{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin:0 0 14px;overflow:hidden}
 .mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 14px}
 .mrow:last-child{border-bottom:0}
@@ -1918,6 +1920,10 @@ html.kb .schc{padding-bottom:8px}
 .fpc > summary .fpcrs{font-size:calc(13px*var(--tz));min-height:40px;padding:0 4px;white-space:nowrap}
 .fpc[open] > summary{border-bottom:1px solid var(--line);margin-bottom:6px}
 .fpc .fps{margin:0 0 6px}
+.hwc{margin-bottom:12px}.hwc > summary > .i{color:var(--accent-t);width:19px;height:19px;flex:none}.hwc .fpcrs .i,.hwh .link .i{width:15px;height:15px;vertical-align:-2px;margin-inline-end:4px}
+.hwg{margin:0 0 12px}.hwh{display:flex;align-items:center;gap:8px;min-height:40px;font-size:calc(14px*var(--tz))}.hwh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hwh .cd0{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}.hwh .cnt{color:var(--muted);font-size:calc(13px*var(--tz));font-weight:600}.hwh .link{min-height:40px;font-size:calc(13px*var(--tz))}
+.tkzip{display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.tkfbk{display:block}.fbktx{margin-top:6px;white-space:pre-wrap;font-weight:400;overflow-wrap:anywhere}.tkfbk .files{margin-top:8px}
 .fpc .fpload{animation:fpPulse 1.4s ease-in-out infinite}
 @keyframes fpPulse{50%{opacity:.45}}
 /* "did you mean": a quiet line above results found with some slack */
@@ -2122,6 +2128,7 @@ html.lg select{-webkit-appearance:none;appearance:none;min-height:36px;padding:6
   background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16' fill='none' stroke='%238a8a90' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6 6 2.5 9.5 6M2.5 10 6 13.5 9.5 10'/%3E%3C/svg%3E") no-repeat 12px 50%}
 html.lg[dir=ltr] select{padding:6px 32px 6px 14px;background-position:right 12px center}
 html.lg select option{background:var(--card);color:var(--text)}
+html.lg .nksel select{background:none;border-radius:0;min-height:38px}html.lg[dir=rtl] .nksel select{padding:0 0 0 18px}html.lg[dir=ltr] .nksel select{padding:0 18px 0 0}   /* it has its own arrow: two showed (30.12) */
 /* one of a few: a capsule with a pill in it */
 html.lg .seg:not(.cats){border-radius:99px;padding:3px;background:var(--fill)}
 html.lg .seg:not(.cats) button{border-radius:99px!important;corner-shape:round;min-height:36px;background:none}
@@ -2668,6 +2675,7 @@ html.lg body.calm :is(#lgSel,.tabbar,.tabbar button :is(.ti,b),.lgask,.lgaskb){t
     <label class="fbcredit"><input type="checkbox" id="fbCredit" checked> <span data-i18n="fbCredit"></span></label>
     <button class="primary" id="fbSend" style="width:100%"><span data-i18n="fbSend"></span></button>
     <button class="link" id="fbLater" style="width:100%;margin-top:6px" data-i18n="fbLater" hidden></button>
+    <button class="link" id="fbNever" style="width:100%;margin-top:2px" data-i18n="fbNever" hidden></button>
     <div class="fbdropov" id="fbDropOv" hidden><div><span class="fbdi"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></span><b data-i18n="fbDropHere"></b></div></div>
     <div class="fbdone" id="fbDone" hidden role="status"><svg class="fbck" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7.5 7.5L37.5 19"/></svg>
       <h4 id="fbDoneT"></h4><p id="fbDoneP"></p><button class="primary" id="fbDoneOk" data-i18n="fbDoneOk"></button></div>
@@ -3855,9 +3863,16 @@ async function fetchAll() {
     const rawSt = st1 === "submitted" || st2 === "submitted" ? "submitted" : st1 === "draft" || st2 === "draft" ? "draft" : st1 || st2;
     const status = a.nosubmissions ? "na" : !r ? "unknown" : rawSt === "submitted" ? "submitted" : rawSt === "draft" ? "draft" : "none";
     const due = a.duedate || 0, ext = last.extensionduedate || 0, fb = (r && r.feedback) || {}, sb = st1 === "submitted" ? last.submission : st2 === "submitted" ? last.teamsubmission : null;
-    tasks.push({ key: "assign:" + a.id, type: "assign", via: viaA(a), pdf: viaA(a) === "file" && pdfOnly(a), cid: a._cid, cmid: Number(a.cmid) || 0, course: names[a._cid] || "", name: tName(a.name),
+    /* the lecturer's feedback itself, words and files (29.12: "tell me when feedback arrives, not only a grade – sometimes there are only comments") */
+    const fbt = [], fbf = [];
+    for (const pl of fb.plugins || []) {
+      if (pl.type === "comments") for (const ef of pl.editorfields || []) { const tx = stripHtml(ef.text || ""); if (tx) fbt.push(tx); }
+      for (const ar of pl.fileareas || []) if (/feedback|download|combined/i.test(ar.area || "")) for (const f of ar.files || []) if (f.fileurl && f.filename && f.filename !== ".") fbf.push({ n: f.filename, u: f.fileurl, s: f.filesize || 0 });
+    }
+    const fbk = fbt.length || fbf.length ? { t: fbt.join("\n").slice(0, 3000), f: fbf.slice(0, 10) } : null, gd = last.graded || fb.gradefordisplay ? stripHtml(fb.gradefordisplay || "") : "";
+    tasks.push({ key: "assign:" + a.id, type: "assign", ...(fbk ? { fbk } : {}), via: viaA(a), pdf: viaA(a) === "file" && pdfOnly(a), cid: a._cid, cmid: Number(a.cmid) || 0, course: names[a._cid] || "", name: tName(a.name),
       due: ext ? Math.max(due, ext) : due, extended: !!(ext && ext > due), from: a.allowsubmissionsfromdate || 0, cutoff: a.cutoffdate || 0, subAt: (sb && Number(sb.timemodified)) || 0,
-      status, grade: (last.graded || fb.gradefordisplay) ? stripHtml(fb.gradefordisplay || "") : "",
+      status, grade: /^[-–—]?$/.test(gd) ? "" : gd,
       intro: stripHtml(a.intro), links: introLinks(a.intro),
       files: (a.introattachments || []).map(f => ({ n: f.filename || "", u: f.fileurl || "", s: f.filesize || 0 })), url: site("assign/view.php?id=" + a.cmid) });
   });
@@ -4021,7 +4036,7 @@ P.ccode = cleanColors(P.ccode, /^\d{5,7}$/); P.colors = cleanColors(P.colors, /^
 function cleanColors(o, keyRe) { const out = {}; for (const [k, v] of Object.entries(o || {})) if (keyRe.test(k) && /^#[0-9a-f]{6}$/i.test(v)) out[k] = v; return out; }
 const V = { tgOpen: new Set(), tgJust: null, data: LS.get("cache", null), q: "", cat: ({ assign: "file", quiz: "online" })[LS.get("cat", "all")] || LS.get("cat", "all"), showHid: false, openG: {}, loading: false, err: null, view: LS.get("view", "dash"), focus: null, monthOff: 0, hl: null, newsAll: false, newsOpen: new Set(), exAll: false, exSug: [], scan: [] };
 /* every synced setting carries the time it last changed on this device; sync keeps the newer one per setting */
-const SYNC_KEYS = ["tt", "ttv", "exams", "exDone", "bdgC", "sem", "manual", "hidden", "off", "colors", "ccode", "old_days", "sort", "rem", "theme", "mine", "dash", "feed", "kw", "campus", "zl", "old_hide", "xq", "snz", "zoomOff", "soc_on", "soc_id", "soc_prof", "soc_mute", "soc_ign", "soc_asked", "soc_rep", "soc_auto", "logo", "calm", "away", "appBadge", "newAl", "calf", "grades", "soc_old", "dash_w", "dash_t", "soc_saved", "rkg", "lang_keep", "grp", "prog", "notes", "soc_seen", "soc_ns", "rd", "notSub", "fbt", "redo", "ready", "soc_rk", "fixd", "hidok"];
+const SYNC_KEYS = ["tt", "ttv", "exams", "exDone", "bdgC", "sem", "manual", "hidden", "off", "colors", "ccode", "old_days", "sort", "rem", "theme", "mine", "dash", "feed", "kw", "campus", "zl", "old_hide", "xq", "snz", "zoomOff", "soc_on", "soc_id", "soc_prof", "soc_mute", "soc_ign", "soc_asked", "soc_rep", "soc_auto", "logo", "calm", "away", "appBadge", "newAl", "calf", "grades", "soc_old", "dash_w", "dash_t", "soc_saved", "rkg", "lang_keep", "grp", "prog", "notes", "soc_seen", "soc_ns", "rd", "notSub", "fbt", "redo", "ready", "soc_rk", "fixd", "hidok", "attHid"];
 if (!P._ts || typeof P._ts !== "object" || Array.isArray(P._ts)) P._ts = {};
 let syncSnap = null;
 /* what the bug report (Settings → bug report) can't see afterwards: when a setting that can hide tasks changed and who changed it (a tap here, the sync,
@@ -5212,9 +5227,27 @@ function renderXq() {
   $("#xqList").innerHTML = L.map(({ q, ts }) => {
     const x = { cid: q.cid, n: q.cid ? "" : q.n, m: "q", k: q.k, note: q.note };
     return '<div class="xqi' + (ts < now - DAY ? " past" : "") + '" style="--c:' + (q.cid ? colorOf(q.cid) : "var(--muted)") + '"><i></i><span class="xqt"><b><bdi>' + esc(exName(x)) + "</bdi> · " + esc(exLbl(x)) + "</b><small>" +
-      esc((parseDT(q.at) ? when(ts) : dayDate(ts)) + (q.k !== "other" && q.note ? " · " + q.note : "")) + "</small></span>" + S("xqShareBtn", q) + '<button class="link" data-xqe="' + q.id + '">' + esc(t("edit")) + '</button><button class="link" data-xqd="' + q.id + '" aria-label="' + esc(t("kwRemove")) + '">' + ic("trash-2") + '</button></div>';
+      esc((parseDT(q.at) ? when(ts) : dayDate(ts)) + (q.k !== "other" && q.note ? " · " + q.note : "")) + "</small></span>" + (q.cid ? S("xqShareBtn", q) : '<button class="link" data-xqlink="' + q.id + '">' + ic("share-2", "lic") + esc(t("xqShare")) + "</button>") + '<button class="link" data-xqe="' + q.id + '">' + esc(t("edit")) + '</button><button class="link" data-xqd="' + q.id + '" aria-label="' + esc(t("kwRemove")) + '">' + ic("trash-2") + '</button></div>';
   }).join("");
   $("#xqSave").textContent = t(V.xqEdit ? "xqSaveEdit" : "xqAdd"); $("#xqCancel").hidden = !V.xqEdit;
+}
+/* an exam in a course that isn't in Moodle (Torah studies) has no course chat to share it with (19.12: "it's relevant to my whole group and there's no way to share it"):
+   a link for the group's WhatsApp, which adds it to whoever opens it. Everything is in the link itself; nothing goes to the server */
+async function xqLink(q) {
+  useHit("xqLink");
+  const x = { cid: 0, n: q.n, m: "q", k: q.k, note: q.note }, ts = xqTs(q), url = location.origin + location.pathname + "#xq=" + b64enc(JSON.stringify({ n: q.n, k: q.k, at: q.at, note: q.note || "" }));
+  const text = t("xqShTx", exLbl(x), q.n, parseDT(q.at) ? when(ts) : dayDate(ts));
+  if (navigator.share && !bigScreen()) { try { await navigator.share({ text: text + "\n" + url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(text + "\n" + url); toast(t("xqCopied"), 5000); } catch (e) { prompt(t("xqShare"), url); }
+}
+async function xqFromLink(raw) {
+  let x = null; try { x = JSON.parse(b64dec(raw)); } catch (e) {}
+  const n = x && typeof x.n === "string" ? x.n.replace(/\s+/g, " ").trim().slice(0, 60) : "", at = x && typeof x.at === "string" && /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(x.at) ? x.at : "";
+  const q = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), cid: 0, n, k: x && XQ_KINDS.includes(x.k) ? x.k : "quiz", at, note: x && typeof x.note === "string" ? x.note.trim().slice(0, 80) : "" }, ts = n && at ? xqTs(q) : 0;
+  if (!ts) return toast(t("ttBadLink"));
+  if ((P.xq || []).some(y => !y.cid && y.n === n && y.at === at && y.k === q.k)) return toast(t("xqHave"), 5000);
+  if (!await ask(t("xqAsk", exLbl({ cid: 0, n, m: "q", k: q.k, note: q.note }), n, at.length > 10 ? when(ts) : dayDate(ts)), { ok: t("akAdd") })) return;
+  P.xq = (P.xq || []).concat(q); savePrefs(); useHit("xqFromLink"); render(); toast(t("xqAdded"));
 }
 function xqFill(q) {
   V.xqEdit = q ? q.id : ""; renderXq();
@@ -5230,7 +5263,7 @@ function xqSave() {
   const q = { id: V.xqEdit || Date.now().toString(36) + Math.random().toString(36).slice(2, 5), cid, n: cid ? (c ? shortName(c.name) : "") : n.slice(0, 60), k: $("#xqKind").value, at: d + (/^\d{2}:\d{2}$/.test(tm) ? "T" + tm : ""), note: $("#xqNote").value.trim().slice(0, 80) };
   const was = (P.xq || []).find(x => x.id === q.id); if (was) Object.assign(q, socRef(was));
   P.xq = (P.xq || []).filter(x => x.id !== q.id).concat(q); savePrefs(); useHit("xqAdd"); S("afterSave", "xq", q, !was);
-  toast(t(V.xqEdit ? "xqSaved" : "xqAdded")); xqFill(null); render();
+  toast(t(V.xqEdit ? "xqSaved" : "xqAdded")); xqFill(null); if (!cid) $("#xqMsg").textContent = t("xqShHint"); render();
 }
 function setExam(cid, m, v) {
   const c = ((V.data && V.data.courses) || []).find(y => y.id === cid), e = Object.assign({}, P.exams[cid]);
@@ -5510,7 +5543,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.38";
+const APP_VERSION = "1.11.0-beta.39";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -5628,7 +5661,7 @@ function fbAutoKind() {
   el.value = k; FB_AUTO.did = k !== "idea"; fbKindsDraw(true);
 }
 function openFb(ask) {
-  useHit(ask === true ? "fbAsk" : "fb"); $("#fbAskT").hidden = $("#fbLater").hidden = ask !== true;
+  useHit(ask === true ? "fbAsk" : "fb"); $("#fbAskT").hidden = $("#fbLater").hidden = $("#fbNever").hidden = ask !== true;
   $("#fbKind").innerHTML = FB_KINDS.map(k => '<option value="' + k[0] + '">' + esc(t(k[1])) + "</option>").join(""); FB_AUTO.on = true; FB_AUTO.did = false;
   FBSHOT.blobs = []; fbPrevDraw(); $("#fbShot").value = ""; fbDoneReset(); fbKindsDraw(); FBM.top = false;
   $("#fbMsg").value = LS.get("fbDraft", ""); fbAutoKind(); fbMeter(true); $("#fbErr").textContent = ""; FB_PH.asked = false; $("#fbPhAsk").hidden = true; $("#fbPhL").classList.remove("need");
@@ -5984,10 +6017,11 @@ function rdAdd(ks) { const r = Array.isArray(P.rd) ? P.rd.slice() : []; let ch =
 const isNewNews = n => n.at > newsBase() && !newsRead().includes(n.id) && !rdHas("n" + n.id);
 function markRead(ids) { const r = newsRead(); for (const i of ids) if (!r.includes(i)) r.push(i); LS.set("newsRead", r.slice(-300)); rdAdd(ids.map(i => "n" + i)); }
 /* ---------- new in a course: a new assignment or quiz, a new file or link (found when the app refreshes) ---------- */
-const FR_LBL = { task: "frTask", quiz: "frQuiz", file: "frFile", link: "frLink", grade: "frGrade", due: "frDue" };
-const FR_IC = { task: "file-up", quiz: "circle-check", file: "file-text", link: "link", grade: "award", due: "calendar-range" };
+const FR_LBL = { task: "frTask", quiz: "frQuiz", file: "frFile", link: "frLink", grade: "frGrade", due: "frDue", fb: "frFbk" };
+const FR_IC = { task: "file-up", quiz: "circle-check", file: "file-text", link: "link", grade: "award", due: "calendar-range", fb: "message-circle" };
 const frLbl = x => x.k === "due" ? t(x.nd > x.old ? "frDueLater" : "frDueEarlier", clockTxt(x.nd)) : t(FR_LBL[x.k]);      // Ilai: "an alert when a deadline is moved"   // "new in your courses": an icon in the course colour, so a new file never looks like an announcement
 const freshAll = (days) => (LS.get("fresh", []) || []).filter(x => x && !isOff(x.cid) && nowS() - x.at < (days || 7) * DAY).map(x => x.seen || !rdHas("f|" + x.id) ? x : Object.assign({}, x, { seen: 1 }));
+const fbkSig = f => { const s = f.t + "|" + f.f.map(y => y.n + y.s).join("|"); let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) >>> 0; return h.toString(36); };
 async function freshScan(d) {
   const now = nowS(), add = [], acts = d.tasks.filter(isAct);           // assignments, quizzes and other Moodle activities with a deadline (the automatic checker…)
   /* when it really came: back after a break (real data, 23.12: last look 35 days ago) everything new was "19 minutes ago" under "today".
@@ -6001,6 +6035,11 @@ async function freshScan(d) {
   LS.set("knownEv", true);
   if (Array.isArray(known)) { const k = new Set(known); for (const x of acts) if (!k.has(x.key) && counted(x) && !isDone(x) && (!x.due || x.due > now)) add.push({ id: x.key, k: x.type === "quiz" ? "quiz" : "task", cid: x.cid, n: x.name, key: x.key, at: realAt(x.from, prevT) }); }
   LS.set("knownT", [...new Set((known || []).concat(acts.map(x => x.key)))].slice(-3000));
+  /* feedback without a grade, or added after it. The first look only remembers; when a first grade comes with it, the "new grade" says it */
+  { const kb = LS.get("knownFb", null), nb = {};
+    for (const x of d.tasks) { if (x.type !== "assign") continue; const sig = x.fbk ? fbkSig(x.fbk) : ""; nb[x.key] = sig;
+      if (kb && sig && sig !== kb[x.key] && counted(x) && (!x.grade || !grOn() || gradeOfTask(x))) add.push({ id: x.key + ":fb" + sig, k: "fb", cid: x.cid, n: x.name, key: x.key, at: now }); }
+    if (d.tasks.some(x => x.type === "assign")) LS.set("knownFb", nb); }
   /* a deadline that moved (Ilai, 23.11): an open task whose due date is not what it was last time. The first look only remembers */
   const kd = LS.get("knownDue", null), nkd = {};
   for (const x of acts) {
@@ -6060,6 +6099,8 @@ const grItems = cid => { const g = grAll().c[cid]; return g && Array.isArray(g.i
 const grNum = n => String(Math.round(n * 100) / 100);
 const grTxt = it => /^-?[\d.,]+\s*%?$/.test(it.fmt || "") && it.raw != null && it.max ? grNum(it.raw) + "/" + grNum(it.max) : it.fmt || "";
 const grIsAtt = it => it.mod === "attendance";
+/* a course often has an attendance register for every group (Roni, 17.12: "most of the attendance isn't mine – days and hours I don't have that class"): "not mine" puts one away, on every device */
+const attOff = (cid, it) => grIsAtt(it) && (P.attHid || []).includes(cid + ":" + it.id);
 /* the class average (Shira, 24.11) – only where the lecturer lets Moodle show it; "-" or nothing = not shown */
 const grAvg = v => { v = stripHtml(String(v == null ? "" : v)).trim(); return v && v !== "-" && /\d/.test(v) ? v.slice(0, 24) : ""; };
 /* the course total as Moodle sends it – unless its number and its maximum don't belong together (seen 15.11: 100 "out of 10" = 1000).
@@ -6067,13 +6108,21 @@ const grAvg = v => { v = stripHtml(String(v == null ? "" : v)).trim(); return v 
 function grTot(cg) {
   const tt = cg && cg.total; if (!tt || tt.raw == null) return null;
   const p = tt.max > 0 ? tt.raw / tt.max * 100 : NaN;
-  if (Number.isFinite(p) && p >= 0 && p <= 110) return { raw: tt.raw, max: tt.max, p };
+  if (Number.isFinite(p) && p >= 0 && p <= 110) { const z = grNoZero(cg, p); return z == null ? { raw: tt.raw, max: tt.max, p } : { raw: z, max: 100, p: z, zero: { raw: tt.raw, max: tt.max } }; }
   const fp = /^\s*(-?[\d.]+)\s*%\s*$/.exec(tt.fmt || ""); if (fp) { const v = Number(fp[1]); if (v >= 0 && v <= 110) return { raw: v, max: 100, p: v }; }
   const its = (cg.items || []).filter(i => i.raw != null && i.max > 0);
   if (!its.length) return null;
   const ws = its.every(i => i.w != null && i.w > 0), sw = ws ? its.reduce((a, i) => a + i.w, 0) : its.length;
   const v = its.reduce((a, i) => a + (ws ? i.w : 1) * Math.min(110, grPct(i) || 0), 0) / sw;
   return Number.isFinite(v) ? { raw: v, max: 100, p: v } : null;
+}
+/* some courses are set so that Moodle counts whatever isn't graded yet as 0: two exercises of 100 out of ten show as "20". Only when the numbers prove it
+   (the weights add up to 100 and the graded items alone give exactly Moodle's total) the app shows the average of what was graded, and says what Moodle shows */
+function grNoZero(cg, p) {
+  const its = (cg.items || []).filter(i => i.max > 0), got = its.filter(i => i.raw != null), w = L => L.reduce((a, i) => a + (i.w || 0), 0), gw = w(got);
+  if (!got.length || got.some(i => i.w == null) || gw <= 0 || gw > 97 || Math.abs(w(its) - 100) > 1.5) return null;
+  const sum = got.reduce((a, i) => a + i.w * grPct(i), 0);
+  return Math.abs(sum / 100 - p) <= 0.75 ? Math.min(110, sum / gw) : null;
 }
 function gradeOfTask(x) { if (!grOn() || !x || !(x.cid > 0) || !x.cmid) return null; return grItems(x.cid).find(i => i.cmid === x.cmid && i.raw != null) || null; }
 async function gradeScan(d, force, only) {
@@ -6087,9 +6136,12 @@ async function gradeScan(d, force, only) {
     for (const [cid, r] of res) {
       if (r.err) { if (r.err === "hidden" || !old.c[cid]) out.c[cid] = { at: Date.now(), err: r.err, items: (old.c[cid] || {}).items || [], total: (old.c[cid] || {}).total || null }; continue; }   // a failed try keeps what we had
       const gi = (((r.usergrades || [])[0] || {}).gradeitems) || [], items = [], tot = gi.find(g => g.itemtype === "course");
+      /* Moodle gives an item's weight inside its category ("20% of the exercises"), not in the course: the app added those up as if they were shares of the course
+         grade (Eitan, 30.12: "a bug in the average"). Times the category's own weight = what it's really worth */
+      const catW = new Map(gi.filter(g => g.itemtype === "category" && g.iteminstance != null).map(g => [Number(g.iteminstance), g.weightraw != null ? Number(g.weightraw) : parseFloat(g.weightformatted) / 100]));
       for (const g of gi) {
         if (g.itemtype === "course" || g.itemtype === "category" || g.gradeishidden) continue;
-        const w = g.weightraw != null ? Number(g.weightraw) * 100 : parseFloat(g.weightformatted);
+        const cw = catW.get(Number(g.categoryid)), w = (g.weightraw != null ? Number(g.weightraw) * 100 : parseFloat(g.weightformatted)) * (cw == null ? 1 : cw);
         items.push({ id: Number(g.id) || 0, cmid: Number(g.cmid) || 0, mod: g.itemmodule || "", n: stripHtml(g.itemname || "").trim() || t("grItem"), raw: g.graderaw == null ? null : Number(g.graderaw),
           max: Number(g.grademax) || 0, ...(Number(g.grademin) > 0 ? { min: Number(g.grademin) } : {}), fmt: String(g.gradeformatted || "").trim(), w: Number.isFinite(w) ? Math.round(w * 100) / 100 : null, at: Number(g.gradedategraded) || 0, fb: stripHtml(g.feedback || "").trim().slice(0, 500), avg: grAvg(g.averageformatted) });
       }
@@ -6100,7 +6152,7 @@ async function gradeScan(d, force, only) {
         for (const it of items) {
           if (it.raw == null) continue; const p = pm.get(it.id);
           if (grIsAtt(it) && p && p.raw != null && p.raw !== it.raw && p.max) try { const ap = LS.get("attPrev", {}) || {}; ap[cid + ":" + it.id] = Math.round(grPct(p)); LS.set("attPrev", ap); } catch (e) {}
-          if (p && p.raw === it.raw && p.fmt === it.fmt) continue;
+          if ((p && p.raw === it.raw && p.fmt === it.fmt) || attOff(cid, it)) continue;
           const x = it.cmid ? d.tasks.find(y => y.cid === cid && y.cmid === it.cmid) : null;
           add.push({ id: "g:" + cid + ":" + it.id + ":" + it.raw, k: "grade", cid, n: it.n + " · " + grTxt(it), key: x ? x.key : "", gcid: cid, at: now });
         }
@@ -6126,7 +6178,7 @@ function renderGradesCard() {
   const g = grAll(), now = nowS(), cs = V.data.courses.filter(c => !isOff(c.id) && courseCurrent(c, now));
   if (!g.at) { el.innerHTML = '<p class="hint">' + esc(t(GR.busy ? "grLoading" : "grNone")) + "</p>"; return; }
   const rows = cs.map(c => {
-    const cg = g.c[c.id] || {}, its = (cg.items || []).filter(i => i.raw != null), last = its.slice().sort((a, b) => b.at - a.at)[0];
+    const cg = g.c[c.id] || {}, its = (cg.items || []).filter(i => i.raw != null && !attOff(c.id, i)), last = its.slice().sort((a, b) => b.at - a.at)[0];
     const sub = cg.err === "hidden" ? t("grHiddenShort") : cg.err && !its.length ? t("grFailShort") : last ? last.n + " · " + grTxt(last) + (last.at ? " · " + ago(last.at) : "") : t("grNoneYet");
     const gt = grTot(cg), tot = gt ? '<b class="grt">' + esc(grNum(gt.p)) + "</b>" : '<b class="grt dim">—</b>';
     return '<button class="crsrow" data-grall="' + c.id + '" style="--c:' + colorOf(c.id) + '"><i class="dot"></i><span class="sw"><b><bdi>' + esc(shortName(c.name)) + "</bdi></b><small><bdi>" + esc(sub) + "</bdi></small></span>" + tot + "</button>";
@@ -6160,15 +6212,15 @@ function grMyLang(cid, its) {
   const best = Object.keys(g).sort((a, b) => g[b] - g[a])[0];
   return best || (c[LANG] ? LANG : c.he ? "he" : "");
 }
-const grShown = (cid, its) => { const k = grMyLang(cid, its); return k ? its.filter(i => i.raw != null || !langOf(i.n || "") || langOf(i.n || "") === k) : its; };
+const grShown = (cid, its) => { its = its.filter(i => !attOff(cid, i)); const k = grMyLang(cid, its); return k ? its.filter(i => i.raw != null || !langOf(i.n || "") || langOf(i.n || "") === k) : its; };
 function grCourseBody(cid, showLink) {
   const cg = grAll().c[cid], gl = '<a class="btn crsmoodle grmoodle" href="' + esc(M.url + "/grade/report/user/index.php?id=" + cid) + '" target="_blank" rel="noopener noreferrer">' + ic("external-link") + " " + esc(t("grMoodle")) + "</a>";
   if (!cg) return '<p class="hint">' + esc(t("grNone")) + "</p>" + (showLink ? gl : "");
   if (cg.err === "hidden") return '<p class="hint">' + esc(t("grHidden")) + "</p>" + (showLink ? gl : "");
   if (cg.err && !(cg.items || []).length) return '<p class="hint">' + esc(t("grFail")) + "</p>" + (showLink ? gl : "");
-  const all = cg.items || [], its = grShown(cid, all), hid = all.length - its.length, got = its.filter(i => i.raw != null).sort((a, b) => b.at - a.at), none = its.filter(i => i.raw == null);
+  const all = (cg.items || []).filter(i => !attOff(cid, i)), its = grShown(cid, all), hid = all.length - its.length, got = its.filter(i => i.raw != null).sort((a, b) => b.at - a.at), none = its.filter(i => i.raw == null);
   const tasks = got.filter(i => !grIsAtt(i)), att = got.filter(grIsAtt), wDone = got.reduce((n, i) => n + (i.w || 0), 0);
-  const gt = grTot(cg); let h = gt ? '<div class="grtot"><span>' + esc(t("grTotal")) + (wDone ? "<small>" + esc(t("grCounted", grNum(wDone))) + "</small>" : "") + (cg.total && cg.total.avg ? "<small>" + esc(t("grAvg", cg.total.avg)) + "</small>" : "") + '</span><b class="' + grCls(gt.p).trim() + '">' + esc(grNum(gt.raw)) + "<small>/" + esc(grNum(gt.max)) + "</small></b></div>" : "";
+  const gt = grTot(cg); let h = gt ? '<div class="grtot"><span>' + esc(t("grTotal")) + (wDone ? "<small>" + esc(t("grCounted", grNum(Math.min(100, wDone)))) + "</small>" : "") + (gt.zero ? "<small>" + esc(t("grZero", grNum(gt.zero.raw) + "/" + grNum(gt.zero.max))) + "</small>" : "") + (cg.total && cg.total.avg ? "<small>" + esc(t("grAvg", cg.total.avg)) + "</small>" : "") + '</span><b class="' + grCls(gt.p).trim() + '">' + esc(grNum(gt.raw)) + "<small>/" + esc(grNum(gt.max)) + "</small></b></div>" : "";
   if (tasks.length) h += '<div class="grsub">' + esc(t("grTasksH", tasks.length)) + "</div>" + tasks.map(i => grRow(i, cid)).join("");
   if (att.length) h += '<div class="grsub">' + esc(t("grAttH")) + "</div>" + att.map(i => grRow(i, cid)).join("");
   if (!got.length) h += '<p class="hint">' + esc(t("grNoneYet")) + "</p>";
@@ -6277,7 +6329,7 @@ function grBodyHTML(page) {
   if (!grOn()) return '<p class="hint">' + esc(t("grOffHint")) + "</p>" + (page ? '<button class="primary" data-pggron>' + ic("award") + " " + esc(t("pgGrOn")) + "</button>" : "");
   let h = "";
   const recent = [];
-  for (const c of cs) for (const it of ((g.c[c.id] || {}).items || [])) if (it.raw != null && it.at && now - it.at < 14 * DAY) recent.push([it, c.id]);
+  for (const c of cs) for (const it of ((g.c[c.id] || {}).items || [])) if (it.raw != null && it.at && now - it.at < 14 * DAY && !attOff(c.id, it)) recent.push([it, c.id]);
   recent.sort((a, b) => b[0].at - a[0].at);
   // new ones first, then the rest of the last two weeks
   recent.sort((a, b) => GRNEW.has(b[1] + ":" + b[0].id) - GRNEW.has(a[1] + ":" + a[0].id) || b[0].at - a[0].at);
@@ -6289,7 +6341,7 @@ function grBodyHTML(page) {
     const cg = g.c[c.id] || {}, got = (cg.items || []).filter(i => i.raw != null).length, tot = grTot(cg);
     const sub = cg.err === "hidden" ? t("grHiddenShort") : !cg.at ? t("grNone") : cg.err && !(cg.items || []).length ? t("grFailShort") : t("grCnt", got, grShown(c.id, cg.items || []).length);
     return '<details class="grc" data-grc="' + c.id + '" style="--c:' + colorOf(c.id) + '"' + (GP.open[c.id] ? " open" : "") + '><summary><i class="dot"></i><span class="sw"><b><bdi>' + esc(shortName(c.name)) + "</bdi></b><small>" + esc(sub) + "</small></span>" +
-      (tot ? '<b class="grt' + grCls(tot.p) + '">' + esc(grNum(tot.raw)) + "</b>" : '<b class="grt dim">—</b>') + "</summary>" +
+      (tot ? '<b class="grt' + grCls(tot.p) + '">' + esc(grNum(tot.p)) + "</b>" : '<b class="grt dim">—</b>') + "</summary>" +
       '<div class="grcb">' + grCourseBody(c.id, true) + '<div class="crsbtns"><button class="btn" data-grcrs="' + c.id + '">' + ic("book-open") + " " + esc(t("tkCourse")) + "</button></div></div></details>";
   }).join("") + (page ? "</div>" : "");
   h += '<p class="hint">' + esc(t("grTotHint")) + "</p>";
@@ -6381,7 +6433,7 @@ function freshItemHTML(x) {
   const c = courseName(x.cid), sub = esc(frLbl(x)) + " · <bdi>" + esc(c) + "</bdi> · " + esc(ago(x.at)), cls = "fri" + (x.seen ? "" : " new");
   const inner = '<span class="fric">' + ic(FR_IC[x.k] || "file-text") + '</span><span class="nt"><b><bdi>' + esc(x.n) + "</bdi></b><small>" + sub + "</small></span>";
   return x.key ? '<button class="' + cls + '" data-frgo="' + esc(x.key) + '" data-frid="' + esc(x.id) + '" style="--c:' + colorOf(x.cid) + '">' + inner + "</button>"
-    : x.k === "grade" ? '<button class="' + cls + '" data-frcrs="' + x.cid + '" data-frid="' + esc(x.id) + '" style="--c:' + colorOf(x.cid) + '">' + inner + "</button>"
+    : x.k === "grade" || x.k === "fb" ? '<button class="' + cls + '" data-frcrs="' + x.cid + '" data-frid="' + esc(x.id) + '" style="--c:' + colorOf(x.cid) + '">' + inner + "</button>"
     : (x => x.k === "file" && isMoodleFile(x.u) ? '<div class="frw">' + x.a + dlBtn(x.u, x.n) + "</div>" : x.a)({ k: x.k, u: x.u, n: x.n, a: '<a class="' + cls + '" href="' + esc(fileHref(x.u)) + '" target="_blank" rel="noopener noreferrer" data-frid="' + esc(x.id) + '" style="--c:' + colorOf(x.cid) + '">' + inner + "</a>" });
 }
 function newsItemHTML(n, d, withIc) {
@@ -6473,7 +6525,7 @@ function pgCourses(d, now) {
     const tl = (n, l, cls) => '<span' + (cls ? ' class="' + cls + '"' : "") + "><b>" + esc(String(n)) + "</b>" + esc(l) + "</span>";
     const nx = (icn, b, sm, a) => '<button class="pgnx"' + a + ">" + ic(icn) + '<span class="sw"><b><bdi>' + esc(b) + "</bdi></b><small>" + sm + "</small></span></button>";
     let h = '<div class="pgcrs" style="--c:' + col + '"><button class="pgch" data-crs="' + c.id + '"><b><bdi>' + esc(shortName(c.name)) + "</bdi></b>" + (nNew ? '<i class="nb">' + esc(t("pgNew", nNew)) + "</i>" : "") + "</button>";
-    h += '<div class="pgtl">' + tl(s.open.length, t("crsTOpen")) + tl(s.late.length, t("crsTLate"), s.late.length ? "late" : "") + (tot ? tl(grNum(tot.raw), t("tabGrades")) : tl(s.done + "/" + s.all.length, t("crsTDone"))) + "</div>";
+    h += '<div class="pgtl">' + tl(s.open.length, t("crsTOpen")) + tl(s.late.length, t("crsTLate"), s.late.length ? "late" : "") + (tot ? tl(grNum(tot.p), t("tabGrades")) : tl(s.done + "/" + s.all.length, t("crsTDone"))) + "</div>";
     if (s.next) h += nx("alarm-clock", tName(s.next.name), esc(t("crsNextDue")) + " · " + cdSpan(s.next.due, now), ' data-pgtk="' + esc(s.next.key) + '"');
     if (s.exam) h += nx("graduation-cap", exLbl(s.exam), esc(t("crsNextExam")) + " · " + esc(s.exam.allDay ? dayDate(s.exam.ts) : when(s.exam.ts)), " data-pgv=\"exams\"");
     if (s.cls) h += nx("clock", ttKind(s.cls.x) + (s.cls.x.place ? " · " + s.cls.x.place : ""), esc(t("crsNextClass")) + " · " + esc(dayName(s.cls.x.day) + " " + s.cls.x.s), " data-pgv=\"tt\"");
@@ -6492,7 +6544,7 @@ function pgCourses(d, now) {
 /* the announcements page (a student, 15.12, Meir: "make it clear"): one list, newest first, in time groups (today, this week, this month, earlier),
    going back two months; filtered by course and by kind (announcements, files, links, tasks and quizzes, grades, moved deadlines) */
 const NK = [["ann", "megaphone", "nkAnn"], ["file", "file-text", "nkFile"], ["link", "link", "nkLink"], ["task", "file-up", "nkTask"], ["grade", "award", "nkGrade"], ["due", "calendar-range", "nkDue"]];
-const nkOf = it => it.n ? "ann" : it.x.k === "quiz" ? "task" : it.x.k;
+const nkOf = it => it.n ? "ann" : it.x.k === "quiz" ? "task" : it.x.k === "fb" ? "grade" : it.x.k;
 function pgNews(d) {
   const all = (d.news || []).filter(n => !isOff(n.cid)), fr = freshAll(NEWS_DAYS).filter(x => x.k === "grade" ? grOn() : P.newAl !== false);
   const cids = [...new Set(all.map(n => n.cid).concat(fr.map(x => x.cid)))], cs = d.courses.filter(c => cids.includes(c.id));
@@ -6544,6 +6596,102 @@ Object.assign(I18N.fr, {
   fpRetry: "Réessayer", fpEmpty: "Aucun fichier dans ce cours", fpNone: "Aucun fichier à ce nom", fpCrs: "Page du cours", fpNoCrs: "Aucun cours actif",
   fpAt: w => "Mis à jour " + w, fpRe: "Actualiser",
 });
+/* ---------- homework files together (Yitzhak, 31.12.2026: "a place to download all the homework files directly instead of going to Moodle") ---------- */
+Object.assign(I18N.he, {
+  dlH: "הורדה", hwkT: "שיעורי בית", hwAll: "הורדת הכול", hwHint: "הקבצים שצורפו למטלות, וקבצים מהקורסים ששמם אומר שהם תרגיל או שיעורי בית. ההורדה היא קובץ ZIP אחד, עם תיקייה לכל קורס.", hwCrs: "מקבצי הקורס", hwTk: n => "הורדת כל הקבצים (" + n + ")",
+  hwGo: (a, b) => "מוריד " + a + " מתוך " + b + "…", hwOk: n => n === 1 ? "הקובץ ירד ✓" : n + " קבצים ירדו ✓", hwPart: (a, b) => (a === 1 ? "ירד קובץ אחד" : "ירדו " + a + " קבצים") + ", ו" + (b === 1 ? "קובץ אחד לא ירד" : "-" + b + " לא ירדו") + ". הרשימה בקובץ ״לא ירדו״ שבתוך ה-ZIP", hwFail: "לא הצלחתי להוריד. אפשר להוריד כל קובץ בנפרד עם החץ שלידו", hwBig: mb => "להוריד " + mb + "MB?\n\nזה הרבה נתונים, עדיף ב-Wi-Fi.", hwName: "שיעורי בית", hwMiss: "לא ירדו",
+  frFbk: "משוב חדש על מטלה", fbkT: "משוב מהמרצה", grZero: x => "במודל כתוב " + x + ", כי שם מה שעוד לא נבדק נספר כ-0",
+  attNot: "לא שלי", attNotDone: "רישום הנוכחות הוסתר", attHidN: n => n === 1 ? "רישום נוכחות אחד מוסתר" : n + " רישומי נוכחות מוסתרים", attBack: "להציג הכול",
+  xqShare: "שיתוף", xqShTx: (k, n, w) => k + " ב" + n + " · " + w + "\nלחיצה מוסיפה את זה ל-MoodlePro:", xqCopied: "הקישור הועתק. אפשר להדביק בקבוצה", xqHave: "זה כבר אצלך ברשימה", xqAsk: (k, n, w) => "להוסיף ל-MoodlePro?\n\n" + k + " · " + n + "\n" + w, xqShHint: "רוצה לשתף עם הקבוצה? ״שיתוף״ ליד המבחן יוצר קישור לוואטסאפ.",
+  ft_hw: "הורדת כל קבצי שיעורי הבית", fd_hw: "עוד ← קבצים ← שיעורי בית: כל הקבצים של המטלות בהורדה אחת",
+  fbNever: "לא לשאול אותי שוב", fbNeverOk: "לא נשאל שוב. הפידבק תמיד נמצא בהגדרות",
+});
+Object.assign(I18N.en, {
+  dlH: "Download", hwkT: "Homework", hwAll: "Download all", hwHint: "Files attached to assignments, and course files whose name says they are an exercise or homework. The download is one ZIP file with a folder for each course.", hwCrs: "From the course files", hwTk: n => "Download all files (" + n + ")",
+  hwGo: (a, b) => "Downloading " + a + " of " + b + "…", hwOk: n => n === 1 ? "File downloaded ✓" : n + " files downloaded ✓", hwPart: (a, b) => "Downloaded: " + a + ". Not downloaded: " + b + " – listed in the “not downloaded” file inside the ZIP", hwFail: "Couldn’t download. You can still download each file with the arrow next to it", hwBig: mb => "Download " + mb + "MB?\n\nThat’s a lot of data, better on Wi-Fi.", hwName: "Homework", hwMiss: "not downloaded",
+  frFbk: "New feedback on a task", fbkT: "Lecturer’s feedback", grZero: x => "Moodle shows " + x + ", because it counts what isn’t graded yet as 0",
+  attNot: "Not mine", attNotDone: "Attendance register hidden", attHidN: n => n === 1 ? "1 attendance register hidden" : n + " attendance registers hidden", attBack: "Show all",
+  xqShare: "Share", xqShTx: (k, n, w) => k + " in " + n + " · " + w + "\nTap to add it to MoodlePro:", xqCopied: "Link copied. Paste it in your group", xqHave: "It’s already in your list", xqAsk: (k, n, w) => "Add to MoodlePro?\n\n" + k + " · " + n + "\n" + w, xqShHint: "Want to share it with your group? “Share” next to it makes a link for WhatsApp.",
+  ft_hw: "Download all homework files", fd_hw: "More → Files → Homework: every task’s files in one download",
+  fbNever: "Don’t ask me again", fbNeverOk: "We won’t ask again. Feedback is always in Settings",
+});
+Object.assign(I18N.fr, {
+  dlH: "Télécharger", hwkT: "Devoirs", hwAll: "Tout télécharger", hwHint: "Les fichiers joints aux devoirs, et les fichiers des cours dont le nom indique un exercice ou un devoir. Le téléchargement est un seul fichier ZIP, avec un dossier par cours.", hwCrs: "Des fichiers du cours", hwTk: n => "Télécharger tous les fichiers (" + n + ")",
+  hwGo: (a, b) => "Téléchargement " + a + " sur " + b + "…", hwOk: n => n === 1 ? "Fichier téléchargé ✓" : n + " fichiers téléchargés ✓", hwPart: (a, b) => "Téléchargés : " + a + ". Échecs : " + b + " – la liste est dans le fichier « non téléchargés » du ZIP", hwFail: "Téléchargement impossible. Vous pouvez télécharger chaque fichier avec sa flèche", hwBig: mb => "Télécharger " + mb + " Mo ?\n\nC’est beaucoup de données, mieux vaut le Wi-Fi.", hwName: "Devoirs", hwMiss: "non téléchargés",
+  frFbk: "Nouveau commentaire sur un devoir", fbkT: "Commentaire de l’enseignant", grZero: x => "Moodle affiche " + x + ", car il compte 0 pour ce qui n’est pas encore noté",
+  attNot: "Pas à moi", attNotDone: "Registre de présence masqué", attHidN: n => n === 1 ? "1 registre de présence masqué" : n + " registres de présence masqués", attBack: "Tout afficher",
+  xqShare: "Partager", xqShTx: (k, n, w) => k + " – " + n + " · " + w + "\nTouchez pour l’ajouter à MoodlePro :", xqCopied: "Lien copié. Collez-le dans votre groupe", xqHave: "C’est déjà dans votre liste", xqAsk: (k, n, w) => "Ajouter à MoodlePro ?\n\n" + k + " · " + n + "\n" + w, xqShHint: "Pour le partager avec votre groupe, « Partager » à côté crée un lien WhatsApp.",
+  ft_hw: "Télécharger tous les devoirs", fd_hw: "Plus → Fichiers → Devoirs : tous les fichiers en un téléchargement",
+  fbNever: "Ne plus me demander", fbNeverOk: "Nous ne demanderons plus. Les commentaires sont toujours dans Paramètres",
+});
+const HW = { busy: false, open: false };
+const HW_RE = /תרגיל|שיעורי?[\s_-]*(ה)?בית|ש["״'׳]{1,2}ב(?![א-ת])|מטל(ה|ות|ת)|עבוד(ה|ת|ות)[\s_-]*(ה)?בית|home\s?work|exercise|assignment|(^|[^a-z])hw(?![a-z])|(^|[^a-z])ex[\s_-]?\d|devoirs?|exercice/i;
+const hwPath = u => { try { return decodeURIComponent(new URL(u).pathname).replace("/webservice/pluginfile.php/", "/pluginfile.php/"); } catch (e) { return u; } };
+/* one task's own files on the Moodle site (attached, or linked in the instructions) */
+const hwTask = x => (x.files || []).concat(x.links || []).filter(f => f.u && isMoodleFile(f.u)).map(f => ({ n: f.n, u: f.u, s: f.s || 0 }));
+/* a course's homework: the files of its tasks (latest due first), then course files named like homework that no task already has */
+function hwOf(cid) {
+  const seen = new Set(), out = [], put = (w, f, d) => { const p = hwPath(f.u); if (seen.has(p)) return; seen.add(p); out.push({ cid, w, n: f.n || p.split("/").pop(), u: f.u, s: f.s || 0, d }); };
+  for (const x of V.data.tasks.filter(x => x.cid === cid && isAct(x) && !P.hidden.includes(x.key) && !grpHidden(x)).sort((a, b) => (b.due || 0) - (a.due || 0))) for (const f of hwTask(x)) put(x.name, f, 1);
+  for (const sec of fpSecs(cid) || []) for (const it of sec.items) {
+    if (it.k === "file" && (HW_RE.test(it.n) || HW_RE.test(it.f || ""))) put("", { n: it.n, u: it.u, s: it.s }, 0);
+    else if (it.k === "folder") { const all = HW_RE.test(it.n); for (const f of it.files) if (all || HW_RE.test(f.f)) put("", { n: f.f, u: f.u, s: f.s }, 0); }
+  }
+  return out;
+}
+const hwMB = L => { const b = L.reduce((a, f) => a + (f.s || 0), 0); return b ? fsize(b) : ""; };
+function hwHTML(cs) {
+  const by = cs.map(c => [c.id, hwOf(c.id)]).filter(x => x[1].length), n = by.reduce((a, x) => a + x[1].length, 0); if (!n) return "";
+  const all = [].concat(...by.map(x => x[1])), dl = (k, lbl, cls) => '<button class="' + cls + '" data-hwdl="' + k + '"' + (HW.busy ? " disabled" : "") + ">" + ic("download", "lic") + esc(lbl) + "</button>";
+  return '<details class="fpc hwc" data-hwc style="--c:var(--accent)"' + (HW.open ? " open" : "") + "><summary>" + ic("file-up") + "<b>" + esc(t("hwkT")) + '</b><span class="cnt">' + esc(t("fpN", n)) + "</span>" + dl(0, t("hwAll"), "link fpcrs") + "</summary>" +
+    '<p class="hint">' + esc(t("hwHint")) + (hwMB(all) ? " · \u2066" + esc(hwMB(all)) + "\u2069" : "") + "</p>" +
+    by.map(([cid, L]) => '<div class="hwg" style="--c:' + colorOf(cid) + '"><div class="hwh"><i class="cd0"></i><b><bdi>' + esc(courseName(cid)) + '</bdi></b><span class="cnt">' + L.length + "</span>" + (by.length > 1 ? dl(cid, t("dlH"), "link") : "") + "</div>" +
+      '<div class="files crsallf">' + L.map(f => '<div class="crsaf">' + fileLink(f) + '<small class="hint"><bdi>' + esc(f.w || t("hwCrs")) + "</bdi></small></div>").join("") + "</div></div>").join("") + "</details>";
+}
+/* a ZIP without compression (PDFs don't shrink anyway), written here so the app needs no library. Names in UTF-8 */
+const CRC_T = (() => { const T = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; } return T; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipBlob(files) {      // [{ name, data: Uint8Array }]
+  const d = new Date(), tm = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, dt = d.getFullYear() - 1980 << 9 | d.getMonth() + 1 << 5 | d.getDate(), parts = [], cen = []; let off = 0, cl = 0;
+  for (const f of files) {
+    const nm = new TextEncoder().encode(f.name), crc = crc32(f.data), n = f.data.length;
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x800, true); h.setUint16(10, tm, true); h.setUint16(12, dt, true); h.setUint32(14, crc, true); h.setUint32(18, n, true); h.setUint32(22, n, true); h.setUint16(26, nm.length, true);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x800, true); c.setUint16(12, tm, true); c.setUint16(14, dt, true); c.setUint32(16, crc, true); c.setUint32(20, n, true); c.setUint32(24, n, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    parts.push(h.buffer, nm, f.data); cen.push(c.buffer, nm); off += 30 + nm.length + n; cl += 46 + nm.length;
+  }
+  const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cl, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, e.buffer], { type: "application/zip" });
+}
+const fnSafe = s => String(s || "").replace(/[\u0000-\u001f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim().replace(/^\.+|\.+$/g, "").slice(0, 80).trim() || "file";
+/* the name to save under: what Moodle calls it, with the real file's ending ("תרגיל 3" → "תרגיל 3.pdf") */
+function hwFn(f) { const real = hwPath(f.u).split("/").pop(), ext = (/\.[a-z0-9]{1,5}$/i.exec(real) || [""])[0], n = f.n || real; return ext && !n.toLowerCase().endsWith(ext.toLowerCase()) ? fnSafe(n) + ext : ext ? fnSafe(n.slice(0, -ext.length)) + ext : fnSafe(n); }
+function saveBlob(b, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 60e3); }
+/* fetch the files from Moodle (the token goes only to the student's own Moodle, as with any file link) and save them as one ZIP */
+async function hwDownload(L, name, folders) {
+  if (HW.busy || !L.length) return;
+  const mb = Math.round(L.reduce((a, f) => a + (f.s || 0), 0) / 1048576); if (mb >= 100 && !await ask(t("hwBig", mb), { ok: t("dlH") })) return;
+  HW.busy = true; let n = 0; const miss = [], used = new Set(), lock = on => $$("[data-hwdl],[data-tkzip]").forEach(b => b.disabled = on); lock(true); toast(t("hwGo", 0, L.length), 600e3, "download");
+  try {
+    const got = await pool(L, 3, async f => {
+      try { const r = await tfetch(fileHref(f.u, 1), { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" }, 180e3); if (!r.ok || (/json/i.test(r.headers.get("content-type") || "") && !/\.json$/i.test(hwPath(f.u)))) throw 0; return new Uint8Array(await r.arrayBuffer()); }
+      catch (e) { miss.push(f); return null; } finally { n++; toast(t("hwGo", n, L.length), 600e3, "download"); }
+    });
+    const out = []; L.forEach((f, i) => { if (!got[i]) return;
+      const dir = folders ? fnSafe(courseName(f.cid)) + "/" + (f.w ? fnSafe(f.w) + "/" : "") : "", fn = hwFn(f), ext = (/\.[^.]+$/.exec(fn) || [""])[0]; let p = dir + fn; for (let k = 2; used.has(p.toLowerCase()); k++) p = dir + fn.slice(0, fn.length - ext.length) + " (" + k + ")" + ext;
+      used.add(p.toLowerCase()); out.push({ name: p, data: got[i] }); });
+    if (!out.length) { useHit("hwFail"); return toast(t("hwFail"), 8000); }
+    if (out.length === 1 && !miss.length) saveBlob(new Blob([out[0].data]), out[0].name.split("/").pop());
+    else { if (miss.length) out.push({ name: fnSafe(t("hwMiss")) + ".txt", data: new TextEncoder().encode("\ufeff" + miss.map(f => courseName(f.cid) + " · " + (f.w ? f.w + " · " : "") + hwFn(f)).join("\r\n")) }); saveBlob(zipBlob(out), fnSafe(name) + ".zip"); }
+    toast(miss.length ? t("hwPart", out.length - 1, miss.length) : t("hwOk", out.length), miss.length ? 8000 : 4000);
+  } catch (e) { toast(t("hwFail"), 8000); } finally { HW.busy = false; lock(false); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-hwdl]"), k = e.target.closest("[data-tkzip]"); if (!b && !k) return;
+  e.preventDefault(); e.stopPropagation(); if (!V.data) return;
+  if (k) { const x = tkFind(TK.key); if (x) { useHit("hwZip_task"); hwDownload(hwTask(x).map(f => Object.assign({ cid: x.cid, w: "" }, f)), x.name, false); } return; }
+  const cid = Number(b.dataset.hwdl), cs = fpCourses(V.data, nowS()).filter(c => cid ? c.id === cid : !FP.c || c.id === FP.c); useHit(cid || FP.c ? "hwZip_crs" : "hwZip_all");
+  hwDownload([].concat(...cs.map(c => hwOf(c.id))), t("hwName") + (cs.length === 1 ? " " + courseName(cs[0].id) : "") + " " + ymd(nowS()), true);
+}, true);
 const FP = { q: "", c: 0, open: {}, run: false };
 const FP_OLD = 6 * 3600e3;
 const fpCourses = (d, now) => d.courses.filter(c => !isOff(c.id) && courseCurrent(c, now));
@@ -6592,7 +6740,7 @@ function fpBodyHTML(d, now) {
     out += '<details class="fpc" data-fpcid="' + cid + '" style="--c:' + colorOf(cid) + '"' + (open ? " open" : "") + "><summary><i class=\"cd0\"></i><b><bdi>" + esc(shortName(c.name)) + "</bdi></b>" +
       (r0 ? '<span class="cnt">' + esc(t("fpN", n)) + "</span>" : "") + '<button class="link fpcrs" data-crs="' + cid + '">' + esc(t("fpCrs")) + "</button></summary>" + inner + "</details>";
   }
-  return out || '<p class="hint">' + esc(qq ? t("fpNone") : t("fpNoCrs")) + "</p>";
+  return (qq ? "" : hwHTML(cs)) + out || '<p class="hint">' + esc(qq ? t("fpNone") : t("fpNoCrs")) + "</p>";
 }
 /* searching all courses: the files found, best first, under their course, each saying the topic (and folder) it sits in */
 function fpFound(cs) {
@@ -6618,6 +6766,7 @@ function fpBody() {
 $("#pgv").addEventListener("input", e => { if (e.target.id !== "fpQ") return; FP.q = e.target.value; fpBody(); });
 $("#pgv").addEventListener("toggle", e => {          // remember which courses and topics were left open or closed
   const el = e.target; if (!(el instanceof HTMLDetailsElement)) return;
+  if ("hwc" in el.dataset) { if (el.open && !HW.open) useHit("hwOpen"); HW.open = el.open; return; }
   if (el.dataset.fpcid && !FP.q && !FP.c) FP.open[el.dataset.fpcid] = el.open;
   else if (el.dataset.fps && !FP.q) FP.open[el.dataset.fps] = el.open;
 }, true);
@@ -6868,7 +7017,7 @@ const SET_PAGES = { soc: "sSoc", notif: "sNotif", look: "sLook", filter: "sFilte
 function setPage(p) {                         // "" = the menu, a name = that page, "all" = every page at once (for tests)
   V.spage = p || ""; const all = p === "all"; if (!p) V.spMenu = false;      // spMenu: the page was opened from the menu, so "back" returns to the menu
   $("#sMenu").hidden = !!p; $$(".spage").forEach(el => el.hidden = !(all || el.dataset.page === p));
-  $("#sBack").hidden = !p || all; $("#sBack").textContent = t("dir") === "rtl" ? "→" : "←";
+  $("#sBack").hidden = !p || all; $("#sBack").innerHTML = ic(t("dir") === "rtl" ? "chevron-right" : "chevron-left");      // an icon: the arrow letter sat off the middle of its circle
   $("#sTitle").textContent = p && !all ? t(SET_PAGES[p]) : t("settings");
   $("#sheet .box").scrollTop = 0;
   if (p === "soc") socEnsure(() => SOC.page());
@@ -7429,6 +7578,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.39", at: "2027-01-01 07:44", th: [],
+    he: ["📥 כל קבצי שיעורי הבית בהורדה אחת: עוד ← קבצים ← ״שיעורי בית״, הכול או לפי קורס. גם במטלה עם כמה קבצים", "💬 התראה כשהמרצה כותב משוב על מטלה, גם בלי ציון. המשוב והקבצים שלו מופיעים בדף המטלה", "🎓 הציון בקורס: משקלים נכונים גם בקורס עם קטגוריות, ומה שעוד לא נבדק לא נספר כ-0", "✋ כמה רישומי נוכחות בקורס? ״לא שלי״ מסתיר את של הקבוצות האחרות", "🔗 מבחן שלא במודל (למשל בקודש): ״שיתוף״ יוצר קישור לקבוצה, ומי שפותח אותו מוסיף בלחיצה", "🗓 לוח החודש נפתח כמו שצריך ב״עוד״", "🔕 בקשת הפידבק קופצת הרבה פחות, ואפשר לבטל אותה לגמרי"],
+    en: ["📥 All homework files in one download: More → Files → “Homework”, everything or by course. Also on a task with several files", "💬 A notification when the lecturer writes feedback, even without a grade. The feedback and its files are on the task page", "🎓 Course grade: correct weights in courses with categories, and work not graded yet no longer counts as 0", "✋ Several attendance registers in a course? “Not mine” hides the other groups’", "🔗 An exam that isn’t in Moodle: “Share” makes a link for your group, and whoever opens it adds it in one tap", "🗓 The month calendar opens properly with “More”", "🔕 The feedback request pops up much less, and can be turned off"],
+    fr: ["📥 Tous les fichiers des devoirs en un téléchargement : Plus → Fichiers → « Devoirs », tout ou par cours. Aussi sur un devoir avec plusieurs fichiers", "💬 Une notification quand l’enseignant écrit un commentaire, même sans note. Il apparaît avec ses fichiers sur la page du devoir", "🎓 Note du cours : poids corrects dans les cours à catégories, et ce qui n’est pas encore noté ne compte plus pour 0", "✋ Plusieurs registres de présence ? « Pas à moi » masque ceux des autres groupes", "🔗 Un examen absent de Moodle : « Partager » crée un lien pour votre groupe, à ajouter d’une touche", "🗓 Le calendrier du mois s’ouvre correctement avec « Plus »", "🔕 La demande d’avis apparaît bien moins souvent et peut être désactivée"] },
   { v: "1.11.0-beta.38", at: "2026-12-30 02:08", th: [],
     he: ["👀 מטלה מוסתרת להגשה בקרוב: אם הסתרת ב-✕ מטלה שעוד לא הוגשה וההגשה שלה השבוע, הסקירה והמשימות יזכירו לך, עם כפתור להחזיר אותה", "↩ להחזיר הכול בלחיצה: הגדרות ← סינון מטלות ← להחזיר את כל המוסתרות", "👆 נגיעות מהירות על ✕: כבר לא מסתירות גם את המטלה הבאה שעלתה למקום"],
     en: ["👀 A hidden task that’s due soon: if you hid a task with ✕, it wasn’t submitted and it’s due this week, the overview and tasks remind you, with a button to bring it back", "↩ Bring everything back in one tap: Settings → Task filters → Bring back all hidden tasks", "👆 Quick taps on ✕: no longer hide the next task that slid into place"],
@@ -8135,14 +8288,16 @@ function renderCourse() {
       h += '<div class="crsgrp" id="crsGrp"><b>' + ic("users") + esc(t("grpMine")) + '</b><div class="pchips">' + Object.keys(G).sort().map(k => '<button data-crsgrp="' + esc(k) + '"' + (gk === k ? ' class="on" aria-pressed="true"' : "") + ">" + esc(grpLbl(k)) + "</button>").join("") +
         '<button data-crsgrp="all"' + (!gk || gk === "all" ? ' class="on" aria-pressed="true"' : "") + ">" + esc(t("tipShowAllG")) + '</button></div><small class="hint">' + esc(nh ? t("grpHidN", nh) + " · " + t("grpMineH") : t("grpMineH")) + "</small></div>"; } }
   // attendance: Moodle doesn't say if it's required, but it shows whether attendance is taken and your percentage
-  { const at = grItems(cid).filter(grIsAtt);
+  { const at0 = grItems(cid).filter(grIsAtt), at = at0.filter(i => !attOff(cid, i)), ah = at0.length - at.length;
+    const ahb = ah ? '<div class="attl"><span class="hint">' + esc(t("attHidN", ah)) + ' <button class="link" data-attback>' + esc(t("attBack")) + "</button></span></div>" : "";
     /* Shulamit, 25.11: "attendance drops every week in one course" – each attendance activity on its own line (a course can have one for lectures and one for exercises),
        on Moodle's own scale, when it was last updated and what it was before, a link to its sessions in Moodle and a line on where the number comes from */
     if (at.length) { const got = at.filter(i => i.raw != null && i.max);
       h += '<div class="crsatt">' + (got.length ? got.map(i => { const p = Math.round(grPct(i)), pv = (LS.get("attPrev", {}) || {})[cid + ":" + i.id];
           return '<div class="attl">' + ic("users") + "<span>" + (got.length > 1 ? "<bdi>" + esc(i.n) + "</bdi>: " + esc(t("attPctShort", p)) : esc(t("attPct", p))) + (pv != null && pv !== p ? ' <small class="hint">(' + esc(t("attWas", pv)) + ")</small>" : "") + (i.at ? ' <small class="hint">· ' + esc(ago(i.at)) + "</small>" : "") +
-            (i.cmid ? ' <a class="link" href="' + esc(M.url + "/mod/attendance/view.php?id=" + i.cmid) + '" target="_blank" rel="noopener noreferrer">' + esc(t("attOpen")) + "</a>" : "") + "</span></div>"; }).join("") + '<small class="hint attwhy">' + esc(t("attWhy")) + "</small>"
-        : '<div class="attl">' + ic("users") + "<span>" + esc(t("attYes")) + "</span></div>") + "</div>"; } }
+            (i.cmid ? ' <a class="link" href="' + esc(M.url + "/mod/attendance/view.php?id=" + i.cmid) + '" target="_blank" rel="noopener noreferrer">' + esc(t("attOpen")) + "</a>" : "") + (at0.length > 1 ? ' <button class="link" data-attoff="' + i.id + '">' + esc(t("attNot")) + "</button>" : "") + "</span></div>"; }).join("") + ahb + '<small class="hint attwhy">' + esc(t("attWhy")) + "</small>"
+        : '<div class="attl">' + ic("users") + "<span>" + esc(t("attYes")) + "</span></div>" + ahb) + "</div>"; }
+    else if (ah) h += '<div class="crsatt">' + ahb + "</div>"; }
   // tasks
   const tl = s.open.slice().sort((a, b) => dueKey(a) - dueKey(b));
   h += sect("tasks", "list-checks", t("crsSTasks", tl.length), (tl.length ? tl.slice(0, 8).map(x => row(x.type === "quiz" ? "circle-check" : x.type === "mine" ? "square-pen" : "file-text", x.name,
@@ -8152,7 +8307,7 @@ function renderCourse() {
   const dn = socOn() ? s.all.filter(x => (x.status === "submitted" || isDone(x)) && isAct(x)).sort((a, b) => (b.due || 0) - (a.due || 0)) : [];
   if (dn.length) h += sect("done", "check", t("crsSDone", dn.length), '<p class="hint">' + esc(t("crsDoneHint")) + "</p>" + dn.slice(0, 20).map(x => '<div class="crsdn"><button class="crsli" data-crsgo="' + esc(x.key) + '">' + ic("check") + '<span class="sw"><b><bdi>' + esc(x.name) + "</bdi></b><small>" + esc(x.due ? when(x.due) : "") + "</small></span></button>" + S("timeBtn", x) + "</div>").join(""), isOpenS("done", false));
   // grades
-  { const cg = grAll().c[cid], gt = grTot(cg), tot = gt ? " · " + grNum(gt.raw) : "";
+  { const cg = grAll().c[cid], gt = grTot(cg), tot = gt ? " · " + grNum(gt.p) : "";
     h += sect("grades", "graduation-cap", t("grTitleC") + tot, grSection(cid), isOpenS("grades", false)); }
   // exams and quizzes
   const ex = examList().filter(x => x.cid === cid && x.ts >= now - DAY);
@@ -8226,6 +8381,8 @@ $("#crsSheet").addEventListener("click", e => {
   if ((b = g("[data-crsgo]"))) return openTask(b.dataset.crsgo);
   if (g("[data-crsall]")) { close(); return goTasks({ kind: "course", cid }); }
   if (g("[data-crsmine]")) { close(); V.focus = { kind: "course", cid }; openMine(null); $("#mineCid").value = String(cid); return; }
+  { const b = g("[data-attoff]"), bk = g("[data-attback]"); if (b || bk) { const pre = cid + ":", was = (P.attHid || []).slice(); P.attHid = bk ? was.filter(k => !k.startsWith(pre)) : was.concat(pre + b.dataset.attoff).slice(-200);
+    savePrefs(); useHit(bk ? "attBack" : "attNot"); renderCourse(); render(); if (b) toastUndo(t("attNotDone"), () => { P.attHid = was; savePrefs(); renderCourse(); render(); }); return; } }
   if (g("[data-crsxq]")) { close(); openExams(true); $("#xqCourse").value = String(cid); $("#xqName").hidden = true; return; }
   if (g("[data-crsexams]")) { close(); return openExams(); }
   if (g("[data-crstt]")) { close(); return crsClasses(cid).length ? goTT() : openTT(); }
@@ -8249,6 +8406,7 @@ $("#crsSheet").addEventListener("change", e => {
    k = words people use when they ask for it (parts of words are fine), go = where it is (none = the line says where) */
 function openSetPage(pg) { $$(".sheet:not([hidden])").forEach(sh => sh.hidden = true); renderSheet(); setPage(pg); $("#sheet").hidden = false; }
 const FEATS = [
+  { id: "hw", k: "להוריד קבצים של שיעורי בית תרגילים מטלות הורדה הכל ביחד zip download homework files exercises all télécharger devoirs", go: () => { HW.open = true; setView("files"); render(); window.scrollTo(0, 0); }, used: () => HW.open },
   { id: "hideCourse", k: "הסתר הסתי להוריד קורס להוריד את הקורס להעלים קורס קורס ישן קורסים ישנים קדם אלול רק הקורסים סמסטר הנוכחי hide course old course cacher cours", go: () => openSetPage("courses"), used: () => P.off.length > 0 },
   { id: "zm", k: "תפילה תפילות זמני תפילות מניין מנין שחרית מנחה ערבית מעריב זמני היום זריחה שקיעה שמע בית מדרש prayer minyan zmanim times sunset sunrise prière horaires", go: () => openZm(), used: () => !!LS.get("zmUsed", 0) },
   { id: "fz", k: "גודל כתב טקסט גופן אותיות גדול קטן להגדיל לראות קשה לקרוא מבוגר נגישות font text size bigger larger zoom taille texte police", go: () => openSetPage("look"), used: () => FZ_OPTS.includes(P.fz) },
@@ -9164,6 +9322,9 @@ function renderTask() {
     else if (cg && cg.at && (x.status === "submitted" || isDone(x))) h += '<div class="tkgr none"><span>' + ic("award") + esc(t("grNoYetLong")) + "</span>" + (meta ? '<small class="m">' + esc(meta) + "</small>" : "") + "</div>";
     else if (it && it.w) h += '<div class="tkgr none"><span>' + ic("award") + esc(t("grWorth", grNum(it.w))) + "</span></div>";
   }
+  /* the lecturer's feedback, with or without a grade (the grade box above already shows the gradebook's copy of the words) */
+  { const gi = grOn() && x.cmid ? grItems(x.cid).find(i => i.cmid === x.cmid) : null, shown = gi && gi.raw != null && gi.fb, fk = x.fbk || (gi && gi.raw == null && gi.fb ? { t: gi.fb, f: [] } : null), tx = fk && !shown ? fk.t : "";
+    if (fk && (tx || fk.f.length)) h += '<div class="tkgr tkfbk"><span>' + ic("message-circle") + esc(t("fbkT")) + "</span>" + (tx ? '<div class="fbktx"><bdi>' + esc(tx) + "</bdi></div>" : "") + (fk.f.length ? '<div class="files">' + fk.f.map(fileLink).join("") + "</div>" : "") + "</div>"; }
   // what to do
   const acts = [];
   if (/^https?:\/\//.test(x.url)) acts.push('<a class="btn primary' + (x.due && x.due > now && !done ? "" : " wide") + '" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + ic("external-link") + "<span>" + esc(t("tkOpen")) + "</span></a>");
@@ -9186,7 +9347,7 @@ function renderTask() {
     h += sect("file-text", t("tkDesc"), '<div class="tkintro' + (long ? " clip" : "") + '"><bdi>' + esc(x.intro) + "</bdi></div>" + (long ? '<button class="link" data-tkmore>' + esc(t("tkMore")) + "</button>" : "")); }
   else if (x.type !== "mine") h += sect("file-text", t("tkDesc"), '<p class="hint">' + esc(t("tkNoDesc")) + "</p>");
   const own = (x.files || []).filter(f => f.u).concat((x.links || []).map(l => ({ n: l.n, u: l.u, link: /\/pluginfile\.php\//.test(l.u) ? 0 : 1 })));
-  if (own.length) h += sect("link", t("tkFiles", own.length), '<div class="files">' + own.map(fileLink).join("") + "</div>");
+  if (own.length) { const zn = hwTask(x).length; h += sect("link", t("tkFiles", own.length), '<div class="files">' + own.map(fileLink).join("") + "</div>" + (zn > 1 ? '<button class="btn tkzip" data-tkzip' + (HW.busy ? " disabled" : "") + ">" + ic("download") + esc(t("hwTk", zn)) + "</button>" : "")); }
   const rl = related(x);
   if (rl.length) h += sect("book-open", t("tkRel", rl.length), '<div class="files">' + rl.map(fileLink).join("") + "</div>");
   // its course
@@ -9393,16 +9554,21 @@ const DASH_CARDS = [{ id: "hero", k: "dcHero", ic: "alarm-clock" }, { id: "stats
 /* ready-made choices for the overview (the first time, and any time from "edit the overview") */
 const DASH_PRESETS = { min: ["hero", "stats", "semCard", "weekCard", "newsCard"], rec: ["hero", "stats", "semCard", "todayCard", "examCard", "weekCard", "newsCard", "coursesCard", "gradesCard", "icsCard"], all: null };
 /* everyone is asked once (new people after the tour; people who already use the app after this update, once nothing else is open) */
-/* every 5–10 openings of the app: "do you have a minute for feedback?" – the form itself, ready to send (not in the first days, not right after sending one) */
-function countOpen() { const n = (LS.get("fbOpens", 0) || 0) + 1; LS.set("fbOpens", n); if (!LS.get("fbNext", 0)) LS.set("fbNext", 5 + Math.floor(Math.random() * 6)); }
+/* "do you have a minute for feedback?" – the form itself, ready to send */
+/* since beta.39 (a student, 30.12: "the feedback thing pops up too often"): at most once in three weeks and after 12 openings, 45 days after "not now" or after sending one,
+   and "don't ask me again" ends it on this device */
+const FBA = { opens: 12, gap: 21, later: 45 };
+function countOpen() { LS.set("fbOpens", (LS.get("fbOpens", 0) || 0) + 1); if (!LS.get("fbAskedAt", 0)) LS.set("fbAskedAt", Date.now()); }
 function tryAskFb() {
   if (navigator.webdriver && !LS.get("fbAskTest", false)) return;
-  if ((LS.get("fbOpens", 0) || 0) < (LS.get("fbNext", 5) || 5) || Date.now() - (LS.get("fbSentAt", 0) || 0) < 3 * 86400e3) return;
+  const since = k => Date.now() - (LS.get(k, 0) || 0);
+  if (LS.get("fbNever", false) || (LS.get("fbOpens", 0) || 0) < FBA.opens || since("fbAskedAt") < FBA.gap * 86400e3 || since("fbLaterAt") < FBA.later * 86400e3 || since("fbSentAt") < FBA.later * 86400e3) return;
   if (!V.data || !LS.get("dashAsked", false) || !$("#tour").hidden || !$("#setup").hidden || $$(".sheet").some(sh => !sh.hidden) || document.hidden) return void setTimeout(tryAskFb, 4000);
   if (!popTake("fb")) return;
-  LS.set("fbOpens", 0); LS.set("fbNext", 5 + Math.floor(Math.random() * 6)); openFb(true);
+  LS.set("fbOpens", 0); LS.set("fbAskedAt", Date.now()); openFb(true);
 }
-$("#fbLater").onclick = () => { useHit("fbAskLater"); $("#fbSheet").hidden = true; };
+$("#fbLater").onclick = () => { useHit("fbAskLater"); LS.set("fbLaterAt", Date.now()); $("#fbSheet").hidden = true; };
+$("#fbNever").onclick = () => { useHit("fbAskNever"); LS.set("fbNever", true); $("#fbSheet").hidden = true; toast(t("fbNeverOk"), 5000); };
 function tryAskDash() {
   if (LS.get("dashAsked", false)) return;
   if (navigator.webdriver && !LS.get("dashTest", false)) return;
@@ -9939,6 +10105,7 @@ function importFromHash() {
   if (/^[a-f0-9]{24}$/.test(q.get("fbt") || "") && !tk) { history.replaceState(null, "", location.pathname + location.search); const id = q.get("fbt"); setTimeout(() => { if (fbtList().some(x => x.id === id)) { useHit("fbtNotif"); openFbt(id); } }, 800); return false; }
   history.replaceState(null, "", location.pathname + location.search);   // the token does not stay in the address bar or history
   if (q.get("tt") || q.get("cc")) importShared(q);
+  else if (q.get("xq")) { const x = q.get("xq").slice(0, 2000); setTimeout(() => xqFromLink(x), 1200); }
   { const ad = q.get("admin"); if (ad && /^[\w-]{10,100}$/.test(ad)) setTimeout(() => socOn() ? socEnsure(() => SOC.adminClaim(ad)) : toast(t("adJoinFirst"), 6000), 1500); }   // a one-time code that makes this community account an admin
   if (!tk || !/^[A-Za-z0-9]+$/.test(tk)) return false;
   LS.set("token", tk); LS.set("site", normUrl(q.get("u") || DEFAULT_SITE)); LS.del("cache"); V.data = null;
@@ -9981,7 +10148,7 @@ function setBackMark() {
   const sh = SB.id && document.getElementById(SB.id); if (!sh || sh.hidden) return;
   const head = sh.querySelector(".crsht, h3"); if (!head || head.querySelector(".setbk")) return;
   const b = document.createElement("button"); b.className = "link sback setbk"; b.type = "button";
-  b.textContent = t("dir") === "rtl" ? "→" : "←"; b.setAttribute("aria-label", t("backSet")); b.title = t("backSet");
+  b.innerHTML = ic(t("dir") === "rtl" ? "chevron-right" : "chevron-left"); b.setAttribute("aria-label", t("backSet")); b.title = t("backSet");
   head.insertBefore(b, head.firstChild);
 }
 function setBackFrom(id, page) {
@@ -10675,6 +10842,7 @@ $("#xqCourse").onchange = () => { $("#xqName").hidden = $("#xqCourse").value !==
 $("#xqSave").onclick = xqSave;
 $("#xqCancel").onclick = () => xqFill(null);
 $("#xqList").addEventListener("click", e => {
+  const lk = e.target.closest("[data-xqlink]"); if (lk) { const q = (P.xq || []).find(y => y.id === lk.dataset.xqlink); if (q) xqLink(q); return; }
   const ed = e.target.closest("[data-xqe]"); if (ed) { xqFill((P.xq || []).find(q => q.id === ed.dataset.xqe)); $("#xqForm").scrollIntoView({ block: "nearest" }); return; }
   const dl = e.target.closest("[data-xqd]"); if (dl) { const gone = (P.xq || []).find(q => q.id === dl.dataset.xqd); if (gone) { S("unshare", gone); delete gone.sid; } P.xq = (P.xq || []).filter(q => q.id !== dl.dataset.xqd); if (V.xqEdit === dl.dataset.xqd) V.xqEdit = ""; savePrefs(); render(); renderXq();
     if (gone) toastUndo(t("xqDeleted"), () => { if (!(P.xq || []).some(q => q.id === gone.id)) { P.xq = (P.xq || []).concat(gone); savePrefs(); render(); renderXq(); } }); }      // deleted by one tap: one tap brings it back, like an own task
