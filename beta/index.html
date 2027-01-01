@@ -384,6 +384,15 @@ summary{cursor:pointer;padding:4px 0;font-weight:600}
 .pgcrs .pgbt .btn{font-size:calc(13px*var(--tz));padding:6px 10px}
 .pgold{display:flex;flex-wrap:wrap;gap:8px}
 .pgold .chip{display:inline-flex;align-items:center;gap:6px}
+/* LomedPro: the row on the exams page and the one-time window */
+.lprow{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;margin:0 0 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}
+.lprow .mi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#4c6ef5;color:#fff}.lprow .sw{flex:1;min-width:0;display:flex;flex-direction:column}.lprow small{color:var(--muted);font-size:calc(13px*var(--tz))}.lprow > .i{flex:none;width:17px;height:17px;color:var(--muted)}
+#lpSheet .box{text-align:center;max-width:420px;position:relative}
+@media (max-width:599px){ html #lpSheet .box{max-width:none;height:auto!important;min-height:0;padding-bottom:calc(18px + env(safe-area-inset-bottom))} html #lpSheet{align-items:flex-end} }
+.lpb .xbtn{position:absolute;top:14px;inset-inline-end:14px}.lphero{display:grid;place-items:center;width:76px;height:76px;margin:18px auto 12px;border-radius:22px;background:linear-gradient(145deg,#4c6ef5,#7048e8);color:#fff}.lphero .i{width:38px;height:38px}
+#lpSheet h3{display:block;text-align:center;font-size:calc(21px*var(--tzb,var(--tz)));margin:0 0 8px;position:static}.lpb p{margin:0 auto 14px;line-height:1.5;max-width:34ch}.lpb p.hint{margin:6px auto 0}
+.lpc{margin:0 0 16px}.lpc small{display:block;color:var(--muted);font-size:calc(13px*var(--tz));margin:8px 0 6px}.lpc div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.lpc span{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:var(--row);font-size:calc(14px*var(--tz));font-weight:600}.lpc .ok .i{width:14px;height:14px;color:var(--ok)}
+.lpgo{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;min-height:48px;text-decoration:none}.lpgo .i{width:17px;height:17px}.lpb > .link{width:100%;min-height:44px;margin-top:4px}
 .pgexg{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
 .pgexg .er{margin:0}
 .pgmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
@@ -2386,6 +2395,7 @@ html.lg body.calm :is(#lgSel,.tabbar,.tabbar button :is(.ti,b),.lgask,.lgaskb){t
   <button data-v="more" class="b xtab"><span class="ti"><svg class="i"><use href="#i-layout-grid"/></svg></span><b data-i18n="tabMore"></b></button>
   <button data-tool="mine" class="b sbt"><span class="ti"><svg class="i"><use href="#i-plus"/></svg></span><b data-i18n="mr_mine"></b></button>      <!-- computer: the two tools of "More" are right in the side bar -->
   <button data-tool="zm" class="b sbt"><span class="ti"><svg class="i"><use href="#i-sunrise"/></svg></span><b data-i18n="mr_zm"></b></button>
+  <button data-tool="lp" class="b sbt"><span class="ti"><svg class="i"><use href="#i-book-open"/></svg></span><b data-i18n="mr_lp"></b></button>
   <button class="b sbset" id="bNavSet"><span class="ti"><svg class="i"><use href="#i-settings"/></svg><i class="badge" id="xbSet" hidden></i></span><b data-i18n="settings"></b></button>
 </nav>
 
@@ -2786,6 +2796,7 @@ html.lg body.calm :is(#lgSel,.tabbar,.tabbar button :is(.ti,b),.lgask,.lgaskb){t
 <div class="sheet" id="tkSheet" hidden><div class="box crs" id="tkBox"></div></div>
 <div class="sheet" id="dySheet" hidden><div class="box crs" id="dyBox"></div></div>
 <div class="sheet" id="grSheet" hidden><div class="box crs" id="grBox"></div></div>
+<div class="sheet" id="lpSheet" hidden><div class="box lpb" id="lpBox"></div></div>
 <div class="sheet" id="zmSheet" hidden><div class="box crs" id="zmBox"></div></div>
 <div class="sheet" id="mineSheet" hidden>
   <div class="box">
@@ -4036,7 +4047,7 @@ P.ccode = cleanColors(P.ccode, /^\d{5,7}$/); P.colors = cleanColors(P.colors, /^
 function cleanColors(o, keyRe) { const out = {}; for (const [k, v] of Object.entries(o || {})) if (keyRe.test(k) && /^#[0-9a-f]{6}$/i.test(v)) out[k] = v; return out; }
 const V = { tgOpen: new Set(), tgJust: null, data: LS.get("cache", null), q: "", cat: ({ assign: "file", quiz: "online" })[LS.get("cat", "all")] || LS.get("cat", "all"), showHid: false, openG: {}, loading: false, err: null, view: LS.get("view", "dash"), focus: null, monthOff: 0, hl: null, newsAll: false, newsOpen: new Set(), exAll: false, exSug: [], scan: [] };
 /* every synced setting carries the time it last changed on this device; sync keeps the newer one per setting */
-const SYNC_KEYS = ["tt", "ttv", "exams", "exDone", "bdgC", "sem", "manual", "hidden", "off", "colors", "ccode", "old_days", "sort", "rem", "theme", "mine", "dash", "feed", "kw", "campus", "zl", "old_hide", "xq", "snz", "zoomOff", "soc_on", "soc_id", "soc_prof", "soc_mute", "soc_ign", "soc_asked", "soc_rep", "soc_auto", "logo", "calm", "away", "appBadge", "newAl", "calf", "grades", "soc_old", "dash_w", "dash_t", "soc_saved", "rkg", "lang_keep", "grp", "prog", "notes", "soc_seen", "soc_ns", "rd", "notSub", "fbt", "redo", "ready", "soc_rk", "fixd", "hidok", "attHid"];
+const SYNC_KEYS = ["tt", "ttv", "exams", "exDone", "bdgC", "sem", "manual", "hidden", "off", "colors", "ccode", "old_days", "sort", "rem", "theme", "mine", "dash", "feed", "kw", "campus", "zl", "old_hide", "xq", "snz", "zoomOff", "soc_on", "soc_id", "soc_prof", "soc_mute", "soc_ign", "soc_asked", "soc_rep", "soc_auto", "logo", "calm", "away", "appBadge", "newAl", "calf", "grades", "soc_old", "dash_w", "dash_t", "soc_saved", "rkg", "lang_keep", "grp", "prog", "notes", "soc_seen", "soc_ns", "rd", "notSub", "fbt", "redo", "ready", "soc_rk", "fixd", "hidok", "attHid", "lpSeen"];
 if (!P._ts || typeof P._ts !== "object" || Array.isArray(P._ts)) P._ts = {};
 let syncSnap = null;
 /* what the bug report (Settings → bug report) can't see afterwards: when a setting that can hide tasks changed and who changed it (a tap here, the sync,
@@ -5374,7 +5385,7 @@ function cleanKey(k, v) {
     case "kw": return Array.isArray(v) ? [...new Set(v.filter(x => typeof x === "string").map(x => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 40) : [];
     case "campus": return ["lev", "tal"].includes(v) ? v : "";
     case "zl": return ["zoom", "show", "hide"].includes(v) ? v : "zoom";
-    case "cdx": case "old_hide": return v === true;
+    case "cdx": case "old_hide": case "lpSeen": return v === true;
     case "old_days": return Number.isFinite(v) ? Math.max(0, Math.min(365, Math.round(v))) : 14;
     case "sort": return ["urgency", "course", "date", "est"].includes(v) ? v : "urgency";
     case "soc_on": case "soc_auto": return v === true;
@@ -5543,7 +5554,7 @@ async function syncNow(manual) {
 /* ---------- feedback + anonymous usage count ----------
    Sent to the app owner's Google Form (answers land in his Google Sheet). Nothing from Moodle goes there: no name, token, courses or grades.
    The usage count is one row per device per day with a random device id, the app version, language and device type. Users can turn it off. */
-const APP_VERSION = "1.11.0-beta.39";
+const APP_VERSION = "1.11.0-beta.40";
 /* ---------- the community: social.js, loaded only when it is on (or to show the invitation) ---------- */
 const socOn = () => P.soc_on === true;
 const S = (fn, ...a) => { try { return window.SOC && socOn() && SOC[fn] ? SOC[fn](...a) || "" : ""; } catch (e) { console.error(e); return ""; } };
@@ -6780,7 +6791,8 @@ const MORE = [
   ["learn", Object.keys(PGI).map(v => ({ id: v, ic: PGI[v][0], c: PGI[v][1], go: () => { setView(v); render(); window.scrollTo(0, 0); }, bd: () => moreBadge(v) }))],
   ["study", [
     { id: "mine", ic: "plus", c: "#34c759", go: () => openMine() },
-    { id: "zm", ic: "sunrise", c: "#ff9f0a", go: () => openZm() } ]]];
+    { id: "zm", ic: "sunrise", c: "#ff9f0a", go: () => openZm() },
+    { id: "lp", ic: "book-open", c: "#4c6ef5", go: () => { const a = document.createElement("a"); a.href = LP_URL; a.target = "_blank"; a.rel = "noopener"; a.click(); }, on: () => lpOn() } ]]];
 const SETX = [
   { id: "fb", ic: "lightbulb", c: "#ffcc00", go: () => fbtList().length ? openFbt() : openFb(), on: () => fbReady(), bd: () => fbtUnread() },
   { id: "tour", ic: "compass", c: "#34c759", go: () => openTour() },
@@ -6820,12 +6832,12 @@ function pgMoreList() {
   const val = { exams: () => !ex ? "" : exD <= 0 ? t("exToday") : exD === 1 ? t("exTomorrow") : t("mrIn", exD), courses: () => d ? String(d.courses.filter(c => !isOff(c.id) && courseCurrent(c, now)).length) : "" };
   const row = x => { const bd = x.bd ? x.bd() : 0, v = val[x.id] ? val[x.id]() : "";
     return '<button class="mrow" data-pgmore="' + x.id + '"><span class="mi" style="--mc:' + x.c + '">' + ic(x.ic) + '</span><span class="mt"><b>' + esc(t("mr_" + x.id)) + "</b></span>" + (v ? '<span class="mv">' + esc(v) + "</span>" : "") + (bd ? '<i class="nb">' + bd + "</i>" : "") + "</button>"; };
-  return '<div class="mrlist"><h2 class="mrt">' + esc(t("tabMore")) + '</h2><div class="mrcols">' + MORE.map(([g, L]) => '<section class="mrsec"><h3 class="mrh">' + esc(t("mrg_" + g)) + '</h3><div class="mgroup">' + L.map(row).join("") + "</div>" +
+  return '<div class="mrlist"><h2 class="mrt">' + esc(t("tabMore")) + '</h2><div class="mrcols">' + MORE.map(([g, L]) => '<section class="mrsec"><h3 class="mrh">' + esc(t("mrg_" + g)) + '</h3><div class="mgroup">' + L.filter(x => !x.on || x.on()).map(row).join("") + "</div>" +
     (g === "study" ? '<p class="mrf">' + mrFoot() + "</p>" : "") + "</section>").join("") + "</div></div>";
 }
 function pgMore() {
   if (lgOn()) return pgMoreList();
-  return pgHead("layout-grid", t("tabMoreT"), "", "") + MORE.map(([g, L]) => '<div class="pgsec">' + esc(t("mrg_" + g)) + '</div><div class="pgtiles">' + L.map(x => { const bd = x.bd ? x.bd() : 0;
+  return pgHead("layout-grid", t("tabMoreT"), "", "") + MORE.map(([g, L]) => '<div class="pgsec">' + esc(t("mrg_" + g)) + '</div><div class="pgtiles">' + L.filter(x => !x.on || x.on()).map(x => { const bd = x.bd ? x.bd() : 0;
     return '<button class="pgti" data-pgmore="' + x.id + '" style="--mc:' + x.c + '"><span class="mi">' + ic(x.ic) + "</span><b>" + esc(t("mr_" + x.id)) + "</b>" + (bd ? '<i class="nb">' + bd + "</i>" : "") + "</button>"; }).join("") + "</div>").join("") +
     '<p class="pgmoved">' + ic("info") + "<span>" + mrFoot() + "</span></p>";
 }
@@ -6835,6 +6847,7 @@ function pgExams(now) {
   if (S0) { const segs = weekSegs(S0.s, S0.e, "w"), cur = segs.find(x => now >= x.a && now < x.b), p = Math.max(0, Math.min(100, Math.round(100 * (now - S0.s) / (S0.e - S0.s))));
     sub = esc(t("wWeek", cur ? cur.n : p >= 100 ? segs.length : 0, segs.length)) + (S0.xs && now < S0.xs ? " · " + t("toExams", daysBetween(now, S0.xs)) : ""); }
   let h = pgHead("graduation-cap", t("examsTitle"), sub, '<button class="btn" data-pgexadd>' + ic("plus") + " " + esc(t("pgExAdd")) + "</button>" + '<button class="btn" data-exedit>' + ic("square-pen") + " " + esc(t("pgExEdit")) + "</button>");
+  h += lpLink();
   h += exvNoteHTML(L);
   h += L.length ? '<div class="pgexg">' + L.map(x => exRowHTML(x, now)).join("") + "</div>" : '<div class="pgbox"><p class="hint">' + esc(t("exNone")) + "</p></div>";
   if (L.some(x => x.lev && x.lev.draft)) h += '<p class="hint" style="margin-top:12px">ⓘ ' + esc(t("exLevNote", new Date(parseYmd(L.find(x => x.lev).lev.published) * 1000).toLocaleDateString(t("locale"), { day: "numeric", month: "numeric", year: "numeric" }))) + "</p>";
@@ -7548,7 +7561,7 @@ async function refresh(manual) {
     if (n) d.news = n;
     if (V.data === d) { LS.set("cache", d); render(); }
     freshScan(d).catch(() => {}); gradeScan(d).catch(() => {});
-    if (VISIT.arm) { VISIT.arm = false; setTimeout(maybeAskRem, 1200); setTimeout(maybeAskInstall, 2600); setTimeout(tryAskDash, 2000); countOpen(); setTimeout(tryAskFb, 9000); }   // once per visit, not on every refresh (every 5 minutes, every return to the app)
+    if (VISIT.arm) { VISIT.arm = false; setTimeout(tryLp, 1000); setTimeout(maybeAskRem, 1200); setTimeout(maybeAskInstall, 2600); setTimeout(tryAskDash, 2000); countOpen(); setTimeout(tryAskFb, 9000); }   // once per visit, not on every refresh (every 5 minutes, every return to the app)
   }
 }
 function launchUrl(site) {
@@ -7578,6 +7591,10 @@ function launchUrl(site) {
   window.kbFit = fit;
 })();
 const CHANGES = [
+  { v: "1.11.0-beta.40", at: "2027-01-01 07:53", quiet: true, th: [],
+    he: ["📚 דפי לימוד למבחנים (LomedPro): הסבר מאפס ותרגול על שאלות ממבחנים אמיתיים. הקישור ב״עוד״ ובעמוד המבחנים"],
+    en: ["📚 Study pages for exams (LomedPro): explained from scratch, with questions from real exams. The link is in “More” and on the exams page"],
+    fr: ["📚 Des pages pour réviser (LomedPro) : expliquées depuis zéro, avec des questions de vrais examens. Le lien est dans « Plus » et sur la page des examens"] },
   { v: "1.11.0-beta.39", at: "2027-01-01 07:44", th: [],
     he: ["📥 כל קבצי שיעורי הבית בהורדה אחת: עוד ← קבצים ← ״שיעורי בית״, הכול או לפי קורס. גם במטלה עם כמה קבצים", "💬 התראה כשהמרצה כותב משוב על מטלה, גם בלי ציון. המשוב והקבצים שלו מופיעים בדף המטלה", "🎓 הציון בקורס: משקלים נכונים גם בקורס עם קטגוריות, ומה שעוד לא נבדק לא נספר כ-0", "✋ כמה רישומי נוכחות בקורס? ״לא שלי״ מסתיר את של הקבוצות האחרות", "🔗 מבחן שלא במודל (למשל בקודש): ״שיתוף״ יוצר קישור לקבוצה, ומי שפותח אותו מוסיף בלחיצה", "🗓 לוח החודש נפתח כמו שצריך ב״עוד״", "🔕 בקשת הפידבק קופצת הרבה פחות, ואפשר לבטל אותה לגמרי"],
     en: ["📥 All homework files in one download: More → Files → “Homework”, everything or by course. Also on a task with several files", "💬 A notification when the lecturer writes feedback, even without a grade. The feedback and its files are on the task page", "🎓 Course grade: correct weights in courses with categories, and work not graded yet no longer counts as 0", "✋ Several attendance registers in a course? “Not mine” hides the other groups’", "🔗 An exam that isn’t in Moodle: “Share” makes a link for your group, and whoever opens it adds it in one tap", "🗓 The month calendar opens properly with “More”", "🔕 The feedback request pops up much less, and can be turned off"],
@@ -9569,6 +9586,32 @@ function tryAskFb() {
 }
 $("#fbLater").onclick = () => { useHit("fbAskLater"); LS.set("fbLaterAt", Date.now()); $("#fbSheet").hidden = true; };
 $("#fbNever").onclick = () => { useHit("fbAskNever"); LS.set("fbNever", true); $("#fbSheet").hidden = true; toast(t("fbNeverOk"), 5000); };
+/* ---------- LomedPro, Meir's study pages for the exams (Meir, 1.1.2027: "add this, and a one-time pop-up for everyone about it") ----------
+   A lasting link in "More" and on the exams page, and a window that opens by itself once per student (synced), never together with another one, and not for someone who connected just now */
+const LP_URL = "https://lomedpro.github.io/";
+Object.assign(I18N.he, { mr_lp: "דפי לימוד למבחנים", mrd_lp: "LomedPro: הסבר מאפס ותרגול על שאלות ממבחנים אמיתיים", lpT: "חדש: דפי לימוד למבחנים", lpP: "האתר LomedPro מסביר כל נושא מאפס, ואז מתרגלים על שאלות ממבחנים אמיתיים. בלי הרשמה ובלי סיסמה.", lpRd: "מוכן", lpBl: "כבר פתוחים, עוד נבנים", lpGo: "לדפי הלימוד", lpNo: "לא עכשיו", lpWh: "הקישור נשאר ב״עוד״ ובעמוד המבחנים.", lpC: "מבוא למדמ״ח|אינפי 1|בדידה|פיזיקה א׳|מערכות ספרתיות" });
+Object.assign(I18N.en, { mr_lp: "Exam study pages", mrd_lp: "LomedPro: explained from scratch, with questions from real exams", lpT: "New: study pages for exams", lpP: "LomedPro explains every topic from scratch, then you practise on questions from real exams. No sign-up and no password. In Hebrew.", lpRd: "Ready", lpBl: "Already open, still being built", lpGo: "Open the study pages", lpNo: "Not now", lpWh: "The link stays in “More” and on the exams page.", lpC: "Intro to CS|Calculus 1|Discrete Math|Physics A|Digital Systems" });
+Object.assign(I18N.fr, { mr_lp: "Fiches pour les examens", mrd_lp: "LomedPro : expliqué depuis zéro, avec des questions de vrais examens", lpT: "Nouveau : des pages pour réviser", lpP: "LomedPro explique chaque sujet depuis zéro, puis on s’entraîne sur des questions de vrais examens. Sans inscription ni mot de passe. En hébreu.", lpRd: "Prêt", lpBl: "Déjà ouverts, encore en construction", lpGo: "Ouvrir les pages", lpNo: "Pas maintenant", lpWh: "Le lien reste dans « Plus » et sur la page des examens.", lpC: "Intro à l’informatique|Analyse 1|Maths discrètes|Physique A|Systèmes numériques" });
+const lpOn = () => /(^|\.)jct\.ac\.il$/.test((() => { try { return new URL(M.url || DEFAULT_SITE).hostname; } catch (e) { return ""; } })());      // the pages are for Machon Lev's courses
+const lpLink = () => lpOn() ? '<a class="lprow" href="' + LP_URL + '" target="_blank" rel="noopener" data-lpgo="lpExams"><span class="mi">' + ic("book-open") + '</span><span class="sw"><b>' + esc(t("mr_lp")) + "</b><small>" + esc(t("mrd_lp")) + "</small></span>" + ic("external-link") + "</a>" : "";
+function openLp() {
+  const C = t("lpC").split("|");
+  $("#lpBox").innerHTML = '<button class="xbtn" data-lpx aria-label="' + esc(t("close")) + '">' + ic("x") + '</button><div class="lphero" aria-hidden="true">' + ic("book-open") + "</div><h3>" + esc(t("lpT")) + "</h3><p>" + esc(t("lpP")) + "</p>" +
+    '<div class="lpc"><small>' + esc(t("lpRd")) + '</small><div><span class="ok">' + ic("check") + esc(C[0]) + "</span></div><small>" + esc(t("lpBl")) + "</small><div>" + C.slice(1).map(c => "<span>" + esc(c) + "</span>").join("") + "</div></div>" +
+    '<a class="btn primary lpgo" href="' + LP_URL + '" target="_blank" rel="noopener" data-lpgo="lpGo">' + esc(t("lpGo")) + " " + ic("external-link") + '</a><button class="link" data-lpx>' + esc(t("lpNo")) + '</button><p class="hint">' + esc(t("lpWh")) + "</p>";
+  $("#lpSheet").hidden = false; $("#lpBox").scrollTop = 0;
+}
+function tryLp() {
+  if (P.lpSeen || !WAS_CONN || !lpOn() || (navigator.webdriver && !LS.get("lpTest", false))) return;
+  if (POP.used) return;                                     // another window opened in this visit: next time
+  if (!V.data || !LS.get("tourDone", false) || !$("#tour").hidden || !$("#setup").hidden || DX.id || $$(".sheet").some(sh => !sh.hidden) || document.hidden) return void setTimeout(tryLp, 3000);
+  if (!popTake("lp")) return;
+  P.lpSeen = true; savePrefs(); useHit("lpPop"); openLp();
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-lpgo]"); if (a) { useHit(a.dataset.lpgo); $("#lpSheet").hidden = true; return; }      // the link itself opens the site
+  if (e.target.id === "lpSheet" || e.target.closest("[data-lpx]")) { useHit("lpNo"); $("#lpSheet").hidden = true; }
+});
 function tryAskDash() {
   if (LS.get("dashAsked", false)) return;
   if (navigator.webdriver && !LS.get("dashTest", false)) return;
